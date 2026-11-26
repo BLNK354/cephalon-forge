@@ -6,7 +6,7 @@ import { BackendStatus } from "@/components/shared/BackendStatus";
 const roadmap = [
   { label: "Warframe catalog ✓", detail: "Browse frames, variants, base stats and abilities." },
   { label: "Build editor ✓", detail: "Mods, ranks, Aura and Exilus, polarities and Forma." },
-  { label: "Honest calculations", detail: "Capacity and supported stats, with gaps flagged." },
+  { label: "Honest calculations ✓", detail: "Capacity and supported stats, with gaps flagged." },
   { label: "Private builds", detail: "Sign in with Google or email and keep your builds." },
 ];
 

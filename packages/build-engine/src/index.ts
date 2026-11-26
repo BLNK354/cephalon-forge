@@ -19,3 +19,11 @@ export { modFamily } from "./families";
 export { slotCompatibility, isPickable } from "./compatibility";
 export { RULES, EXILUS_UNCONFIRMED, type GameRule, type RuleStatus } from "./rules/registry";
 export { createConfiguration, setMod, setRank, setPolarity, setReactor } from "./configuration";
+export {
+  parseEffectLine,
+  modEffects,
+  isLikelySetMod,
+  type StatId,
+  type ParsedEffect,
+} from "./effects";
+export { calculateStats, STAT_DEFINITIONS } from "./stats";

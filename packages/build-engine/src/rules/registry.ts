@@ -141,6 +141,78 @@ export const RULES = {
     notes:
       "Forma count is the minimum needed assuming free polarity swaps (Update 38.5 / Techrot Encore).",
   },
+
+  // ── Stats (Milestone D) ────────────────────────────────────────────────
+  modEffectText: {
+    id: "mod-effect-text",
+    summary:
+      "Mod effects are read from the source's per-rank effect text; only exact stat lines are calculated.",
+    status: "verified",
+    sources: ["https://github.com/WFCD/warframe-items"],
+    notes: "Lines with conditions or other mechanics are reported as not calculated.",
+  },
+  abilityStacking: {
+    id: "ability-stacking",
+    summary:
+      "Ability Strength, Duration and Efficiency start at 100% and mod bonuses add together.",
+    status: "verified",
+    sources: [
+      `${WIKI}/Calculating_Bonuses`,
+      `${WIKI}/Ability_Duration`,
+      `${WIKI}/Ability_Efficiency`,
+    ],
+  },
+  abilityRangeStacking: {
+    id: "ability-range-stacking",
+    summary: "Ability Range starts at 100% and mod bonuses add together.",
+    status: "unverified",
+    sources: [`${WIKI}/Ability_Range`],
+    notes: "Assumed to work like the other ability stats; no source states it.",
+  },
+  noAbilityCaps: {
+    id: "no-ability-caps",
+    summary: "No minimum or maximum is applied to ability stats.",
+    status: "unverified",
+    sources: [],
+    notes:
+      "No general caps are documented; community-cited floors (e.g. duration, range) aren't confirmed.",
+  },
+  efficiencyCost: {
+    id: "efficiency-cost",
+    summary: "Energy cost = base cost × max(200% − Efficiency, 25%).",
+    status: "verified",
+    sources: [`${WIKI}/Ability_Efficiency`],
+    notes: "Example: 25 energy with +30% Efficiency costs 17.5.",
+  },
+  survivabilityMods: {
+    id: "survivability-mods",
+    summary:
+      "Health, Shield, Energy and Armor mod bonuses add together and multiply the Warframe's rank 30 value.",
+    status: "verified",
+    sources: [`${WIKI}/Vitality`, `${WIKI}/Energy`, `${WIKI}/Shield`, `${WIKI}/Armor`],
+    notes: "Excalibur: 370 rank 30 Health × (1 + 100% Vitality) = 740.",
+  },
+  rank30BaseStats: {
+    id: "rank-30-base-stats",
+    summary:
+      "The data source has rank 0 Health, Shields, Energy and Armor; the per-Warframe rank 30 bonus isn't included, so final values aren't calculated.",
+    status: "verified",
+    sources: [`${WIKI}/Vitality`, `${WIKI}/Energy`],
+    notes:
+      "Frost: 270 Health at rank 0, 370 at rank 30. Volt Prime: 200 Energy at rank 0, 300 at rank 30.",
+  },
+  sprintStacking: {
+    id: "sprint-stacking",
+    summary: "Sprint Speed = the Warframe's sprint stat × (1 + sum of sprint bonuses).",
+    status: "verified",
+    sources: [`${WIKI}/Sprint_Speed`],
+  },
+  modSetBonuses: {
+    id: "mod-set-bonuses",
+    summary: "Mod set bonuses (e.g. Umbral, Augur) aren't calculated.",
+    status: "unverified",
+    sources: [],
+  },
 } as const satisfies Record<string, GameRule>;
 
 export type RuleKey = keyof typeof RULES;

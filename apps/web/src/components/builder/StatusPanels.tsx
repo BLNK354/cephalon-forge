@@ -135,9 +135,6 @@ export function IssuesPanel() {
           </ul>
         </details>
       )}
-      <p className="mt-3 text-xs text-slate-500">
-        Stats from mod effects aren&apos;t calculated yet; that comes next.
-      </p>
     </section>
   );
 }

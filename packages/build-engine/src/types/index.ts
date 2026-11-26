@@ -33,6 +33,26 @@ export interface EffectCoverage {
   effectId: string;
   implementation: ImplementationStatus;
   verification: VerificationStatus;
+  modId?: string;
+  slotId?: string;
+  /** The source effect text this entry is about. */
+  text?: string;
+}
+
+/** One calculated stat, with enough detail to explain it. */
+export interface StatLine {
+  statId: string;
+  label: string;
+  group: "ability" | "survivability" | "movement";
+  /** Sum of mod bonuses as a fraction (+0.3 = +30%). */
+  bonus: number;
+  /** Final value, or null when the base isn't known (rank 30 survivability stats). */
+  value: number | null;
+  base: number | null;
+  /** percent: 1 = 100%. multiplier: plain number. bonus: only `bonus` is meaningful. */
+  unit: "percent" | "multiplier" | "bonus";
+  /** For Ability Efficiency: energy cost relative to base, max(2 − E, 0.25). */
+  energyCostMultiplier?: number;
 }
 
 /** A game rule the calculation relied on, and how well it's verified. */
@@ -66,8 +86,9 @@ export interface BuildCalculationResult {
   };
   slots: SlotResult[];
   forma: FormaCount;
-  /** Stat calculations arrive in Milestone D. */
+  /** Flat map of calculated values (ability stats as fractions, e.g. 1.3 = 130%). */
   stats: Record<string, number>;
+  statLines: StatLine[];
   errors: BuildIssue[];
   warnings: BuildIssue[];
   coverage: EffectCoverage[];

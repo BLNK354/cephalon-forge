@@ -4,6 +4,7 @@ import { countForma } from "./forma";
 import { auraBonus, modDrain, SETTABLE_POLARITIES, UMBRA, type DrainResult } from "./polarity";
 import { EXILUS_UNCONFIRMED, RULES, type RuleKey } from "./rules/registry";
 import { slotLayout } from "./slots";
+import { calculateStats, type EquippedMod } from "./stats";
 import type {
   BuildCalculationResult,
   BuildEngineInput,
@@ -16,7 +17,7 @@ import { CALCULATION_VERSION } from "./version";
 const BASE_CAPACITY_RANK_30 = 30;
 
 /**
- * Validates a configuration and calculates capacity and Forma.
+ * Validates a configuration and calculates capacity, Forma and supported stats.
  * Pure and deterministic: same input and catalog, same result.
  */
 export function calculateBuild(
@@ -59,6 +60,7 @@ export function calculateBuild(
   }
 
   const families = new Map<string, string>();
+  const equipped: EquippedMod[] = [];
   const slots: SlotResult[] = [];
   let used = 0;
   let aura = 0;
@@ -149,6 +151,7 @@ export function calculateBuild(
       continue;
     }
     families.set(family, mod.name);
+    equipped.push({ mod, rank: cfg.rank, slotId: def.slotId });
 
     const drain: DrainResult =
       def.kind === "aura" ? auraBonus(mod, cfg.rank, polarity) : modDrain(mod, cfg.rank, polarity);
@@ -184,15 +187,32 @@ export function calculateBuild(
     slots.map((s) => s.polarity),
   );
 
+  // Stats only use mods that passed validation; invalid ones are already errors.
+  const statsResult = calculateStats(warframe, equipped);
+  statsResult.rules.forEach((r) => rulesUsed.add(r));
+  if (statsResult.unsupportedCount > 0) {
+    warnings.push({
+      code: "EFFECTS_NOT_CALCULATED",
+      message: `${statsResult.unsupportedCount} mod effect${statsResult.unsupportedCount === 1 ? " isn't" : "s aren't"} calculated (conditional or other mechanics). See effect coverage.`,
+    });
+  }
+  for (const name of statsResult.setMods) {
+    warnings.push({
+      code: "SET_BONUS_NOT_CALCULATED",
+      message: `${name} belongs to a mod set; its set bonus isn't calculated.`,
+    });
+  }
+
   return {
     valid: errors.length === 0,
     capacity: { base, auraBonus: aura, maximum, used, remaining },
     slots,
     forma,
-    stats: {},
+    stats: statsResult.stats,
+    statLines: statsResult.lines,
     errors,
     warnings: dedupe(warnings),
-    coverage: [],
+    coverage: statsResult.coverage,
     rules: [...rulesUsed].map((key) => ({
       ruleId: RULES[key].id,
       summary: RULES[key].summary,
@@ -219,6 +239,7 @@ function emptyResult(errors: BuildIssue[]): BuildCalculationResult {
     slots: [],
     forma: { forma: 0, "umbra-forma": 0, "omni-forma": 0, total: 0 },
     stats: {},
+    statLines: [],
     errors,
     warnings: [],
     coverage: [],

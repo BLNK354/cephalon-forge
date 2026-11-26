@@ -6,6 +6,7 @@ import type { Mod, Warframe } from "@cephalon-forge/shared";
 import { EditorProvider, useEditor } from "./EditorContext";
 import { SlotGrid } from "./SlotGrid";
 import { SlotPanel } from "./SlotPanel";
+import { CoveragePanel, StatsPanel } from "./StatsPanel";
 import { CapacityPanel, FormaPanel, IssuesPanel } from "./StatusPanels";
 
 function EditorHeader() {
@@ -84,7 +85,9 @@ export function BuildEditor(props: { warframe: Warframe; mods: Mod[]; gameDataVe
               <CapacityPanel />
               <FormaPanel />
             </div>
+            <StatsPanel />
             <IssuesPanel />
+            <CoveragePanel />
           </div>
           <div className="lg:sticky lg:top-6 lg:self-start">
             <SlotPanel />

@@ -74,11 +74,28 @@ errors, warnings, and the list of game rules it relied on.
 - **Editor state** lives in a Zustand store per mounted editor (`apps/web/src/stores`); every edit
   recalculates through the engine. Nothing is written to Firestore.
 
+## Stats (Milestone D)
+
+- **Effects come from source text, not hand-typed numbers.** `src/effects.ts` holds the
+  calculation metadata: whole-line patterns like `^±N% Ability Strength$`. Each equipped mod's
+  `rankDescriptions[rank]` is matched line by line. Anything that doesn't match exactly
+  (conditions, resistances, parkour, squad auras) is reported as not calculated.
+- **Ability stats** start at 100% and mod bonuses add. Energy cost multiplier =
+  max(200% − Efficiency, 25%). Range uses the same stacking rule, flagged unconfirmed.
+- **Health, Shields, Energy, Armor:** bonuses add and multiply the rank 30 value. The data
+  source's base stats are rank 0 (Frost 270 Health → 370 at rank 30), and the rank 30 bonus is
+  per-Warframe and not in the data, so the engine reports the bonus only (`value: null`).
+- **Sprint Speed** = source sprint stat × (1 + bonuses).
+- A test walks every mod in the catalog and fails if a line naming a supported stat doesn't parse,
+  so new phrasing in a future data release can't be silently ignored.
+- `CALCULATION_VERSION` is `0.2.0`.
+
 ## Engine coverage
 
 Effect coverage is reported on two axes instead of one: `implementation`
 (implemented / partial / not_implemented) and `verification` (verified / unverified). That way
-"we have code for it" and "we checked it against the game" are never mixed up.
+"we have code for it" and "we checked it against the game" are never mixed up. Each entry also
+carries the mod, slot and the exact source text, which the builder's "Effect coverage" panel lists.
 
 ## Security rules (V0.1)
 

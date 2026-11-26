@@ -117,14 +117,20 @@ Never put server secrets (AI keys, service accounts) in `.env.local` or any `NEX
 - [x] **A. Working foundation:** monorepo, Next.js, Firebase emulators, shared schemas, tests
 - [x] **B. Verified catalog:** game-data source review, importer, versioned manifest, catalog pages
 - [x] **C. Functional editor:** slots, mods, ranks, polarity/Forma, capacity with tests
-- [ ] **D. Supported calculations:** stat effects, coverage reporting, reference tests
+- [x] **D. Supported calculations:** stat effects, coverage reporting, reference tests
 - [ ] **E. Saved builds:** Google + email sign-in, private save/load/edit/delete
 
 ## Known limitations
 
 - Catalog covers Warframes, abilities and Warframe mods only. No arcanes or Archon Shards yet.
-- Mod effects are display text only; stat calculations come in Milestone D.
-- Base stats are shown as the source reports them; which rank they apply to isn't verified yet.
+- Calculated stats: Ability Strength, Duration, Efficiency (and energy cost), Range, Sprint Speed,
+  and the mod bonus for Health, Shields, Energy and Armor. Conditional effects, set bonuses,
+  resistances, parkour and other mechanics are listed as "not calculated" in the builder.
+- Health, Shields, Energy and Armor totals aren't shown: the data source only has rank 0 values,
+  and the rank 30 bonus differs per Warframe. Catalog pages label base stats as source values.
+- Ability Range stacking and the absence of ability-stat caps are assumptions, flagged as
+  unconfirmed in the builder.
+- No arcanes, Archon Shards, Helminth or ability buffs in calculations yet.
 - The source doesn't say which slot each pre-installed polarity is on, so the builder places them
   on the first slots. Capacity and the Forma count don't depend on positions.
 - Some capacity rules are unconfirmed or have conflicting sources (mismatch rounding, aura in a

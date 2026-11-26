@@ -3,5 +3,6 @@
  * reproduced and old builds flagged when the rules change.
  *
  * 0.1.0: capacity, polarity, Forma, slot validation (Milestone C).
+ * 0.2.0: ability, survivability and sprint stats from mod effect text (Milestone D).
  */
-export const CALCULATION_VERSION = "0.1.0";
+export const CALCULATION_VERSION = "0.2.0";
