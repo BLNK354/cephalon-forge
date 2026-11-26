@@ -1,0 +1,38 @@
+# dependencies
+node_modules/
+
+# builds
+.next/
+out/
+dist/
+functions/lib/
+*.tsbuildinfo
+coverage/
+
+# env files: commit only the examples
+.env
+.env.*
+!.env.example
+
+# firebase
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+storage-debug.log*
+ui-debug.log*
+database-debug.log*
+pubsub-debug.log*
+emulator-data/
+
+# logs and OS junk
+*.log
+.DS_Store
+Thumbs.db
+
+# local tooling
+.vercel
+.claude/settings.local.json
+
+# game data: raw snapshots are re-downloadable (hashes live in each manifest); staging is pre-review
+packages/game-data/raw/
+packages/game-data/staging/

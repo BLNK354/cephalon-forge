@@ -1,0 +1,22 @@
+{
+  "name": "@cephalon-forge/build-engine",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Deterministic Warframe build engine. Pure TypeScript: no React, browser APIs, Firebase or AI.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@cephalon-forge/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

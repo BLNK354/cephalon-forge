@@ -1,0 +1,38 @@
+rules_version = '2';
+
+// Cephalon Forge Firestore rules (master plan §12.3).
+//
+// - Anything not matched below is denied.
+// - Saved builds are written only by Cloud Functions (Admin SDK bypasses these
+//   rules, so those functions check auth, ownership and input themselves).
+// - Clients may read only their own private builds.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return signedIn() && request.auth.uid == userId;
+    }
+
+    // Pointer to the active game-data release. Public read, never client-written.
+    match /system/gameDataCurrent {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // User profile documents. Owner can read; writes go through the backend.
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow write: if false;
+    }
+
+    // Saved builds. V0.1 builds are all private: owner-only reads, backend-only writes.
+    match /builds/{buildId} {
+      allow read: if signedIn() && resource.data.ownerId == request.auth.uid;
+      allow write: if false;
+    }
+  }
+}

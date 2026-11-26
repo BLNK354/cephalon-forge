@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // No DOM types on purpose: the engine must not touch browser APIs.
+    "lib": ["ES2023"],
+    "types": []
+  },
+  "include": ["src", "tests"]
+}

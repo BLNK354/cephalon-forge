@@ -1,0 +1,33 @@
+{
+  "name": "@cephalon-forge/web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@cephalon-forge/build-engine": "workspace:*",
+    "@cephalon-forge/game-data": "workspace:*",
+    "@cephalon-forge/shared": "workspace:*",
+    "firebase": "^13.4.0",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10.15.0",
+    "eslint-config-next": "16.4.6",
+    "tailwindcss": "4.3.3",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

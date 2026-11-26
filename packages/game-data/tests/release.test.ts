@@ -1,0 +1,84 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  AbilityListSchema,
+  GameDataManifestSchema,
+  ModListSchema,
+  WarframeListSchema,
+} from "@cephalon-forge/shared";
+import { currentRelease } from "../src/current.generated";
+import {
+  abilities,
+  getSpecificMods,
+  getVariants,
+  getWarframe,
+  manifest,
+  mods,
+  warframes,
+} from "../src";
+
+// These run against the real published data, so a bad release can't ship quietly.
+describe("current release", () => {
+  it("matches current.json", () => {
+    const pointer = JSON.parse(
+      readFileSync(resolve(import.meta.dirname, "../current.json"), "utf8"),
+    ) as { currentVersion: string };
+    expect(manifest.version).toBe(pointer.currentVersion);
+  });
+
+  it("passes every shared schema", () => {
+    expect(() => GameDataManifestSchema.parse(currentRelease.manifest)).not.toThrow();
+    expect(WarframeListSchema.safeParse(currentRelease.warframes).success).toBe(true);
+    expect(AbilityListSchema.safeParse(currentRelease.abilities).success).toBe(true);
+    expect(ModListSchema.safeParse(currentRelease.mods).success).toBe(true);
+  });
+
+  it("has counts matching its manifest", () => {
+    expect(manifest.counts).toEqual({
+      warframes: warframes.length,
+      abilities: abilities.length,
+      mods: mods.length,
+    });
+  });
+
+  it("has unique ids and no dangling references", () => {
+    for (const list of [warframes, abilities, mods]) {
+      expect(new Set(list.map((r) => r.id)).size).toBe(list.length);
+    }
+    const abilityIds = new Set(abilities.map((a) => a.id));
+    for (const w of warframes) {
+      for (const id of w.abilityIds) expect(abilityIds.has(id), `${w.id} → ${id}`).toBe(true);
+    }
+    for (const m of mods) {
+      if (m.compatibility.kind === "warframe-specific") {
+        for (const id of m.compatibility.warframeIds) {
+          expect(getWarframe(id), `${m.id} → ${id}`).toBeDefined();
+        }
+      }
+    }
+  });
+
+  it("records source, licence and raw snapshot hashes", () => {
+    expect(manifest.source.license).toMatch(/MIT/);
+    expect(manifest.source.attribution).toMatch(/WFCD/);
+    expect(manifest.rawSnapshot?.length).toBeGreaterThan(0);
+  });
+});
+
+describe("lookups", () => {
+  it("finds variants in the same family", () => {
+    const anyPrime = warframes.find((w) => w.variant === "prime")!;
+    const variants = getVariants(anyPrime);
+    expect(variants.every((v) => v.familyId === anyPrime.familyId)).toBe(true);
+    expect(variants).not.toContainEqual(anyPrime);
+  });
+
+  it("returns family-specific mods for every variant", () => {
+    const specific = mods.find((m) => m.compatibility.kind === "warframe-specific")!;
+    if (specific.compatibility.kind !== "warframe-specific") throw new Error("unreachable");
+    for (const id of specific.compatibility.warframeIds) {
+      expect(getSpecificMods(getWarframe(id)!)).toContainEqual(specific);
+    }
+  });
+});

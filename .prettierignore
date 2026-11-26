@@ -1,0 +1,12 @@
+node_modules
+pnpm-lock.yaml
+.next
+dist
+lib
+coverage
+*-debug.log
+apps/web/next-env.d.ts
+apps/web/AGENTS.md
+packages/game-data/releases
+packages/game-data/staging
+packages/game-data/raw

@@ -1,0 +1,23 @@
+{
+  "name": "@cephalon-forge/game-data",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Published, versioned game-data releases and a typed loader for the current one.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@cephalon-forge/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

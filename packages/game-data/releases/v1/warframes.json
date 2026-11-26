@@ -1,0 +1,5057 @@
+[
+  {
+    "id": "ash",
+    "name": "Ash",
+    "familyId": "ash",
+    "familyName": "Ash",
+    "variant": "normal",
+    "description": "Behold the patron saint of the Orokin school of political assassination. Ash specializes in stealth. The edge of his blade is sooner felt than seen.",
+    "passiveDescription": "Slash Status Effects inflicted on enemies do |DAMAGE|% increased damage and last |DURATION|% longer.",
+    "baseStats": {
+      "health": 455,
+      "shields": 270,
+      "armor": 105,
+      "energy": 100,
+      "sprintSpeed": 1.15
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "shuriken",
+      "smoke-screen",
+      "teleport",
+      "blade-storm"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "madurai"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2012-10-25",
+    "introducedIn": "Vanilla",
+    "wikiUrl": "https://wiki.warframe.com/w/Ash",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Ninja/Ninja"
+    }
+  },
+  {
+    "id": "ash-prime",
+    "name": "Ash Prime",
+    "familyId": "ash",
+    "familyName": "Ash",
+    "variant": "prime",
+    "description": "Distraction and subterfuge become lethal weapons with Ash Prime. Featuring altered mod polarities for greater customization.",
+    "passiveDescription": "Slash Status Effects inflicted on enemies do |DAMAGE|% increased damage and last |DURATION|% longer.",
+    "baseStats": {
+      "health": 455,
+      "shields": 365,
+      "armor": 185,
+      "energy": 100,
+      "sprintSpeed": 1.2
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "shuriken",
+      "smoke-screen",
+      "teleport",
+      "blade-storm"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "naramon",
+        "madurai",
+        "madurai"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2015-07-07",
+    "introducedIn": "Update 16.11",
+    "wikiUrl": "https://wiki.warframe.com/w/Ash%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Ninja/AshPrime"
+    }
+  },
+  {
+    "id": "atlas",
+    "name": "Atlas",
+    "familyId": "atlas",
+    "familyName": "Atlas",
+    "variant": "normal",
+    "description": "Enemies tremble before the brawler with fists as hard as stone. Atlas deals high damage. Command terrestrial elements that form the foundation of any battlefield.",
+    "passiveDescription": "Becomes immune to Knockdown effects while on the ground.",
+    "baseStats": {
+      "health": 270,
+      "shields": 270,
+      "armor": 475,
+      "energy": 175,
+      "sprintSpeed": 0.89999998
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "landslide",
+      "tectonics",
+      "petrify",
+      "rumblers"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "naramon",
+        "vazarin",
+        "madurai"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2015-10-01",
+    "introducedIn": "Update 17.5",
+    "wikiUrl": "https://wiki.warframe.com/w/Atlas",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Brawler/Brawler"
+    }
+  },
+  {
+    "id": "atlas-prime",
+    "name": "Atlas Prime",
+    "familyId": "atlas",
+    "familyName": "Atlas",
+    "variant": "prime",
+    "description": "In bygone ages, mountains were said to house warriors. In this age, the mountain has become the warrior.",
+    "passiveDescription": "Becomes immune to Knockdown effects while on the ground.",
+    "baseStats": {
+      "health": 550,
+      "shields": 455,
+      "armor": 500,
+      "energy": 215,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "landslide",
+      "tectonics",
+      "petrify",
+      "rumblers"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "naramon",
+        "vazarin",
+        "madurai",
+        "madurai"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2019-10-01",
+    "introducedIn": "Update 25.8",
+    "wikiUrl": "https://wiki.warframe.com/w/Atlas%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Brawler/AtlasPrime"
+    }
+  },
+  {
+    "id": "banshee",
+    "name": "Banshee",
+    "familyId": "banshee",
+    "familyName": "Banshee",
+    "variant": "normal",
+    "description": "Banshee's call heralds death. She maintains crowd control and identifies enemy weak points with sonic attacks. Few can hold their position when struck by her force.",
+    "passiveDescription": "Banshee pierces the ears of enemies within a |RADIUS|m radius when casting Abilities, applying max Puncture Status Effect. Additionally, Banshee's weapon noise is hushed.",
+    "baseStats": {
+      "health": 270,
+      "shields": 270,
+      "armor": 105,
+      "energy": 175,
+      "sprintSpeed": 1.1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "sonic-boom",
+      "sonar",
+      "silence",
+      "sound-quake"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "madurai"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2013-03-18",
+    "introducedIn": "Update 7.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Banshee",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Banshee/Banshee"
+    }
+  },
+  {
+    "id": "banshee-prime",
+    "name": "Banshee Prime",
+    "familyId": "banshee",
+    "familyName": "Banshee",
+    "variant": "prime",
+    "description": "Banshee Prime assails her foes by manipulating sonic forces to deadly effect. Featuring altered mod polarities for greater customization.",
+    "passiveDescription": "Banshee pierces the ears of enemies within a |RADIUS|m radius when casting Abilities, applying max Puncture Status Effect. Additionally, Banshee's weapon noise is hushed.",
+    "baseStats": {
+      "health": 270,
+      "shields": 270,
+      "armor": 135,
+      "energy": 215,
+      "sprintSpeed": 1.15
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "sonic-boom",
+      "sonar",
+      "silence",
+      "sound-quake"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "madurai",
+        "naramon"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2017-02-28",
+    "introducedIn": "Hotfix 19.11.5",
+    "wikiUrl": "https://wiki.warframe.com/w/Banshee%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Banshee/BansheePrime"
+    }
+  },
+  {
+    "id": "baruuk",
+    "name": "Baruuk",
+    "familyId": "baruuk",
+    "familyName": "Baruuk",
+    "variant": "normal",
+    "description": "Beware the fury of the truly patient. Baruuk boasts survivability and crowd control. Pushed beyond his restraint, he unleashes the storm within.",
+    "passiveDescription": "Each projectile dodged, each enemy lulled or disarmed, erodes Baruuk's restraint and fuels the storm within. As Baruuk's restraint is diminished he becomes up to |PERCENT|% more resistant to damage.",
+    "baseStats": {
+      "health": 180,
+      "shields": 270,
+      "armor": 185,
+      "energy": 200,
+      "sprintSpeed": 1.2
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "elude",
+      "lull",
+      "desolate-hands",
+      "serene-storm"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": "naramon",
+      "normal": [
+        "vazarin",
+        "vazarin"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2018-12-18",
+    "introducedIn": "Update 24.2",
+    "wikiUrl": "https://wiki.warframe.com/w/Baruuk",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Pacifist/Pacifist"
+    }
+  },
+  {
+    "id": "baruuk-prime",
+    "name": "Baruuk Prime",
+    "familyId": "baruuk",
+    "familyName": "Baruuk",
+    "variant": "prime",
+    "description": "Doomed are the fools who attack the peace and exhaust the restraint of this reluctant warrior.",
+    "passiveDescription": "Each projectile dodged, each enemy lulled or disarmed, erodes Baruuk's restraint and fuels the storm within. As Baruuk's restraint is diminished he becomes up to |PERCENT|% more resistant to damage.",
+    "baseStats": {
+      "health": 180,
+      "shields": 365,
+      "armor": 240,
+      "energy": 200,
+      "sprintSpeed": 1.2
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "elude",
+      "lull",
+      "desolate-hands",
+      "serene-storm"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": "naramon",
+      "normal": [
+        "naramon",
+        "vazarin",
+        "madurai"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2022-12-14",
+    "introducedIn": "Hotfix 32.2.5",
+    "wikiUrl": "https://wiki.warframe.com/w/Baruuk%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Pacifist/BaruukPrime"
+    }
+  },
+  {
+    "id": "caliban",
+    "name": "Caliban",
+    "familyId": "caliban",
+    "familyName": "Caliban",
+    "variant": "normal",
+    "description": "The heir of twin kingdoms ascends. Biological and Sentient life meet in Caliban. An adept monarch, he offers crowd control and survivability. His creator had more than one world in mind.",
+    "passiveDescription": "Allies within Affinity range gain up to |PCT|% resistance to the types of damage they are currently taking.",
+    "baseStats": {
+      "health": 270,
+      "shields": 550,
+      "armor": 290,
+      "energy": 140,
+      "sprintSpeed": 1.1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "razor-gyre",
+      "sentient-wrath",
+      "lethal-progeny",
+      "fusion-strike"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "vazarin"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2021-12-15",
+    "introducedIn": "Update 31.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Caliban",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Sentient/Sentient"
+    }
+  },
+  {
+    "id": "caliban-prime",
+    "name": "Caliban Prime",
+    "familyId": "caliban",
+    "familyName": "Caliban",
+    "variant": "prime",
+    "description": "Forged in celebration of the all-too-brief peace between the Orokin and Sentients, Caliban Prime is a true collaborative masterpiece. The heir of twin kingdoms arises in royal gold.",
+    "passiveDescription": "Allies within Affinity range gain up to |PCT|% resistance to the types of damage they are currently taking.",
+    "baseStats": {
+      "health": 270,
+      "shields": 640,
+      "armor": 290,
+      "energy": 175,
+      "sprintSpeed": 1.1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "razor-gyre",
+      "sentient-wrath",
+      "lethal-progeny",
+      "fusion-strike"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "vazarin",
+        "madurai",
+        "madurai"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": false,
+    "releaseDate": "2025-08-26",
+    "introducedIn": "Update 39.1",
+    "wikiUrl": "https://wiki.warframe.com/w/Caliban%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Sentient/CalibanPrime"
+    }
+  },
+  {
+    "id": "chroma",
+    "name": "Chroma",
+    "familyId": "chroma",
+    "familyName": "Chroma",
+    "variant": "normal",
+    "description": "Unleash the draconic. Chroma employs Heat, Electricity, Toxin, and Cold to deal high damage while maintaining survivability. Soar with winged fury.",
+    "passiveDescription": "Wings sprout for an additional jump and bullet jump.",
+    "baseStats": {
+      "health": 270,
+      "shields": 270,
+      "armor": 370,
+      "energy": 175,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "spectral-scream",
+      "elemental-ward",
+      "vex-armor",
+      "effigy"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "naramon",
+        "madurai"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2015-03-19",
+    "introducedIn": "Update 16.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Chroma",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Dragon/Dragon"
+    }
+  },
+  {
+    "id": "chroma-prime",
+    "name": "Chroma Prime",
+    "familyId": "chroma",
+    "familyName": "Chroma",
+    "variant": "prime",
+    "description": "Bind the elements and unleash untold destruction with Chroma Prime. Featuring altered mod polarities for greater customization.",
+    "passiveDescription": "Wings sprout for an additional jump and bullet jump.",
+    "baseStats": {
+      "health": 270,
+      "shields": 270,
+      "armor": 450,
+      "energy": 200,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "spectral-scream",
+      "elemental-ward",
+      "vex-armor",
+      "effigy"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "naramon",
+        "vazarin",
+        "madurai",
+        "naramon"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2018-09-25",
+    "introducedIn": "Update 23.9",
+    "wikiUrl": "https://wiki.warframe.com/w/Chroma%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Dragon/ChromaPrime"
+    }
+  },
+  {
+    "id": "citrine",
+    "name": "Citrine",
+    "familyId": "citrine",
+    "familyName": "Citrine",
+    "variant": "normal",
+    "description": "Gaze upon the Crystal Bastion. Citrine's crystalline might supports allies on the battlefield. Combat only enhances her fractal beauty.",
+    "passiveDescription": "Citrine grants nearby allies |BASE| health regeneration per second. Pick up a Health Orb to increase regeneration by |HPS|, up to a maximum of |MAX|.",
+    "baseStats": {
+      "health": 400,
+      "shields": 270,
+      "armor": 265,
+      "energy": 130,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "fractured-blast",
+      "preserving-shell",
+      "prismatic-gem",
+      "crystallize"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "vazarin"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2023-02-15",
+    "introducedIn": "Update 32.3",
+    "wikiUrl": "https://wiki.warframe.com/w/Citrine",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Geode/Geode"
+    }
+  },
+  {
+    "id": "citrine-prime",
+    "name": "Citrine Prime",
+    "familyId": "citrine",
+    "familyName": "Citrine",
+    "variant": "prime",
+    "description": "The crystalline citadel ascends. Citrine Prime captivates with refined radiance, her brilliant gems set within the finest gold filigree.",
+    "passiveDescription": "Citrine grants nearby allies |BASE| health regeneration per second. Pick up a Health Orb to increase regeneration by |HPS|, up to a maximum of |MAX|.",
+    "baseStats": {
+      "health": 400,
+      "shields": 270,
+      "armor": 325,
+      "energy": 150,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "fractured-blast",
+      "preserving-shell",
+      "prismatic-gem",
+      "crystallize"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "vazarin",
+        "madurai",
+        "naramon"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": false,
+    "releaseDate": "2026-09-23",
+    "introducedIn": "Update 44.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Citrine%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Geode/CitrinePrime"
+    }
+  },
+  {
+    "id": "cyte-09",
+    "name": "Cyte-09",
+    "familyId": "cyte-09",
+    "familyName": "Cyte-09",
+    "variant": "normal",
+    "description": "Move like a shadow, strike with force. The Orokin created a Warframe that marries damage and stealth to eliminate sensitive problems, but he disappeared in the chaos of their demise. All that remains is a batch name: Cyte-09.",
+    "passiveDescription": "Weak Point Kills increase Cyte-09's Weak Point Critical Chance by |INCREASE|% up to |CAP|% for the duration of the current mission.",
+    "baseStats": {
+      "health": 225,
+      "shields": 135,
+      "armor": 150,
+      "energy": 180,
+      "sprintSpeed": 1.1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "seek",
+      "resupply",
+      "evade",
+      "neutralize"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "vazarin"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2024-12-13",
+    "introducedIn": "Update 38.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Cyte-09",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Frumentarius/Frumentarius"
+    }
+  },
+  {
+    "id": "dagath",
+    "name": "Dagath",
+    "familyId": "dagath",
+    "familyName": "Dagath",
+    "variant": "normal",
+    "description": "Never underestimate the power and wrath of sullen sadness. Dagath's malice deals high damage.",
+    "passiveDescription": "There is a |PERCENT|% chance that Energy and Health Orbs will be |ENERGY|% more effective on Dagath.",
+    "baseStats": {
+      "health": 566,
+      "shields": 150,
+      "armor": 125,
+      "energy": 175,
+      "sprintSpeed": 1.1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "wyrd-scythes",
+      "doom",
+      "grave-spirit",
+      "rakhalis-cavalry"
+    ],
+    "polarities": {
+      "aura": [
+        "zenurik"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "vazarin"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2023-10-18",
+    "introducedIn": "Update 34.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Dagath",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Dagath/Dagath"
+    }
+  },
+  {
+    "id": "dante",
+    "name": "Dante",
+    "familyId": "dante",
+    "familyName": "Dante",
+    "variant": "normal",
+    "description": "Seeker of knowledge. Keeper of history. Daring researcher of Leverian lore. Dante composes arcane tales to support allies and devastate enemies.",
+    "passiveDescription": "Noctua scans targets, recording information for your Codex. Status Chance increases by |CHANCE|% on fully scanned targets.",
+    "baseStats": {
+      "health": 300,
+      "shields": 150,
+      "armor": 145,
+      "energy": 200,
+      "sprintSpeed": 1.15
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "noctua",
+      "light-verse",
+      "dark-verse",
+      "final-verse"
+    ],
+    "polarities": {
+      "aura": [
+        "aura"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "naramon"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2024-03-27",
+    "introducedIn": "Update 35.5",
+    "wikiUrl": "https://wiki.warframe.com/w/Dante",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Pagemaster/Pagemaster"
+    }
+  },
+  {
+    "id": "ember",
+    "name": "Ember",
+    "familyId": "ember",
+    "familyName": "Ember",
+    "variant": "normal",
+    "description": "Harness the power of fire. Ember’s heat deals high damage. She keeps a cool head when the battle is hot.",
+    "passiveDescription": "Receive |STRENGTH|% Ability Strength for every enemy within Affinity Range affected by Heat.",
+    "baseStats": {
+      "health": 270,
+      "shields": 270,
+      "armor": 135,
+      "energy": 175,
+      "sprintSpeed": 1.1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "fireball",
+      "immolation",
+      "fire-blast",
+      "inferno"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "naramon",
+        "naramon"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2012-10-25",
+    "introducedIn": "Vanilla",
+    "wikiUrl": "https://wiki.warframe.com/w/Ember",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Ember/Ember"
+    }
+  },
+  {
+    "id": "ember-prime",
+    "name": "Ember Prime",
+    "familyId": "ember",
+    "familyName": "Ember",
+    "variant": "prime",
+    "description": "Ember Prime offers the same potential for wanton destruction as Ember but provides unique mod polarities, allowing for greater customization.",
+    "passiveDescription": "Receive |STRENGTH|% Ability Strength for every enemy within Affinity Range affected by Heat.",
+    "baseStats": {
+      "health": 270,
+      "shields": 365,
+      "armor": 160,
+      "energy": 175,
+      "sprintSpeed": 1.1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "fireball",
+      "immolation",
+      "fire-blast",
+      "inferno"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "vazarin"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2013-11-20",
+    "introducedIn": "Update 11.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Ember%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Ember/EmberPrime"
+    }
+  },
+  {
+    "id": "equinox",
+    "name": "Equinox",
+    "familyId": "equinox",
+    "familyName": "Equinox",
+    "variant": "normal",
+    "description": "Equinox rises from the edge of day and night. Her Day form offers offensive support while her Night form offers defensive support. She thrives between realms.",
+    "passiveDescription": "|PERCENT|% of Health Orbs are converted into Energy, and |PERCENT|% of Energy Orbs are converted into Health.",
+    "baseStats": {
+      "health": 270,
+      "shields": 270,
+      "armor": 135,
+      "energy": 175,
+      "sprintSpeed": 1.15
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "metamorphosis",
+      "rest-and-rage",
+      "pacify-and-provoke",
+      "mend-and-maim"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "vazarin",
+        "madurai"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2015-07-31",
+    "introducedIn": "Update 17.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Equinox",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/YinYang/YinYang"
+    }
+  },
+  {
+    "id": "equinox-prime",
+    "name": "Equinox Prime",
+    "familyId": "equinox",
+    "familyName": "Equinox",
+    "variant": "prime",
+    "description": "Night and Day in final balance; the graceful perfection of the one that walks the borders.",
+    "passiveDescription": "|PERCENT|% of Health Orbs are converted into Energy, and |PERCENT|% of Energy Orbs are converted into Health.",
+    "baseStats": {
+      "health": 365,
+      "shields": 270,
+      "armor": 160,
+      "energy": 200,
+      "sprintSpeed": 1.15
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "metamorphosis",
+      "rest-and-rage",
+      "pacify-and-provoke",
+      "mend-and-maim"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "vazarin",
+        "vazarin",
+        "madurai",
+        "madurai"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2019-04-02",
+    "introducedIn": "Hotfix 24.5.8",
+    "wikiUrl": "https://wiki.warframe.com/w/Equinox%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/YinYang/EquinoxPrime"
+    }
+  },
+  {
+    "id": "excalibur",
+    "name": "Excalibur",
+    "familyId": "excalibur",
+    "familyName": "Excalibur",
+    "variant": "normal",
+    "description": "Excalibur epitomizes the warrior spirit. His master swordsmanship deals high damage. He is the embodiment of martial excellence.",
+    "passiveDescription": "Excalibur deals |DAMAGE|% increased damage and attacks |SPEED|% faster when wielding swords.",
+    "baseStats": {
+      "health": 270,
+      "shields": 270,
+      "armor": 240,
+      "energy": 100,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "slash-dash-slashdashnewability",
+      "radial-blind",
+      "radial-javelin-radialjavelinability",
+      "exalted-blade-swordofdoomability"
+    ],
+    "polarities": {
+      "aura": [],
+      "exilus": null,
+      "normal": [
+        "vazarin",
+        "madurai"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2012-10-25",
+    "introducedIn": "Vanilla",
+    "wikiUrl": "https://wiki.warframe.com/w/Excalibur",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Excalibur/Excalibur"
+    }
+  },
+  {
+    "id": "excalibur-prime",
+    "name": "Excalibur Prime",
+    "familyId": "excalibur",
+    "familyName": "Excalibur",
+    "variant": "prime",
+    "description": "Excalibur Prime is the epitome of mobility and offense, and features the same abilities as Excalibur, but has unique mod polarities installed allowing for greater customization.",
+    "passiveDescription": "Excalibur Prime deals |DAMAGE|% increased damage and attacks |SPEED|% faster when wielding swords.",
+    "baseStats": {
+      "health": 270,
+      "shields": 270,
+      "armor": 315,
+      "energy": 175,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "slash-dash-slashdashnewability",
+      "radial-blind",
+      "radial-javelin-radialjavelinability",
+      "exalted-blade-swordofdoomability"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "vazarin",
+        "madurai",
+        "madurai"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2012-12-18",
+    "introducedIn": "Update 5.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Excalibur%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Excalibur/ExcaliburPrime"
+    }
+  },
+  {
+    "id": "excalibur-umbra",
+    "name": "Excalibur Umbra",
+    "familyId": "excalibur",
+    "familyName": "Excalibur",
+    "variant": "umbra",
+    "description": "From the shadow of the long night emerges a new Excalibur.",
+    "passiveDescription": "Umbra exhibits sentience in combat without Transference control. Attacks |SPEED|% faster and deals |DAMAGE|% more damage while wielding swords.",
+    "baseStats": {
+      "health": 270,
+      "shields": 270,
+      "armor": 315,
+      "energy": 175,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "slash-dash-umbraslashdashnewability",
+      "radial-howl",
+      "radial-javelin-umbraradialjavelinability",
+      "exalted-blade-umbraswordofdoomability"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "umbra",
+        "umbra",
+        "umbra"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2018-06-15",
+    "introducedIn": "Update 23.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Excalibur_Umbra",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Excalibur/ExcaliburUmbra"
+    }
+  },
+  {
+    "id": "follie",
+    "name": "Follie",
+    "familyId": "follie",
+    "familyName": "Follie",
+    "variant": "normal",
+    "description": "Follie, the merry, macabre Shadowgrapher, brings ink to life. Support her squad and control enemy crowds with a myriad of versatile sketches and tricks.",
+    "passiveDescription": "INKBLOT: Follie's abilities coat enemies in ink that slows their movement by |SLOW|% for |DURATION|s. Afflicted enemies have a |CHANCE|% chance to drop Health and Energy Orbs.",
+    "baseStats": {
+      "health": 485,
+      "shields": 225,
+      "armor": 325,
+      "energy": 175,
+      "sprintSpeed": 0.94999999
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "forced-perspective",
+      "shadowgraph",
+      "self-portrait",
+      "plein-air"
+    ],
+    "polarities": {
+      "aura": [
+        "vazarin"
+      ],
+      "exilus": null,
+      "normal": [
+        "vazarin",
+        "naramon"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2026-03-25",
+    "introducedIn": "Update 42.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Follie",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Inkblot/Inkblot"
+    }
+  },
+  {
+    "id": "frost",
+    "name": "Frost",
+    "familyId": "frost",
+    "familyName": "Frost",
+    "variant": "normal",
+    "description": "When Frost steps onto the battlefield, enemies experience a chill. Frost's attacks control crowds, protect objectives, and increase survivability. Wield the biting cold.",
+    "passiveDescription": "Cold Status Effects from Frost's Abilities last |DURATION|% longer. Frost gains |ARMOR| Armor for each enemy afflicted with Cold within Affinity Range.",
+    "baseStats": {
+      "health": 270,
+      "shields": 455,
+      "armor": 315,
+      "energy": 100,
+      "sprintSpeed": 0.94999999
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "freeze",
+      "ice-wave",
+      "snow-globe",
+      "avalanche"
+    ],
+    "polarities": {
+      "aura": [
+        "vazarin"
+      ],
+      "exilus": null,
+      "normal": [
+        "naramon",
+        "vazarin"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2013-01-29",
+    "introducedIn": "Update 6.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Frost",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Frost/Frost"
+    }
+  },
+  {
+    "id": "frost-prime",
+    "name": "Frost Prime",
+    "familyId": "frost",
+    "familyName": "Frost",
+    "variant": "prime",
+    "description": "Frost Prime has the same chilling abilities as Frost but provides unique mod polarities, allowing for greater customization.",
+    "passiveDescription": "Cold Status Effects from Frost's Abilities last |DURATION|% longer. Frost gains |ARMOR| Armor for each enemy afflicted with Cold within Affinity Range.",
+    "baseStats": {
+      "health": 270,
+      "shields": 550,
+      "armor": 315,
+      "energy": 100,
+      "sprintSpeed": 0.94999999
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "freeze",
+      "ice-wave",
+      "snow-globe",
+      "avalanche"
+    ],
+    "polarities": {
+      "aura": [
+        "vazarin"
+      ],
+      "exilus": null,
+      "normal": [
+        "naramon",
+        "vazarin",
+        "vazarin"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2013-05-03",
+    "introducedIn": "Update 7.10",
+    "wikiUrl": "https://wiki.warframe.com/w/Frost%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Frost/FrostPrime"
+    }
+  },
+  {
+    "id": "gara",
+    "name": "Gara",
+    "familyId": "gara",
+    "familyName": "Gara",
+    "variant": "normal",
+    "description": "Enemies are made fragile by Gara’s deadly touch. Gara’s vitric abilities provide her and her allies with survivability and deal high damage. Shatter the foe.",
+    "passiveDescription": "A chance to create a radial blind lasting |DURATION|s when Gara casts Abilities.",
+    "baseStats": {
+      "health": 270,
+      "shields": 270,
+      "armor": 160,
+      "energy": 175,
+      "sprintSpeed": 1.15
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "shattered-lash",
+      "splinter-storm",
+      "spectrorage",
+      "mass-vitrify"
+    ],
+    "polarities": {
+      "aura": [
+        "vazarin"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "madurai"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2017-10-12",
+    "introducedIn": "Update 22.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Gara",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Glass/Glass"
+    }
+  },
+  {
+    "id": "gara-prime",
+    "name": "Gara Prime",
+    "familyId": "gara",
+    "familyName": "Gara",
+    "variant": "prime",
+    "description": "Continue the legend of the glass-armored warrior Gara. Dominate the battlefield with the power and purity of crystal.",
+    "passiveDescription": "A chance to create a radial blind lasting |DURATION|s when Gara casts Abilities.",
+    "baseStats": {
+      "health": 345,
+      "shields": 270,
+      "armor": 200,
+      "energy": 175,
+      "sprintSpeed": 1.15
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "shattered-lash",
+      "splinter-storm",
+      "spectrorage",
+      "mass-vitrify"
+    ],
+    "polarities": {
+      "aura": [
+        "vazarin"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "madurai",
+        "naramon"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2021-05-25",
+    "introducedIn": "Update 30.3",
+    "wikiUrl": "https://wiki.warframe.com/w/Gara%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Glass/GaraPrime"
+    }
+  },
+  {
+    "id": "garuda",
+    "name": "Garuda",
+    "familyId": "garuda",
+    "familyName": "Garuda",
+    "variant": "normal",
+    "description": "Death’s crimson maiden sharpens her talons. Garuda weaponizes the blood of her foes to deal high damage. Sanguine beauty complements her deadly power.",
+    "passiveDescription": "Garuda's damage temporarily increases with each enemy she kills, to a maximum of |DAMAGE|%. \nSlashes with her talons if no melee weapon is equipped.",
+    "baseStats": {
+      "health": 270,
+      "shields": 270,
+      "armor": 315,
+      "energy": 140,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "dread-mirror",
+      "blood-altar",
+      "bloodletting",
+      "seeking-talons"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "naramon",
+        "vazarin"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2018-11-08",
+    "introducedIn": "Update 24.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Garuda",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Garuda/Garuda"
+    }
+  },
+  {
+    "id": "garuda-prime",
+    "name": "Garuda Prime",
+    "familyId": "garuda",
+    "familyName": "Garuda",
+    "variant": "prime",
+    "description": "White, gold and deepest scarlet, the queen of gore in full regalia.",
+    "passiveDescription": "Garuda's damage temporarily increases with each enemy she kills, to a maximum of |DAMAGE|%. \nSlashes with her talons if no melee weapon is equipped.",
+    "baseStats": {
+      "health": 270,
+      "shields": 270,
+      "armor": 420,
+      "energy": 220,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "dread-mirror",
+      "blood-altar",
+      "bloodletting",
+      "seeking-talons"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "naramon",
+        "vazarin",
+        "madurai"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2022-03-28",
+    "introducedIn": "Update 31.3",
+    "wikiUrl": "https://wiki.warframe.com/w/Garuda%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Garuda/GarudaPrime"
+    }
+  },
+  {
+    "id": "gauss",
+    "name": "Gauss",
+    "familyId": "gauss",
+    "familyName": "Gauss",
+    "variant": "normal",
+    "description": "Take charge with the Saint of Altra. Gauss is fast, deals high damage, and has strong survivability. Movement charges his powerful battery, so never stop moving.",
+    "passiveDescription": "Moving generates an electrical current that fills Gauss' battery. Shields recharge up to |SPEED|% faster while the Recharge Delay is up to |DELAY|% shorter, based on the battery level.",
+    "baseStats": {
+      "health": 270,
+      "shields": 455,
+      "armor": 185,
+      "energy": 175,
+      "sprintSpeed": 1.4
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "mach-rush",
+      "kinetic-plating",
+      "thermal-sunder",
+      "redline"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": "naramon",
+      "normal": [
+        "madurai",
+        "vazarin"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2019-08-29",
+    "introducedIn": "Update 25.7",
+    "wikiUrl": "https://wiki.warframe.com/w/Gauss",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Runner/Runner"
+    }
+  },
+  {
+    "id": "gauss-prime",
+    "name": "Gauss Prime",
+    "familyId": "gauss",
+    "familyName": "Gauss",
+    "variant": "prime",
+    "description": "Quicksilver takes form. Gauss Prime brooks no talk of defeat.",
+    "passiveDescription": "Moving generates an electrical current that fills Gauss' battery. Shields recharge up to |SPEED|% faster while the Recharge Delay is up to |DELAY|% shorter, based on the battery level.",
+    "baseStats": {
+      "health": 270,
+      "shields": 550,
+      "armor": 185,
+      "energy": 175,
+      "sprintSpeed": 1.5
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "mach-rush",
+      "kinetic-plating",
+      "thermal-sunder",
+      "redline"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": "naramon",
+      "normal": [
+        "madurai",
+        "naramon",
+        "vazarin"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2024-01-17",
+    "introducedIn": "Hotfix 35.0.9",
+    "wikiUrl": "https://wiki.warframe.com/w/Gauss%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Runner/GaussPrime"
+    }
+  },
+  {
+    "id": "grendel",
+    "name": "Grendel",
+    "familyId": "grendel",
+    "familyName": "Grendel",
+    "variant": "normal",
+    "description": "Grendel sees every battlefield as a smorgasbord. His insatiable appetite rewards him with high survivability. Enemies will be eaten. And regurgitated.",
+    "passiveDescription": "Each enemy consumed grants |ARMOUR| bonus armor.",
+    "baseStats": {
+      "health": 1095,
+      "shields": 95,
+      "armor": 370,
+      "energy": 175,
+      "sprintSpeed": 0.94999999
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "feast",
+      "nourish",
+      "pulverize",
+      "regurgitate"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "naramon",
+        "vazarin",
+        "vazarin"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2019-10-31",
+    "introducedIn": "Update 26.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Grendel",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Devourer/Devourer"
+    }
+  },
+  {
+    "id": "grendel-prime",
+    "name": "Grendel Prime",
+    "familyId": "grendel",
+    "familyName": "Grendel",
+    "variant": "prime",
+    "description": "Primal. Insatiable. Grendel Prime devours all who oppose him.",
+    "passiveDescription": "Each enemy consumed grants |ARMOUR| bonus armor.",
+    "baseStats": {
+      "health": 1095,
+      "shields": 95,
+      "armor": 400,
+      "energy": 200,
+      "sprintSpeed": 0.94999999
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "feast",
+      "nourish",
+      "pulverize",
+      "regurgitate"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "naramon",
+        "vazarin",
+        "vazarin",
+        "madurai"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2023-10-18",
+    "introducedIn": "Update 34.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Grendel%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Devourer/GrendelPrime"
+    }
+  },
+  {
+    "id": "gyre",
+    "name": "Gyre",
+    "familyId": "gyre",
+    "familyName": "Gyre",
+    "variant": "normal",
+    "description": "Annihilate enemies with the conductivity of coils and transmitters. Gyre’s electric attacks provide crowd control. She is the embodiment of elegant theory.",
+    "passiveDescription": "Gyre's abilities have a 10% chance to deal critical damage for each Electrical status that affects the enemy.",
+    "baseStats": {
+      "health": 270,
+      "shields": 550,
+      "armor": 105,
+      "energy": 190,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "arcsphere",
+      "coil-horizon",
+      "cathode-grace",
+      "rotorswell"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "vazarin"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2022-04-27",
+    "introducedIn": "Update 31.5",
+    "wikiUrl": "https://wiki.warframe.com/w/Gyre",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Gyre/Gyre"
+    }
+  },
+  {
+    "id": "gyre-prime",
+    "name": "Gyre Prime",
+    "familyId": "gyre",
+    "familyName": "Gyre",
+    "variant": "prime",
+    "description": "Gilded circuits spark and energize frenetic movements that echo through the ages. Dance into eternity with Gyre Prime.",
+    "passiveDescription": "Gyre's abilities have a 10% chance to deal critical damage for each Electrical status that affects the enemy.",
+    "baseStats": {
+      "health": 345,
+      "shields": 640,
+      "armor": 105,
+      "energy": 190,
+      "sprintSpeed": 1.05
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "arcsphere",
+      "coil-horizon",
+      "cathode-grace",
+      "rotorswell"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "vazarin"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": false,
+    "releaseDate": "2025-12-10",
+    "introducedIn": "Update 41.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Gyre%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Gyre/GyrePrime"
+    }
+  },
+  {
+    "id": "harrow",
+    "name": "Harrow",
+    "familyId": "harrow",
+    "familyName": "Harrow",
+    "variant": "normal",
+    "description": "Achieve redemption through vengeance. The monastic Harrow increases damage to support allies. Defy enemies and ascend.",
+    "passiveDescription": "Overshield capacity doubled.\nStart missions at maximum energy.",
+    "baseStats": {
+      "health": 270,
+      "shields": 455,
+      "armor": 185,
+      "energy": 100,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "condemn",
+      "penance",
+      "thurible",
+      "covenant"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "vazarin",
+        "naramon"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2017-06-29",
+    "introducedIn": "Update 21.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Harrow",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Priest/Priest"
+    }
+  },
+  {
+    "id": "harrow-prime",
+    "name": "Harrow Prime",
+    "familyId": "harrow",
+    "familyName": "Harrow",
+    "variant": "prime",
+    "description": "The Inquisitor Eternal arises, hallowed by the Void, preaching a gospel of iron and flame.",
+    "passiveDescription": "Overshield capacity doubled.\nStart missions at maximum energy.",
+    "baseStats": {
+      "health": 270,
+      "shields": 640,
+      "armor": 185,
+      "energy": 140,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "condemn",
+      "penance",
+      "thurible",
+      "covenant"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "vazarin",
+        "naramon"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2021-12-15",
+    "introducedIn": "Update 31.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Harrow%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Priest/HarrowPrime"
+    }
+  },
+  {
+    "id": "hildryn",
+    "name": "Hildryn",
+    "familyId": "hildryn",
+    "familyName": "Hildryn",
+    "variant": "normal",
+    "description": "Strength is Hildryn's virtue. Her unique high-damage abilities are powered by her Shields, which can be recharged with Energy. Hildryn proves that a strong offense is a good defense.",
+    "passiveDescription": "Hildryn's full Shield Gate is high. After her Shields are depleted, she is invulnerable to damage up to 3.5s.",
+    "baseStats": {
+      "health": 180,
+      "shields": 1280,
+      "armor": 315,
+      "energy": 0,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "balefire",
+      "pillage",
+      "haven",
+      "aegis-storm"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": "vazarin",
+      "normal": [
+        "vazarin",
+        "vazarin"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2019-03-08",
+    "introducedIn": "Update 24.4",
+    "wikiUrl": "https://wiki.warframe.com/w/Hildryn",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/IronFrame/IronFrame"
+    }
+  },
+  {
+    "id": "hildryn-prime",
+    "name": "Hildryn Prime",
+    "familyId": "hildryn",
+    "familyName": "Hildryn",
+    "variant": "prime",
+    "description": "Hildryn Prime proves that power is discipline’s reward.",
+    "passiveDescription": "Hildryn's full Shield Gate is high. After her Shields are depleted, she is invulnerable to damage up to 3.5s.",
+    "baseStats": {
+      "health": 270,
+      "shields": 1380,
+      "armor": 315,
+      "energy": 0,
+      "sprintSpeed": 1.05
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "balefire",
+      "pillage",
+      "haven",
+      "aegis-storm"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": "vazarin",
+      "normal": [
+        "vazarin",
+        "vazarin",
+        "naramon"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2023-03-15",
+    "introducedIn": "Hotfix 32.3.6",
+    "wikiUrl": "https://wiki.warframe.com/w/Hildryn%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/IronFrame/IronFramePrime"
+    }
+  },
+  {
+    "id": "hydroid",
+    "name": "Hydroid",
+    "familyId": "hydroid",
+    "familyName": "Hydroid",
+    "variant": "normal",
+    "description": "Hydroid summons the power of the ocean depths. He provides crowd control with aqueous attacks. His enemies will meet a watery demise.",
+    "passiveDescription": "Enemies damaged by Hydroid are more vulnerable to Corrosive Status, with initial Status reducing Armor by |PCT|%.",
+    "baseStats": {
+      "health": 365,
+      "shields": 270,
+      "armor": 240,
+      "energy": 140,
+      "sprintSpeed": 1.05
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "tempest-barrage",
+      "tidal-surge",
+      "plunder",
+      "tentacle-swarm"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "naramon"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2014-04-09",
+    "introducedIn": "Update 13.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Hydroid",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Pirate/Pirate"
+    }
+  },
+  {
+    "id": "hydroid-prime",
+    "name": "Hydroid Prime",
+    "familyId": "hydroid",
+    "familyName": "Hydroid",
+    "variant": "prime",
+    "description": "Command the ocean's fury with this king of gold and silver. Featuring altered mod polarities for greater customization.",
+    "passiveDescription": "Enemies damaged by Hydroid are more vulnerable to Corrosive Status, with initial Status reducing Armor by |PCT|%.",
+    "baseStats": {
+      "health": 550,
+      "shields": 270,
+      "armor": 290,
+      "energy": 175,
+      "sprintSpeed": 1.05
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "tempest-barrage",
+      "tidal-surge",
+      "plunder",
+      "tentacle-swarm"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "vazarin",
+        "naramon",
+        "naramon"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2017-08-29",
+    "introducedIn": "Update 21.6",
+    "wikiUrl": "https://wiki.warframe.com/w/Hydroid%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Pirate/HydroidPrime"
+    }
+  },
+  {
+    "id": "inaros",
+    "name": "Inaros",
+    "familyId": "inaros",
+    "familyName": "Inaros",
+    "variant": "normal",
+    "description": "Inaros commands the fearsome desert. He survives like the ever-shifting sands that empower him. Legend recalls Inaros as the Fear-Eater.",
+    "passiveDescription": "When Inaros takes lethal damage, he entombs himself in a sarcophagus and incarnates as sand to attack enemies, draining their lifeforce to revive himself.",
+    "baseStats": {
+      "health": 2110,
+      "shields": 0,
+      "armor": 240,
+      "energy": 100,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "desiccation",
+      "sandstorm",
+      "scarab-shell",
+      "scarab-swarm"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": "naramon",
+      "normal": [
+        "vazarin",
+        "vazarin"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2016-03-04",
+    "introducedIn": "Update 18.5",
+    "wikiUrl": "https://wiki.warframe.com/w/Inaros",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Sandman/Sandman"
+    }
+  },
+  {
+    "id": "inaros-prime",
+    "name": "Inaros Prime",
+    "familyId": "inaros",
+    "familyName": "Inaros",
+    "variant": "prime",
+    "description": "Rise, eternal, to cast the fear of Inaros into them. Featuring altered mod polarities for greater customization.",
+    "passiveDescription": "When Inaros takes lethal damage, he entombs himself in a sarcophagus and incarnates as sand to attack enemies, draining their lifeforce to revive himself.",
+    "baseStats": {
+      "health": 2215,
+      "shields": 0,
+      "armor": 240,
+      "energy": 140,
+      "sprintSpeed": 1.05
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "desiccation",
+      "sandstorm",
+      "scarab-shell",
+      "scarab-swarm"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": "naramon",
+      "normal": [
+        "madurai",
+        "vazarin",
+        "vazarin"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2020-07-14",
+    "introducedIn": "Update 28.2",
+    "wikiUrl": "https://wiki.warframe.com/w/Inaros%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Sandman/InarosPrime"
+    }
+  },
+  {
+    "id": "ivara",
+    "name": "Ivara",
+    "familyId": "ivara",
+    "familyName": "Ivara",
+    "variant": "normal",
+    "description": "The huntress draws her bow. Ivara is stealth itself. Her enemies live in fear of her sudden attacks.",
+    "passiveDescription": "Senses nearby enemies within |RADIUS|m.",
+    "baseStats": {
+      "health": 180,
+      "shields": 270,
+      "armor": 105,
+      "energy": 215,
+      "sprintSpeed": 1.15
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "quiver",
+      "navigator",
+      "prowl",
+      "artemis-bow"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "vazarin",
+        "naramon"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2015-12-03",
+    "introducedIn": "Update 18.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Ivara",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Ranger/Ranger"
+    }
+  },
+  {
+    "id": "ivara-prime",
+    "name": "Ivara Prime",
+    "familyId": "ivara",
+    "familyName": "Ivara",
+    "variant": "prime",
+    "description": "As regal and lethal as a nighttime wood, this is the queen of the hunt in her ultimate form.",
+    "passiveDescription": "Senses nearby enemies within |RADIUS|m.",
+    "baseStats": {
+      "health": 180,
+      "shields": 455,
+      "armor": 135,
+      "energy": 250,
+      "sprintSpeed": 1.2
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "quiver",
+      "navigator",
+      "prowl",
+      "artemis-bow"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "vazarin",
+        "naramon"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2019-12-17",
+    "introducedIn": "Hotfix 27.0.4",
+    "wikiUrl": "https://wiki.warframe.com/w/Ivara%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Ranger/IvaraPrime"
+    }
+  },
+  {
+    "id": "jade",
+    "name": "Jade",
+    "familyId": "jade",
+    "familyName": "Jade",
+    "variant": "normal",
+    "description": "Become enraptured by the song of devastation. Through her, the Jade Light can be a force of destruction or a source of support.",
+    "passiveDescription": "Jade's profound understanding of the relationship between life and death grants her two Aura Mod Slots. Some of her Abilities apply Judgments, increasing enemy damage vulnerability by |CHANCE|% for |DURATION|s.",
+    "baseStats": {
+      "health": 365,
+      "shields": 450,
+      "armor": 135,
+      "energy": 150,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "lights-judgment",
+      "symphony-of-mercy",
+      "ophanim-eyes",
+      "glory-on-high"
+    ],
+    "polarities": {
+      "aura": [
+        "aura",
+        "vazarin"
+      ],
+      "exilus": null,
+      "normal": [
+        "naramon"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2024-06-18",
+    "introducedIn": "Update 36.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Jade",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Choir/Choir"
+    }
+  },
+  {
+    "id": "khora",
+    "name": "Khora",
+    "familyId": "khora",
+    "familyName": "Khora",
+    "variant": "normal",
+    "description": "Khora is red in whip and claw. She works together with her Kavat companion, Venari, to deal high damage and provide crowd control. Two bodies, one will.",
+    "passiveDescription": "The ferocious kavat, Venari, fights by Khora's side and provides her with a |SPEED|% speed boost while active. If killed, Venari will reappear after |RESPAWN|s.",
+    "baseStats": {
+      "health": 365,
+      "shields": 270,
+      "armor": 290,
+      "energy": 140,
+      "sprintSpeed": 1.05
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "whipclaw",
+      "ensnare",
+      "venari",
+      "strangledome"
+    ],
+    "polarities": {
+      "aura": [
+        "vazarin"
+      ],
+      "exilus": "naramon",
+      "normal": [
+        "madurai",
+        "naramon"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2018-04-20",
+    "introducedIn": "Update 22.18",
+    "wikiUrl": "https://wiki.warframe.com/w/Khora",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Khora/Khora"
+    }
+  },
+  {
+    "id": "khora-prime",
+    "name": "Khora Prime",
+    "familyId": "khora",
+    "familyName": "Khora",
+    "variant": "prime",
+    "description": "A harmony of mistress and monster. The gilded huntress and her loyal Kavat, Venari, dominate the battlefield with their will.",
+    "passiveDescription": "The ferocious kavat, Venari, fights by Khora's side and provides her with a |SPEED|% speed boost while active. If killed, Venari will reappear after |RESPAWN|s.",
+    "baseStats": {
+      "health": 365,
+      "shields": 365,
+      "armor": 345,
+      "energy": 175,
+      "sprintSpeed": 1.05
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "whipclaw",
+      "ensnare",
+      "venari",
+      "strangledome"
+    ],
+    "polarities": {
+      "aura": [
+        "vazarin"
+      ],
+      "exilus": "naramon",
+      "normal": [
+        "madurai",
+        "vazarin",
+        "naramon"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2022-07-16",
+    "introducedIn": "Update 31.7",
+    "wikiUrl": "https://wiki.warframe.com/w/Khora%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Khora/KhoraPrime"
+    }
+  },
+  {
+    "id": "koumei",
+    "name": "Koumei",
+    "familyId": "koumei",
+    "familyName": "Koumei",
+    "variant": "normal",
+    "description": "Test your luck with the dice-maiden. Koumei weaves fate to unleash damage and ensure her survival. To the virtuous, she is an oracle. To the wicked, a perilous game of chance.",
+    "passiveDescription": "Every |DURATION| seconds, one of Koumei's weapons will inflict random Status Effects for |DURATION| seconds.",
+    "baseStats": {
+      "health": 344,
+      "shields": 122,
+      "armor": 444,
+      "energy": 122,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "kumihimo",
+      "omikuji",
+      "omamori",
+      "bunraku"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "naramon"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2024-10-02",
+    "introducedIn": "Update 37.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Koumei",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Koumei/Koumei"
+    }
+  },
+  {
+    "id": "kullervo",
+    "name": "Kullervo",
+    "familyId": "kullervo",
+    "familyName": "Kullervo",
+    "variant": "normal",
+    "description": "Kullervo answers for his sins and the sins of others. His daggers and melee prowess deal high damage. Seize the power of treachery to slake his thirst for revenge.",
+    "passiveDescription": "Kullervo boasts +|EFFICIENCY|% Heavy Attack Efficiency and +|WINDUP|% Heavy Attack Wind Up Speed on all melee weapons.",
+    "baseStats": {
+      "health": 1005,
+      "shields": 0,
+      "armor": 550,
+      "energy": 175,
+      "sprintSpeed": 1.1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "wrathful-advance",
+      "recompense",
+      "collective-curse",
+      "storm-of-ukko"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "madurai"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2023-06-21",
+    "introducedIn": "Update 33.5",
+    "wikiUrl": "https://wiki.warframe.com/w/Kullervo",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/PaxDuviricus/PaxDuviricus"
+    }
+  },
+  {
+    "id": "lavos",
+    "name": "Lavos",
+    "familyId": "lavos",
+    "familyName": "Lavos",
+    "variant": "normal",
+    "description": "The serpents of Lavos encourage him as he transmutes the battlefield. He uses Toxin, Cold, Electricity, and Heat to deal elemental damage. Harness the power of the dark alchemist.",
+    "passiveDescription": "Energy and Universal Orbs give Lavos status immunity for |DURATION|s.\n\nHold any ability to imbue the next cast with additional Elemental Damage and Status.",
+    "baseStats": {
+      "health": 540,
+      "shields": 270,
+      "armor": 575,
+      "energy": 0,
+      "sprintSpeed": 1.15
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "ophidian-bite",
+      "vial-rush",
+      "transmutation-probe",
+      "catalyze"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "vazarin",
+        "naramon"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2020-12-18",
+    "introducedIn": "Update 29.6",
+    "wikiUrl": "https://wiki.warframe.com/w/Lavos",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Alchemist/Alchemist"
+    }
+  },
+  {
+    "id": "lavos-prime",
+    "name": "Lavos Prime",
+    "familyId": "lavos",
+    "familyName": "Lavos",
+    "variant": "prime",
+    "description": "Some Warframes were Prime from the start. Others ascended. Lavos, the master of transmutation, bowed to no one as he forged his own path to valor.",
+    "passiveDescription": "Energy and Universal Orbs give Lavos status immunity for |DURATION|s.\n\nHold any ability to imbue the next cast with additional Elemental Damage and Status.",
+    "baseStats": {
+      "health": 600,
+      "shields": 310,
+      "armor": 575,
+      "energy": 0,
+      "sprintSpeed": 1.15
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "ophidian-bite",
+      "vial-rush",
+      "transmutation-probe",
+      "catalyze"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "vazarin",
+        "naramon",
+        "naramon"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": false,
+    "releaseDate": "2025-02-12",
+    "introducedIn": "Hotfix 38.0.10",
+    "wikiUrl": "https://wiki.warframe.com/w/Lavos%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Alchemist/LavosPrime"
+    }
+  },
+  {
+    "id": "limbo",
+    "name": "Limbo",
+    "familyId": "limbo",
+    "familyName": "Limbo",
+    "variant": "normal",
+    "description": "Master the rift between shadow and substance. Limbo disrupts time-space to provide crowd control. He is at home where others struggle with what is real.",
+    "passiveDescription": "Dodge to enter and exit the Rift. Entering leaves behind a small Rift portal lasting |DURATION|s. Energy slowly recharges in the Rift, and each enemy killed in there also gives |ENERGY| Energy.",
+    "baseStats": {
+      "health": 270,
+      "shields": 180,
+      "armor": 105,
+      "energy": 175,
+      "sprintSpeed": 1.15
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "banish",
+      "stasis",
+      "rift-surge",
+      "cataclysm"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "madurai"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2014-10-24",
+    "introducedIn": "Update 15.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Limbo",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Magician/Magician"
+    }
+  },
+  {
+    "id": "limbo-prime",
+    "name": "Limbo Prime",
+    "familyId": "limbo",
+    "familyName": "Limbo",
+    "variant": "prime",
+    "description": "Dance between realms with this golden rift walker. Featuring altered mod polarities for greater customization.",
+    "passiveDescription": "Dodge to enter and exit the Rift. Entering leaves behind a small Rift portal lasting |DURATION|s. Energy slowly recharges in the Rift, and each enemy killed in there also gives |ENERGY| Energy.",
+    "baseStats": {
+      "health": 270,
+      "shields": 270,
+      "armor": 135,
+      "energy": 215,
+      "sprintSpeed": 1.15
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "banish",
+      "stasis",
+      "rift-surge",
+      "cataclysm"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "madurai",
+        "naramon",
+        "vazarin"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2018-06-19",
+    "introducedIn": "Hotfix 23.0.3",
+    "wikiUrl": "https://wiki.warframe.com/w/Limbo%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Magician/LimboPrime"
+    }
+  },
+  {
+    "id": "loki",
+    "name": "Loki",
+    "familyId": "loki",
+    "familyName": "Loki",
+    "variant": "normal",
+    "description": "Loki knows the art of deception. The trickster employs stealth to sabotage enemies. Sow confusion.",
+    "passiveDescription": "Able to hang from walls |MULT|x longer than normal.",
+    "baseStats": {
+      "health": 180,
+      "shields": 180,
+      "armor": 105,
+      "energy": 175,
+      "sprintSpeed": 1.25
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "decoy",
+      "invisibility",
+      "switch-teleport",
+      "radial-disarm"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "vazarin",
+        "madurai"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2012-10-25",
+    "introducedIn": "Vanilla",
+    "wikiUrl": "https://wiki.warframe.com/w/Loki",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Loki/Loki"
+    }
+  },
+  {
+    "id": "loki-prime",
+    "name": "Loki Prime",
+    "familyId": "loki",
+    "familyName": "Loki",
+    "variant": "prime",
+    "description": "Confuse, deceive and destroy with Loki Prime. Featuring altered mod polarities for greater customization.",
+    "passiveDescription": "Able to hang from walls |MULT|x longer than normal.",
+    "baseStats": {
+      "health": 180,
+      "shields": 180,
+      "armor": 135,
+      "energy": 215,
+      "sprintSpeed": 1.25
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "decoy",
+      "invisibility",
+      "switch-teleport",
+      "radial-disarm"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "vazarin",
+        "vazarin",
+        "madurai",
+        "naramon"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2014-06-11",
+    "introducedIn": "Update 13.7",
+    "wikiUrl": "https://wiki.warframe.com/w/Loki%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Loki/LokiPrime"
+    }
+  },
+  {
+    "id": "mag",
+    "name": "Mag",
+    "familyId": "mag",
+    "familyName": "Mag",
+    "variant": "normal",
+    "description": "Take down your enemies with magnetic force. Mag alters magnetic fields to provide crowd control and strip enemy defenses. Few can resist her attraction or her repulsion.",
+    "passiveDescription": "Nearby items gravitate toward Mag for easy collection.",
+    "baseStats": {
+      "health": 180,
+      "shields": 455,
+      "armor": 105,
+      "energy": 140,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "pull",
+      "magnetize",
+      "polarize",
+      "crush"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "naramon",
+        "naramon"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2012-10-25",
+    "introducedIn": "Vanilla",
+    "wikiUrl": "https://wiki.warframe.com/w/Mag",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Mag/Mag"
+    }
+  },
+  {
+    "id": "mag-prime",
+    "name": "Mag Prime",
+    "familyId": "mag",
+    "familyName": "Mag",
+    "variant": "prime",
+    "description": "The exquisite Mag Prime offers the same abilities as Mag but with unique mod polarities for greater customization.",
+    "passiveDescription": "Nearby items gravitate toward Mag for easy collection.",
+    "baseStats": {
+      "health": 270,
+      "shields": 455,
+      "armor": 135,
+      "energy": 215,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "pull",
+      "magnetize",
+      "polarize",
+      "crush"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "naramon",
+        "naramon",
+        "madurai"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2013-09-13",
+    "introducedIn": "Update 10.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Mag%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Mag/MagPrime"
+    }
+  },
+  {
+    "id": "mesa",
+    "name": "Mesa",
+    "familyId": "mesa",
+    "familyName": "Mesa",
+    "variant": "normal",
+    "description": "The gunslinger has a steady deadly hand. Each shot deals high damage. Mesa is the fastest draw in the realm.",
+    "passiveDescription": "Shoot dual-wielded sidearms |SPEED|% faster and reload single-handed sidearms |RELOAD|% more rapidly. Gain |HEALTH| Bonus Health when not using Melee Weapons.",
+    "baseStats": {
+      "health": 365,
+      "shields": 180,
+      "armor": 105,
+      "energy": 100,
+      "sprintSpeed": 1.1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "ballistic-battery",
+      "shooting-gallery",
+      "shatter-shield",
+      "peacemaker"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "naramon",
+        "naramon"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2014-11-27",
+    "introducedIn": "Update 15.5",
+    "wikiUrl": "https://wiki.warframe.com/w/Mesa",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Cowgirl/Cowgirl"
+    }
+  },
+  {
+    "id": "mesa-prime",
+    "name": "Mesa Prime",
+    "familyId": "mesa",
+    "familyName": "Mesa",
+    "variant": "prime",
+    "description": "Cast a long shadow with this lethal enforcer. Featuring altered mod polarities for greater customization.",
+    "passiveDescription": "Shoot dual-wielded sidearms |SPEED|% faster and reload single-handed sidearms |RELOAD|% more rapidly. Gain |HEALTH| Bonus Health when not using Melee Weapons.",
+    "baseStats": {
+      "health": 400,
+      "shields": 180,
+      "armor": 135,
+      "energy": 140,
+      "sprintSpeed": 1.1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "ballistic-battery",
+      "shooting-gallery",
+      "shatter-shield",
+      "peacemaker"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "naramon",
+        "naramon",
+        "vazarin",
+        "madurai"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2018-12-18",
+    "introducedIn": "Hotfix 24.2.2",
+    "wikiUrl": "https://wiki.warframe.com/w/Mesa%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Cowgirl/MesaPrime"
+    }
+  },
+  {
+    "id": "mirage",
+    "name": "Mirage",
+    "familyId": "mirage",
+    "familyName": "Mirage",
+    "variant": "normal",
+    "description": "Mirage’s sleight of hand complements her might. Her dazzled foes take heavy damage. Doppelgangers, lasers, and traps are elements of her stagecraft.",
+    "passiveDescription": "Sliding lasts |DURATION|% longer and acrobatic maneuvers are |SPEED|% faster.",
+    "baseStats": {
+      "health": 200,
+      "shields": 200,
+      "armor": 105,
+      "energy": 175,
+      "sprintSpeed": 1.2
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "hall-of-mirrors",
+      "sleight-of-hand",
+      "eclipse",
+      "prism"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "vazarin",
+        "madurai"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2014-07-18",
+    "introducedIn": "Update 14.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Mirage",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Harlequin/Harlequin"
+    }
+  },
+  {
+    "id": "mirage-prime",
+    "name": "Mirage Prime",
+    "familyId": "mirage",
+    "familyName": "Mirage",
+    "variant": "prime",
+    "description": "Dazzle the opposition with this golden master of illusion and mayhem. Featuring altered mod polarities for greater customization.",
+    "passiveDescription": "Sliding lasts |DURATION|% longer and acrobatic maneuvers are |SPEED|% faster.",
+    "baseStats": {
+      "health": 200,
+      "shields": 310,
+      "armor": 185,
+      "energy": 175,
+      "sprintSpeed": 1.2
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "hall-of-mirrors",
+      "sleight-of-hand",
+      "eclipse",
+      "prism"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "vazarin",
+        "vazarin",
+        "naramon",
+        "madurai"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2017-12-12",
+    "introducedIn": "Update 22.7",
+    "wikiUrl": "https://wiki.warframe.com/w/Mirage%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Harlequin/MiragePrime"
+    }
+  },
+  {
+    "id": "narin",
+    "name": "Narin",
+    "familyId": "narin",
+    "familyName": "Narin",
+    "variant": "normal",
+    "description": "Narin descends in swirling eddies, her blade keen and deadly as an icy wind. She wields ice to defend as deftly as her swift rapier strikes.",
+    "passiveDescription": "Each stack of Cold Status Effect on enemies increase chance to spawn Sangodae pickup by |CHANCE|%, granting Extra Cold Damage on Primary and Secondary weapons for |DURATION|s. Narin also gains Cold Damage for her abilities.",
+    "baseStats": {
+      "health": 270,
+      "shields": 550,
+      "armor": 165,
+      "energy": 200,
+      "sprintSpeed": 1.1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "neote",
+      "naraemagi",
+      "hakchum",
+      "nurinarim"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "vazarin"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2026-09-23",
+    "introducedIn": "Update 44.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Narin",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Duelist/Duelist"
+    }
+  },
+  {
+    "id": "nekros",
+    "name": "Nekros",
+    "familyId": "nekros",
+    "familyName": "Nekros",
+    "variant": "normal",
+    "description": "There is a reaper whose name is Nekros. He provides deathly crowd control. Erstwhile enemies become allies when Nekros calls up recruits from the dead.",
+    "passiveDescription": "Restore |HEALTH| Health with every enemy death within |RADIUS|m.",
+    "baseStats": {
+      "health": 270,
+      "shields": 235,
+      "armor": 105,
+      "energy": 100,
+      "sprintSpeed": 1.1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "soul-punch",
+      "terrify",
+      "desecrate",
+      "shadows-of-the-dead"
+    ],
+    "polarities": {
+      "aura": [],
+      "exilus": null,
+      "normal": [
+        "vazarin",
+        "madurai"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2013-09-13",
+    "introducedIn": "Update 10.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Nekros",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Necro/Necro"
+    }
+  },
+  {
+    "id": "nekros-prime",
+    "name": "Nekros Prime",
+    "familyId": "nekros",
+    "familyName": "Nekros",
+    "variant": "prime",
+    "description": "Death's new master. Featuring altered mod polarities for greater customization.",
+    "passiveDescription": "Restore |HEALTH| Health with every enemy death within |RADIUS|m.",
+    "baseStats": {
+      "health": 270,
+      "shields": 455,
+      "armor": 135,
+      "energy": 140,
+      "sprintSpeed": 1.1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "soul-punch",
+      "terrify",
+      "desecrate",
+      "shadows-of-the-dead"
+    ],
+    "polarities": {
+      "aura": [],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "vazarin",
+        "naramon"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2016-08-23",
+    "introducedIn": "Hotfix: The Silver Grove 3",
+    "wikiUrl": "https://wiki.warframe.com/w/Nekros%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Necro/NekrosPrime"
+    }
+  },
+  {
+    "id": "nezha",
+    "name": "Nezha",
+    "familyId": "nezha",
+    "familyName": "Nezha",
+    "variant": "normal",
+    "description": "The mercurial firemonger protects the innocent. Nezha’s multifaceted tactics give him high survivability as he inflicts damage and provides crowd control. His fire is the clarion of hope.",
+    "passiveDescription": "Slide |SPEED|% faster and go |RANGE|% farther.",
+    "baseStats": {
+      "health": 365,
+      "shields": 135,
+      "armor": 200,
+      "energy": 175,
+      "sprintSpeed": 1.15
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "fire-walker",
+      "blazing-chakram",
+      "warding-halo",
+      "divine-spears"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "vazarin",
+        "madurai"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2015-12-16",
+    "introducedIn": "Update 18.1",
+    "wikiUrl": "https://wiki.warframe.com/w/Nezha",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Nezha/Nezha"
+    }
+  },
+  {
+    "id": "nezha-prime",
+    "name": "Nezha Prime",
+    "familyId": "nezha",
+    "familyName": "Nezha",
+    "variant": "prime",
+    "description": "Behold: the Scion of the Burning Wind, now before you in most courtly accoutrement. Featuring altered mod polarities for greater customization.",
+    "passiveDescription": "Slide |SPEED|% faster and go |RANGE|% farther.",
+    "baseStats": {
+      "health": 365,
+      "shields": 135,
+      "armor": 265,
+      "energy": 175,
+      "sprintSpeed": 1.2
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "fire-walker",
+      "blazing-chakram",
+      "warding-halo",
+      "divine-spears"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "vazarin",
+        "madurai",
+        "naramon"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2020-10-27",
+    "introducedIn": "Update 29.3",
+    "wikiUrl": "https://wiki.warframe.com/w/Nezha%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Nezha/NezhaPrime"
+    }
+  },
+  {
+    "id": "nidus",
+    "name": "Nidus",
+    "familyId": "nidus",
+    "familyName": "Nidus",
+    "variant": "normal",
+    "description": "Nidus draws strength from the Infestation. It bolsters him with survivability as he deals high damage and provides crowd control. Plague your enemies.",
+    "passiveDescription": "If Nidus is killed with at least |STACKS| stacks of Mutation, those |STACKS| stacks are consumed; this grants |DURATION|s of invulnerability and restores Health to |HEAL|%.",
+    "baseStats": {
+      "health": 675,
+      "shields": 0,
+      "armor": 350,
+      "energy": 100,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "virulence",
+      "larva",
+      "parasitic-link",
+      "ravenous"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "vazarin"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2016-12-22",
+    "introducedIn": "Update 19.5",
+    "wikiUrl": "https://wiki.warframe.com/w/Nidus",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Infestation/Infestation"
+    }
+  },
+  {
+    "id": "nidus-prime",
+    "name": "Nidus Prime",
+    "familyId": "nidus",
+    "familyName": "Nidus",
+    "variant": "prime",
+    "description": "Mutation is endless. The ravening plague-bearer returns in a long-unseen form, seething with a primal strain of the Infestation.",
+    "passiveDescription": "If Nidus is killed with at least |STACKS| stacks of Mutation, those |STACKS| stacks are consumed; this grants |DURATION|s of invulnerability and restores Health to |HEAL|%.",
+    "baseStats": {
+      "health": 825,
+      "shields": 0,
+      "armor": 425,
+      "energy": 140,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "virulence",
+      "larva",
+      "parasitic-link",
+      "ravenous"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "naramon",
+        "vazarin"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2021-09-08",
+    "introducedIn": "Update 30.7",
+    "wikiUrl": "https://wiki.warframe.com/w/Nidus%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Infestation/InfestationPrime"
+    }
+  },
+  {
+    "id": "nokko",
+    "name": "Nokko",
+    "familyId": "nokko",
+    "familyName": "Nokko",
+    "variant": "normal",
+    "description": "Spring into action with Nokko! With his strong roots and an array of tricky fungi this young defender will quickly grow on you",
+    "passiveDescription": "Upon receiving fatal damage, Nokko reverts to his Sprodling form and his active mushrooms will glow, reviving Nokko when touched. Orbs spawned will grant a speed boost but not healing. If a glowing mushroom is not reached in time, Nokko will automatically use a self-revive.",
+    "baseStats": {
+      "health": 150,
+      "shields": 300,
+      "armor": 135,
+      "energy": 130,
+      "sprintSpeed": 1.25
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "stinkbrain",
+      "brightbonnet",
+      "reroot",
+      "sporespring"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "naramon"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2025-10-15",
+    "introducedIn": "Update 40.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Nokko",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Nokko/Nokko"
+    }
+  },
+  {
+    "id": "nova",
+    "name": "Nova",
+    "familyId": "nova",
+    "familyName": "Nova",
+    "variant": "normal",
+    "description": "Harness antimatter. Nova uses antiparticles to provide crowd control and amplify damage output. She obliterates enemies by destabilizing matter itself.",
+    "passiveDescription": "Enemies killed while slowed down have |CHANCE|% to drop health orbs. Enemies killed while sped up have |CHANCE|% to drop energy orbs.",
+    "baseStats": {
+      "health": 270,
+      "shields": 180,
+      "armor": 105,
+      "energy": 175,
+      "sprintSpeed": 1.2
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "null-star",
+      "antimatter-drop",
+      "wormhole",
+      "molecular-prime"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "madurai"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2013-07-13",
+    "introducedIn": "Update 9.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Nova",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/AntiMatter/Anti"
+    }
+  },
+  {
+    "id": "nova-prime",
+    "name": "Nova Prime",
+    "familyId": "nova",
+    "familyName": "Nova",
+    "variant": "prime",
+    "description": "Nova Prime wreaks devastation on her enemies using volatile antimatter. Featuring altered mod polarities for greater customization.",
+    "passiveDescription": "Enemies killed while slowed down have |CHANCE|% to drop health orbs. Enemies killed while sped up have |CHANCE|% to drop energy orbs.",
+    "baseStats": {
+      "health": 270,
+      "shields": 270,
+      "armor": 135,
+      "energy": 215,
+      "sprintSpeed": 1.2
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "null-star",
+      "antimatter-drop",
+      "wormhole",
+      "molecular-prime"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "madurai",
+        "madurai"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2014-12-17",
+    "introducedIn": "Update 15.7",
+    "wikiUrl": "https://wiki.warframe.com/w/Nova%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/AntiMatter/NovaPrime"
+    }
+  },
+  {
+    "id": "nyx",
+    "name": "Nyx",
+    "familyId": "nyx",
+    "familyName": "Nyx",
+    "variant": "normal",
+    "description": "Psychic attacks make Nyx a dangerous foe. She reaches into enemy consciousness to provide crowd control and turn their attacks back on them. Such manipulation can turn the tide of battle.",
+    "passiveDescription": "Nyx gains +|CRITICAL|% Critical Chance on Primary and Secondary weapons per Confused enemy within Affinity Range, up to +|MAX|%.",
+    "baseStats": {
+      "health": 270,
+      "shields": 270,
+      "armor": 105,
+      "energy": 175,
+      "sprintSpeed": 1.1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "mind-control",
+      "psychic-bolts",
+      "chaos",
+      "absorb"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "naramon"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2013-01-29",
+    "introducedIn": "Update 6.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Nyx",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Jade/Jade"
+    }
+  },
+  {
+    "id": "nyx-prime",
+    "name": "Nyx Prime",
+    "familyId": "nyx",
+    "familyName": "Nyx",
+    "variant": "prime",
+    "description": "Infiltrate the minds of your enemies with Nyx Prime. Featuring altered mod polarities for greater customization.",
+    "passiveDescription": "Nyx gains +|CRITICAL|% Critical Chance on Primary and Secondary weapons per Confused enemy within Affinity Range, up to +|MAX|%.",
+    "baseStats": {
+      "health": 270,
+      "shields": 365,
+      "armor": 135,
+      "energy": 175,
+      "sprintSpeed": 1.125
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "mind-control",
+      "psychic-bolts",
+      "chaos",
+      "absorb"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "naramon",
+        "vazarin"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2014-09-24",
+    "introducedIn": "Update 14.8",
+    "wikiUrl": "https://wiki.warframe.com/w/Nyx%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Jade/NyxPrime"
+    }
+  },
+  {
+    "id": "oberon",
+    "name": "Oberon",
+    "familyId": "oberon",
+    "familyName": "Oberon",
+    "variant": "normal",
+    "description": "Healing and suffering do Oberon’s bidding. His command of the natural world supports allies. Boon to his friends, bane of his foes.",
+    "passiveDescription": "Oberon grants Righteous Negation to himself and his allies in Affinity Range when he collects Health Orbs, protecting players against the next instance of damage. Stacks up to |STACKS| times.",
+    "baseStats": {
+      "health": 365,
+      "shields": 270,
+      "armor": 385,
+      "energy": 175,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "smite",
+      "hallowed-ground",
+      "renewal",
+      "reckoning"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "madurai"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2013-12-19",
+    "introducedIn": "Update 11.5",
+    "wikiUrl": "https://wiki.warframe.com/w/Oberon",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Paladin/Paladin"
+    }
+  },
+  {
+    "id": "oberon-prime",
+    "name": "Oberon Prime",
+    "familyId": "oberon",
+    "familyName": "Oberon",
+    "variant": "prime",
+    "description": "Protect the balance with this regal forest guardian. Featuring altered mod polarities for greater customization.",
+    "passiveDescription": "Oberon grants Righteous Negation to himself and his allies in Affinity Range when he collects Health Orbs, protecting players against the next instance of damage. Stacks up to |STACKS| times.",
+    "baseStats": {
+      "health": 365,
+      "shields": 270,
+      "armor": 450,
+      "energy": 215,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "smite",
+      "hallowed-ground",
+      "renewal",
+      "reckoning"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "naramon",
+        "naramon",
+        "madurai",
+        "madurai"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2017-05-30",
+    "introducedIn": "Hotfix 20.6.2",
+    "wikiUrl": "https://wiki.warframe.com/w/Oberon%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Paladin/PaladinPrime"
+    }
+  },
+  {
+    "id": "octavia",
+    "name": "Octavia",
+    "familyId": "octavia",
+    "familyName": "Octavia",
+    "variant": "normal",
+    "description": "Octavia turns bass, beat, and melody into a symphony of devastation. The music of her Mandachord gives her high survivability and supports allies. Her composition means the enemy’s destruction.",
+    "passiveDescription": "Replenish |ENERGY| energy over |DURATION|s for Octavia and allies within |RANGE|m when abilities are activated.",
+    "baseStats": {
+      "health": 270,
+      "shields": 180,
+      "armor": 160,
+      "energy": 175,
+      "sprintSpeed": 1.05
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "mallet",
+      "resonator",
+      "metronome",
+      "amp"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "naramon",
+        "naramon"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2017-03-24",
+    "introducedIn": "Update 20.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Octavia",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Bard/Bard"
+    }
+  },
+  {
+    "id": "octavia-prime",
+    "name": "Octavia Prime",
+    "familyId": "octavia",
+    "familyName": "Octavia",
+    "variant": "prime",
+    "description": "Strike up a symphony of destruction with the mistress of music, Octavia, in her grandest and most spectacular form. Featuring altered mod polarities for greater customization.",
+    "passiveDescription": "Replenish |ENERGY| energy over |DURATION|s for Octavia and allies within |RANGE|m when abilities are activated.",
+    "baseStats": {
+      "health": 270,
+      "shields": 270,
+      "armor": 160,
+      "energy": 215,
+      "sprintSpeed": 1.05
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "mallet",
+      "resonator",
+      "metronome",
+      "amp"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "vazarin",
+        "naramon",
+        "naramon"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2021-02-23",
+    "introducedIn": "Update 29.9",
+    "wikiUrl": "https://wiki.warframe.com/w/Octavia%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Bard/OctaviaPrime"
+    }
+  },
+  {
+    "id": "oraxia",
+    "name": "Oraxia",
+    "familyId": "oraxia",
+    "familyName": "Oraxia",
+    "variant": "normal",
+    "description": "Sinister grace interwoven with lethal versatility; the evolution of a perfect predator. Fear's name is Oraxia.",
+    "passiveDescription": "Wall Latching grants Predator's Lurk, rendering Oraxia invisible for |DURATION|s.",
+    "baseStats": {
+      "health": 575,
+      "shields": 125,
+      "armor": 125,
+      "energy": 150,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "mercys-kiss",
+      "webbed-embrace",
+      "widows-brood",
+      "silken-stride"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "naramon"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2025-06-25",
+    "introducedIn": "Update 39.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Oraxia",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Oraxia/Oraxia"
+    }
+  },
+  {
+    "id": "protea",
+    "name": "Protea",
+    "familyId": "protea",
+    "familyName": "Protea",
+    "variant": "normal",
+    "description": "Protea knows all about protection. Her vast arsenal inflicts damage and provides ally support. She can even manipulate time itself.",
+    "passiveDescription": "Every |CASTS|th Power Cast is granted +|STRENGTH|% Ability Strength.",
+    "baseStats": {
+      "health": 270,
+      "shields": 455,
+      "armor": 135,
+      "energy": 175,
+      "sprintSpeed": 1.2
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "grenade-fan",
+      "blaze-artillery",
+      "dispensary",
+      "temporal-anchor"
+    ],
+    "polarities": {
+      "aura": [
+        "aura"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "naramon"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2020-06-11",
+    "introducedIn": "Update 28.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Protea",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Odalisk/Odalisk"
+    }
+  },
+  {
+    "id": "protea-prime",
+    "name": "Protea Prime",
+    "familyId": "protea",
+    "familyName": "Protea",
+    "variant": "prime",
+    "description": "Behold the child of two fathers. Protea Prime once fulfilled Parvos Granum's vision of a time-wielding guardian. Now she upholds the Tenno ideal of defending the defenseless.",
+    "passiveDescription": "Every |CASTS|th Power Cast is granted +|STRENGTH|% Ability Strength.",
+    "baseStats": {
+      "health": 270,
+      "shields": 455,
+      "armor": 185,
+      "energy": 200,
+      "sprintSpeed": 1.2
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "grenade-fan",
+      "blaze-artillery",
+      "dispensary",
+      "temporal-anchor"
+    ],
+    "polarities": {
+      "aura": [
+        "aura"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "naramon",
+        "naramon"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2024-05-01",
+    "introducedIn": "Hotfix 35.5.9",
+    "wikiUrl": "https://wiki.warframe.com/w/Protea%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Odalisk/ProteaPrime"
+    }
+  },
+  {
+    "id": "qorvex",
+    "name": "Qorvex",
+    "familyId": "qorvex",
+    "familyName": "Qorvex",
+    "variant": "normal",
+    "description": "Albrecht Entrati designed Qorvex to protect a Chosen Operator from the unique hazards of his lab. A Crucible Core gives Qorvex high survivability as he provides crowd control.",
+    "passiveDescription": "Weapons wielded by Qorvex have an additional +|PUNCH_THROUGH| Punch Through.",
+    "baseStats": {
+      "health": 600,
+      "shields": 200,
+      "armor": 875,
+      "energy": 150,
+      "sprintSpeed": 0.89999998
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "chyrinka-pillar",
+      "containment-wall",
+      "disometric-guard",
+      "crucible-blast"
+    ],
+    "polarities": {
+      "aura": [
+        "vazarin"
+      ],
+      "exilus": null,
+      "normal": [
+        "naramon",
+        "vazarin"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2023-12-13",
+    "introducedIn": "Update 35.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Qorvex",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/ConcreteFrame/ConcreteFrame"
+    }
+  },
+  {
+    "id": "revenant",
+    "name": "Revenant",
+    "familyId": "revenant",
+    "familyName": "Revenant",
+    "variant": "normal",
+    "description": "Macabre spectral power has risen. Infused with the essence of the Eidolon, Revenant has strong survivability and deals high damage. Enemies become his thralls.",
+    "passiveDescription": "Shield depletion smashes enemies within |RADIUS|m with a |DAMAGE| Damage knockdown shockwave.",
+    "baseStats": {
+      "health": 270,
+      "shields": 635,
+      "armor": 135,
+      "energy": 140,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "enthrall",
+      "mesmer-skin",
+      "reave",
+      "danse-macabre"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "vazarin"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2018-08-24",
+    "introducedIn": "Update 23.5",
+    "wikiUrl": "https://wiki.warframe.com/w/Revenant",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Revenant/Revenant"
+    }
+  },
+  {
+    "id": "revenant-prime",
+    "name": "Revenant Prime",
+    "familyId": "revenant",
+    "familyName": "Revenant",
+    "variant": "prime",
+    "description": "The lost one rises. Reify the essence of the Eidolon as you wield Revenant Prime’s power.",
+    "passiveDescription": "Shield depletion smashes enemies within |RADIUS|m with a |DAMAGE| Damage knockdown shockwave.",
+    "baseStats": {
+      "health": 270,
+      "shields": 825,
+      "armor": 135,
+      "energy": 175,
+      "sprintSpeed": 1.1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "enthrall",
+      "mesmer-skin",
+      "reave",
+      "danse-macabre"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "naramon",
+        "madurai",
+        "vazarin"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2022-10-05",
+    "introducedIn": "Hotfix 32.0.9",
+    "wikiUrl": "https://wiki.warframe.com/w/Revenant%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Revenant/RevenantPrime"
+    }
+  },
+  {
+    "id": "rhino",
+    "name": "Rhino",
+    "familyId": "rhino",
+    "familyName": "Rhino",
+    "variant": "normal",
+    "description": "Rhino packs a punch. He boasts high survivability and crowd control. The wise would do well to stand clear when he charges.",
+    "passiveDescription": "Emit a shockwave dealing |DAMAGE| damage after landing from a great height.",
+    "baseStats": {
+      "health": 270,
+      "shields": 455,
+      "armor": 240,
+      "energy": 100,
+      "sprintSpeed": 0.94999999
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "rhino-charge",
+      "iron-skin",
+      "roar",
+      "rhino-stomp"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "vazarin",
+        "vazarin"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2012-10-25",
+    "introducedIn": "Vanilla",
+    "wikiUrl": "https://wiki.warframe.com/w/Rhino",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Rhino/Rhino"
+    }
+  },
+  {
+    "id": "rhino-prime",
+    "name": "Rhino Prime",
+    "familyId": "rhino",
+    "familyName": "Rhino",
+    "variant": "prime",
+    "description": "Takes Rhino's ground-shaking abilities to the next level with altered mod polarities that offer greater customization.",
+    "passiveDescription": "Emit a shockwave dealing |DAMAGE| damage after landing from a great height.",
+    "baseStats": {
+      "health": 270,
+      "shields": 455,
+      "armor": 290,
+      "energy": 100,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "rhino-charge",
+      "iron-skin",
+      "roar",
+      "rhino-stomp"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "vazarin",
+        "vazarin",
+        "naramon"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2014-03-05",
+    "introducedIn": "Update 12.4",
+    "wikiUrl": "https://wiki.warframe.com/w/Rhino%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Rhino/RhinoPrime"
+    }
+  },
+  {
+    "id": "saryn",
+    "name": "Saryn",
+    "familyId": "saryn",
+    "familyName": "Saryn",
+    "variant": "normal",
+    "description": "Toxicity is Saryn’s strength. Her serpentine powers deal heavy damage. For Saryn, venom is a virtue.",
+    "passiveDescription": "Status Effects inflicted upon enemies last |DURATION|% longer.",
+    "baseStats": {
+      "health": 365,
+      "shields": 270,
+      "armor": 240,
+      "energy": 175,
+      "sprintSpeed": 0.94999999
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "spores",
+      "molt",
+      "toxic-lash",
+      "miasma"
+    ],
+    "polarities": {
+      "aura": [
+        "vazarin"
+      ],
+      "exilus": null,
+      "normal": [
+        "naramon",
+        "vazarin"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2013-03-18",
+    "introducedIn": "Update 7.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Saryn",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Saryn/Saryn"
+    }
+  },
+  {
+    "id": "saryn-prime",
+    "name": "Saryn Prime",
+    "familyId": "saryn",
+    "familyName": "Saryn",
+    "variant": "prime",
+    "description": "A golden blossom conceals deadly nectar. Featuring altered mod polarities for greater customization.",
+    "passiveDescription": "Status Effects inflicted upon enemies last |DURATION|% longer.",
+    "baseStats": {
+      "health": 365,
+      "shields": 270,
+      "armor": 315,
+      "energy": 200,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "spores",
+      "molt",
+      "toxic-lash",
+      "miasma"
+    ],
+    "polarities": {
+      "aura": [
+        "vazarin"
+      ],
+      "exilus": null,
+      "normal": [
+        "naramon",
+        "vazarin",
+        "madurai"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2016-02-16",
+    "introducedIn": "Hotfix 18.4.12",
+    "wikiUrl": "https://wiki.warframe.com/w/Saryn%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Saryn/SarynPrime"
+    }
+  },
+  {
+    "id": "sevagoth",
+    "name": "Sevagoth",
+    "familyId": "sevagoth",
+    "familyName": "Sevagoth",
+    "variant": "normal",
+    "description": "No longer adrift in the Void, Sevagoth has returned. He and his Shadow deal heavy damage and have high survivability. They are sustained by the reaping of wayward souls.",
+    "passiveDescription": "On death, become Sevagoth's Shadow and fight to resurrect him by collecting the souls needed to rebuild his tombstone.",
+    "baseStats": {
+      "health": 270,
+      "shields": 235,
+      "armor": 160,
+      "energy": 140,
+      "sprintSpeed": 0.94999999
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "reap",
+      "sow",
+      "gloom",
+      "exalted-shadow"
+    ],
+    "polarities": {
+      "aura": [],
+      "exilus": null,
+      "normal": [
+        "vazarin",
+        "madurai"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2021-04-13",
+    "introducedIn": "Update 30.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Sevagoth",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Wraith/Wraith"
+    }
+  },
+  {
+    "id": "sevagoth-prime",
+    "name": "Sevagoth Prime",
+    "familyId": "sevagoth",
+    "familyName": "Sevagoth",
+    "variant": "prime",
+    "description": "The gilded helmsman emerges from the tempest, his shadow a lure for doomed souls.",
+    "passiveDescription": "On death, become Sevagoth's Shadow and fight to resurrect him by collecting the souls needed to rebuild his tombstone.",
+    "baseStats": {
+      "health": 270,
+      "shields": 270,
+      "armor": 185,
+      "energy": 175,
+      "sprintSpeed": 0.94999999
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "reap",
+      "sow",
+      "gloom",
+      "exalted-shadow"
+    ],
+    "polarities": {
+      "aura": [],
+      "exilus": null,
+      "normal": [
+        "vazarin",
+        "naramon",
+        "madurai"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2024-08-21",
+    "introducedIn": "Update 36.1",
+    "wikiUrl": "https://wiki.warframe.com/w/Sevagoth%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Wraith/SevagothPrime"
+    }
+  },
+  {
+    "id": "sirius-and-orion",
+    "name": "Sirius & Orion",
+    "familyId": "sirius-and-orion",
+    "familyName": "Sirius & Orion",
+    "variant": "normal",
+    "description": "Wield the power of the stars in a constant battle for supremacy. The dueling sons, Sirius & Orion, occupy the space of a single Warframe, jockeying for position to rain cosmic destruction upon foes.",
+    "passiveDescription": "Swapping between them grants |EFFICIENCY|% Ability Efficiency for the next |COUNT| casts.\n\nWhen below 50 energy, Sirius & Orion will steal energy from each other.",
+    "baseStats": {
+      "health": 475,
+      "shields": 355,
+      "armor": 160,
+      "energy": 200,
+      "sprintSpeed": 1.15
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "coronal-ejection",
+      "jade-stars",
+      "lights-sanctuary",
+      "celestial-clash"
+    ],
+    "polarities": {
+      "aura": [
+        "vazarin"
+      ],
+      "exilus": null,
+      "normal": [
+        "vazarin",
+        "naramon",
+        "aura"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2026-06-17",
+    "introducedIn": "Update 43.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Sirius",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/SiriusOrion/SiriusSuit"
+    }
+  },
+  {
+    "id": "styanax",
+    "name": "Styanax",
+    "familyId": "styanax",
+    "familyName": "Styanax",
+    "variant": "normal",
+    "description": "Styanax never wonders how many enemies he will face, only where he can find them. The hoplite deals high damage. Enemies tremble before his spear and shield.",
+    "passiveDescription": "Styanax's critical chance increases with his shields and doubles for spearguns.",
+    "baseStats": {
+      "health": 270,
+      "shields": 825,
+      "armor": 265,
+      "energy": 175,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "axios-javelin",
+      "tharros-strike",
+      "rally-point",
+      "final-stand"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "vazarin",
+        "naramon"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2022-09-07",
+    "introducedIn": "Update 32.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Styanax",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Hoplite/Hoplite"
+    }
+  },
+  {
+    "id": "styanax-prime",
+    "name": "Styanax Prime",
+    "familyId": "styanax",
+    "familyName": "Styanax",
+    "variant": "prime",
+    "description": "Shield of the innocent. Spear of justice. Styanax Prime holds the line in defiance of tyranny.",
+    "passiveDescription": "Styanax's critical chance increases with his shields and doubles for spearguns.",
+    "baseStats": {
+      "health": 270,
+      "shields": 925,
+      "armor": 265,
+      "energy": 215,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "axios-javelin",
+      "tharros-strike",
+      "rally-point",
+      "final-stand"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "vazarin",
+        "naramon",
+        "naramon"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": false,
+    "releaseDate": "2026-06-17",
+    "introducedIn": "Update 43.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Styanax%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Hoplite/StyanaxPrime"
+    }
+  },
+  {
+    "id": "temple",
+    "name": "Temple",
+    "familyId": "temple",
+    "familyName": "Temple",
+    "variant": "normal",
+    "description": "Blazing with glamor and armed with an Infested guitar, Lizzie, Temple’s power chords light the flames of revolution.",
+    "passiveDescription": "Play abilities in sync with the Backbeat metronome to invigorate ability effects while increasing Ability Efficiency by |COST|%.",
+    "baseStats": {
+      "health": 405,
+      "shields": 225,
+      "armor": 325,
+      "energy": 165,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "pyrotechnics",
+      "overdrive",
+      "rippers-wail",
+      "exalted-solo"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "vazarin"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2025-03-19",
+    "introducedIn": "Update 38.5",
+    "wikiUrl": "https://wiki.warframe.com/w/Temple",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Temple/Temple"
+    }
+  },
+  {
+    "id": "titania",
+    "name": "Titania",
+    "familyId": "titania",
+    "familyName": "Titania",
+    "variant": "normal",
+    "description": "Titania’s fairy-like appearance belies her formidable regal power. The enchantress deals high damage and provides crowd control. She forces opponents to pay homage or perish.",
+    "passiveDescription": "Titania generates Health for herself and nearby allies every time she casts an Ability.",
+    "baseStats": {
+      "health": 270,
+      "shields": 270,
+      "armor": 105,
+      "energy": 175,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "spellbind",
+      "tribute",
+      "lantern",
+      "razorwing"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "vazarin"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2016-08-19",
+    "introducedIn": "Update: The Silver Grove",
+    "wikiUrl": "https://wiki.warframe.com/w/Titania",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Fairy/Fairy"
+    }
+  },
+  {
+    "id": "titania-prime",
+    "name": "Titania Prime",
+    "familyId": "titania",
+    "familyName": "Titania",
+    "variant": "prime",
+    "description": "Tempting and terrifying, this is Titania in her ultimate form.",
+    "passiveDescription": "Titania generates Health for herself and nearby allies every time she casts an Ability.",
+    "baseStats": {
+      "health": 365,
+      "shields": 270,
+      "armor": 135,
+      "energy": 215,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "spellbind",
+      "tribute",
+      "lantern",
+      "razorwing"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "naramon",
+        "madurai",
+        "madurai",
+        "vazarin"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2020-03-31",
+    "introducedIn": "Hotfix 27.3.6",
+    "wikiUrl": "https://wiki.warframe.com/w/Titania%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Fairy/TitaniaPrime"
+    }
+  },
+  {
+    "id": "trinity",
+    "name": "Trinity",
+    "familyId": "trinity",
+    "familyName": "Trinity",
+    "variant": "normal",
+    "description": "Trinity embodies redemption and health. Her extraordinary healing powers support allies. Where others destroy, she restores.",
+    "passiveDescription": "Allies in Affinity Range gain |BUFF|% of Trinity's Max Energy as Health.",
+    "baseStats": {
+      "health": 270,
+      "shields": 270,
+      "armor": 105,
+      "energy": 175,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "well-of-life",
+      "energy-vampire",
+      "link",
+      "blessing"
+    ],
+    "polarities": {
+      "aura": [
+        "vazarin"
+      ],
+      "exilus": null,
+      "normal": [
+        "vazarin",
+        "vazarin"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2012-10-25",
+    "introducedIn": "Vanilla",
+    "wikiUrl": "https://wiki.warframe.com/w/Trinity",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Trinity/Trinity"
+    }
+  },
+  {
+    "id": "trinity-prime",
+    "name": "Trinity Prime",
+    "familyId": "trinity",
+    "familyName": "Trinity",
+    "variant": "prime",
+    "description": "Become the bastion that defends allies using powerful healing abilities with Trinity Prime. Featuring altered mod polarities for greater customization.",
+    "passiveDescription": "Allies in Affinity Range gain |BUFF|% of Trinity's Max Energy as Health.",
+    "baseStats": {
+      "health": 270,
+      "shields": 455,
+      "armor": 135,
+      "energy": 175,
+      "sprintSpeed": 1.1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "well-of-life",
+      "energy-vampire",
+      "link",
+      "blessing"
+    ],
+    "polarities": {
+      "aura": [
+        "vazarin"
+      ],
+      "exilus": null,
+      "normal": [
+        "vazarin",
+        "vazarin",
+        "madurai",
+        "naramon"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2015-10-06",
+    "introducedIn": "Update 17.6",
+    "wikiUrl": "https://wiki.warframe.com/w/Trinity%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Trinity/TrinityPrime"
+    }
+  },
+  {
+    "id": "uriel",
+    "name": "Uriel",
+    "familyId": "uriel",
+    "familyName": "Uriel",
+    "variant": "normal",
+    "description": "To fight as the Heretic of Xata is to have demons at your back. Uriel incinerates foes with searing brimstone, and commands three fiendish summons to do his devil’s work.",
+    "passiveDescription": "Uriel commands, empowers, and protects three unique demons.\n\nCATENACH: Snares and slows enemies chaining them together. Damage dealt to any target in the chain is inflicted on all snared enemies. (Unlocks with Infernalis)\n\nGULPHAGOR : Latches onto foes dealing damage over time. If killed, a circle of pain is spawned. (Unlocks with Remedium)\n\nVYTHELAS: Inscribes demonic runes upon fallen foes that add Fire Rate and Heat Damage when collected. (Unlocks with Demonium)",
+    "baseStats": {
+      "health": 566,
+      "shields": 566,
+      "armor": 105,
+      "energy": 100,
+      "sprintSpeed": 1.1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "infernalis",
+      "remedium",
+      "demonium",
+      "brimstone"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "naramon",
+        "vazarin"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2025-12-10",
+    "introducedIn": "Update 41.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Uriel",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/DemonFrame/DemonFrame"
+    }
+  },
+  {
+    "id": "valkyr",
+    "name": "Valkyr",
+    "familyId": "valkyr",
+    "familyName": "Valkyr",
+    "variant": "normal",
+    "description": "Valkyr was modified into a highly motivated and fearsome killer. She is adept at dealing damage and surviving. Her battle cry strikes terror into all who hear it.",
+    "passiveDescription": "Valkyr accumulates Rage when hitting or killing enemies with melee weapons, increasing her Melee Damage up to |PERCENT|%. Taking fatal damage when the Rage meter is above |CONSUME|% consumes the meter, preventing death and granting |DURATION|s of invulnerability.",
+    "baseStats": {
+      "health": 650,
+      "shields": 135,
+      "armor": 855,
+      "energy": 100,
+      "sprintSpeed": 1.1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "rip-line",
+      "warcry",
+      "paralysis",
+      "hysteria"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "madurai"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2013-11-20",
+    "introducedIn": "Update 11.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Valkyr",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Berserker/Berserker"
+    }
+  },
+  {
+    "id": "valkyr-prime",
+    "name": "Valkyr Prime",
+    "familyId": "valkyr",
+    "familyName": "Valkyr",
+    "variant": "prime",
+    "description": "A proud fighter emerges unscarred by time or malice. Featuring altered mod polarities for greater customization.",
+    "passiveDescription": "Valkyr accumulates Rage when hitting or killing enemies with melee weapons, increasing her Melee Damage up to |PERCENT|%. Taking fatal damage when the Rage meter is above |CONSUME|% consumes the meter, preventing death and granting |DURATION|s of invulnerability.",
+    "baseStats": {
+      "health": 650,
+      "shields": 135,
+      "armor": 1000,
+      "energy": 175,
+      "sprintSpeed": 1.1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "rip-line",
+      "warcry",
+      "paralysis",
+      "hysteria"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "madurai",
+        "madurai"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2016-11-22",
+    "introducedIn": "Hotfix 19.0.7",
+    "wikiUrl": "https://wiki.warframe.com/w/Valkyr%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Berserker/ValkyrPrime"
+    }
+  },
+  {
+    "id": "vauban",
+    "name": "Vauban",
+    "familyId": "vauban",
+    "familyName": "Vauban",
+    "variant": "normal",
+    "description": "Vauban is the model of innovative technology. He deploys clever inventions to provide crowd control. His tenacity and focus make him formidable.",
+    "passiveDescription": "Deal x|DAMAGE| Damage to incapacitated enemies.",
+    "baseStats": {
+      "health": 270,
+      "shields": 180,
+      "armor": 160,
+      "energy": 175,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "tesla-nervos",
+      "minelayer",
+      "photon-strike",
+      "bastille"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "naramon",
+        "madurai"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2013-05-17",
+    "introducedIn": "Update 7.11",
+    "wikiUrl": "https://wiki.warframe.com/w/Vauban",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Trapper/Trapper"
+    }
+  },
+  {
+    "id": "vauban-prime",
+    "name": "Vauban Prime",
+    "familyId": "vauban",
+    "familyName": "Vauban",
+    "variant": "prime",
+    "description": "Transform the battlefield into a weapon with this gilded tactician. Features unique mod polarities for extended customization.",
+    "passiveDescription": "Deal x|DAMAGE| Damage to incapacitated enemies.",
+    "baseStats": {
+      "health": 270,
+      "shields": 270,
+      "armor": 210,
+      "energy": 175,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "tesla-nervos",
+      "minelayer",
+      "photon-strike",
+      "bastille"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "naramon",
+        "madurai",
+        "vazarin"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2016-05-17",
+    "introducedIn": "Update 18.12",
+    "wikiUrl": "https://wiki.warframe.com/w/Vauban%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Trapper/TrapperPrime"
+    }
+  },
+  {
+    "id": "volt",
+    "name": "Volt",
+    "familyId": "volt",
+    "familyName": "Volt",
+    "variant": "normal",
+    "description": "Electricity flows through Volt. His attacks deal high damage. Enemies will be shocked.",
+    "passiveDescription": "Grounded movement generates an electrical charge building up |DAMAGE| Damage per meter that is unleashed with the next attack.",
+    "baseStats": {
+      "health": 270,
+      "shields": 455,
+      "armor": 105,
+      "energy": 100,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "shock",
+      "speed",
+      "electric-shield",
+      "discharge"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "naramon",
+        "madurai"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2012-10-25",
+    "introducedIn": "Vanilla",
+    "wikiUrl": "https://wiki.warframe.com/w/Volt",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Volt/Volt"
+    }
+  },
+  {
+    "id": "volt-prime",
+    "name": "Volt Prime",
+    "familyId": "volt",
+    "familyName": "Volt",
+    "variant": "prime",
+    "description": "A glorious warrior from the past, Volt Prime features the same abilities as Volt but with unique mod polarities for greater customization.",
+    "passiveDescription": "Grounded movement generates an electrical charge building up |DAMAGE| Damage per meter that is unleashed with the next attack.",
+    "baseStats": {
+      "health": 270,
+      "shields": 455,
+      "armor": 135,
+      "energy": 200,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "shock",
+      "speed",
+      "electric-shield",
+      "discharge"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "naramon",
+        "madurai",
+        "madurai"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2015-03-25",
+    "introducedIn": "Update 16.1",
+    "wikiUrl": "https://wiki.warframe.com/w/Volt%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Volt/VoltPrime"
+    }
+  },
+  {
+    "id": "voruna",
+    "name": "Voruna",
+    "familyId": "voruna",
+    "familyName": "Voruna",
+    "variant": "normal",
+    "description": "Four beasts, one heart. Voruna's loyal wolf pack makes for a deadly combination of strength and stealth. Beware the monstrous howl that heralds fangs of vengeance.",
+    "passiveDescription": "Voruna never fights alone. In mission, hold Abilities to call upon each wolf's unique Passive power.",
+    "baseStats": {
+      "health": 455,
+      "shields": 270,
+      "armor": 200,
+      "energy": 100,
+      "sprintSpeed": 0.94999999
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "shroud-of-dynar",
+      "fangs-of-raksh",
+      "lycaths-hunt",
+      "ulfruns-descent"
+    ],
+    "polarities": {
+      "aura": [
+        "vazarin"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "vazarin"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2022-11-30",
+    "introducedIn": "Update 32.2",
+    "wikiUrl": "https://wiki.warframe.com/w/Voruna",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Werewolf/Werewolf"
+    }
+  },
+  {
+    "id": "voruna-prime",
+    "name": "Voruna Prime",
+    "familyId": "voruna",
+    "familyName": "Voruna",
+    "variant": "prime",
+    "description": "Splendor and ferocity reach their savage apex in Voruna Prime. Though exalted by Orokin gold, she is more feral than ever.",
+    "passiveDescription": "Voruna never fights alone. In mission, hold Abilities to call upon each wolf's unique Passive power.",
+    "baseStats": {
+      "health": 455,
+      "shields": 270,
+      "armor": 265,
+      "energy": 130,
+      "sprintSpeed": 1.2
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "shroud-of-dynar",
+      "fangs-of-raksh",
+      "lycaths-hunt",
+      "ulfruns-descent"
+    ],
+    "polarities": {
+      "aura": [
+        "vazarin"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "madurai",
+        "vazarin"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": false,
+    "releaseDate": "2026-04-08",
+    "introducedIn": "Hotfix 42.0.6",
+    "wikiUrl": "https://wiki.warframe.com/w/Voruna%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Werewolf/VorunaPrime"
+    }
+  },
+  {
+    "id": "wisp",
+    "name": "Wisp",
+    "familyId": "wisp",
+    "familyName": "Wisp",
+    "variant": "normal",
+    "description": "Wisp floats between the material and the ethereal. She accesses multiple dimensions to support her allies. Her countenance is mysterious and enigmatic.",
+    "passiveDescription": "Flowing between dimensions, Wisp becomes invisible to enemies while in the air.",
+    "baseStats": {
+      "health": 270,
+      "shields": 180,
+      "armor": 185,
+      "energy": 200,
+      "sprintSpeed": 1.2
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "reservoirs",
+      "wil-o-wisp",
+      "breach-surge",
+      "sol-gate"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "vazarin"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2019-05-22",
+    "introducedIn": "Update 25.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Wisp",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Wisp/Wisp"
+    }
+  },
+  {
+    "id": "wisp-prime",
+    "name": "Wisp Prime",
+    "familyId": "wisp",
+    "familyName": "Wisp",
+    "variant": "prime",
+    "description": "Wisp Prime’s gilded splendor haunts the battlefield. Allies welcome her interdimensional beauty.",
+    "passiveDescription": "Flowing between dimensions, Wisp becomes invisible to enemies while in the air.",
+    "baseStats": {
+      "health": 270,
+      "shields": 270,
+      "armor": 210,
+      "energy": 200,
+      "sprintSpeed": 1.25
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "reservoirs",
+      "wil-o-wisp",
+      "breach-surge",
+      "sol-gate"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "vazarin",
+        "naramon"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2023-07-27",
+    "introducedIn": "Update 33.6",
+    "wikiUrl": "https://wiki.warframe.com/w/Wisp%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Wisp/WispPrime"
+    }
+  },
+  {
+    "id": "wukong",
+    "name": "Wukong",
+    "familyId": "wukong",
+    "familyName": "Wukong",
+    "variant": "normal",
+    "description": "The simian warrior is a mountain of strength. Wukong deals heavy damage and has high survivability. His quick trickster tactics are unforgettable.",
+    "passiveDescription": "After taking fatal damage Wukong automatically uses one of his mastered survival techniques. These techniques can only be invoked three times per mission.",
+    "baseStats": {
+      "health": 455,
+      "shields": 270,
+      "armor": 265,
+      "energy": 130,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "celestial-twin",
+      "cloud-walker",
+      "defy",
+      "primal-fury"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "naramon",
+        "vazarin"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2015-11-25",
+    "introducedIn": "Update 17.12",
+    "wikiUrl": "https://wiki.warframe.com/w/Wukong",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/MonkeyKing/MonkeyKing"
+    }
+  },
+  {
+    "id": "wukong-prime",
+    "name": "Wukong Prime",
+    "familyId": "wukong",
+    "familyName": "Wukong",
+    "variant": "prime",
+    "description": "The trickster-warrior ascends to his ultimate incarnation. ",
+    "passiveDescription": "After taking fatal damage Wukong automatically uses one of his mastered survival techniques. These techniques can only be invoked three times per mission.",
+    "baseStats": {
+      "health": 455,
+      "shields": 345,
+      "armor": 290,
+      "energy": 145,
+      "sprintSpeed": 1.05
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "celestial-twin",
+      "cloud-walker",
+      "defy",
+      "primal-fury"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "naramon",
+        "vazarin",
+        "madurai"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2019-07-06",
+    "introducedIn": "Update 25.3",
+    "wikiUrl": "https://wiki.warframe.com/w/Wukong%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/MonkeyKing/WukongPrime"
+    }
+  },
+  {
+    "id": "xaku",
+    "name": "Xaku",
+    "familyId": "xaku",
+    "familyName": "Xaku",
+    "variant": "normal",
+    "description": "Broken Warframes adrift in the Void converged to create Xaku. Together, they deal high damage. Xaku proves that the sum of the whole is greater than its parts.",
+    "passiveDescription": "|CHANCE|% Damage Reduction on AOE attacks and chance to avoid incoming weapon damage.",
+    "baseStats": {
+      "health": 269,
+      "shields": 239,
+      "armor": 146,
+      "energy": 160,
+      "sprintSpeed": 1.02
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "xatas-whisper",
+      "grasp-of-lohk",
+      "the-lost",
+      "the-vast-untime"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "vazarin",
+        "vazarin"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2020-08-25",
+    "introducedIn": "Update 29.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Xaku",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/BrokenFrame/BrokenFrame"
+    }
+  },
+  {
+    "id": "xaku-prime",
+    "name": "Xaku Prime",
+    "familyId": "xaku",
+    "familyName": "Xaku",
+    "variant": "prime",
+    "description": "The child of war and void is reborn in gold. That which was once shattered may rise stronger than that which was never broken.",
+    "passiveDescription": "|CHANCE|% Damage Reduction on AOE attacks and chance to avoid incoming weapon damage.",
+    "baseStats": {
+      "health": 269,
+      "shields": 263,
+      "armor": 167,
+      "energy": 181,
+      "sprintSpeed": 1.0700001
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "xatas-whisper",
+      "grasp-of-lohk",
+      "the-lost",
+      "the-vast-untime"
+    ],
+    "polarities": {
+      "aura": [
+        "naramon"
+      ],
+      "exilus": null,
+      "normal": [
+        "vazarin",
+        "vazarin",
+        "madurai"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2024-11-13",
+    "introducedIn": "Hotfix 37.0.9",
+    "wikiUrl": "https://wiki.warframe.com/w/Xaku%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/BrokenFrame/XakuPrime"
+    }
+  },
+  {
+    "id": "yareli",
+    "name": "Yareli",
+    "familyId": "yareli",
+    "familyName": "Yareli",
+    "variant": "normal",
+    "description": "The waverider can unleash a flood of destruction on the battlefield. Yareli’s aqueous attacks deal high damage. Surf’s up. Enemies down.",
+    "passiveDescription": "Yareli gains +|CHANCE|% Critical Chance for Secondary weapons when she has been moving for at least |TIME|s.",
+    "baseStats": {
+      "health": 270,
+      "shields": 455,
+      "armor": 105,
+      "energy": 200,
+      "sprintSpeed": 1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "sea-snares",
+      "merulina",
+      "aquablades",
+      "riptide"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "naramon"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2021-07-06",
+    "introducedIn": "Update 30.5",
+    "wikiUrl": "https://wiki.warframe.com/w/Yareli",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Yareli/Yareli"
+    }
+  },
+  {
+    "id": "yareli-prime",
+    "name": "Yareli Prime",
+    "familyId": "yareli",
+    "familyName": "Yareli",
+    "variant": "prime",
+    "description": "The Waverider arises, reborn from the ocean foam. In her original Orokin-era splendor she embodies the undying vigor of youth.",
+    "passiveDescription": "Yareli gains +|CHANCE|% Critical Chance for Secondary weapons when she has been moving for at least |TIME|s.",
+    "baseStats": {
+      "health": 270,
+      "shields": 550,
+      "armor": 105,
+      "energy": 215,
+      "sprintSpeed": 1.1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "sea-snares",
+      "merulina",
+      "aquablades",
+      "riptide"
+    ],
+    "polarities": {
+      "aura": [
+        "madurai"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "naramon",
+        "vazarin"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": false,
+    "releaseDate": "2025-05-21",
+    "introducedIn": "Update 38.6",
+    "wikiUrl": "https://wiki.warframe.com/w/Yareli%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Yareli/YareliPrime"
+    }
+  },
+  {
+    "id": "zephyr",
+    "name": "Zephyr",
+    "familyId": "zephyr",
+    "familyName": "Zephyr",
+    "variant": "normal",
+    "description": "Command the power of the wind. Zephyr’s cyclonic abilities protect her, deal high damage, and provide crowd control. She swoops in from above and leaves a path of destruction.",
+    "passiveDescription": "Zephyr moves faster and falls slower while airborne. Also gain |CRIT|% Critical Hit chance with weapons while airborne.",
+    "baseStats": {
+      "health": 455,
+      "shields": 455,
+      "armor": 105,
+      "energy": 100,
+      "sprintSpeed": 1.1
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "tail-wind",
+      "airburst",
+      "turbulence",
+      "tornado"
+    ],
+    "polarities": {
+      "aura": [
+        "vazarin"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "naramon"
+      ]
+    },
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2014-02-05",
+    "introducedIn": "Update 12.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Zephyr",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Tengu/Tengu"
+    }
+  },
+  {
+    "id": "zephyr-prime",
+    "name": "Zephyr Prime",
+    "familyId": "zephyr",
+    "familyName": "Zephyr",
+    "variant": "prime",
+    "description": "Take to the skies with this golden bird of destruction.",
+    "passiveDescription": "Zephyr moves faster and falls slower while airborne. Also gain |CRIT|% Critical Hit chance with weapons while airborne.",
+    "baseStats": {
+      "health": 455,
+      "shields": 455,
+      "armor": 135,
+      "energy": 175,
+      "sprintSpeed": 1.15
+    },
+    "masteryRequirement": 0,
+    "abilityIds": [
+      "tail-wind",
+      "airburst",
+      "turbulence",
+      "tornado"
+    ],
+    "polarities": {
+      "aura": [
+        "vazarin"
+      ],
+      "exilus": null,
+      "normal": [
+        "madurai",
+        "madurai",
+        "vazarin",
+        "naramon"
+      ]
+    },
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2018-03-20",
+    "introducedIn": "Hotfix 22.16.4",
+    "wikiUrl": "https://wiki.warframe.com/w/Zephyr%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Tengu/ZephyrPrime"
+    }
+  }
+]

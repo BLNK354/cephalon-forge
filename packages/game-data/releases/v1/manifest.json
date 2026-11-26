@@ -1,0 +1,34 @@
+{
+  "version": "v1",
+  "schemaVersion": 1,
+  "gameVersion": "44.1.4",
+  "publishedAt": "2026-11-26T11:34:24.506Z",
+  "source": {
+    "dataset": "wfcd-warframe-items",
+    "sourceVersion": "v1.1276.51",
+    "license": "MIT (WFCD/warframe-items). Game data © Digital Extremes Ltd.",
+    "attribution": "Catalog data from WFCD/warframe-items (https://github.com/WFCD/warframe-items), MIT licence, compiled from Digital Extremes' public data exports."
+  },
+  "files": {
+    "warframes": "warframes.json",
+    "abilities": "abilities.json",
+    "mods": "mods.json"
+  },
+  "counts": {
+    "warframes": 119,
+    "abilities": 268,
+    "mods": 457
+  },
+  "rawSnapshot": [
+    {
+      "file": "Warframes.json",
+      "url": "https://raw.githubusercontent.com/WFCD/warframe-items/v1.1276.51/data/json/Warframes.json",
+      "sha256": "36a17e007a751cd10ca0a78c35ac655032f30ba24c14130d044202a24c2762b9"
+    },
+    {
+      "file": "Mods.json",
+      "url": "https://raw.githubusercontent.com/WFCD/warframe-items/v1.1276.51/data/json/Mods.json",
+      "sha256": "d68c24172e7ff6a8e18d62225ce82790028437346fcbed669f5e394ca9d6944d"
+    }
+  ]
+}

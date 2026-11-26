@@ -1,0 +1,16 @@
+packages:
+  - apps/*
+  - packages/*
+  - functions
+  - tests/security
+  - data-pipeline
+
+# Install scripts we deliberately skip. None are needed: esbuild ships its
+# binary as an optional dependency, re2 is an optional native speed-up.
+ignoredBuiltDependencies:
+  - "@firebase/util"
+  - esbuild
+  - protobufjs
+  - re2
+  - sharp
+  - unrs-resolver

@@ -1,0 +1,8 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    // Node types are for the tests; src stays free of Node APIs so the web app can import it.
+    "types": ["node"]
+  },
+  "include": ["src", "tests"]
+}

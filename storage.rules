@@ -1,0 +1,13 @@
+rules_version = '2';
+
+// Cephalon Forge Storage rules.
+// Game-data releases under /game-data are public to read and published only by
+// trusted tooling (Admin SDK / CLI). Everything else is denied until a feature needs it.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /game-data/{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}
