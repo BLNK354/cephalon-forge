@@ -29,6 +29,8 @@ export const ArcaneSlotSchema = z.object({
 });
 
 export const BuildConfigurationSchema = z.object({
+  /** Orokin Reactor installed (doubles base mod capacity). */
+  orokinReactor: z.boolean(),
   slots: z.array(ModSlotSchema).max(32),
   shards: z.array(ShardSlotSchema).max(16),
   arcanes: z.array(ArcaneSlotSchema).max(8),

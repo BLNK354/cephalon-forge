@@ -1,0 +1,73 @@
+"use client";
+
+import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import { useStore } from "zustand";
+import type { Mod, Warframe } from "@cephalon-forge/shared";
+import {
+  calculateBuild,
+  type BuildCalculationResult,
+  type EngineCatalog,
+} from "@cephalon-forge/build-engine";
+import {
+  createBuildEditorStore,
+  type BuildEditorState,
+  type BuildEditorStore,
+} from "@/stores/buildEditor";
+
+interface EditorContextValue {
+  store: BuildEditorStore;
+  catalog: EngineCatalog;
+  mods: Mod[];
+  modById: ReadonlyMap<string, Mod>;
+  gameDataVersion: string;
+}
+
+const EditorContext = createContext<EditorContextValue | null>(null);
+
+/** One store per mounted editor, so switching Warframes never leaks state. */
+export function EditorProvider(props: {
+  warframe: Warframe;
+  mods: Mod[];
+  gameDataVersion: string;
+  children: ReactNode;
+}) {
+  const [store] = useState(() => createBuildEditorStore(props.warframe));
+  const value = useMemo<EditorContextValue>(() => {
+    const modById = new Map(props.mods.map((m) => [m.id, m]));
+    return {
+      store,
+      mods: props.mods,
+      modById,
+      gameDataVersion: props.gameDataVersion,
+      catalog: { warframes: new Map([[props.warframe.id, props.warframe]]), mods: modById },
+    };
+  }, [store, props.mods, props.warframe, props.gameDataVersion]);
+
+  return <EditorContext.Provider value={value}>{props.children}</EditorContext.Provider>;
+}
+
+function useEditorContext() {
+  const ctx = useContext(EditorContext);
+  if (!ctx) throw new Error("useEditor must be used inside <EditorProvider>");
+  return ctx;
+}
+
+export function useEditor<T>(selector: (s: BuildEditorState) => T): T {
+  return useStore(useEditorContext().store, selector);
+}
+
+export function useEditorCatalog() {
+  const { mods, modById } = useEditorContext();
+  return { mods, modById };
+}
+
+/** Engine result for the current configuration, recalculated on every edit. */
+export function useCalculation(): BuildCalculationResult {
+  const { catalog, gameDataVersion } = useEditorContext();
+  const warframe = useEditor((s) => s.warframe);
+  const configuration = useEditor((s) => s.configuration);
+  return useMemo(
+    () => calculateBuild({ warframeId: warframe.id, gameDataVersion, configuration }, catalog),
+    [catalog, configuration, gameDataVersion, warframe.id],
+  );
+}

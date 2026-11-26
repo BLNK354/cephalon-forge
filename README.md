@@ -116,18 +116,25 @@ Never put server secrets (AI keys, service accounts) in `.env.local` or any `NEX
 
 - [x] **A. Working foundation:** monorepo, Next.js, Firebase emulators, shared schemas, tests
 - [x] **B. Verified catalog:** game-data source review, importer, versioned manifest, catalog pages
-- [ ] **C. Functional editor:** slots, mods, ranks, polarity/Forma, capacity with tests
+- [x] **C. Functional editor:** slots, mods, ranks, polarity/Forma, capacity with tests
 - [ ] **D. Supported calculations:** stat effects, coverage reporting, reference tests
 - [ ] **E. Saved builds:** Google + email sign-in, private save/load/edit/delete
 
 ## Known limitations
 
 - Catalog covers Warframes, abilities and Warframe mods only. No arcanes or Archon Shards yet.
-- Mod effects are display text only; machine-readable effects and drain-per-rank come in C/D.
+- Mod effects are display text only; stat calculations come in Milestone D.
 - Base stats are shown as the source reports them; which rank they apply to isn't verified yet.
-- The source doesn't say which slot each pre-installed polarity is on.
+- The source doesn't say which slot each pre-installed polarity is on, so the builder places them
+  on the first slots. Capacity and the Forma count don't depend on positions.
+- Some capacity rules are unconfirmed or have conflicting sources (mismatch rounding, aura in a
+  mismatched or Universal slot, Umbra cross-polarity). The builder flags them when they're used;
+  see `packages/build-engine/src/rules/registry.ts`.
+- Capacity assumes a rank 30 Warframe; the Mastery Rank capacity added in Update 38.5 isn't modelled.
+- The Exilus slot is assumed unlocked (Exilus Adapter installed).
+- Builds can't be saved yet (Milestone E). Edits are lost when you leave the page; the builder warns
+  first.
 - No images: Warframe artwork belongs to Digital Extremes and isn't licensed for this project.
 - Catalog search/filter state isn't kept in the URL yet.
-- The build engine is a stub that returns an explicit "not calculated" result.
 - Functions deploy hasn't been tested yet (needs a real project, planned for the first deployment).
 - Brand palette and visuals are provisional.

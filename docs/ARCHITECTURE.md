@@ -55,6 +55,25 @@ pinned source tag ──fetch──▶ raw/ (local, SHA-256 recorded)
 Every saved build records `gameDataVersion`, `schemaVersion` (`SCHEMA_VERSION` in shared) and
 `calculationVersion` (`CALCULATION_VERSION` in the engine).
 
+## Build engine (Milestone C)
+
+`calculateBuild(input, catalog)` is pure: the caller passes the Warframe and mod data in, so the
+engine never loads anything. It returns capacity, per-slot drain, the minimum Forma count,
+errors, warnings, and the list of game rules it relied on.
+
+- **Rule registry** (`src/rules/registry.ts`): every rule records its sources and a status:
+  `verified`, `conflicting` (sources disagree; we follow the most specific one) or `unverified`.
+  Using an unverified rule produces a warning instead of a silent result.
+- **Reference tests** reproduce the wiki's worked examples (Serration 14 → 7 matched, Steel Charge
+  +9 → +18 matched, 78 max capacity with Reactor and matching Steel Charge, Primed Steady Hands
+  12), plus the full mismatch rounding table.
+- **Slots:** 1 aura (2 for Jade), 1 Exilus, 8 normal. Slot ids: `aura-1`, `aura-2`, `exilus`,
+  `mod-1`…`mod-8`. Forma choices are stored as `polarityOverride` on the slot.
+- **Forma count** is position-independent: polarities can be swapped between slots for free, so
+  only new polarities cost Forma (by kind: Forma, Umbra Forma, Omni Forma).
+- **Editor state** lives in a Zustand store per mounted editor (`apps/web/src/stores`); every edit
+  recalculates through the engine. Nothing is written to Firestore.
+
 ## Engine coverage
 
 Effect coverage is reported on two axes instead of one: `implementation`

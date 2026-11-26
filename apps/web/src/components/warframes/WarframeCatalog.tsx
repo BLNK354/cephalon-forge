@@ -23,7 +23,14 @@ const FILTERS: { value: VariantFilter; label: string }[] = [
 ];
 
 /** Search + variant filter over the (small, static) Warframe list. */
-export function WarframeCatalog({ warframes }: { warframes: WarframeSummary[] }) {
+export function WarframeCatalog({
+  warframes,
+  hrefBase = "/warframes",
+}: {
+  warframes: WarframeSummary[];
+  /** Where each card links: the detail page by default, or the builder. */
+  hrefBase?: string;
+}) {
   const [query, setQuery] = useState("");
   const [variant, setVariant] = useState<VariantFilter>("all");
 
@@ -80,7 +87,7 @@ export function WarframeCatalog({ warframes }: { warframes: WarframeSummary[] })
           {results.map((w) => (
             <li key={w.id}>
               <Link
-                href={`/warframes/${w.id}`}
+                href={`${hrefBase}/${w.id}`}
                 className="flex h-full items-center gap-4 rounded-lg border border-slate-800 bg-slate-900/60 p-4 hover:border-cyan-400/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
               >
                 <span

@@ -18,6 +18,12 @@ export function SiteHeader() {
           >
             Warframes
           </Link>
+          <Link
+            href="/builder"
+            className="text-sm text-slate-300 hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+          >
+            Builder
+          </Link>
           <span className="hidden rounded border border-slate-700 px-2 py-0.5 font-mono text-xs text-slate-400 sm:inline">
             V0.1 · in development
           </span>

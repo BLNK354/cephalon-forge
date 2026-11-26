@@ -15,6 +15,7 @@ const validBuild = {
   schemaVersion: SCHEMA_VERSION,
   calculationVersion: "0.0.0",
   configuration: {
+    orokinReactor: true,
     slots: [{ slotId: "slot-1", modId: null, rank: 0 }],
     shards: [],
     arcanes: [],

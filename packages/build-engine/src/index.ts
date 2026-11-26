@@ -1,30 +1,21 @@
-import type { BuildCalculationResult } from "./types";
-
 export * from "./types";
-
-/**
- * Version of the calculation rules. Saved builds record it so results can be
- * reproduced and old builds flagged when the rules change.
- */
-export const CALCULATION_VERSION = "0.0.0";
-
-/**
- * Placeholder until Milestone C/D. It returns an honest "not calculated"
- * result instead of made-up numbers, so callers can be wired up early.
- */
-export function notCalculatedResult(): BuildCalculationResult {
-  return {
-    valid: false,
-    capacity: { used: 0, maximum: 0, remaining: 0 },
-    stats: {},
-    errors: [],
-    warnings: [
-      {
-        code: "ENGINE_NOT_IMPLEMENTED",
-        message: "Build calculations are not implemented yet.",
-      },
-    ],
-    coverage: [],
-    calculationVersion: CALCULATION_VERSION,
-  };
-}
+export { CALCULATION_VERSION } from "./version";
+export { calculateBuild } from "./calculate";
+export { slotLayout, NORMAL_SLOT_COUNT, type SlotDefinition, type SlotKind } from "./slots";
+export {
+  modDrain,
+  auraBonus,
+  normalizeSlotPolarity,
+  formaKindFor,
+  SETTABLE_POLARITIES,
+  STANDARD_POLARITIES,
+  UMBRA,
+  UNIVERSAL,
+  type FormaKind,
+  type SlotRelation,
+} from "./polarity";
+export { countForma, type FormaCount } from "./forma";
+export { modFamily } from "./families";
+export { slotCompatibility, isPickable } from "./compatibility";
+export { RULES, EXILUS_UNCONFIRMED, type GameRule, type RuleStatus } from "./rules/registry";
+export { createConfiguration, setMod, setRank, setPolarity, setReactor } from "./configuration";

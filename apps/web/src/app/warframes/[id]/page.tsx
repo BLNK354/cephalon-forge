@@ -124,6 +124,12 @@ async function WarframeDetail({ params }: { params: Promise<{ id: string }> }) {
             ))}
           </p>
         )}
+        <Link
+          href={`/builder/${warframe.id}`}
+          className="mt-5 inline-flex min-h-11 items-center rounded-md bg-cyan-400 px-5 font-medium text-slate-950 hover:bg-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+        >
+          Build {warframe.name}
+        </Link>
       </header>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_2fr]">
