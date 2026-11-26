@@ -5,26 +5,26 @@ provisional name "Warframe Build Lab"). This file records the decisions actually
 
 ## Decisions
 
-| Topic             | Decision                                                                     |
-| ----------------- | ---------------------------------------------------------------------------- |
-| Name              | Cephalon Forge ("Tenno Forge" was already used by several Warframe tools)    |
-| Package manager   | pnpm workspaces                                                              |
-| Auth methods      | Google + email/password (Milestone E)                                        |
-| Frontend          | Next.js 16 App Router, React 19, Tailwind 4                                  |
-| TypeScript        | 6.0 (TS 7 isn't supported by typescript-eslint yet)                          |
-| Linting           | ESLint 10 flat config (root for packages, Next config for the web app)       |
-| Validation        | Zod 4                                                                        |
-| Tests             | Vitest; rules tests with `@firebase/rules-unit-testing` on the emulator      |
-| Functions runtime | Node.js 24, bundled with esbuild so workspace packages don't need publishing |
-| Local project id  | `demo-cephalon-forge` (emulator-only, needs no real Firebase project)        |
+| Topic             | Decision                                                                             |
+| ----------------- | ------------------------------------------------------------------------------------ |
+| Name              | Cephalon Forge ("Tenno Forge" was already used by several Warframe tools)            |
+| Package manager   | pnpm workspaces                                                                      |
+| Auth methods      | Google + email/password (Milestone E)                                                |
+| Frontend          | Next.js 16 App Router, React 19, Tailwind 4                                          |
+| TypeScript        | 6.0 (TS 7 isn't supported by typescript-eslint yet)                                  |
+| Linting           | ESLint 10 flat config (root for packages, Next config for the web app)               |
+| Validation        | Zod 4                                                                                |
+| Tests             | Vitest; rules tests with `@firebase/rules-unit-testing` on the emulator              |
+| Hosting / backend | Free tiers only: Firebase Spark (Auth, Firestore) + Vercel Hobby. No Cloud Functions |
+| Local project id  | `demo-cephalon-forge` (emulator-only, needs no real Firebase project)                |
 
 ## Boundaries
 
 - **`packages/build-engine`** never imports React, browser APIs, Firebase or AI code. Its tsconfig
   excludes DOM types to enforce this.
-- **`packages/shared`** holds the contracts (Zod schemas) used by web, functions and engine.
-- **Writes to user data go through Cloud Functions.** Firestore rules deny all client writes. The
-  Admin SDK bypasses rules, so every function must check auth, ownership and input itself.
+- **`packages/shared`** holds the contracts (Zod schemas) used by the web app, pipeline and engine.
+- **The browser writes user data directly** (Spark has no Cloud Functions). `firestore.rules` is the
+  only server-side guard, so it validates every write field by field; see "Saved builds".
 - **Game data is static, versioned JSON**, published as immutable releases with a manifest
   (`GameDataManifestSchema`). Firestore only holds the `system/gameDataCurrent` pointer.
 
@@ -47,7 +47,7 @@ pinned source tag ──fetch──▶ raw/ (local, SHA-256 recorded)
   ("Excalibur Umbra") covers only that Warframe. Treating Prime/Umbra as part of the base family
   is our inference, not something the source states.
 - The web app imports the current release at build time through `@cephalon-forge/game-data`, so
-  catalog pages are fully static. Moving releases to Firebase Storage is possible later without
+  catalog pages are fully static. Serving releases from a CDN or storage bucket is possible later without
   changing the loader's API.
 
 ## Versioning
@@ -99,38 +99,45 @@ carries the mod, slot and the exact source text, which the builder's "Effect cov
 
 ## Saved builds (Milestone E)
 
+The app runs on free tiers with no credit card, so there are no Cloud Functions (they need Firebase's
+paid Blaze plan). The first version of Milestone E used callable functions (`saveBuild`,
+`updateBuild`, `deleteBuild`, see commit `fa415bc`); they were replaced with direct writes.
+
 ```
-Builder (browser) ──httpsCallable──▶ saveBuild / updateBuild / deleteBuild (Cloud Functions)
-      │                                  │ 1. require auth          4. engine re-validates
-      │                                  │ 2. strict Zod schema     5. owner check in a transaction
-      │                                  │ 3. data release current  6. write via Admin SDK
-      └──Firestore read (rules: owner only)──▶ builds/{id}
+Builder (browser)
+  1. build engine: block corrupt configs (unknown ids, bad ranks/polarities)
+  2. Zod: SaveBuildRequestSchema (strict)
+  3. setDoc / updateDoc / deleteDoc ──▶ Firestore
+                                           firestore.rules:
+                                           - signed in, ownerId == auth.uid
+                                           - exact field set, types, size limits
+                                           - visibility == "private"
+                                           - createdAt/updatedAt == server time
+                                           - id, owner, Warframe, createdAt immutable
 ```
 
-- **Writes only through functions.** Rules deny every client write. The client can't set `ownerId`,
-  `visibility`, versions or timestamps: requests are `.strict()`, so extra fields are rejected.
-- **Server re-validation.** The function bundles the engine and the current data release and
-  recalculates every save. Data-integrity problems (unknown Warframe/mod/slot, bad rank or polarity,
-  outdated data release) are rejected. Gameplay problems (over capacity, variant clash) are saved
-  as a draft with `validation.valid = false`.
-- **No probing.** A missing build and someone else's build give the same answer: `not-found` from
-  functions, `permission-denied` from Firestore reads.
-- **Minimal user data.** `users/{uid}` holds only `createdAt`/`updatedAt`; no email or profile.
-- **Limits.** 200 builds per account (`MAX_BUILDS_PER_USER`).
+- **Rules are the backend.** The client can't forge an owner, publish a build, add fields, fake
+  timestamps or touch another user's builds; 22 rules tests cover these cases.
+- **What rules can't do:** run the engine, or count builds. The engine check runs in the browser
+  before saving (`blockingSaveErrors`), so tampering only affects the tamperer's own private builds.
+  There's no per-user build limit; on Spark the worst case is the daily quota pausing writes,
+  never a bill. Public builds (V0.2) will need a server-side check again: Blaze, or another free
+  backend.
+- **Drafts.** Gameplay problems (over capacity, a variant clash) are saved with
+  `validation.valid = false`; the summary is computed client-side.
+- **No probing.** Reading a missing build and someone else's build both fail with
+  `permission-denied`.
+- **Timestamps** are Firestore server timestamps; the app model converts them to milliseconds.
 - **Versioning.** Each save stamps `gameDataVersion`, `schemaVersion` and `calculationVersion`.
   Opening an older build shows a notice; saving explicitly migrates it to the current release.
 - **Routes.** `/builds` lists your builds; `/builder/[warframe]?build=[id]` edits one;
   `/builds/[id]` resolves the Warframe and redirects there.
-- **Tests.** `functions/tests` unit-tests the pure `prepareBuild`; `tests/integration` runs the real
-  functions against the Auth/Firestore/Functions emulators (signed-out, forged owner, unknown mod,
-  outdated data, cross-user read/update/delete, drafts, update, delete).
 
 ## Security rules (V0.1)
 
-| Path                     | Read                   | Write        |
-| ------------------------ | ---------------------- | ------------ |
-| `system/gameDataCurrent` | anyone                 | nobody       |
-| `users/{uid}`            | that user              | backend only |
-| `builds/{id}`            | owner (`ownerId`) only | backend only |
-| anything else            | denied                 | denied       |
-| Storage `game-data/**`   | anyone                 | backend only |
+| Path                     | Read                   | Write                                      |
+| ------------------------ | ---------------------- | ------------------------------------------ |
+| `system/gameDataCurrent` | anyone                 | nobody                                     |
+| `users/{uid}`            | that user              | nobody (reserved)                          |
+| `builds/{id}`            | owner (`ownerId`) only | owner only, strictly validated (see above) |
+| anything else            | denied                 | denied                                     |

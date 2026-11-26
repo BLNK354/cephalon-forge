@@ -1,68 +1,149 @@
-import { collection, doc, getDoc, getDocs, orderBy, query, where } from "firebase/firestore";
-import { httpsCallable } from "firebase/functions";
 import {
+  collection,
+  deleteDoc,
+  doc,
+  getDoc,
+  getDocs,
+  orderBy,
+  query,
+  serverTimestamp,
+  setDoc,
+  Timestamp,
+  updateDoc,
+  where,
+  type DocumentData,
+} from "firebase/firestore";
+import {
+  blockingSaveErrors,
+  CALCULATION_VERSION,
+  type BuildCalculationResult,
+} from "@cephalon-forge/build-engine";
+import {
+  SaveBuildRequestSchema,
   SavedWarframeBuildSchema,
-  type DeleteBuildRequest,
+  SCHEMA_VERSION,
   type SaveBuildRequest,
-  type SaveBuildResponse,
   type SavedWarframeBuild,
-  type UpdateBuildRequest,
 } from "@cephalon-forge/shared";
 import { getFirebase } from "@/lib/firebase/client";
 
 /*
- * Saved-build access. Reads go straight to Firestore (rules allow owners only);
- * every write goes through a Cloud Function that checks auth, ownership and input.
+ * Saved-build access, straight to Firestore (the free Spark plan has no Cloud
+ * Functions). Firestore rules are the server-side guard: owner-only, private,
+ * exact document shape, size limits and server timestamps. This module adds
+ * the checks rules can't do, using the build engine, before every write.
  */
 
-function callable<Req, Res>(name: string) {
-  return async (data: Req): Promise<Res> => {
-    const fn = httpsCallable<Req, Res>(getFirebase().functions, name);
-    return (await fn(data)).data;
+const BUILDS = "builds";
+
+export class SaveRejected extends Error {}
+
+/** Checks a build before saving. Throws SaveRejected with a readable message. */
+function checkBeforeSave(request: SaveBuildRequest, result: BuildCalculationResult) {
+  const parsed = SaveBuildRequestSchema.safeParse(request);
+  if (!parsed.success) throw new SaveRejected("The build data is malformed.");
+  if (!parsed.data.name.trim()) throw new SaveRejected("Give the build a name first.");
+  const blocking = blockingSaveErrors(result);
+  if (blocking.length > 0) throw new SaveRejected(blocking.map((e) => e.message).join(" "));
+  return parsed.data;
+}
+
+function storedFields(request: SaveBuildRequest, result: BuildCalculationResult) {
+  return {
+    name: request.name.trim(),
+    gameDataVersion: request.gameDataVersion,
+    schemaVersion: SCHEMA_VERSION,
+    calculationVersion: CALCULATION_VERSION,
+    configuration: request.configuration,
+    validation: {
+      valid: result.valid,
+      errorCount: result.errors.length,
+      warningCount: result.warnings.length,
+    },
+    visibility: "private" as const,
+    updatedAt: serverTimestamp(),
   };
 }
 
-export const createBuild = callable<SaveBuildRequest, SaveBuildResponse>("saveBuild");
-export const updateBuild = callable<UpdateBuildRequest, SaveBuildResponse>("updateBuild");
-export const deleteBuild = callable<DeleteBuildRequest, { deleted: true }>("deleteBuild");
+/** Creates a new private build owned by `uid`. Returns its id. */
+export async function createBuild(
+  uid: string,
+  request: SaveBuildRequest,
+  result: BuildCalculationResult,
+): Promise<string> {
+  const checked = checkBeforeSave(request, result);
+  const ref = doc(collection(getFirebase().db, BUILDS));
+  await setDoc(ref, {
+    ...storedFields(checked, result),
+    id: ref.id,
+    ownerId: uid,
+    warframeId: checked.warframeId,
+    createdAt: serverTimestamp(),
+  });
+  return ref.id;
+}
+
+/** Overwrites the editable fields of an existing build. Rules keep owner, id and Warframe fixed. */
+export async function updateBuild(
+  buildId: string,
+  request: SaveBuildRequest,
+  result: BuildCalculationResult,
+): Promise<void> {
+  const checked = checkBeforeSave(request, result);
+  await updateDoc(doc(getFirebase().db, BUILDS, buildId), storedFields(checked, result));
+}
+
+export async function deleteBuild(buildId: string): Promise<void> {
+  await deleteDoc(doc(getFirebase().db, BUILDS, buildId));
+}
+
+/** Firestore stores server timestamps; the app model uses epoch milliseconds. */
+function toModel(data: DocumentData): SavedWarframeBuild | null {
+  const millis = (v: unknown) => (v instanceof Timestamp ? v.toMillis() : v);
+  const parsed = SavedWarframeBuildSchema.safeParse({
+    ...data,
+    createdAt: millis(data.createdAt),
+    updatedAt: millis(data.updatedAt),
+  });
+  return parsed.success ? parsed.data : null;
+}
 
 export async function listMyBuilds(uid: string): Promise<SavedWarframeBuild[]> {
-  const { db } = getFirebase();
   const snap = await getDocs(
-    query(collection(db, "builds"), where("ownerId", "==", uid), orderBy("updatedAt", "desc")),
+    query(
+      collection(getFirebase().db, BUILDS),
+      where("ownerId", "==", uid),
+      orderBy("updatedAt", "desc"),
+    ),
   );
   // Skip (rather than crash on) any document that doesn't match the current schema.
   return snap.docs.flatMap((d) => {
-    const parsed = SavedWarframeBuildSchema.safeParse(d.data());
-    return parsed.success ? [parsed.data] : [];
+    const build = toModel(d.data());
+    return build ? [build] : [];
   });
 }
 
 /** Returns null when the build is missing or belongs to someone else (rules deny both). */
 export async function getMyBuild(buildId: string): Promise<SavedWarframeBuild | null> {
   try {
-    const snap = await getDoc(doc(getFirebase().db, "builds", buildId));
-    if (!snap.exists()) return null;
-    const parsed = SavedWarframeBuildSchema.safeParse(snap.data());
-    return parsed.success ? parsed.data : null;
+    const snap = await getDoc(doc(getFirebase().db, BUILDS, buildId));
+    return snap.exists() ? toModel(snap.data()) : null;
   } catch (err) {
     if ((err as { code?: string }).code === "permission-denied") return null;
     throw err;
   }
 }
 
-/** A readable message for a failed callable. */
+/** A readable message for a failed save or delete. */
 export function buildErrorMessage(err: unknown): string {
-  const e = err as { code?: string; message?: string };
-  switch (e.code) {
-    case "functions/unauthenticated":
-      return "Sign in to save builds.";
-    case "functions/not-found":
-      return "This build no longer exists or isn't yours.";
-    case "functions/failed-precondition":
-    case "functions/invalid-argument":
-    case "functions/resource-exhausted":
-      return e.message ?? "The build couldn't be saved.";
+  if (err instanceof SaveRejected) return err.message;
+  switch ((err as { code?: string }).code) {
+    case "permission-denied":
+      return "That wasn't allowed. The build may not be yours, or you may need to sign in again.";
+    case "unavailable":
+      return "Couldn't reach the database. Check your connection and try again.";
+    case "resource-exhausted":
+      return "The free usage limit for today has been reached. Try again tomorrow.";
     default:
       return "Something went wrong. Please try again.";
   }

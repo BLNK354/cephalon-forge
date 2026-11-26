@@ -14,12 +14,17 @@ import {
   getDocs,
   orderBy,
   query,
+  serverTimestamp,
   setDoc,
+  Timestamp,
+  updateDoc,
   where,
 } from "firebase/firestore";
 import { afterAll, beforeAll, beforeEach, describe, it } from "vitest";
 
 // Runs against the Firestore emulator. Start it via `pnpm test:rules` from the repo root.
+// The app has no backend functions (free Spark plan), so these rules are the
+// only server-side protection for saved builds.
 let env: RulesTestEnvironment;
 
 beforeAll(async () => {
@@ -35,88 +40,200 @@ afterAll(async () => {
   await env.cleanup();
 });
 
+/** A complete build document as the client writes it. */
+function build(owner: string, id: string, overrides: Record<string, unknown> = {}) {
+  return {
+    id,
+    ownerId: owner,
+    name: "Nuke Saryn",
+    warframeId: "saryn-prime",
+    gameDataVersion: "v1",
+    schemaVersion: 1,
+    calculationVersion: "0.2.0",
+    configuration: {
+      orokinReactor: true,
+      slots: [{ slotId: "mod-1", modId: "intensify", rank: 5 }],
+      shards: [],
+      arcanes: [],
+    },
+    validation: { valid: true, errorCount: 0, warningCount: 0 },
+    visibility: "private",
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp(),
+    ...overrides,
+  };
+}
+
+const db = (uid: string | null) =>
+  uid ? env.authenticatedContext(uid).firestore() : env.unauthenticatedContext().firestore();
+
 beforeEach(async () => {
   await env.clearFirestore();
-  // Seed data as the Admin SDK would, bypassing rules.
+  // Seed data directly, bypassing rules.
   await env.withSecurityRulesDisabled(async (ctx) => {
-    const db = ctx.firestore();
-    await setDoc(doc(db, "builds/alice-build"), { ownerId: "alice", name: "Alice's build" });
-    await setDoc(doc(db, "users/alice"), { displayName: "Alice" });
-    await setDoc(doc(db, "system/gameDataCurrent"), { currentVersion: "v1", updatedAt: 1 });
+    const admin = ctx.firestore();
+    const stamp = Timestamp.fromMillis(1_700_000_000_000);
+    await setDoc(
+      doc(admin, "builds/alice-build"),
+      build("alice", "alice-build", { createdAt: stamp, updatedAt: stamp }),
+    );
+    await setDoc(doc(admin, "users/alice"), { createdAt: stamp });
+    await setDoc(doc(admin, "system/gameDataCurrent"), { currentVersion: "v1", updatedAt: 1 });
   });
 });
 
-describe("builds", () => {
+describe("reading builds", () => {
   it("lets the owner read their build", async () => {
-    const db = env.authenticatedContext("alice").firestore();
-    await assertSucceeds(getDoc(doc(db, "builds/alice-build")));
+    await assertSucceeds(getDoc(doc(db("alice"), "builds/alice-build")));
   });
 
-  it("blocks another user from reading a private build", async () => {
-    const db = env.authenticatedContext("bob").firestore();
-    await assertFails(getDoc(doc(db, "builds/alice-build")));
+  it("blocks another user and signed-out users", async () => {
+    await assertFails(getDoc(doc(db("bob"), "builds/alice-build")));
+    await assertFails(getDoc(doc(db(null), "builds/alice-build")));
   });
 
-  it("blocks signed-out reads", async () => {
-    const db = env.unauthenticatedContext().firestore();
-    await assertFails(getDoc(doc(db, "builds/alice-build")));
-  });
-
-  it("blocks direct client writes, even by the owner", async () => {
-    const db = env.authenticatedContext("alice").firestore();
-    await assertFails(setDoc(doc(db, "builds/new-build"), { ownerId: "alice" }));
-    await assertFails(setDoc(doc(db, "builds/alice-build"), { ownerId: "alice", name: "edit" }));
-    await assertFails(deleteDoc(doc(db, "builds/alice-build")));
-  });
-});
-
-describe("listing builds", () => {
-  it("lets a user list their own builds (the My builds query)", async () => {
-    const db = env.authenticatedContext("alice").firestore();
-    const q = query(
-      collection(db, "builds"),
+  it("lets a user list only their own builds", async () => {
+    const mine = query(
+      collection(db("alice"), "builds"),
       where("ownerId", "==", "alice"),
       orderBy("updatedAt", "desc"),
     );
-    await assertSucceeds(getDocs(q));
-  });
-
-  it("blocks listing someone else's builds", async () => {
-    const db = env.authenticatedContext("bob").firestore();
-    await assertFails(getDocs(query(collection(db, "builds"), where("ownerId", "==", "alice"))));
-  });
-
-  it("blocks listing all builds without an owner filter", async () => {
-    const db = env.authenticatedContext("alice").firestore();
-    await assertFails(getDocs(collection(db, "builds")));
+    await assertSucceeds(getDocs(mine));
+    await assertFails(
+      getDocs(query(collection(db("bob"), "builds"), where("ownerId", "==", "alice"))),
+    );
+    await assertFails(getDocs(collection(db("alice"), "builds")));
   });
 });
 
-describe("users", () => {
-  it("lets a user read only their own profile", async () => {
-    await assertSucceeds(getDoc(doc(env.authenticatedContext("alice").firestore(), "users/alice")));
-    await assertFails(getDoc(doc(env.authenticatedContext("bob").firestore(), "users/alice")));
+describe("creating builds", () => {
+  it("allows a well-formed private build owned by the writer", async () => {
+    await assertSucceeds(setDoc(doc(db("alice"), "builds/new-1"), build("alice", "new-1")));
   });
 
-  it("blocks client profile writes", async () => {
-    const db = env.authenticatedContext("alice").firestore();
-    await assertFails(setDoc(doc(db, "users/alice"), { role: "admin" }));
+  it("requires sign-in", async () => {
+    await assertFails(setDoc(doc(db(null), "builds/new-1"), build("alice", "new-1")));
+  });
+
+  it("blocks creating a build owned by someone else", async () => {
+    await assertFails(setDoc(doc(db("alice"), "builds/new-1"), build("bob", "new-1")));
+  });
+
+  it("only allows private visibility", async () => {
+    await assertFails(
+      setDoc(doc(db("alice"), "builds/new-1"), build("alice", "new-1", { visibility: "public" })),
+    );
+  });
+
+  it("requires the id field to match the document id", async () => {
+    await assertFails(setDoc(doc(db("alice"), "builds/new-1"), build("alice", "other")));
+  });
+
+  it("rejects extra and missing fields", async () => {
+    await assertFails(
+      setDoc(doc(db("alice"), "builds/new-1"), build("alice", "new-1", { isAdmin: true })),
+    );
+    const missing: Record<string, unknown> = build("alice", "new-1");
+    delete missing.validation;
+    await assertFails(setDoc(doc(db("alice"), "builds/new-1"), missing));
+  });
+
+  it("requires server timestamps, not client-chosen times", async () => {
+    const fake = Timestamp.fromMillis(0);
+    await assertFails(
+      setDoc(doc(db("alice"), "builds/new-1"), build("alice", "new-1", { createdAt: fake })),
+    );
+    await assertFails(
+      setDoc(doc(db("alice"), "builds/new-1"), build("alice", "new-1", { updatedAt: fake })),
+    );
+  });
+
+  it("validates the name", async () => {
+    for (const name of ["", "   ", "x".repeat(81), 42]) {
+      await assertFails(
+        setDoc(doc(db("alice"), "builds/new-1"), build("alice", "new-1", { name })),
+      );
+    }
+  });
+
+  it("validates configuration shape and size", async () => {
+    const config = build("alice", "x").configuration;
+    const bad = [
+      { ...config, orokinReactor: "yes" },
+      { ...config, extra: 1 },
+      { ...config, slots: Array.from({ length: 33 }, () => ({})) },
+      "not-a-map",
+    ];
+    for (const configuration of bad) {
+      await assertFails(
+        setDoc(doc(db("alice"), "builds/new-1"), build("alice", "new-1", { configuration })),
+      );
+    }
+  });
+
+  it("validates the validation summary", async () => {
+    for (const validation of [
+      { valid: "true", errorCount: 0, warningCount: 0 },
+      { valid: true, errorCount: -1, warningCount: 0 },
+      { valid: true, errorCount: 0 },
+    ]) {
+      await assertFails(
+        setDoc(doc(db("alice"), "builds/new-1"), build("alice", "new-1", { validation })),
+      );
+    }
   });
 });
 
-describe("system/gameDataCurrent", () => {
-  it("is publicly readable but not writable", async () => {
-    const db = env.unauthenticatedContext().firestore();
-    await assertSucceeds(getDoc(doc(db, "system/gameDataCurrent")));
-    const authed = env.authenticatedContext("alice").firestore();
-    await assertFails(setDoc(doc(authed, "system/gameDataCurrent"), { currentVersion: "evil" }));
+describe("updating builds", () => {
+  const edit = { name: "Edited", updatedAt: serverTimestamp() };
+
+  it("lets the owner edit their build", async () => {
+    await assertSucceeds(updateDoc(doc(db("alice"), "builds/alice-build"), edit));
+  });
+
+  it("blocks other users", async () => {
+    await assertFails(updateDoc(doc(db("bob"), "builds/alice-build"), edit));
+  });
+
+  it("blocks changing owner, id, Warframe, created time or visibility", async () => {
+    const ref = doc(db("alice"), "builds/alice-build");
+    await assertFails(updateDoc(ref, { ...edit, ownerId: "bob" }));
+    await assertFails(updateDoc(ref, { ...edit, id: "other" }));
+    await assertFails(updateDoc(ref, { ...edit, warframeId: "frost" }));
+    await assertFails(updateDoc(ref, { ...edit, createdAt: serverTimestamp() }));
+    await assertFails(updateDoc(ref, { ...edit, visibility: "public" }));
+  });
+
+  it("requires a fresh server timestamp", async () => {
+    await assertFails(updateDoc(doc(db("alice"), "builds/alice-build"), { name: "No timestamp" }));
   });
 });
 
-describe("unknown collections", () => {
-  it("are denied by default", async () => {
-    const db = env.authenticatedContext("alice").firestore();
-    await assertFails(getDoc(doc(db, "secrets/anything")));
-    await assertFails(setDoc(doc(db, "secrets/anything"), { x: 1 }));
+describe("deleting builds", () => {
+  it("lets the owner delete", async () => {
+    await assertSucceeds(deleteDoc(doc(db("alice"), "builds/alice-build")));
+  });
+
+  it("blocks other users and signed-out users", async () => {
+    await assertFails(deleteDoc(doc(db("bob"), "builds/alice-build")));
+    await assertFails(deleteDoc(doc(db(null), "builds/alice-build")));
+  });
+});
+
+describe("other collections", () => {
+  it("lets a user read only their own user record, and nobody write it", async () => {
+    await assertSucceeds(getDoc(doc(db("alice"), "users/alice")));
+    await assertFails(getDoc(doc(db("bob"), "users/alice")));
+    await assertFails(setDoc(doc(db("alice"), "users/alice"), { role: "admin" }));
+  });
+
+  it("keeps the game-data pointer public-read, never client-written", async () => {
+    await assertSucceeds(getDoc(doc(db(null), "system/gameDataCurrent")));
+    await assertFails(setDoc(doc(db("alice"), "system/gameDataCurrent"), { currentVersion: "x" }));
+  });
+
+  it("denies unknown collections", async () => {
+    await assertFails(getDoc(doc(db("alice"), "secrets/anything")));
+    await assertFails(setDoc(doc(db("alice"), "secrets/anything"), { x: 1 }));
   });
 });

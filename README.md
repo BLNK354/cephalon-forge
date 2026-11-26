@@ -6,8 +6,9 @@ and (later) community builds and AI-assisted generation.
 > Cephalon Forge is an unofficial fan project and is not affiliated with or endorsed by Digital
 > Extremes. Warframe and related content are trademarks of Digital Extremes Ltd.
 
-**Status:** V0.1 in development. Milestone A (working foundation) is complete. See
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and the milestone list below.
+**Status:** V0.1 feature-complete (Milestones A–E), verified locally against the Firebase
+emulators, not yet deployed. Designed to run entirely on **free tiers with no credit card**
+(Firebase Spark + Vercel Hobby). See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Core rule
 
@@ -21,20 +22,18 @@ packages/shared/        Zod schemas, types and constants shared by everything
 packages/build-engine/  Deterministic build engine: pure TypeScript, no React/Firebase/AI
 packages/game-data/     Published, immutable game-data releases + typed loader
 data-pipeline/          Fetch → normalize → validate → publish game data
-functions/              Firebase Cloud Functions (bundled with esbuild)
 tests/security/         Firestore rules tests (run against the emulator)
-firebase.json           Emulator, rules and functions config
-firestore.rules         Firestore security rules
-storage.rules           Storage security rules
+firebase.json           Emulator, rules and index config
+firestore.rules         Firestore security rules (the only server-side guard; see below)
 ```
 
 ## Requirements
 
-| Tool    | Version | Why                                                          |
-| ------- | ------- | ------------------------------------------------------------ |
-| Node.js | 24.12+  | Current Firebase SDK, Admin SDK and rules-testing require it |
-| pnpm    | 10.x    | Workspace package manager (`npm install -g pnpm@10`)         |
-| Java    | 21+     | Firestore and Storage emulators                              |
+| Tool    | Version | Why                                                  |
+| ------- | ------- | ---------------------------------------------------- |
+| Node.js | 24.12+  | Current Firebase SDK and rules-testing require it    |
+| pnpm    | 10.x    | Workspace package manager (`npm install -g pnpm@10`) |
+| Java    | 21+     | Firestore emulator                                   |
 
 The Firebase CLI is installed as a dev dependency, so `npx firebase …` works without a global install.
 
@@ -68,18 +67,17 @@ first so `java` resolves to 21.
 
 ## Scripts
 
-| Command                 | What it does                                                                |
-| ----------------------- | --------------------------------------------------------------------------- |
-| `pnpm dev`              | Start the Next.js dev server                                                |
-| `pnpm emulators`        | Build functions, then start Auth/Firestore/Functions/Storage emulators      |
-| `pnpm test`             | Unit tests (Vitest) in every package                                        |
-| `pnpm test:rules`       | Firestore rules tests inside a temporary emulator                           |
-| `pnpm test:integration` | Save/load/update/delete through real Functions + Auth + Firestore emulators |
-| `pnpm lint`             | ESLint in every package                                                     |
-| `pnpm typecheck`        | TypeScript in every package                                                 |
-| `pnpm format`           | Prettier write                                                              |
-| `pnpm check`            | format check + lint + typecheck + unit tests                                |
-| `pnpm build`            | Build every package that has a build step                                   |
+| Command           | What it does                                      |
+| ----------------- | ------------------------------------------------- |
+| `pnpm dev`        | Start the Next.js dev server                      |
+| `pnpm emulators`  | Start the Auth and Firestore emulators            |
+| `pnpm test`       | Unit tests (Vitest) in every package              |
+| `pnpm test:rules` | Firestore rules tests inside a temporary emulator |
+| `pnpm lint`       | ESLint in every package                           |
+| `pnpm typecheck`  | TypeScript in every package                       |
+| `pnpm format`     | Prettier write                                    |
+| `pnpm check`      | format check + lint + typecheck + unit tests      |
+| `pnpm build`      | Build every package that has a build step         |
 
 ## Game data
 
@@ -106,20 +104,51 @@ pnpm data:publish --release v2
 Published releases are never overwritten. The build refuses to change the id of an existing record,
 because saved builds reference those ids.
 
-## Connecting a real Firebase project (not needed for local dev)
+## Deploying for free (no credit card)
 
-1. Create a project in the Firebase console.
-2. Enable **Authentication → Sign-in method → Google** and **Email/Password**.
-3. Create a **Firestore** database and enable **Storage**.
-4. Register a **Web app** and copy its config into `apps/web/.env.local` (see `.env.example`).
-   Set `NEXT_PUBLIC_USE_FIREBASE_EMULATORS=false` to talk to the real project.
-5. Run `npx firebase login`, then `npx firebase use --add` and pick the project.
-   Keep `demo-cephalon-forge` as the default for local work.
-6. Deploy rules, the `builds` index and functions:
-   `npx firebase deploy --only firestore,storage,functions --project <your-project>`.
-   Functions need the Blaze (pay-as-you-go) plan; consider adding App Check before going public.
+Everything runs on free tiers. Nothing here needs a payment method.
 
-Never put server secrets (AI keys, service accounts) in `.env.local` or any `NEXT_PUBLIC_*` variable.
+| Piece             | Free service                            | Notes                                                                                   |
+| ----------------- | --------------------------------------- | --------------------------------------------------------------------------------------- |
+| Sign-in           | Firebase Authentication, **Spark** plan | Google + email/password                                                                 |
+| Saved builds      | Cloud Firestore, **Spark** plan         | Daily free quota; if it's exceeded, writes stop until the next day; you're never billed |
+| Website (Next.js) | **Vercel Hobby**                        | Non-commercial use only (no ads)                                                        |
+
+There are no Cloud Functions (they need the paid Blaze plan). The browser writes builds directly
+and `firestore.rules` enforces everything a backend would: owner-only access, private visibility,
+exact document shape, size limits and server timestamps.
+
+### 1. Firebase (Spark)
+
+1. Create a project in the [Firebase console](https://console.firebase.google.com/). Stay on the
+   free **Spark** plan; don't upgrade.
+2. **Authentication → Sign-in method:** enable **Google** and **Email/Password**.
+3. **Firestore Database → Create database** (production mode; our rules replace the defaults).
+4. **Project settings → Your apps → Web app:** register an app and keep its config values.
+5. Deploy the rules and the "my builds" index from this repo:
+
+```powershell
+npx firebase login
+```
+
+```powershell
+npx firebase deploy --only firestore --project <your-project-id>
+```
+
+### 2. Vercel (Hobby)
+
+1. Sign up at [vercel.com](https://vercel.com) with your GitHub account and import
+   `cephalon-forge`.
+2. Set **Root Directory** to `apps/web` (Vercel detects Next.js and pnpm).
+3. Add environment variables from the Firebase web app config:
+   `NEXT_PUBLIC_FIREBASE_API_KEY`, `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`,
+   `NEXT_PUBLIC_FIREBASE_PROJECT_ID`, `NEXT_PUBLIC_FIREBASE_APP_ID`. Don't set
+   `NEXT_PUBLIC_USE_FIREBASE_EMULATORS` there.
+4. Deploy. Then in Firebase **Authentication → Settings → Authorized domains**, add your
+   `*.vercel.app` domain so Google sign-in works there.
+
+The Firebase web config identifies the project; it isn't a secret. Never put real secrets in any
+`NEXT_PUBLIC_*` variable.
 
 ## V0.1 milestones
 
@@ -147,13 +176,19 @@ Never put server secrets (AI keys, service accounts) in `.env.local` or any `NEX
   see `packages/build-engine/src/rules/registry.ts`.
 - Capacity assumes a rank 30 Warframe; the Mastery Rank capacity added in Update 38.5 isn't modelled.
 - The Exilus slot is assumed unlocked (Exilus Adapter installed).
-- Saved builds are private only (no sharing until V0.2), up to 200 per account. Builds with problems
-  can be saved as drafts and are labelled as such.
+- Saved builds are private only (no sharing until V0.2). Builds with problems can be saved as drafts
+  and are labelled as such.
+- With no backend functions, the build engine's checks run in the browser before saving; the
+  database rules check ownership, shape and sizes, but can't re-run the engine. A user tampering
+  with their own private builds can only affect themselves. Public builds (V0.2) will need a
+  server-side check again.
+- There's no per-account build limit or rate limit: Firestore rules can't count. On the free plan
+  the worst case is hitting the daily quota (writes pause until the next day), never a bill.
 - A build saved with an older data release opens with a notice and is updated to the current
   release when you save it again. The previous version isn't kept.
-- No App Check or per-minute rate limiting yet; add both before a public launch.
+- No App Check yet (free on Spark); worth enabling before sharing the site widely.
 - No images: Warframe artwork belongs to Digital Extremes and isn't licensed for this project.
 - Catalog search/filter state isn't kept in the URL yet.
-- Nothing has been deployed yet; it's all verified against the local emulators. Deploying needs
-  your Firebase project (see above).
+- Nothing has been deployed yet; it's all verified against the local emulators. See "Deploying for
+  free" above.
 - Brand palette and visuals are provisional.

@@ -2,8 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   GameDataManifestSchema,
   SaveBuildRequestSchema,
-  UpdateBuildRequestSchema,
-  DeleteBuildRequestSchema,
   SavedWarframeBuildSchema,
   SCHEMA_VERSION,
 } from "../src";
@@ -69,13 +67,6 @@ describe("build requests", () => {
     for (const extra of [{ ownerId: "someone-else" }, { id: "x" }, { visibility: "private" }]) {
       expect(SaveBuildRequestSchema.safeParse({ ...request, ...extra }).success).toBe(false);
     }
-  });
-
-  it("requires a build id to update or delete", () => {
-    expect(UpdateBuildRequestSchema.safeParse(request).success).toBe(false);
-    expect(UpdateBuildRequestSchema.safeParse({ ...request, buildId: "abc" }).success).toBe(true);
-    expect(DeleteBuildRequestSchema.safeParse({ buildId: "abc" }).success).toBe(true);
-    expect(DeleteBuildRequestSchema.safeParse({}).success).toBe(false);
   });
 });
 

@@ -1,9 +1,7 @@
 packages:
   - apps/*
   - packages/*
-  - functions
   - tests/security
-  - tests/integration
   - data-pipeline
 
 # Install scripts we deliberately skip. None are needed: esbuild ships its

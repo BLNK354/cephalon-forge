@@ -6,7 +6,7 @@ import { useState } from "react";
 import { CALCULATION_VERSION } from "@cephalon-forge/build-engine";
 import { useAuth } from "@/features/authentication/AuthProvider";
 import { buildErrorMessage, createBuild, deleteBuild, updateBuild } from "@/services/builds";
-import { useEditor, useEditorStore, useGameDataVersion } from "./EditorContext";
+import { useCalculation, useEditor, useEditorStore, useGameDataVersion } from "./EditorContext";
 
 type Status =
   | { kind: "idle" }
@@ -30,6 +30,7 @@ export function SaveControls() {
   const saved = useEditor((s) => s.saved);
   const dirty = useEditor((s) => s.dirty);
   const warframeId = useEditor((s) => s.warframe.id);
+  const result = useCalculation();
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const busy = status.kind === "busy";
 
@@ -46,24 +47,28 @@ export function SaveControls() {
       gameDataVersion,
       configuration,
     };
+    if (!user) return;
     setStatus({ kind: "busy", label: "Saving…" });
     try {
-      const res =
-        saved && !asCopy
-          ? await updateBuild({ ...request, buildId: saved.buildId })
-          : await createBuild(request);
+      let buildId: string;
+      if (saved && !asCopy) {
+        await updateBuild(saved.buildId, request, result);
+        buildId = saved.buildId;
+      } else {
+        buildId = await createBuild(user.uid, request, result);
+      }
       if (asCopy) store.getState().rename(request.name);
       store.getState().markSaved({
-        buildId: res.buildId,
+        buildId,
         gameDataVersion,
         calculationVersion: CALCULATION_VERSION,
       });
       setStatus({
         kind: "done",
-        text: res.valid ? "Saved." : "Saved as a draft. It still has problems to fix.",
+        text: result.valid ? "Saved." : "Saved as a draft. It still has problems to fix.",
       });
       if (!saved || asCopy)
-        router.replace(`/builder/${warframeId}?build=${res.buildId}`, { scroll: false });
+        router.replace(`/builder/${warframeId}?build=${buildId}`, { scroll: false });
     } catch (err) {
       setStatus({ kind: "error", text: buildErrorMessage(err) });
     }
@@ -73,7 +78,7 @@ export function SaveControls() {
     if (!saved || !window.confirm(`Delete "${name}"? This can't be undone.`)) return;
     setStatus({ kind: "busy", label: "Deleting…" });
     try {
-      await deleteBuild({ buildId: saved.buildId });
+      await deleteBuild(saved.buildId);
       store.getState().markSaved({ ...saved }); // clears the unsaved-changes guard
       router.push("/builds");
     } catch (err) {

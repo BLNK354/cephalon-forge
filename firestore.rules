@@ -1,11 +1,11 @@
 rules_version = '2';
 
-// Cephalon Forge Firestore rules (master plan §12.3).
+// Cephalon Forge Firestore rules.
 //
-// - Anything not matched below is denied.
-// - Saved builds are written only by Cloud Functions (Admin SDK bypasses these
-//   rules, so those functions check auth, ownership and input themselves).
-// - Clients may read only their own private builds.
+// The app runs on the free Spark plan, which has no Cloud Functions, so the
+// browser writes saved builds directly. These rules are the only server-side
+// guard: they enforce ownership, privacy, the exact document shape, size
+// limits and server timestamps. Anything not matched below is denied.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -23,16 +23,76 @@ service cloud.firestore {
       allow write: if false;
     }
 
-    // User profile documents. Owner can read; writes go through the backend.
+    // Reserved for future profile data. Owner can read; nothing writes it yet.
     match /users/{userId} {
       allow read: if isOwner(userId);
       allow write: if false;
     }
 
-    // Saved builds. V0.1 builds are all private: owner-only reads, backend-only writes.
+    // ── Saved builds ──────────────────────────────────────────────────────
+    // V0.1 builds are all private: owner-only reads and writes.
+
+    function buildFields() {
+      return ['id', 'ownerId', 'name', 'warframeId', 'gameDataVersion', 'schemaVersion',
+              'calculationVersion', 'configuration', 'validation', 'visibility',
+              'createdAt', 'updatedAt'];
+    }
+
+    function shortString(value, max) {
+      return value is string && value.size() > 0 && value.size() <= max;
+    }
+
+    function validConfiguration(c) {
+      return c is map
+        && c.keys().hasOnly(['orokinReactor', 'slots', 'shards', 'arcanes'])
+        && c.keys().hasAll(['orokinReactor', 'slots', 'shards', 'arcanes'])
+        && c.orokinReactor is bool
+        && c.slots is list && c.slots.size() <= 32
+        && c.shards is list && c.shards.size() <= 16
+        && c.arcanes is list && c.arcanes.size() <= 8;
+    }
+
+    function validValidation(v) {
+      return v is map
+        && v.keys().hasOnly(['valid', 'errorCount', 'warningCount'])
+        && v.keys().hasAll(['valid', 'errorCount', 'warningCount'])
+        && v.valid is bool
+        && v.errorCount is int && v.errorCount >= 0
+        && v.warningCount is int && v.warningCount >= 0;
+    }
+
+    // Shape and values every stored build must have after a write.
+    function validBuild(d) {
+      return d.keys().hasOnly(buildFields())
+        && d.keys().hasAll(buildFields())
+        && d.ownerId == request.auth.uid
+        && shortString(d.name, 80) && d.name.matches('.*[^ ].*')
+        && shortString(d.warframeId, 128)
+        && shortString(d.gameDataVersion, 32)
+        && d.schemaVersion is int
+        && shortString(d.calculationVersion, 32)
+        && validConfiguration(d.configuration)
+        && validValidation(d.validation)
+        && d.visibility == 'private'
+        && d.updatedAt == request.time;
+    }
+
     match /builds/{buildId} {
       allow read: if signedIn() && resource.data.ownerId == request.auth.uid;
-      allow write: if false;
+
+      allow create: if signedIn()
+        && validBuild(request.resource.data)
+        && request.resource.data.id == buildId
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if signedIn()
+        && resource.data.ownerId == request.auth.uid
+        && validBuild(request.resource.data)
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.warframeId == resource.data.warframeId
+        && request.resource.data.createdAt == resource.data.createdAt;
+
+      allow delete: if signedIn() && resource.data.ownerId == request.auth.uid;
     }
   }
 }

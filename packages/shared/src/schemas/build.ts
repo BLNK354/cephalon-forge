@@ -70,7 +70,10 @@ export const SavedWarframeBuildSchema = z.object({
 
 export type SavedWarframeBuild = z.infer<typeof SavedWarframeBuildSchema>;
 
-/** What a client sends to create a build. The server sets id, owner, versions and timestamps. */
+/**
+ * The editable part of a build: what the user controls. The save service adds
+ * id, owner, versions, validation and timestamps; Firestore rules check them.
+ */
 export const SaveBuildRequestSchema = SavedWarframeBuildSchema.pick({
   name: true,
   warframeId: true,
@@ -79,17 +82,3 @@ export const SaveBuildRequestSchema = SavedWarframeBuildSchema.pick({
 }).strict();
 
 export type SaveBuildRequest = z.infer<typeof SaveBuildRequestSchema>;
-
-export const UpdateBuildRequestSchema = SaveBuildRequestSchema.extend({ buildId: Id }).strict();
-export type UpdateBuildRequest = z.infer<typeof UpdateBuildRequestSchema>;
-
-export const DeleteBuildRequestSchema = z.object({ buildId: Id }).strict();
-export type DeleteBuildRequest = z.infer<typeof DeleteBuildRequestSchema>;
-
-export interface SaveBuildResponse {
-  buildId: string;
-  valid: boolean;
-}
-
-/** Per-user limit on saved builds, to keep storage and costs bounded. */
-export const MAX_BUILDS_PER_USER = 200;

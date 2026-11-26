@@ -38,7 +38,7 @@ export function MyBuildsList(props: {
     if (!window.confirm(`Delete "${build.name}"? This can't be undone.`)) return;
     setDeleting(build.id);
     try {
-      await deleteBuild({ buildId: build.id });
+      await deleteBuild(build.id);
       setState((s) =>
         s.kind === "ready" ? { ...s, builds: s.builds.filter((b) => b.id !== build.id) } : s,
       );

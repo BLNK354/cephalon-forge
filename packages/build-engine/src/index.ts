@@ -27,3 +27,4 @@ export {
   type ParsedEffect,
 } from "./effects";
 export { calculateStats, STAT_DEFINITIONS } from "./stats";
+export { DATA_INTEGRITY_ERRORS, blockingSaveErrors } from "./save-checks";
