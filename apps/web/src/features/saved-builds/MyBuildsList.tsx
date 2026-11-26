@@ -1,0 +1,129 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import type { SavedWarframeBuild } from "@cephalon-forge/shared";
+import { useAuth } from "@/features/authentication/AuthProvider";
+import { buildErrorMessage, deleteBuild, listMyBuilds } from "@/services/builds";
+
+type State =
+  | { kind: "loading" }
+  | { kind: "ready"; builds: SavedWarframeBuild[] }
+  | { kind: "error"; message: string };
+
+const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" });
+
+export function MyBuildsList(props: {
+  warframeNames: Record<string, string>;
+  currentDataVersion: string;
+}) {
+  const { user, ready } = useAuth();
+  const [state, setState] = useState<State>({ kind: "loading" });
+  const [deleting, setDeleting] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!ready || !user) return;
+    let cancelled = false;
+    listMyBuilds(user.uid)
+      .then((builds) => !cancelled && setState({ kind: "ready", builds }))
+      .catch(
+        () => !cancelled && setState({ kind: "error", message: "Your builds couldn't be loaded." }),
+      );
+    return () => {
+      cancelled = true;
+    };
+  }, [ready, user]);
+
+  async function remove(build: SavedWarframeBuild) {
+    if (!window.confirm(`Delete "${build.name}"? This can't be undone.`)) return;
+    setDeleting(build.id);
+    try {
+      await deleteBuild({ buildId: build.id });
+      setState((s) =>
+        s.kind === "ready" ? { ...s, builds: s.builds.filter((b) => b.id !== build.id) } : s,
+      );
+    } catch (err) {
+      window.alert(buildErrorMessage(err));
+    } finally {
+      setDeleting(null);
+    }
+  }
+
+  if (!ready) return <p className="text-slate-400">Loading…</p>;
+  if (!user) {
+    return (
+      <p className="text-slate-300">
+        <Link href="/sign-in?next=/builds" className="text-cyan-300 hover:underline">
+          Sign in
+        </Link>{" "}
+        to see your saved builds.
+      </p>
+    );
+  }
+  if (state.kind === "loading")
+    return (
+      <p className="text-slate-400" role="status">
+        Loading your builds…
+      </p>
+    );
+  if (state.kind === "error")
+    return (
+      <p className="text-rose-300" role="alert">
+        {state.message}
+      </p>
+    );
+  if (state.builds.length === 0) {
+    return (
+      <p className="text-slate-300">
+        No saved builds yet.{" "}
+        <Link href="/builder" className="text-cyan-300 hover:underline">
+          Start one
+        </Link>
+        .
+      </p>
+    );
+  }
+
+  return (
+    <ul className="space-y-3">
+      {state.builds.map((b) => (
+        <li
+          key={b.id}
+          className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-800 bg-slate-900/60 p-4"
+        >
+          <Link
+            href={`/builder/${b.warframeId}?build=${b.id}`}
+            className="min-w-0 flex-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+          >
+            <span className="block truncate font-medium text-slate-100 hover:text-cyan-200">
+              {b.name}
+            </span>
+            <span className="mt-0.5 block text-xs text-slate-400">
+              {props.warframeNames[b.warframeId] ?? b.warframeId} · updated{" "}
+              {dateFormat.format(b.updatedAt)}
+            </span>
+            <span className="mt-1 flex flex-wrap gap-2 text-xs">
+              <span className={b.validation.valid ? "text-emerald-300" : "text-amber-300"}>
+                {b.validation.valid
+                  ? "Valid"
+                  : `Draft · ${b.validation.errorCount} problem${b.validation.errorCount === 1 ? "" : "s"}`}
+              </span>
+              {b.gameDataVersion !== props.currentDataVersion && (
+                <span className="text-sky-300">Older data ({b.gameDataVersion})</span>
+              )}
+            </span>
+          </Link>
+          <button
+            type="button"
+            disabled={deleting === b.id}
+            onClick={() => remove(b)}
+            aria-label={`Delete ${b.name}`}
+            className="min-h-10 rounded-md border border-slate-700 px-3 text-sm text-slate-300 hover:border-rose-400 hover:text-rose-200 focus-visible:outline-2 focus-visible:outline-cyan-300 disabled:opacity-60"
+          >
+            {deleting === b.id ? "Deleting…" : "Delete"}
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}

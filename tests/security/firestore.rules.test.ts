@@ -6,7 +6,17 @@ import {
   initializeTestEnvironment,
   type RulesTestEnvironment,
 } from "@firebase/rules-unit-testing";
-import { doc, getDoc, setDoc, deleteDoc } from "firebase/firestore";
+import {
+  collection,
+  deleteDoc,
+  doc,
+  getDoc,
+  getDocs,
+  orderBy,
+  query,
+  setDoc,
+  where,
+} from "firebase/firestore";
 import { afterAll, beforeAll, beforeEach, describe, it } from "vitest";
 
 // Runs against the Firestore emulator. Start it via `pnpm test:rules` from the repo root.
@@ -57,6 +67,28 @@ describe("builds", () => {
     await assertFails(setDoc(doc(db, "builds/new-build"), { ownerId: "alice" }));
     await assertFails(setDoc(doc(db, "builds/alice-build"), { ownerId: "alice", name: "edit" }));
     await assertFails(deleteDoc(doc(db, "builds/alice-build")));
+  });
+});
+
+describe("listing builds", () => {
+  it("lets a user list their own builds (the My builds query)", async () => {
+    const db = env.authenticatedContext("alice").firestore();
+    const q = query(
+      collection(db, "builds"),
+      where("ownerId", "==", "alice"),
+      orderBy("updatedAt", "desc"),
+    );
+    await assertSucceeds(getDocs(q));
+  });
+
+  it("blocks listing someone else's builds", async () => {
+    const db = env.authenticatedContext("bob").firestore();
+    await assertFails(getDocs(query(collection(db, "builds"), where("ownerId", "==", "alice"))));
+  });
+
+  it("blocks listing all builds without an owner filter", async () => {
+    const db = env.authenticatedContext("alice").firestore();
+    await assertFails(getDocs(collection(db, "builds")));
   });
 });
 

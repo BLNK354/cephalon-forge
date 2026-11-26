@@ -56,6 +56,13 @@ export const SavedWarframeBuildSchema = z.object({
 
   configuration: BuildConfigurationSchema,
 
+  /** Server-side engine result at save time. Builds may be saved as drafts with problems. */
+  validation: z.object({
+    valid: z.boolean(),
+    errorCount: z.number().int().nonnegative(),
+    warningCount: z.number().int().nonnegative(),
+  }),
+
   visibility: BuildVisibilitySchema,
   createdAt: z.number().int().nonnegative(),
   updatedAt: z.number().int().nonnegative(),
@@ -63,12 +70,26 @@ export const SavedWarframeBuildSchema = z.object({
 
 export type SavedWarframeBuild = z.infer<typeof SavedWarframeBuildSchema>;
 
-/** What a client sends to the save operation. The server sets id, owner and timestamps. */
+/** What a client sends to create a build. The server sets id, owner, versions and timestamps. */
 export const SaveBuildRequestSchema = SavedWarframeBuildSchema.pick({
   name: true,
   warframeId: true,
   gameDataVersion: true,
   configuration: true,
-});
+}).strict();
 
 export type SaveBuildRequest = z.infer<typeof SaveBuildRequestSchema>;
+
+export const UpdateBuildRequestSchema = SaveBuildRequestSchema.extend({ buildId: Id }).strict();
+export type UpdateBuildRequest = z.infer<typeof UpdateBuildRequestSchema>;
+
+export const DeleteBuildRequestSchema = z.object({ buildId: Id }).strict();
+export type DeleteBuildRequest = z.infer<typeof DeleteBuildRequestSchema>;
+
+export interface SaveBuildResponse {
+  buildId: string;
+  valid: boolean;
+}
+
+/** Per-user limit on saved builds, to keep storage and costs bounded. */
+export const MAX_BUILDS_PER_USER = 200;

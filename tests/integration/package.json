@@ -1,0 +1,21 @@
+{
+  "name": "@cephalon-forge/integration-tests",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Saved-build flow against the Auth, Firestore and Functions emulators. Run with `pnpm test:integration` from the repo root.",
+  "type": "module",
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@cephalon-forge/build-engine": "workspace:*",
+    "@cephalon-forge/game-data": "workspace:*",
+    "@cephalon-forge/shared": "workspace:*",
+    "@types/node": "^22.20.7",
+    "firebase": "^13.4.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

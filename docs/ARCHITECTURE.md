@@ -97,6 +97,34 @@ Effect coverage is reported on two axes instead of one: `implementation`
 "we have code for it" and "we checked it against the game" are never mixed up. Each entry also
 carries the mod, slot and the exact source text, which the builder's "Effect coverage" panel lists.
 
+## Saved builds (Milestone E)
+
+```
+Builder (browser) ──httpsCallable──▶ saveBuild / updateBuild / deleteBuild (Cloud Functions)
+      │                                  │ 1. require auth          4. engine re-validates
+      │                                  │ 2. strict Zod schema     5. owner check in a transaction
+      │                                  │ 3. data release current  6. write via Admin SDK
+      └──Firestore read (rules: owner only)──▶ builds/{id}
+```
+
+- **Writes only through functions.** Rules deny every client write. The client can't set `ownerId`,
+  `visibility`, versions or timestamps: requests are `.strict()`, so extra fields are rejected.
+- **Server re-validation.** The function bundles the engine and the current data release and
+  recalculates every save. Data-integrity problems (unknown Warframe/mod/slot, bad rank or polarity,
+  outdated data release) are rejected. Gameplay problems (over capacity, variant clash) are saved
+  as a draft with `validation.valid = false`.
+- **No probing.** A missing build and someone else's build give the same answer: `not-found` from
+  functions, `permission-denied` from Firestore reads.
+- **Minimal user data.** `users/{uid}` holds only `createdAt`/`updatedAt`; no email or profile.
+- **Limits.** 200 builds per account (`MAX_BUILDS_PER_USER`).
+- **Versioning.** Each save stamps `gameDataVersion`, `schemaVersion` and `calculationVersion`.
+  Opening an older build shows a notice; saving explicitly migrates it to the current release.
+- **Routes.** `/builds` lists your builds; `/builder/[warframe]?build=[id]` edits one;
+  `/builds/[id]` resolves the Warframe and redirects there.
+- **Tests.** `functions/tests` unit-tests the pure `prepareBuild`; `tests/integration` runs the real
+  functions against the Auth/Firestore/Functions emulators (signed-out, forged owner, unknown mod,
+  outdated data, cross-user read/update/delete, drafts, update, delete).
+
 ## Security rules (V0.1)
 
 | Path                     | Read                   | Write        |

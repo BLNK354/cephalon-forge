@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import {
   GameDataManifestSchema,
   SaveBuildRequestSchema,
+  UpdateBuildRequestSchema,
+  DeleteBuildRequestSchema,
   SavedWarframeBuildSchema,
   SCHEMA_VERSION,
 } from "../src";
@@ -20,9 +22,17 @@ const validBuild = {
     shards: [],
     arcanes: [],
   },
+  validation: { valid: true, errorCount: 0, warningCount: 0 },
   visibility: "private",
   createdAt: 1,
   updatedAt: 1,
+};
+
+const request = {
+  name: validBuild.name,
+  warframeId: validBuild.warframeId,
+  gameDataVersion: validBuild.gameDataVersion,
+  configuration: validBuild.configuration,
 };
 
 describe("SavedWarframeBuildSchema", () => {
@@ -50,11 +60,22 @@ describe("SavedWarframeBuildSchema", () => {
   });
 });
 
-describe("SaveBuildRequestSchema", () => {
-  it("strips server-owned fields like ownerId", () => {
-    const parsed = SaveBuildRequestSchema.parse({ ...validBuild, ownerId: "someone-else" });
-    expect(parsed).not.toHaveProperty("ownerId");
-    expect(parsed).not.toHaveProperty("id");
+describe("build requests", () => {
+  it("accepts a create request with only client-owned fields", () => {
+    expect(SaveBuildRequestSchema.safeParse(request).success).toBe(true);
+  });
+
+  it("rejects requests that try to set server-owned fields", () => {
+    for (const extra of [{ ownerId: "someone-else" }, { id: "x" }, { visibility: "private" }]) {
+      expect(SaveBuildRequestSchema.safeParse({ ...request, ...extra }).success).toBe(false);
+    }
+  });
+
+  it("requires a build id to update or delete", () => {
+    expect(UpdateBuildRequestSchema.safeParse(request).success).toBe(false);
+    expect(UpdateBuildRequestSchema.safeParse({ ...request, buildId: "abc" }).success).toBe(true);
+    expect(DeleteBuildRequestSchema.safeParse({ buildId: "abc" }).success).toBe(true);
+    expect(DeleteBuildRequestSchema.safeParse({}).success).toBe(false);
   });
 });
 

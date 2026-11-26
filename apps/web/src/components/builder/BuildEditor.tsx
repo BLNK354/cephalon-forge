@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect } from "react";
+import { Suspense, useEffect } from "react";
 import type { Mod, Warframe } from "@cephalon-forge/shared";
 import { EditorProvider, useEditor } from "./EditorContext";
+import { SaveControls } from "./SaveControls";
+import { SavedBuildLoader } from "./SavedBuildLoader";
 import { SlotGrid } from "./SlotGrid";
 import { SlotPanel } from "./SlotPanel";
 import { CoveragePanel, StatsPanel } from "./StatsPanel";
@@ -13,26 +15,27 @@ function EditorHeader() {
   const warframe = useEditor((s) => s.warframe);
   const reactor = useEditor((s) => s.configuration.orokinReactor);
   const toggleReactor = useEditor((s) => s.toggleReactor);
-  const dirty = useEditor((s) => s.dirty);
   const reset = useEditor((s) => s.reset);
 
   return (
-    <header className="flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <nav aria-label="Breadcrumb" className="text-sm text-slate-400">
-          <Link href="/builder" className="hover:text-cyan-300">
-            Builder
-          </Link>{" "}
-          / <span className="text-slate-300">{warframe.name}</span>
-        </nav>
-        <h1 className="mt-1 text-3xl font-semibold tracking-tight text-slate-50">
-          {warframe.name}
-        </h1>
-        <p className="mt-1 text-xs text-slate-500" role="status">
-          {dirty ? "Unsaved changes (saving arrives with sign-in)" : "New build"}
-        </p>
+    <header className="space-y-4">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <nav aria-label="Breadcrumb" className="text-sm text-slate-400">
+            <Link href="/builder" className="hover:text-cyan-300">
+              Builder
+            </Link>{" "}
+            / <span className="text-slate-300">{warframe.name}</span>
+          </nav>
+          <h1 className="mt-1 text-3xl font-semibold tracking-tight text-slate-50">
+            {warframe.name}
+          </h1>
+        </div>
+        <Suspense fallback={null}>
+          <SaveControls />
+        </Suspense>
       </div>
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         <label className="flex min-h-10 cursor-pointer items-center gap-2 rounded-md border border-slate-700 px-3 text-sm text-slate-200">
           <input
             type="checkbox"
@@ -45,13 +48,16 @@ function EditorHeader() {
         <button
           type="button"
           onClick={() => {
-            if (!dirty || window.confirm("Clear this build and start over?")) reset();
+            if (window.confirm("Remove all mods and Forma from this build?")) reset();
           }}
           className="min-h-10 rounded-md border border-slate-700 px-3 text-sm text-slate-300 hover:border-slate-500 focus-visible:outline-2 focus-visible:outline-cyan-300"
         >
-          Reset
+          Clear mods
         </button>
       </div>
+      <Suspense fallback={null}>
+        <SavedBuildLoader />
+      </Suspense>
     </header>
   );
 }

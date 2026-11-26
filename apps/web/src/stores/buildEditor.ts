@@ -1,5 +1,5 @@
 import { createStore } from "zustand/vanilla";
-import type { BuildConfiguration, Warframe } from "@cephalon-forge/shared";
+import type { BuildConfiguration, SavedWarframeBuild, Warframe } from "@cephalon-forge/shared";
 import {
   createConfiguration,
   setMod,
@@ -8,13 +8,22 @@ import {
   setReactor,
 } from "@cephalon-forge/build-engine";
 
+/** The saved copy this editor is working on, if any. */
+export interface SavedRef {
+  buildId: string;
+  gameDataVersion: string;
+  calculationVersion: string;
+}
+
 /**
- * Local editor state for one build. Nothing here is persisted: edits stay in
- * the browser until saving arrives (Milestone E).
+ * Local editor state for one build. Edits stay in the browser; only an
+ * explicit save writes to the backend.
  */
 export interface BuildEditorState {
   warframe: Warframe;
   configuration: BuildConfiguration;
+  name: string;
+  saved: SavedRef | null;
   selectedSlotId: string;
   dirty: boolean;
 
@@ -24,7 +33,12 @@ export interface BuildEditorState {
   changeRank: (slotId: string, rank: number) => void;
   changePolarity: (slotId: string, polarity: string | null) => void;
   toggleReactor: (installed: boolean) => void;
+  rename: (name: string) => void;
   reset: () => void;
+  /** Replaces the editor contents with a saved build. */
+  load: (build: SavedWarframeBuild) => void;
+  /** Records a successful save. */
+  markSaved: (saved: SavedRef) => void;
 }
 
 export type BuildEditorStore = ReturnType<typeof createBuildEditorStore>;
@@ -37,6 +51,8 @@ export function createBuildEditorStore(warframe: Warframe) {
     return {
       warframe,
       configuration: createConfiguration(warframe),
+      name: `${warframe.name} build`,
+      saved: null,
       selectedSlotId: "aura-1",
       dirty: false,
 
@@ -46,7 +62,20 @@ export function createBuildEditorStore(warframe: Warframe) {
       changeRank: (slotId, rank) => edit((c) => setRank(c, slotId, rank)),
       changePolarity: (slotId, polarity) => edit((c) => setPolarity(c, slotId, polarity)),
       toggleReactor: (installed) => edit((c) => setReactor(c, installed)),
-      reset: () => set({ configuration: createConfiguration(warframe), dirty: false }),
+      rename: (name) => set({ name, dirty: true }),
+      reset: () => set({ configuration: createConfiguration(warframe), dirty: true }),
+      load: (build) =>
+        set({
+          configuration: build.configuration,
+          name: build.name,
+          saved: {
+            buildId: build.id,
+            gameDataVersion: build.gameDataVersion,
+            calculationVersion: build.calculationVersion,
+          },
+          dirty: false,
+        }),
+      markSaved: (saved) => set({ saved, dirty: false }),
     };
   });
 }

@@ -56,6 +56,15 @@ export function useEditor<T>(selector: (s: BuildEditorState) => T): T {
   return useStore(useEditorContext().store, selector);
 }
 
+/** The store itself, for actions outside React render (e.g. after an async load). */
+export function useEditorStore(): BuildEditorStore {
+  return useEditorContext().store;
+}
+
+export function useGameDataVersion(): string {
+  return useEditorContext().gameDataVersion;
+}
+
 export function useEditorCatalog() {
   const { mods, modById } = useEditorContext();
   return { mods, modById };
