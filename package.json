@@ -5,7 +5,7 @@
   "description": "Cephalon Forge: a goal-driven Warframe build platform (fan project, not affiliated with Digital Extremes).",
   "packageManager": "pnpm@10.34.9",
   "engines": {
-    "node": ">=22"
+    "node": "24.x"
   },
   "scripts": {
     "dev": "pnpm --filter @cephalon-forge/web dev",
