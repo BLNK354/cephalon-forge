@@ -1,0 +1,201 @@
+import {
+  collection,
+  deleteDoc,
+  doc,
+  getDoc,
+  getDocs,
+  query,
+  serverTimestamp,
+  Timestamp,
+  where,
+  writeBatch,
+  type DocumentData,
+} from "firebase/firestore";
+import {
+  DisplayNameSchema,
+  PublishDetailsSchema,
+  PublishedBuildSchema,
+  REPORT_DETAILS_MAX,
+  type PublishDetails,
+  type PublishedBuild,
+  type ReportReason,
+} from "@cephalon-forge/shared";
+import { getFirebase } from "@/lib/firebase/client";
+import { getMyBuild } from "./builds";
+
+/*
+ * Public names, published builds and reports. As with saved builds, the browser
+ * writes straight to Firestore and firestore.rules decides what's allowed.
+ */
+
+/** A refusal we can explain to the player. */
+export class CommunityError extends Error {}
+
+const WAIT = "Wait a few seconds and try again.";
+
+function denied(err: unknown): boolean {
+  return (err as { code?: string }).code === "permission-denied";
+}
+
+export function communityErrorMessage(err: unknown): string {
+  if (err instanceof CommunityError) return err.message;
+  switch ((err as { code?: string }).code) {
+    case "permission-denied":
+      return `That wasn't allowed. ${WAIT}`;
+    case "unavailable":
+      return "Couldn't reach the database. Check your connection and try again.";
+    case "resource-exhausted":
+      return "The free usage limit for today has been reached. Try again tomorrow.";
+    default:
+      return "Something went wrong. Please try again.";
+  }
+}
+
+// ── Public names ─────────────────────────────────────────────────────────────
+
+/** The player's public name, or null if they haven't chosen one. */
+export async function getDisplayName(uid: string): Promise<string | null> {
+  const snap = await getDoc(doc(getFirebase().db, "profiles", uid));
+  return (snap.data()?.displayName as string | undefined) ?? null;
+}
+
+/** Claims a name (or changes it) and returns it as stored. */
+export async function setDisplayName(uid: string, input: string): Promise<string> {
+  const parsed = DisplayNameSchema.safeParse(input);
+  if (!parsed.success) throw new CommunityError(parsed.error.issues[0]!.message);
+  const displayName = parsed.data;
+  const nameKey = displayName.toLowerCase();
+  const { db } = getFirebase();
+  const profile = doc(db, "profiles", uid);
+  const holder = doc(db, "usernames", nameKey);
+
+  const [current, taken] = await Promise.all([getDoc(profile), getDoc(holder)]);
+  if (taken.exists() && taken.data().uid !== uid) {
+    throw new CommunityError("That name is taken.");
+  }
+  const old = current.data();
+  if (old?.displayName === displayName) return displayName;
+
+  const batch = writeBatch(db);
+  if (!taken.exists()) batch.set(holder, { uid });
+  if (old && old.nameKey !== nameKey) batch.delete(doc(db, "usernames", old.nameKey as string));
+  batch.set(profile, {
+    displayName,
+    nameKey,
+    createdAt: old?.createdAt ?? serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  });
+  try {
+    await batch.commit();
+  } catch (err) {
+    if (!denied(err)) throw err;
+    throw new CommunityError(
+      old
+        ? "The name couldn't be changed. You can change it once a minute."
+        : "That name couldn't be used. Someone may have just taken it.",
+    );
+  }
+  return displayName;
+}
+
+// ── Published builds ─────────────────────────────────────────────────────────
+
+function toPublished(data: DocumentData | undefined): PublishedBuild | null {
+  const millis = (v: unknown) => (v instanceof Timestamp ? v.toMillis() : v);
+  const parsed = PublishedBuildSchema.safeParse({
+    ...data,
+    createdAt: millis(data?.createdAt),
+    updatedAt: millis(data?.updatedAt),
+  });
+  return parsed.success ? parsed.data : null;
+}
+
+export async function getPublishedBuild(buildId: string): Promise<PublishedBuild | null> {
+  return toPublished((await getDoc(doc(getFirebase().db, "published", buildId))).data());
+}
+
+/** Visibility of each build the player has published, by build id. */
+export async function listMyPublished(
+  uid: string,
+): Promise<Record<string, PublishedBuild["visibility"]>> {
+  const snap = await getDocs(
+    query(collection(getFirebase().db, "published"), where("authorId", "==", uid)),
+  );
+  return Object.fromEntries(
+    snap.docs.map((d) => [d.id, d.data().visibility as PublishedBuild["visibility"]]),
+  );
+}
+
+/** Publishes the saved copy of a build, or replaces what's already published. */
+export async function publishBuild(
+  uid: string,
+  buildId: string,
+  details: PublishDetails,
+  formaCount: number,
+): Promise<void> {
+  const parsed = PublishDetailsSchema.safeParse(details);
+  if (!parsed.success) throw new CommunityError("Check the description and choices.");
+  const { db } = getFirebase();
+  const ref = doc(db, "published", buildId);
+  // Read back what's saved: the rules compare the public copy with it.
+  const [saved, existing] = await Promise.all([getMyBuild(buildId), getDoc(ref)]);
+  if (!saved) throw new CommunityError("Save this build before publishing it.");
+
+  const batch = writeBatch(db);
+  batch.set(ref, {
+    id: buildId,
+    authorId: uid,
+    name: saved.name,
+    warframeId: saved.warframeId,
+    gameDataVersion: saved.gameDataVersion,
+    schemaVersion: saved.schemaVersion,
+    calculationVersion: saved.calculationVersion,
+    configuration: saved.configuration,
+    ...parsed.data,
+    formaCount,
+    createdAt: existing.data()?.createdAt ?? serverTimestamp(),
+    updatedAt: serverTimestamp(),
+  });
+  batch.set(doc(db, "activity", uid), { publishedAt: serverTimestamp() }, { merge: true });
+  try {
+    await batch.commit();
+  } catch (err) {
+    if (!denied(err)) throw err;
+    throw new CommunityError(`The build couldn't be published. ${WAIT}`);
+  }
+}
+
+export async function unpublishBuild(buildId: string): Promise<void> {
+  await deleteDoc(doc(getFirebase().db, "published", buildId));
+}
+
+// ── Reports ──────────────────────────────────────────────────────────────────
+
+export async function hasReported(uid: string, buildId: string): Promise<boolean> {
+  return (await getDoc(doc(getFirebase().db, "reports", `${buildId}_${uid}`))).exists();
+}
+
+export async function reportBuild(
+  uid: string,
+  buildId: string,
+  reason: ReportReason,
+  details: string,
+): Promise<void> {
+  const { db } = getFirebase();
+  const batch = writeBatch(db);
+  batch.set(doc(db, "reports", `${buildId}_${uid}`), {
+    buildId,
+    reporterId: uid,
+    reason,
+    details: details.trim().slice(0, REPORT_DETAILS_MAX),
+    status: "open",
+    createdAt: serverTimestamp(),
+  });
+  batch.set(doc(db, "activity", uid), { reportedAt: serverTimestamp() }, { merge: true });
+  try {
+    await batch.commit();
+  } catch (err) {
+    if (!denied(err)) throw err;
+    throw new CommunityError(`The report couldn't be sent. ${WAIT}`);
+  }
+}

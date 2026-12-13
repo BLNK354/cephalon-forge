@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { Suspense, useEffect } from "react";
+import { Suspense, useEffect, type ComponentType } from "react";
+import type { BuildCalculationResult } from "@cephalon-forge/build-engine";
 import type { Arcane, Mod, Shard, Warframe } from "@cephalon-forge/shared";
 import { GameArt } from "@/components/game/GameArt";
 import { Collection } from "./Collection";
 import { DragLayer } from "./DragLayer";
-import { EditorProvider, useEditor } from "./EditorContext";
+import { EditorProvider, useCalculation, useEditor } from "./EditorContext";
 import { FormaDock } from "./FormaDock";
 import { FrameStage } from "./FrameStage";
 import { SaveControls } from "./SaveControls";
@@ -73,6 +74,11 @@ function EditorHeader() {
   );
 }
 
+/** Shows a result panel for the build being edited. Shared builds use the same panels. */
+function Calculated(props: { panel: ComponentType<{ result: BuildCalculationResult }> }) {
+  return <props.panel result={useCalculation()} />;
+}
+
 /** Warns before leaving the page with unsaved edits. */
 function UnsavedChangesGuard() {
   const dirty = useEditor((s) => s.dirty);
@@ -109,7 +115,7 @@ export function BuildEditor(props: {
                 the screen all the way from the Warframe down. */}
             <div className="contents lg:block lg:space-y-4">
               <FrameStage />
-              <CapacityPanel />
+              <Calculated panel={CapacityPanel} />
               <FormaDock />
             </div>
             <div className="contents min-w-0 lg:block lg:space-y-4">
@@ -118,9 +124,9 @@ export function BuildEditor(props: {
             </div>
             <div className="space-y-4 lg:col-span-2 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4 lg:space-y-0 xl:col-span-1 xl:block xl:space-y-4">
               <SlotPanel />
-              <StatsPanel />
-              <IssuesPanel />
-              <CoveragePanel />
+              <Calculated panel={StatsPanel} />
+              <Calculated panel={IssuesPanel} />
+              <Calculated panel={CoveragePanel} />
             </div>
           </div>
         </div>

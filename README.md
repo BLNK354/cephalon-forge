@@ -167,6 +167,18 @@ The Firebase web config identifies the project; it isn't a secret. Never put rea
 - [x] **D. Supported calculations:** stat effects, coverage reporting, reference tests
 - [x] **E. Saved builds:** Google + email sign-in, private save/load/edit/delete
 
+## V0.2 milestones
+
+- [x] **1. Sharing:** public names, shared build pages, reports
+- [ ] **2. Browsing:** Community page, search, filters, copying a build, player pages
+- [ ] **3. Likes and moderation:** one like per player, popular and picked builds, moderator page
+- [ ] **4. Comments**
+
+Reports are handled in the Firebase console for now: [docs/MODERATION.md](docs/MODERATION.md).
+
+When `firestore.rules` changes, deploy the rules **before** the website. An older site keeps working
+with newer rules, but not the other way round.
+
 ## Known limitations
 
 - Catalog covers Warframes, abilities, Warframe mods, Warframe arcanes and Archon Shards. No weapons
@@ -189,12 +201,12 @@ The Firebase web config identifies the project; it isn't a secret. Never put rea
   see `packages/build-engine/src/rules/registry.ts`.
 - Capacity assumes a rank 30 Warframe; the Mastery Rank capacity added in Update 38.5 isn't modelled.
 - The Exilus slot is assumed unlocked (Exilus Adapter installed).
-- Saved builds are private only (no sharing until V0.2). Builds with problems can be saved as drafts
-  and are labelled as such.
+- Builds with problems can be saved as drafts, but not shared.
+- Shared builds can only be opened by link; there's no page that lists them yet.
 - With no backend functions, the build engine's checks run in the browser before saving; the
   database rules check ownership, shape and sizes, but can't re-run the engine. A user tampering
-  with their own private builds can only affect themselves. Public builds (V0.2) will need a
-  server-side check again.
+  with their own private builds can only affect themselves. Shared builds are
+  recalculated on their page.
 - There's no per-account build limit or rate limit: Firestore rules can't count. On the free plan
   the worst case is hitting the daily quota (writes pause until the next day), never a bill.
 - A build saved with an older data release opens with a notice and is updated to the current
@@ -204,6 +216,4 @@ The Firebase web config identifies the project; it isn't a secret. Never put rea
   [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md#images) for the rules and how to switch it off.
 - The 3D look comes from layered 2D art; there are no 3D models.
 - Catalog search/filter state isn't kept in the URL yet.
-- Nothing has been deployed yet; it's all verified against the local emulators. See "Deploying for
-  free" above.
 - Brand palette and visuals are provisional.

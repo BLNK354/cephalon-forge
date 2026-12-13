@@ -5,6 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { CALCULATION_VERSION } from "@cephalon-forge/build-engine";
 import { useAuth } from "@/features/authentication/AuthProvider";
+import { PublishDialog } from "@/features/community/PublishDialog";
 import { buildErrorMessage, createBuild, deleteBuild, updateBuild } from "@/services/builds";
 import { useCalculation, useEditor, useEditorStore, useGameDataVersion } from "./EditorContext";
 
@@ -32,6 +33,7 @@ export function SaveControls() {
   const warframeId = useEditor((s) => s.warframe.id);
   const result = useCalculation();
   const [status, setStatus] = useState<Status>({ kind: "idle" });
+  const [sharing, setSharing] = useState(false);
   const busy = status.kind === "busy";
 
   async function save(asCopy = false) {
@@ -132,6 +134,14 @@ export function SaveControls() {
                 <button
                   type="button"
                   disabled={busy}
+                  onClick={() => setSharing(true)}
+                  className={`${button} border-amber-200/60 text-amber-100 hover:border-amber-200`}
+                >
+                  Share
+                </button>
+                <button
+                  type="button"
+                  disabled={busy}
                   onClick={() => save(true)}
                   className={`${button} border-slate-700 text-slate-200 hover:border-slate-500`}
                 >
@@ -163,6 +173,23 @@ export function SaveControls() {
       >
         {statusText}
       </p>
+      {sharing && user && saved && (
+        <PublishDialog
+          key={saved.buildId}
+          user={user}
+          buildId={saved.buildId}
+          buildName={name}
+          formaCount={result.forma.total}
+          problem={
+            dirty
+              ? "Save your changes first, then share the build."
+              : result.valid
+                ? null
+                : "Fix this build's problems and save it before sharing."
+          }
+          onClose={() => setSharing(false)}
+        />
+      )}
     </div>
   );
 }

@@ -1,7 +1,4 @@
-"use client";
-
-import type { StatLine } from "@cephalon-forge/build-engine";
-import { useCalculation } from "./EditorContext";
+import type { BuildCalculationResult, StatLine } from "@cephalon-forge/build-engine";
 
 const pct = (n: number) => `${Math.round(n * 1000) / 10}%`;
 const signedPct = (n: number) => `${n >= 0 ? "+" : ""}${pct(n)}`;
@@ -37,8 +34,8 @@ function StatRow({ line, note }: { line: StatLine; note?: string }) {
   );
 }
 
-export function StatsPanel() {
-  const { statLines } = useCalculation();
+export function StatsPanel({ result }: { result: BuildCalculationResult }) {
+  const { statLines } = result;
   const ability = statLines.filter((l) => l.group === "ability");
   const survivability = statLines.filter((l) => l.group === "survivability");
   const movement = statLines.filter((l) => l.group === "movement");
@@ -95,8 +92,8 @@ export function StatsPanel() {
 }
 
 /** Which effect lines of each equipped mod, arcane and shard are calculated. */
-export function CoveragePanel() {
-  const { coverage } = useCalculation();
+export function CoveragePanel({ result }: { result: BuildCalculationResult }) {
+  const { coverage } = result;
   if (coverage.length === 0) return null;
 
   // By slot, so two shards of the same kind stay separate entries.

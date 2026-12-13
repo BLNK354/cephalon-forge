@@ -12,7 +12,7 @@ export default function SignInPage() {
     <div className="mx-auto max-w-sm px-6 py-16">
       <h1 className="text-2xl font-semibold text-slate-50">Sign in</h1>
       <p className="mt-2 text-sm text-slate-400">
-        Sign in to save builds. Saved builds are private to your account.
+        Sign in to save and share builds. Saved builds are private until you share them.
       </p>
       <div className="mt-8">
         <Suspense fallback={null}>

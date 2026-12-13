@@ -30,7 +30,7 @@ service cloud.firestore {
     }
 
     // ── Saved builds ──────────────────────────────────────────────────────
-    // V0.1 builds are all private: owner-only reads and writes.
+    // Always private: owner-only reads and writes. Publishing makes a copy in /published.
 
     function buildFields() {
       return ['id', 'ownerId', 'name', 'warframeId', 'gameDataVersion', 'schemaVersion',
@@ -93,6 +93,169 @@ service cloud.firestore {
         && request.resource.data.createdAt == resource.data.createdAt;
 
       allow delete: if signedIn() && resource.data.ownerId == request.auth.uid;
+    }
+
+    // ── Community ─────────────────────────────────────────────────────────
+    // The id lists and limits here match packages/shared/src/schemas/community.ts.
+
+    function verified() {
+      return signedIn() && request.auth.token.get('email_verified', false) == true;
+    }
+
+    // Added by hand in the Firebase console, named after a player or build id,
+    // to stop that player or build from being published. See docs/MODERATION.md.
+    function blocked(id) {
+      return exists(/databases/$(database)/documents/publishBlocks/$(id));
+    }
+
+    // Field unchanged, or set to now with at least `seconds` since the last time.
+    function stamped(field, seconds) {
+      let before = resource == null ? null : resource.data.get(field, null);
+      let after = request.resource.data.get(field, null);
+      return after == before
+        || (after == request.time
+            && (before == null || request.time > before + duration.value(seconds, 's')));
+    }
+
+    // When a player last published and reported. Publishing and reporting must
+    // update it in the same write, which is what enforces the wait between them.
+    match /activity/{userId} {
+      allow get: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && request.resource.data.keys().hasOnly(['publishedAt', 'reportedAt'])
+        && stamped('publishedAt', 15)
+        && stamped('reportedAt', 15);
+    }
+
+    function activityNow(field) {
+      return getAfter(/databases/$(database)/documents/activity/$(request.auth.uid))
+        .data.get(field, null) == request.time;
+    }
+
+    // Public names. /usernames/{name in lower case} says who holds a name, so each
+    // is unique. Both documents change together, so a player holds one name at most.
+    match /profiles/{userId} {
+      allow get: if true;
+      allow create, update: if isOwner(userId)
+        && verified()
+        && !blocked(userId)
+        && validProfile(request.resource.data)
+        && getAfter(/databases/$(database)/documents/usernames/$(request.resource.data.nameKey))
+             .data.uid == userId
+        && (resource == null
+            ? request.resource.data.createdAt == request.time
+            : request.resource.data.createdAt == resource.data.createdAt
+              && request.time > resource.data.updatedAt + duration.value(1, 'm')
+              && (request.resource.data.nameKey == resource.data.nameKey
+                  || !existsAfter(
+                       /databases/$(database)/documents/usernames/$(resource.data.nameKey))));
+    }
+
+    function validProfile(p) {
+      return p.keys().hasOnly(['displayName', 'nameKey', 'createdAt', 'updatedAt'])
+        && p.displayName is string
+        && p.displayName.matches('[A-Za-z0-9][A-Za-z0-9._-]{2,23}')
+        && p.nameKey == p.displayName.lower()
+        && !(p.nameKey in ['admin', 'administrator', 'moderator', 'mod', 'staff', 'support',
+                           'official', 'system', 'cephalonforge', 'cephalon-forge',
+                           'cephalon_forge', 'digitalextremes', 'digital-extremes',
+                           'digital_extremes', 'warframe'])
+        && p.updatedAt == request.time;
+    }
+
+    function nameKeyAfter() {
+      return getAfter(/databases/$(database)/documents/profiles/$(request.auth.uid)).data.nameKey;
+    }
+
+    match /usernames/{nameKey} {
+      allow get: if true;
+      allow create: if verified()
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == request.auth.uid
+        && nameKeyAfter() == nameKey;
+      allow delete: if signedIn()
+        && resource.data.uid == request.auth.uid
+        && nameKeyAfter() != nameKey;
+    }
+
+    function publishedFields() {
+      return ['id', 'authorId', 'name', 'description', 'warframeId', 'goal', 'content',
+              'formaCount', 'visibility', 'gameDataVersion', 'schemaVersion',
+              'calculationVersion', 'configuration', 'createdAt', 'updatedAt'];
+    }
+
+    function validPublished(d, buildId) {
+      return d.keys().hasOnly(publishedFields())
+        && d.keys().hasAll(publishedFields())
+        && d.id == buildId
+        && d.authorId == request.auth.uid
+        && d.description is string && d.description.size() <= 1000
+        && d.goal in ['general', 'nuke', 'tank', 'ability-spam', 'weapon-platform', 'support',
+                      'farming', 'speed', 'endurance']
+        && d.content in ['any', 'star-chart', 'steel-path', 'archon-hunts', 'arbitrations',
+                         'endurance-runs', 'level-cap']
+        && d.visibility in ['public', 'unlisted']
+        && d.formaCount is int && d.formaCount >= 0 && d.formaCount <= 20
+        && d.updatedAt == request.time;
+    }
+
+    // The public copy must be the author's own saved build, unchanged and problem-free.
+    function copiesSavedBuild(d, buildId) {
+      let saved = get(/databases/$(database)/documents/builds/$(buildId)).data;
+      return saved.ownerId == request.auth.uid
+        && saved.validation.valid == true
+        && d.name == saved.name
+        && d.warframeId == saved.warframeId
+        && d.configuration == saved.configuration
+        && d.gameDataVersion == saved.gameDataVersion
+        && d.schemaVersion == saved.schemaVersion
+        && d.calculationVersion == saved.calculationVersion;
+    }
+
+    function canPublish(buildId) {
+      return verified()
+        && !blocked(request.auth.uid)
+        && !blocked(buildId)
+        && exists(/databases/$(database)/documents/profiles/$(request.auth.uid))
+        && activityNow('publishedAt')
+        && validPublished(request.resource.data, buildId)
+        && copiesSavedBuild(request.resource.data, buildId);
+    }
+
+    match /published/{buildId} {
+      // Anyone with the link. Listing public builds arrives with the Community page.
+      allow get: if true;
+      allow list: if signedIn() && resource.data.authorId == request.auth.uid;
+
+      allow create: if canPublish(buildId)
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if resource.data.authorId == request.auth.uid
+        && canPublish(buildId)
+        && request.resource.data.createdAt == resource.data.createdAt;
+
+      // `resource == null`: deleting a saved build also deletes its public copy, if any.
+      allow delete: if signedIn()
+        && (resource == null || resource.data.authorId == request.auth.uid);
+    }
+
+    // One report per player per build. Only the reporter can read it back.
+    match /reports/{reportId} {
+      allow get: if signedIn() && reportId.matches('.*_' + request.auth.uid);
+      allow create: if verified()
+        && request.resource.data.keys().hasOnly(
+             ['buildId', 'reporterId', 'reason', 'details', 'status', 'createdAt'])
+        && request.resource.data.reporterId == request.auth.uid
+        && reportId == request.resource.data.buildId + '_' + request.auth.uid
+        && request.resource.data.reason in
+             ['spam', 'offensive', 'impersonation', 'misleading', 'other']
+        && request.resource.data.details is string
+        && request.resource.data.details.size() <= 500
+        && request.resource.data.status == 'open'
+        && request.resource.data.createdAt == request.time
+        && get(/databases/$(database)/documents/published/$(request.resource.data.buildId))
+             .data.authorId != request.auth.uid
+        && activityNow('reportedAt');
     }
   }
 }

@@ -42,7 +42,7 @@ export type ShardSlot = z.infer<typeof ShardSlotSchema>;
 export type ArcaneSlot = z.infer<typeof ArcaneSlotSchema>;
 export type BuildConfiguration = z.infer<typeof BuildConfigurationSchema>;
 
-/** V0.1 only allows private builds. "public" arrives with V0.2 moderation. */
+/** Saved builds are always private. Publishing makes a separate copy (community.ts). */
 export const BuildVisibilitySchema = z.enum(["private"]);
 
 export const SavedWarframeBuildSchema = z.object({

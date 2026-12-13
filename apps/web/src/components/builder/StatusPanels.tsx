@@ -1,9 +1,6 @@
-"use client";
-
-import { useCalculation } from "./EditorContext";
-
-export function CapacityPanel() {
-  const { capacity } = useCalculation();
+import type { BuildCalculationResult } from "@cephalon-forge/build-engine";
+export function CapacityPanel({ result }: { result: BuildCalculationResult }) {
+  const { capacity } = result;
   const over = capacity.remaining < 0;
   const pct = capacity.maximum > 0 ? Math.min(100, (capacity.used / capacity.maximum) * 100) : 0;
 
@@ -49,8 +46,8 @@ export function CapacityPanel() {
   );
 }
 
-export function IssuesPanel() {
-  const { errors, warnings, rules, valid } = useCalculation();
+export function IssuesPanel({ result }: { result: BuildCalculationResult }) {
+  const { errors, warnings, rules, valid } = result;
   const uncertain = rules.filter((r) => r.status !== "verified");
 
   return (

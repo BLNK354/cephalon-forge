@@ -15,7 +15,9 @@ export default function MyBuildsPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-3xl font-semibold tracking-tight text-slate-50">My builds</h1>
-          <p className="mt-2 text-sm text-slate-400">Private to your account.</p>
+          <p className="mt-2 text-sm text-slate-400">
+            Private to your account, unless you share one.
+          </p>
         </div>
         <Link
           href="/builder"

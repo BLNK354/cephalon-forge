@@ -144,8 +144,7 @@ Builder (browser)
 - **What rules can't do:** run the engine, or count builds. The engine check runs in the browser
   before saving (`blockingSaveErrors`), so tampering only affects the tamperer's own private builds.
   There's no per-user build limit; on Spark the worst case is the daily quota pausing writes,
-  never a bill. Public builds (V0.2) will need a server-side check again: Blaze, or another free
-  backend.
+  never a bill. Shared builds are recalculated for every visitor instead; see "Shared builds".
 - **Drafts.** Gameplay problems (over capacity, a variant clash) are saved with
   `validation.valid = false`; the summary is computed client-side.
 - **No probing.** Reading a missing build and someone else's build both fail with
@@ -161,11 +160,37 @@ Builder (browser)
   sign-in form clears itself on leaving, and My builds is keyed by account. New stateful pages need
   the same care; `tests/e2e` covers these cases.
 
-## Security rules (V0.1)
+## Shared builds (V0.2, part 1)
 
-| Path                     | Read                   | Write                                      |
-| ------------------------ | ---------------------- | ------------------------------------------ |
-| `system/gameDataCurrent` | anyone                 | nobody                                     |
-| `users/{uid}`            | that user              | nobody (reserved)                          |
-| `builds/{id}`            | owner (`ownerId`) only | owner only, strictly validated (see above) |
-| anything else            | denied                 | denied                                     |
+Sharing copies a saved build to `published/<same id>`, so later edits stay private until the author
+updates the shared copy. `/community/[id]` reads that copy on the server, as a signed-out visitor
+(`lib/firebase/server.ts`, no secret key), and runs the build engine on it.
+
+- **Nothing calculated is trusted.** The page shows the engine's own stats, capacity, Forma count and
+  problems. A tampered build would show its problems, not fake numbers. `formaCount` in the document
+  is the author's claim, meant for filtering lists.
+- **The rules require** a verified email, a public name, no block, and a copy identical to the
+  author's own saved build with `validation.valid`. That flag comes from the author's browser.
+- **Waits without a backend.** Publishing and reporting must stamp `activity/{uid}` in the same
+  batch, and the rules refuse a stamp less than 15 seconds after the last. Names change once a minute.
+- **Unique names.** `usernames/{name in lower case}` and `profiles/{uid}` change in one batch, and the
+  rules check each against the other, so a player holds exactly one name. Builds store only the
+  author's id, so a new name shows everywhere.
+- **Reports** are named `<build>_<reporter>`, which allows one per player per build.
+- Goals, content types, report reasons and reserved names are in `packages/shared` and repeated in
+  `firestore.rules`; a rules test fails if they differ.
+- Moderation is by hand for now: `docs/MODERATION.md`.
+
+## Security rules
+
+| Path                     | Read                                       | Write                                      |
+| ------------------------ | ------------------------------------------ | ------------------------------------------ |
+| `system/gameDataCurrent` | anyone                                     | nobody                                     |
+| `users/{uid}`            | that user                                  | nobody (reserved)                          |
+| `builds/{id}`            | owner (`ownerId`) only                     | owner only, strictly validated (see above) |
+| `published/{id}`         | anyone with the id; authors list their own | author only, copy of a valid saved build   |
+| `profiles`, `usernames`  | anyone, by id                              | that user, verified, both together         |
+| `activity/{uid}`         | that user                                  | that user, timestamps only                 |
+| `reports/{id}`           | the reporter                               | create only, verified                      |
+| `publishBlocks/{id}`     | nobody                                     | nobody (Firebase console)                  |
+| anything else            | denied                                     | denied                                     |

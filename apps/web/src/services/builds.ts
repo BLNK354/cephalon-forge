@@ -1,6 +1,5 @@
 import {
   collection,
-  deleteDoc,
   doc,
   getDoc,
   getDocs,
@@ -11,6 +10,7 @@ import {
   Timestamp,
   updateDoc,
   where,
+  writeBatch,
   type DocumentData,
 } from "firebase/firestore";
 import {
@@ -93,8 +93,13 @@ export async function updateBuild(
   await updateDoc(doc(getFirebase().db, BUILDS, buildId), storedFields(checked, result));
 }
 
+/** Deletes a build together with its public copy, if it was shared. */
 export async function deleteBuild(buildId: string): Promise<void> {
-  await deleteDoc(doc(getFirebase().db, BUILDS, buildId));
+  const { db } = getFirebase();
+  const batch = writeBatch(db);
+  batch.delete(doc(db, BUILDS, buildId));
+  batch.delete(doc(db, "published", buildId));
+  await batch.commit();
 }
 
 /** Firestore stores server timestamps; the app model uses epoch milliseconds. */

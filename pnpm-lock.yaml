@@ -175,6 +175,9 @@ importers:
 
   tests/security:
     devDependencies:
+      '@cephalon-forge/shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
       '@firebase/rules-unit-testing':
         specifier: ^6.0.0
         version: 6.0.0(firebase@13.4.0(@types/react@19.3.3)(next@16.4.6(@opentelemetry/api@1.10.0)(@playwright/test@1.66.0)(@types/node@22.20.7)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0))
