@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mods, warframes } from "@cephalon-forge/game-data";
+import { arcanes, mods, shards, warframes } from "@cephalon-forge/game-data";
 import {
   calculateBuild,
   createConfiguration,
@@ -12,6 +12,8 @@ import {
 const catalog: EngineCatalog = {
   warframes: new Map(warframes.map((w) => [w.id, w])),
   mods: new Map(mods.map((m) => [m.id, m])),
+  arcanes: new Map(arcanes.map((a) => [a.id, a])),
+  shards: new Map(shards.map((s) => [s.id, s])),
 };
 
 /** Builds a configuration on a Warframe with mods in mod-1, mod-2, … at the given ranks. */
@@ -141,7 +143,7 @@ describe("coverage", () => {
 
   it("marks range effects as implemented but unverified", () => {
     const r = build("saryn-prime", [["stretch"]]);
-    const c = r.coverage.find((x) => x.modId === "stretch")!;
+    const c = r.coverage.find((x) => x.sourceId === "stretch")!;
     expect(c).toMatchObject({ implementation: "implemented", verification: "unverified" });
     expect(r.rules.find((x) => x.ruleId === "ability-range-stacking")?.status).toBe("unverified");
   });

@@ -1,10 +1,14 @@
 import {
   AbilityListSchema,
+  ArcaneListSchema,
   KNOWN_POLARITIES,
   ModListSchema,
+  ShardListSchema,
   WarframeListSchema,
   type Ability,
+  type Arcane,
   type Mod,
+  type Shard,
   type Warframe,
 } from "@cephalon-forge/shared";
 import type { IssueLog } from "./issues";
@@ -13,6 +17,8 @@ export interface Catalog {
   warframes: Warframe[];
   abilities: Ability[];
   mods: Mod[];
+  arcanes: Arcane[];
+  shards: Shard[];
 }
 
 /** Schema, duplicate, reference and vocabulary checks on a normalized catalog. */
@@ -21,6 +27,8 @@ export function checkCatalog(catalog: Catalog, log: IssueLog): void {
     ["warframes", WarframeListSchema.safeParse(catalog.warframes)],
     ["abilities", AbilityListSchema.safeParse(catalog.abilities)],
     ["mods", ModListSchema.safeParse(catalog.mods)],
+    ["arcanes", ArcaneListSchema.safeParse(catalog.arcanes)],
+    ["shards", ShardListSchema.safeParse(catalog.shards)],
   ] as const;
   for (const [name, result] of schemaChecks) {
     if (!result.success) {
@@ -68,6 +76,12 @@ export function checkCatalog(catalog: Catalog, log: IssueLog): void {
           log.error("MISSING_REFERENCE", `Mod ${m.name}: Warframe "${id}" not in catalog`);
         }
       }
+    }
+  }
+
+  for (const s of catalog.shards) {
+    if (new Set(s.effects.map((e) => e.id)).size !== s.effects.length) {
+      log.error("DUPLICATE_ID", `${s.name}: duplicate effect id`);
     }
   }
 

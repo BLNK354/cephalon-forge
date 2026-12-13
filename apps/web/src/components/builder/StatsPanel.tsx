@@ -1,7 +1,7 @@
 "use client";
 
 import type { StatLine } from "@cephalon-forge/build-engine";
-import { useCalculation, useEditorCatalog } from "./EditorContext";
+import { useCalculation } from "./EditorContext";
 
 const pct = (n: number) => `${Math.round(n * 1000) / 10}%`;
 const signedPct = (n: number) => `${n >= 0 ? "+" : ""}${pct(n)}`;
@@ -16,7 +16,10 @@ function StatRow({ line, note }: { line: StatLine; note?: string }) {
   let value: string;
   if (line.unit === "percent") value = pct(line.value ?? 1);
   else if (line.unit === "multiplier") value = (line.value ?? 0).toFixed(2);
-  else value = signedPct(line.bonus);
+  else if (line.unit === "count") value = `+${line.flat}`;
+  else if (line.flat === 0) value = signedPct(line.bonus);
+  else if (line.bonus === 0) value = `+${line.flat}`;
+  else value = `${signedPct(line.bonus)}, +${line.flat}`;
 
   return (
     <div className="flex items-baseline justify-between gap-3 py-1.5 text-sm">
@@ -75,9 +78,7 @@ export function StatsPanel() {
           )}
         </div>
         <div>
-          <h3 className="text-xs font-semibold tracking-wide text-slate-500 uppercase">
-            Mod bonuses
-          </h3>
+          <h3 className="text-xs font-semibold tracking-wide text-slate-500 uppercase">Bonuses</h3>
           <dl className="mt-1 divide-y divide-slate-800">
             {survivability.map((l) => (
               <StatRow key={l.statId} line={l} />
@@ -87,8 +88,8 @@ export function StatsPanel() {
             ))}
           </dl>
           <p className="mt-2 text-xs text-slate-500">
-            Health, Shields, Energy and Armor bonuses multiply the Warframe&apos;s rank 30 value,
-            which the data source doesn&apos;t include, so totals aren&apos;t shown.
+            Percentages multiply the Warframe&apos;s rank 30 value, and flat amounts are added
+            after. The data source doesn&apos;t include rank 30 values, so totals aren&apos;t shown.
           </p>
         </div>
       </div>
@@ -96,16 +97,16 @@ export function StatsPanel() {
   );
 }
 
-/** Which effect lines of each equipped mod are calculated. */
+/** Which effect lines of each equipped mod, arcane and shard are calculated. */
 export function CoveragePanel() {
   const { coverage } = useCalculation();
-  const { modById } = useEditorCatalog();
   if (coverage.length === 0) return null;
 
-  const byMod = new Map<string, typeof coverage>();
+  // By slot, so two shards of the same kind stay separate entries.
+  const bySlot = new Map<string, typeof coverage>();
   for (const c of coverage) {
-    if (!c.modId) continue;
-    byMod.set(c.modId, [...(byMod.get(c.modId) ?? []), c]);
+    const key = c.slotId ?? c.sourceId;
+    bySlot.set(key, [...(bySlot.get(key) ?? []), c]);
   }
   const calculated = coverage.filter((c) => c.implementation === "implemented").length;
 
@@ -122,9 +123,9 @@ export function CoveragePanel() {
           </span>
         </summary>
         <ul className="mt-3 space-y-3 text-sm">
-          {[...byMod.entries()].map(([modId, items]) => (
-            <li key={modId}>
-              <p className="font-medium text-slate-200">{modById.get(modId)?.name ?? modId}</p>
+          {[...bySlot.entries()].map(([slot, items]) => (
+            <li key={slot}>
+              <p className="font-medium text-slate-200">{items[0]!.sourceName}</p>
               <ul className="mt-1 space-y-0.5">
                 {items.map((c, i) => (
                   <li key={i} className="flex gap-2 text-xs">

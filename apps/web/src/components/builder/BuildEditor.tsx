@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { Suspense, useEffect } from "react";
-import type { Mod, Warframe } from "@cephalon-forge/shared";
+import type { Arcane, Mod, Shard, Warframe } from "@cephalon-forge/shared";
 import { EditorProvider, useEditor } from "./EditorContext";
+import { ExtrasGrid } from "./ExtrasGrid";
 import { SaveControls } from "./SaveControls";
 import { SavedBuildLoader } from "./SavedBuildLoader";
 import { SlotGrid } from "./SlotGrid";
@@ -48,11 +49,12 @@ function EditorHeader() {
         <button
           type="button"
           onClick={() => {
-            if (window.confirm("Remove all mods and Forma from this build?")) reset();
+            if (window.confirm("Remove all mods, arcanes, shards and Forma from this build?"))
+              reset();
           }}
           className="min-h-10 rounded-md border border-slate-700 px-3 text-sm text-slate-300 hover:border-slate-500 focus-visible:outline-2 focus-visible:outline-cyan-300"
         >
-          Clear mods
+          Clear build
         </button>
       </div>
       <Suspense fallback={null}>
@@ -74,11 +76,19 @@ function UnsavedChangesGuard() {
   return null;
 }
 
-export function BuildEditor(props: { warframe: Warframe; mods: Mod[]; gameDataVersion: string }) {
+export function BuildEditor(props: {
+  warframe: Warframe;
+  mods: Mod[];
+  arcanes: Arcane[];
+  shards: Shard[];
+  gameDataVersion: string;
+}) {
   return (
     <EditorProvider
       warframe={props.warframe}
       mods={props.mods}
+      arcanes={props.arcanes}
+      shards={props.shards}
       gameDataVersion={props.gameDataVersion}
     >
       <UnsavedChangesGuard />
@@ -87,6 +97,7 @@ export function BuildEditor(props: { warframe: Warframe; mods: Mod[]; gameDataVe
         <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
           <div className="space-y-6">
             <SlotGrid />
+            <ExtrasGrid />
             <div className="grid gap-6 sm:grid-cols-2">
               <CapacityPanel />
               <FormaPanel />

@@ -1,6 +1,7 @@
 export * from "./types";
 export { CALCULATION_VERSION } from "./version";
 export { calculateBuild } from "./calculate";
+export { ARCANE_SLOTS, SHARD_SLOTS } from "./extras";
 export { slotLayout, NORMAL_SLOT_COUNT, type SlotDefinition, type SlotKind } from "./slots";
 export {
   modDrain,
@@ -18,10 +19,18 @@ export { countForma, type FormaCount } from "./forma";
 export { modFamily } from "./families";
 export { slotCompatibility, isPickable } from "./compatibility";
 export { RULES, EXILUS_UNCONFIRMED, type GameRule, type RuleStatus } from "./rules/registry";
-export { createConfiguration, setMod, setRank, setPolarity, setReactor } from "./configuration";
+export {
+  createConfiguration,
+  setMod,
+  setRank,
+  setPolarity,
+  setReactor,
+  setArcane,
+  setShard,
+} from "./configuration";
 export {
   parseEffectLine,
-  modEffects,
+  rankEffects,
   isLikelySetMod,
   type StatId,
   type ParsedEffect,

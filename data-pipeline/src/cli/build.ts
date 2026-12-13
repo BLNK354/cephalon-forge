@@ -9,7 +9,7 @@ import { join } from "node:path";
 import { z } from "zod";
 import { SCHEMA_VERSION } from "@cephalon-forge/shared";
 import { buildCatalog } from "../build-catalog";
-import { RELEASES_DIR, STAGING_DIR, WFCD_SOURCE, rawDirFor } from "../config";
+import { RELEASES_DIR, STAGING_DIR, WFCD_SOURCE, SHARD_ATTRIBUTION, rawDirFor } from "../config";
 import { diffCatalogs } from "../diff";
 import { IssueLog } from "../issues";
 import {
@@ -57,7 +57,11 @@ for (const f of snapshot.files) {
 
 const log = new IssueLog();
 const { catalog, excluded } = buildCatalog(
-  { warframes: rawFiles["Warframes.json"], mods: rawFiles["Mods.json"] },
+  {
+    warframes: rawFiles["Warframes.json"],
+    mods: rawFiles["Mods.json"],
+    arcanes: rawFiles["Arcanes.json"],
+  },
   WFCD_SOURCE.dataset,
   log,
 );
@@ -85,7 +89,7 @@ const manifest = {
     dataset: WFCD_SOURCE.dataset,
     sourceVersion,
     license: WFCD_SOURCE.license,
-    attribution: WFCD_SOURCE.attribution,
+    attribution: `${WFCD_SOURCE.attribution} ${SHARD_ATTRIBUTION}`,
   },
   files: { ...CATALOG_FILES },
   counts: Object.fromEntries(Object.entries(catalog).map(([k, v]) => [k, v.length])),
@@ -103,7 +107,9 @@ writeFileSync(
 
 const errors = log.errors;
 console.log(
-  `Staged ${release}: ${catalog.warframes.length} warframes, ${catalog.abilities.length} abilities, ${catalog.mods.length} mods`,
+  `Staged ${release}: ${Object.entries(catalog)
+    .map(([key, list]) => `${list.length} ${key}`)
+    .join(", ")}`,
 );
 console.log(`Report: ${join(outDir, "report.md")}`);
 if (errors.length) {

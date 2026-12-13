@@ -88,14 +88,25 @@ errors, warnings, and the list of game rules it relied on.
 - **Sprint Speed** = source sprint stat × (1 + bonuses).
 - A test walks every mod in the catalog and fails if a line naming a supported stat doesn't parse,
   so new phrasing in a future data release can't be silently ignored.
-- `CALCULATION_VERSION` is `0.2.0`.
+- `CALCULATION_VERSION` is `0.3.0`.
+
+## Arcanes and Archon Shards
+
+- **Slots:** `arcane-1`, `arcane-2`, `shard-1`…`shard-5`. A shard slot stores the shard id and the
+  chosen effect id (`configuration`). Empty slots aren't stored, so older builds load unchanged.
+- **Checks** (`src/extras.ts`): unknown ids and foreign shard effects block saving; the same arcane
+  twice is a build problem that can still be saved as a draft.
+- **Calculation:** their effect text goes through the same patterns as mods. Shard Ability Strength
+  and Duration add to mod bonuses. Flat amounts ("+150 Health") are kept apart from percent bonuses
+  (`flat` and `bonus` on each stat line) because they're added after them.
+- A shard that gives Shields or Energy to a Warframe without that stat adds nothing and warns.
 
 ## Engine coverage
 
 Effect coverage is reported on two axes instead of one: `implementation`
 (implemented / partial / not_implemented) and `verification` (verified / unverified). That way
 "we have code for it" and "we checked it against the game" are never mixed up. Each entry also
-carries the mod, slot and the exact source text, which the builder's "Effect coverage" panel lists.
+carries its source (mod, arcane or shard), slot and the exact source text, which the builder's "Effect coverage" panel lists.
 
 ## Saved builds (Milestone E)
 

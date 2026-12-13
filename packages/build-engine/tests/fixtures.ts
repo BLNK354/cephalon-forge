@@ -45,5 +45,7 @@ export function catalog(frames: Warframe[], mods: Mod[]): EngineCatalog {
   return {
     warframes: new Map(frames.map((w) => [w.id, w])),
     mods: new Map(mods.map((m) => [m.id, m])),
+    arcanes: new Map(),
+    shards: new Map(),
   };
 }

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { ARCHON_SHARDS } from "../src/authored/shards";
 import { buildCatalog } from "../src/build-catalog";
 import { checkCatalog, type Catalog } from "../src/checks";
 import { diffCatalogs } from "../src/diff";
@@ -58,9 +59,9 @@ const rawWarframes = [
   }),
 ];
 
-function build(mods: unknown[] = []) {
+function build(mods: unknown[] = [], arcanes: unknown[] = []) {
   const log = new IssueLog();
-  const result = buildCatalog({ warframes: rawWarframes, mods }, "fixture", log);
+  const result = buildCatalog({ warframes: rawWarframes, mods, arcanes }, "fixture", log);
   return { ...result, log };
 }
 
@@ -69,6 +70,10 @@ describe("text helpers", () => {
     expect(slugify("Saryn Prime")).toBe("saryn-prime");
     expect(slugify("Orion & Sirius")).toBe("orion-and-sirius");
     expect(slugify("Thief's Wit")).toBe("thiefs-wit");
+  });
+
+  it("turns the source's literal \\n into a line break", () => {
+    expect(stripGameMarkup("On Kill:\\n+5 Health")).toBe("On Kill:\n+5 Health");
   });
 
   it("strips game markup but keeps line breaks", () => {
@@ -151,11 +156,71 @@ describe("normalizeMods", () => {
   });
 });
 
+describe("normalizeArcanes", () => {
+  const arcane = (overrides: Record<string, unknown>) => ({
+    uniqueName: "/Lotus/Upgrades/CosmeticEnhancers/Offensive/Test",
+    name: "Arcane Test",
+    type: "Warframe Arcane",
+    rarity: "Rare",
+    levelStats: [
+      { stats: ["On Kill:\\n+1% Speed"] },
+      { stats: ["On Kill:\\n+2% Speed\\n+1 Arcane Revive", "+1 Arcane Revive"] },
+    ],
+    ...overrides,
+  });
+
+  it("keeps Warframe arcanes and lists the extra revive once", () => {
+    const { catalog } = build([], [arcane({}), arcane({ name: "Magus", type: "Operator Arcane" })]);
+    expect(catalog.arcanes).toHaveLength(1);
+    expect(catalog.arcanes[0]).toMatchObject({
+      id: "arcane-test",
+      maxRank: 1,
+      rankDescriptions: [["On Kill:\n+1% Speed"], ["On Kill:\n+2% Speed", "+1 Arcane Revive"]],
+    });
+  });
+
+  it("excludes unreleased arcanes and hidden helpers, and says so", () => {
+    const { catalog, excluded, log } = build(
+      [],
+      [
+        arcane({ name: "Arcane Unreleased", type: "Arcane" }),
+        arcane({ name: "Arcane Helper", excludeFromCodex: true, levelStats: undefined }),
+      ],
+    );
+    expect(catalog.arcanes).toEqual([]);
+    expect(excluded.map((e) => e.name)).toEqual(
+      expect.arrayContaining(["Arcane Unreleased", "Arcane Helper"]),
+    );
+    expect(log.errors).toEqual([]);
+  });
+});
+
+describe("authored shards", () => {
+  it("makes every Tauforged value 1.5x, except Topaz Health per kill (1 → 2)", () => {
+    const numbers = (t: string) => (t.match(/\d+(\.\d+)?/g) ?? []).map(Number);
+    for (const regular of ARCHON_SHARDS.filter((s) => !s.tauforged)) {
+      const tau = ARCHON_SHARDS.find((s) => s.color === regular.color && s.tauforged)!;
+      regular.effects.forEach((e, i) => {
+        const tauValues = numbers(tau.effects[i]!.text);
+        numbers(e.text).forEach((n, j) => {
+          // 500 is the Max Energy threshold, not a bonus.
+          if (n === 500 || (e.id === "health-on-blast-kill" && n === 1)) return;
+          expect(tauValues[j], `${tau.id} ${e.id}`).toBe(n * 1.5);
+        });
+      });
+    }
+  });
+});
+
 describe("raw schema guard", () => {
   it("fails loudly when the source changes a field type", () => {
     const log = new IssueLog();
     expect(() =>
-      buildCatalog({ warframes: [frame({ health: "lots" })], mods: [] }, "fixture", log),
+      buildCatalog(
+        { warframes: [frame({ health: "lots" })], mods: [], arcanes: [] },
+        "fixture",
+        log,
+      ),
     ).toThrow();
   });
 });

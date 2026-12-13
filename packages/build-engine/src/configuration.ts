@@ -1,4 +1,10 @@
-import type { BuildConfiguration, ModSlot, Warframe } from "@cephalon-forge/shared";
+import type {
+  ArcaneSlot,
+  BuildConfiguration,
+  ModSlot,
+  ShardSlot,
+  Warframe,
+} from "@cephalon-forge/shared";
 import { slotLayout } from "./slots";
 
 /** A fresh configuration: every slot empty, default polarities, Reactor installed. */
@@ -51,6 +57,34 @@ export function setPolarity(
     const rest: ModSlot = { slotId: s.slotId, modId: s.modId, rank: s.rank };
     return polarity === null ? rest : { ...rest, polarityOverride: polarity };
   });
+}
+
+function replaceSlot<T extends { slotId: string }>(list: T[], slotId: string, next: T | null): T[] {
+  const others = list.filter((s) => s.slotId !== slotId);
+  return (next ? [...others, next] : others).sort((a, b) => a.slotId.localeCompare(b.slotId));
+}
+
+/** Equips an arcane at a rank, or empties the slot with `null`. Empty slots aren't stored. */
+export function setArcane(
+  config: BuildConfiguration,
+  slotId: string,
+  arcaneId: string | null,
+  rank = 0,
+): BuildConfiguration {
+  const next: ArcaneSlot | null = arcaneId ? { slotId, arcaneId, rank } : null;
+  return { ...config, arcanes: replaceSlot(config.arcanes, slotId, next) };
+}
+
+/** Sockets a shard with one of its effects, or empties the slot with `null`. */
+export function setShard(
+  config: BuildConfiguration,
+  slotId: string,
+  shard: { shardId: string; effectId: string } | null,
+): BuildConfiguration {
+  const next: ShardSlot | null = shard
+    ? { slotId, shardId: shard.shardId, configuration: shard.effectId }
+    : null;
+  return { ...config, shards: replaceSlot(config.shards, slotId, next) };
 }
 
 export function setReactor(config: BuildConfiguration, installed: boolean): BuildConfiguration {

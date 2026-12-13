@@ -87,18 +87,18 @@ compiled from Digital Extremes' public data. See [docs/DATA_SOURCES.md](docs/DAT
 Updating to a new source version is three steps, with a human review in the middle:
 
 ```powershell
-pnpm data:fetch --source-version v1.1276.52
+pnpm data:fetch --source-version v1.1276.60
 ```
 
 ```powershell
-pnpm data:build --source-version v1.1276.52 --release v2
+pnpm data:build --source-version v1.1276.60 --release v3
 ```
 
-Read `packages/game-data/staging/v2/report.md` (errors, warnings, what changed, removed records).
+Read `packages/game-data/staging/v3/report.md` (errors, warnings, what changed, removed records).
 If it looks right:
 
 ```powershell
-pnpm data:publish --release v2
+pnpm data:publish --release v3
 ```
 
 Published releases are never overwritten. The build refuses to change the id of an existing record,
@@ -160,7 +160,8 @@ The Firebase web config identifies the project; it isn't a secret. Never put rea
 
 ## Known limitations
 
-- Catalog covers Warframes, abilities and Warframe mods only. No arcanes or Archon Shards yet.
+- Catalog covers Warframes, abilities, Warframe mods, Warframe arcanes and Archon Shards. No weapons
+  or companions yet.
 - Calculated stats: Ability Strength, Duration, Efficiency (and energy cost), Range, Sprint Speed,
   and the mod bonus for Health, Shields, Energy and Armor. Conditional effects, set bonuses,
   resistances, parkour and other mechanics are listed as "not calculated" in the builder.
@@ -168,7 +169,10 @@ The Firebase web config identifies the project; it isn't a secret. Never put rea
   and the rank 30 bonus differs per Warframe. Catalog pages label base stats as source values.
 - Ability Range stacking and the absence of ability-stat caps are assumptions, flagged as
   unconfirmed in the builder.
-- No arcanes, Archon Shards, Helminth or ability buffs in calculations yet.
+- Arcanes only add their extra revive to the stats, and Archon Shards only plain Ability Strength,
+  Ability Duration, Health, Shields, Energy and Armor. Other arcane and shard effects are shown but
+  listed as not calculated.
+- No Helminth or ability buffs in calculations yet.
 - The source doesn't say which slot each pre-installed polarity is on, so the builder places them
   on the first slots. Capacity and the Forma count don't depend on positions.
 - Some capacity rules are unconfirmed or have conflicting sources (mismatch rounding, aura in a

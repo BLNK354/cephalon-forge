@@ -3,18 +3,23 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   AbilityListSchema,
+  ArcaneListSchema,
   GameDataManifestSchema,
   ModListSchema,
+  SHARD_COLORS,
+  ShardListSchema,
   WarframeListSchema,
 } from "@cephalon-forge/shared";
 import { currentRelease } from "../src/current.generated";
 import {
   abilities,
+  arcanes,
   getSpecificMods,
   getVariants,
   getWarframe,
   manifest,
   mods,
+  shards,
   warframes,
 } from "../src";
 
@@ -32,6 +37,8 @@ describe("current release", () => {
     expect(WarframeListSchema.safeParse(currentRelease.warframes).success).toBe(true);
     expect(AbilityListSchema.safeParse(currentRelease.abilities).success).toBe(true);
     expect(ModListSchema.safeParse(currentRelease.mods).success).toBe(true);
+    expect(ArcaneListSchema.safeParse(currentRelease.arcanes).success).toBe(true);
+    expect(ShardListSchema.safeParse(currentRelease.shards).success).toBe(true);
   });
 
   it("has counts matching its manifest", () => {
@@ -39,11 +46,13 @@ describe("current release", () => {
       warframes: warframes.length,
       abilities: abilities.length,
       mods: mods.length,
+      arcanes: arcanes.length,
+      shards: shards.length,
     });
   });
 
   it("has unique ids and no dangling references", () => {
-    for (const list of [warframes, abilities, mods]) {
+    for (const list of [warframes, abilities, mods, arcanes, shards]) {
       expect(new Set(list.map((r) => r.id)).size).toBe(list.length);
     }
     const abilityIds = new Set(abilities.map((a) => a.id));
@@ -56,6 +65,15 @@ describe("current release", () => {
           expect(getWarframe(id), `${m.id} → ${id}`).toBeDefined();
         }
       }
+    }
+  });
+
+  it("has a regular and a Tauforged shard of every color, with the same effects", () => {
+    for (const color of SHARD_COLORS) {
+      const pair = shards.filter((s) => s.color === color);
+      expect(pair.map((s) => s.tauforged).sort(), color).toEqual([false, true]);
+      const [a, b] = pair.map((s) => s.effects.map((e) => e.id));
+      expect(a).toEqual(b);
     }
   });
 

@@ -1,5 +1,5 @@
-import type { Mod, Warframe } from "@cephalon-forge/shared";
-import { isLikelySetMod, modEffects, type StatId } from "./effects";
+import type { Warframe } from "@cephalon-forge/shared";
+import { isLikelySetMod, type StatId, type TextEffects } from "./effects";
 import type { RuleKey } from "./rules/registry";
 import type { EffectCoverage, StatLine } from "./types";
 
@@ -59,12 +59,15 @@ export const STAT_DEFINITIONS: StatDefinition[] = [
     group: "survivability",
     rules: ["survivabilityMods", "rank30BaseStats"],
   },
+  { id: "arcaneRevives", label: "Arcane Revives", group: "survivability", rules: [] },
   { id: "sprintSpeed", label: "Sprint Speed", group: "movement", rules: ["sprintStacking"] },
 ];
 
-export interface EquippedMod {
-  mod: Mod;
-  rank: number;
+/** One equipped mod, arcane or shard with its parsed effects. */
+export interface EffectSource extends TextEffects {
+  kind: "mod" | "arcane" | "shard";
+  id: string;
+  name: string;
   slotId: string;
 }
 
@@ -77,22 +80,23 @@ export interface StatsResult {
   setMods: string[];
 }
 
-/** Applies the supported effects of equipped mods to the Warframe's stats. */
-export function calculateStats(warframe: Warframe, equipped: EquippedMod[]): StatsResult {
+/** Applies the supported effects of mods, arcanes and shards to the Warframe's stats. */
+export function calculateStats(warframe: Warframe, sources: EffectSource[]): StatsResult {
   const bonus = new Map<StatId, number>();
+  const flat = new Map<StatId, number>();
   const coverage: EffectCoverage[] = [];
   const rules = new Set<RuleKey>(["modEffectText"]);
   let unsupportedCount = 0;
   const setMods: string[] = [];
 
-  for (const { mod, rank, slotId } of equipped) {
-    const { effects, unsupported } = modEffects(mod, rank);
+  for (const { kind, id, name, slotId, effects, unsupported } of sources) {
+    const from = { sourceKind: kind, sourceId: id, sourceName: name, slotId };
     for (const e of effects) {
-      bonus.set(e.stat, (bonus.get(e.stat) ?? 0) + e.value);
+      const totals = e.kind === "flat" ? flat : bonus;
+      totals.set(e.stat, (totals.get(e.stat) ?? 0) + e.value);
       coverage.push({
-        effectId: `${mod.id}:${e.stat}`,
-        modId: mod.id,
-        slotId,
+        effectId: `${id}:${e.stat}`,
+        ...from,
         text: e.text,
         implementation: "implemented",
         verification: e.stat === "abilityRange" ? "unverified" : "verified",
@@ -101,16 +105,15 @@ export function calculateStats(warframe: Warframe, equipped: EquippedMod[]): Sta
     for (const text of unsupported) {
       unsupportedCount++;
       coverage.push({
-        effectId: `${mod.id}:unsupported`,
-        modId: mod.id,
-        slotId,
+        effectId: `${id}:unsupported`,
+        ...from,
         text,
         implementation: "not_implemented",
         verification: "unverified",
       });
     }
-    if (isLikelySetMod(mod)) {
-      setMods.push(mod.name);
+    if (kind === "mod" && isLikelySetMod({ name })) {
+      setMods.push(name);
       rules.add("modSetBonuses");
     }
   }
@@ -119,9 +122,23 @@ export function calculateStats(warframe: Warframe, equipped: EquippedMod[]): Sta
   const lines: StatLine[] = [];
   for (const def of STAT_DEFINITIONS) {
     const b = round(bonus.get(def.id) ?? 0);
+    const f = round(flat.get(def.id) ?? 0);
     def.rules.forEach((r) => rules.add(r));
 
-    if (def.group === "ability") {
+    if (def.id === "arcaneRevives") {
+      if (f === 0) continue;
+      stats[def.id] = f;
+      lines.push({
+        statId: def.id,
+        label: def.label,
+        group: def.group,
+        bonus: 0,
+        flat: f,
+        value: null,
+        base: null,
+        unit: "count",
+      });
+    } else if (def.group === "ability") {
       const value = round(1 + b);
       stats[def.id] = value;
       const line: StatLine = {
@@ -129,6 +146,7 @@ export function calculateStats(warframe: Warframe, equipped: EquippedMod[]): Sta
         label: def.label,
         group: def.group,
         bonus: b,
+        flat: 0,
         value,
         base: 1,
         unit: "percent",
@@ -147,6 +165,7 @@ export function calculateStats(warframe: Warframe, equipped: EquippedMod[]): Sta
         label: def.label,
         group: def.group,
         bonus: b,
+        flat: 0,
         value,
         base,
         unit: "multiplier",
@@ -154,11 +173,13 @@ export function calculateStats(warframe: Warframe, equipped: EquippedMod[]): Sta
     } else {
       // Rank 30 base isn't in the data: report the bonus and multiplier only.
       stats[`${def.id}Bonus`] = b;
+      stats[`${def.id}Flat`] = f;
       lines.push({
         statId: def.id,
         label: def.label,
         group: def.group,
         bonus: b,
+        flat: f,
         value: null,
         base: null,
         unit: "bonus",

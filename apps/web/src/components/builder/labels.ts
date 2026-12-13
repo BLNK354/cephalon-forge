@@ -1,4 +1,5 @@
 import type { SlotRelation } from "@cephalon-forge/build-engine";
+import type { ShardColor } from "@cephalon-forge/shared";
 
 export function polarityLabel(polarity: string | null): string {
   if (!polarity) return "No polarity";
@@ -17,8 +18,19 @@ export function slotLabel(slotId: string): string {
   if (slotId === "exilus") return "Exilus";
   const [kind, n] = slotId.split("-");
   if (kind === "aura") return n === "1" ? "Aura" : `Aura ${n}`;
+  if (kind === "arcane") return `Arcane ${n}`;
+  if (kind === "shard") return `Shard ${n}`;
   return `Mod ${n}`;
 }
+
+export const SHARD_STYLE: Record<ShardColor, { label: string; gem: string; text: string }> = {
+  crimson: { label: "Crimson", gem: "bg-rose-500", text: "text-rose-300" },
+  amber: { label: "Amber", gem: "bg-yellow-400", text: "text-yellow-200" },
+  azure: { label: "Azure", gem: "bg-blue-500", text: "text-blue-300" },
+  topaz: { label: "Topaz", gem: "bg-orange-500", text: "text-orange-300" },
+  violet: { label: "Violet", gem: "bg-violet-500", text: "text-violet-300" },
+  emerald: { label: "Emerald", gem: "bg-emerald-500", text: "text-emerald-300" },
+};
 
 export const RELATION_TEXT: Record<SlotRelation, string> = {
   none: "No slot polarity",

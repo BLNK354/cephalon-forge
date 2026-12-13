@@ -9,6 +9,8 @@ export const CATALOG_FILES = {
   warframes: "warframes.json",
   abilities: "abilities.json",
   mods: "mods.json",
+  arcanes: "arcanes.json",
+  shards: "shards.json",
 } as const satisfies Record<keyof Catalog, string>;
 
 export function sha256(data: string | Buffer): string {
@@ -32,10 +34,14 @@ export function writeRelease(dir: string, manifest: GameDataManifest, catalog: C
   writeJson(join(dir, "manifest.json"), GameDataManifestSchema.parse(manifest));
 }
 
+/** Reads a release. Files added to the catalog after it was published come back empty. */
 export function readRelease(dir: string): { manifest: GameDataManifest; catalog: Catalog } {
   const manifest = GameDataManifestSchema.parse(readJson(join(dir, "manifest.json")));
   const catalog = Object.fromEntries(
-    Object.entries(CATALOG_FILES).map(([key, file]) => [key, readJson(join(dir, file))]),
+    Object.entries(CATALOG_FILES).map(([key, file]) => [
+      key,
+      key in manifest.files ? readJson(join(dir, file)) : [],
+    ]),
   ) as unknown as Catalog;
   return { manifest, catalog };
 }

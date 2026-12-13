@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
 import { useStore } from "zustand";
-import type { Mod, Warframe } from "@cephalon-forge/shared";
+import type { Arcane, Mod, Shard, Warframe } from "@cephalon-forge/shared";
 import {
   calculateBuild,
   type BuildCalculationResult,
@@ -19,6 +19,10 @@ interface EditorContextValue {
   catalog: EngineCatalog;
   mods: Mod[];
   modById: ReadonlyMap<string, Mod>;
+  arcanes: Arcane[];
+  arcaneById: ReadonlyMap<string, Arcane>;
+  shards: Shard[];
+  shardById: ReadonlyMap<string, Shard>;
   gameDataVersion: string;
 }
 
@@ -28,20 +32,33 @@ const EditorContext = createContext<EditorContextValue | null>(null);
 export function EditorProvider(props: {
   warframe: Warframe;
   mods: Mod[];
+  arcanes: Arcane[];
+  shards: Shard[];
   gameDataVersion: string;
   children: ReactNode;
 }) {
   const [store] = useState(() => createBuildEditorStore(props.warframe));
   const value = useMemo<EditorContextValue>(() => {
     const modById = new Map(props.mods.map((m) => [m.id, m]));
+    const arcaneById = new Map(props.arcanes.map((a) => [a.id, a]));
+    const shardById = new Map(props.shards.map((s) => [s.id, s]));
     return {
       store,
       mods: props.mods,
       modById,
+      arcanes: props.arcanes,
+      arcaneById,
+      shards: props.shards,
+      shardById,
       gameDataVersion: props.gameDataVersion,
-      catalog: { warframes: new Map([[props.warframe.id, props.warframe]]), mods: modById },
+      catalog: {
+        warframes: new Map([[props.warframe.id, props.warframe]]),
+        mods: modById,
+        arcanes: arcaneById,
+        shards: shardById,
+      },
     };
-  }, [store, props.mods, props.warframe, props.gameDataVersion]);
+  }, [store, props.mods, props.arcanes, props.shards, props.warframe, props.gameDataVersion]);
 
   return <EditorContext.Provider value={value}>{props.children}</EditorContext.Provider>;
 }
@@ -66,8 +83,8 @@ export function useGameDataVersion(): string {
 }
 
 export function useEditorCatalog() {
-  const { mods, modById } = useEditorContext();
-  return { mods, modById };
+  const { mods, modById, arcanes, arcaneById, shards, shardById } = useEditorContext();
+  return { mods, modById, arcanes, arcaneById, shards, shardById };
 }
 
 /** Engine result for the current configuration, recalculated on every edit. */

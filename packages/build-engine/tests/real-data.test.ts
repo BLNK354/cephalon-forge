@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { mods, warframes } from "@cephalon-forge/game-data";
+import { arcanes, mods, shards, warframes } from "@cephalon-forge/game-data";
 import {
   calculateBuild,
   createConfiguration,
@@ -14,6 +14,8 @@ import {
 const catalog: EngineCatalog = {
   warframes: new Map(warframes.map((w) => [w.id, w])),
   mods: new Map(mods.map((m) => [m.id, m])),
+  arcanes: new Map(arcanes.map((a) => [a.id, a])),
+  shards: new Map(shards.map((s) => [s.id, s])),
 };
 const get = <T>(map: ReadonlyMap<string, T>, id: string) => {
   const v = map.get(id);

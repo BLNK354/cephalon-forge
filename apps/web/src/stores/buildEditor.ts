@@ -2,10 +2,12 @@ import { createStore } from "zustand/vanilla";
 import type { BuildConfiguration, SavedWarframeBuild, Warframe } from "@cephalon-forge/shared";
 import {
   createConfiguration,
+  setArcane,
   setMod,
   setPolarity,
   setRank,
   setReactor,
+  setShard,
 } from "@cephalon-forge/build-engine";
 
 /** The saved copy this editor is working on, if any. */
@@ -32,6 +34,8 @@ export interface BuildEditorState {
   remove: (slotId: string) => void;
   changeRank: (slotId: string, rank: number) => void;
   changePolarity: (slotId: string, polarity: string | null) => void;
+  equipArcane: (slotId: string, arcaneId: string | null, rank?: number) => void;
+  socketShard: (slotId: string, shard: { shardId: string; effectId: string } | null) => void;
   toggleReactor: (installed: boolean) => void;
   rename: (name: string) => void;
   reset: () => void;
@@ -61,6 +65,8 @@ export function createBuildEditorStore(warframe: Warframe) {
       remove: (slotId) => edit((c) => setMod(c, slotId, null)),
       changeRank: (slotId, rank) => edit((c) => setRank(c, slotId, rank)),
       changePolarity: (slotId, polarity) => edit((c) => setPolarity(c, slotId, polarity)),
+      equipArcane: (slotId, arcaneId, rank) => edit((c) => setArcane(c, slotId, arcaneId, rank)),
+      socketShard: (slotId, shard) => edit((c) => setShard(c, slotId, shard)),
       toggleReactor: (installed) => edit((c) => setReactor(c, installed)),
       rename: (name) => set({ name, dirty: true }),
       reset: () => set({ configuration: createConfiguration(warframe), dirty: true }),

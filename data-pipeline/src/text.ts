@@ -17,11 +17,11 @@ export function uniqueNameTail(uniqueName: string): string {
 
 /**
  * Removes the source's inline markup: colour tags like <DT_FIRE_COLOR> and
- * icon tags like <ENERGY>. Line breaks become newlines.
+ * icon tags like <ENERGY>. Line breaks (<br> or a literal "\n") become newlines.
  */
 export function stripGameMarkup(text: string): string {
   return text
-    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<br\s*\/?>|\\n/gi, "\n")
     .replace(/<[A-Z0-9_]+>/g, "")
     .replace(/[ \t]{2,}/g, " ")
     .trim();

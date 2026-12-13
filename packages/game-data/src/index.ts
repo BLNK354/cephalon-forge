@@ -1,4 +1,11 @@
-import type { Ability, GameDataManifest, Mod, Warframe } from "@cephalon-forge/shared";
+import type {
+  Ability,
+  Arcane,
+  GameDataManifest,
+  Mod,
+  Shard,
+  Warframe,
+} from "@cephalon-forge/shared";
 import { currentRelease } from "./current.generated";
 
 /**
@@ -10,6 +17,8 @@ export const manifest = currentRelease.manifest as unknown as GameDataManifest;
 export const warframes = currentRelease.warframes as unknown as Warframe[];
 export const abilities = currentRelease.abilities as unknown as Ability[];
 export const mods = currentRelease.mods as unknown as Mod[];
+export const arcanes = currentRelease.arcanes as unknown as Arcane[];
+export const shards = currentRelease.shards as unknown as Shard[];
 
 const warframeById = new Map(warframes.map((w) => [w.id, w]));
 const abilityById = new Map(abilities.map((a) => [a.id, a]));

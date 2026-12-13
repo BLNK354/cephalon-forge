@@ -213,6 +213,36 @@ export const RULES = {
     status: "unverified",
     sources: [],
   },
+
+  // ── Arcanes and Archon Shards (researched 2026-12-13) ──────────────────
+  arcaneSlots: {
+    id: "arcane-slots",
+    summary: "A Warframe has 2 arcane slots and can't equip the same arcane twice.",
+    status: "verified",
+    sources: [`${WIKI}/Arcane_Enhancement`],
+    notes: "An old Arcane Helmet takes up one of the two slots; helmets aren't modelled.",
+  },
+  arcaneRevives: {
+    id: "arcane-revives",
+    summary: "Each Warframe arcane at rank 3 or higher adds one revive.",
+    status: "verified",
+    sources: [`${WIKI}/Arcane_Enhancement`],
+  },
+  shardSlots: {
+    id: "shard-slots",
+    summary:
+      "A Warframe has 5 Archon Shard slots. Each shard gives one chosen effect, and the same effect can be used more than once.",
+    status: "verified",
+    sources: [`${WIKI}/Archon_Shard`],
+  },
+  shardFlatStats: {
+    id: "shard-flat-stats",
+    summary:
+      "Health, Shield, Energy and Armor from shards are flat amounts added after all other bonuses.",
+    status: "verified",
+    sources: [`${WIKI}/Archon_Shard`],
+    notes: "They give nothing to Warframes without Shields (e.g. Inaros) or Energy (e.g. Lavos).",
+  },
 } as const satisfies Record<string, GameRule>;
 
 export type RuleKey = keyof typeof RULES;

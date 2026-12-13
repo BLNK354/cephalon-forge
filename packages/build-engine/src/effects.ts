@@ -14,11 +14,12 @@ export type StatId =
   | "shields"
   | "energy"
   | "armor"
-  | "sprintSpeed";
+  | "sprintSpeed"
+  | "arcaneRevives";
 
 const NUMBER = String.raw`([+-]?\d+(?:\.\d+)?)`;
 
-const PATTERNS: { stat: StatId; regex: RegExp }[] = [
+const PATTERNS: { stat: StatId; kind?: "flat"; regex: RegExp }[] = [
   { stat: "abilityStrength", regex: new RegExp(`^${NUMBER}% Ability Strength$`) },
   { stat: "abilityDuration", regex: new RegExp(`^${NUMBER}% Ability Duration$`) },
   { stat: "abilityEfficiency", regex: new RegExp(`^${NUMBER}% Ability Efficiency$`) },
@@ -28,33 +29,42 @@ const PATTERNS: { stat: StatId; regex: RegExp }[] = [
   { stat: "energy", regex: new RegExp(`^${NUMBER}% Energy Max$`) },
   { stat: "armor", regex: new RegExp(`^${NUMBER}% Armor$`) },
   { stat: "sprintSpeed", regex: new RegExp(`^${NUMBER}% Sprint Speed$`) },
+  // Flat amounts (Archon Shards and arcanes).
+  { stat: "health", kind: "flat", regex: new RegExp(`^${NUMBER} Health$`) },
+  { stat: "shields", kind: "flat", regex: new RegExp(`^${NUMBER} Shield Capacity$`) },
+  { stat: "energy", kind: "flat", regex: new RegExp(`^${NUMBER} Energy Max$`) },
+  { stat: "armor", kind: "flat", regex: new RegExp(`^${NUMBER} Armor$`) },
+  { stat: "arcaneRevives", kind: "flat", regex: new RegExp(`^${NUMBER} Arcane Revive$`) },
 ];
 
 export interface ParsedEffect {
   stat: StatId;
-  /** As a fraction: "+30%" → 0.3. */
+  /** percent: a multiplier bonus. flat: an amount added after every percent bonus. */
+  kind: "percent" | "flat";
+  /** Percent as a fraction ("+30%" → 0.3); flat as is ("+150" → 150). */
   value: number;
   text: string;
 }
 
 export function parseEffectLine(line: string): ParsedEffect | null {
   const text = line.trim();
-  for (const { stat, regex } of PATTERNS) {
+  for (const { stat, kind = "percent", regex } of PATTERNS) {
     const m = regex.exec(text);
-    if (m) return { stat, value: Number(m[1]) / 100, text };
+    if (!m) continue;
+    const n = Number(m[1]);
+    return { stat, kind, value: kind === "flat" ? n : n / 100, text };
   }
   return null;
 }
 
-export interface ModEffects {
+export interface TextEffects {
   effects: ParsedEffect[];
   /** Effect lines the engine doesn't calculate. */
   unsupported: string[];
 }
 
-/** Effects of a mod at a rank, from the source's per-rank effect text. */
-export function modEffects(mod: Mod, rank: number): ModEffects {
-  const lines = mod.rankDescriptions?.[rank];
+/** Splits effect text into lines the engine calculates and lines it doesn't. */
+export function parseEffects(lines: string[] | null | undefined): TextEffects {
   if (!lines) return { effects: [], unsupported: ["(no effect text in the data source)"] };
   const effects: ParsedEffect[] = [];
   const unsupported: string[] = [];
@@ -64,6 +74,14 @@ export function modEffects(mod: Mod, rank: number): ModEffects {
     else unsupported.push(line);
   }
   return { effects, unsupported };
+}
+
+/** Effects of a mod or arcane at a rank, from the source's per-rank effect text. */
+export function rankEffects(
+  item: { rankDescriptions: string[][] | null },
+  rank: number,
+): TextEffects {
+  return parseEffects(item.rankDescriptions?.[rank]);
 }
 
 /**

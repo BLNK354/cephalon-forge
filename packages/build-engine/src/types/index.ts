@@ -1,4 +1,4 @@
-import type { BuildConfiguration, Mod, Warframe } from "@cephalon-forge/shared";
+import type { Arcane, BuildConfiguration, Mod, Shard, Warframe } from "@cephalon-forge/shared";
 import type { FormaCount } from "../forma";
 import type { SlotRelation } from "../polarity";
 import type { RuleStatus } from "../rules/registry";
@@ -8,6 +8,8 @@ import type { SlotKind } from "../slots";
 export interface EngineCatalog {
   warframes: ReadonlyMap<string, Warframe>;
   mods: ReadonlyMap<string, Mod>;
+  arcanes: ReadonlyMap<string, Arcane>;
+  shards: ReadonlyMap<string, Shard>;
 }
 
 /** Input to every engine calculation (master plan §10.4). */
@@ -33,7 +35,10 @@ export interface EffectCoverage {
   effectId: string;
   implementation: ImplementationStatus;
   verification: VerificationStatus;
-  modId?: string;
+  /** Where the effect comes from. */
+  sourceKind: "mod" | "arcane" | "shard";
+  sourceId: string;
+  sourceName: string;
   slotId?: string;
   /** The source effect text this entry is about. */
   text?: string;
@@ -44,13 +49,18 @@ export interface StatLine {
   statId: string;
   label: string;
   group: "ability" | "survivability" | "movement";
-  /** Sum of mod bonuses as a fraction (+0.3 = +30%). */
+  /** Sum of percent bonuses as a fraction (+0.3 = +30%). */
   bonus: number;
+  /** Flat amount added after percent bonuses (Archon Shards, arcane revives). */
+  flat: number;
   /** Final value, or null when the base isn't known (rank 30 survivability stats). */
   value: number | null;
   base: number | null;
-  /** percent: 1 = 100%. multiplier: plain number. bonus: only `bonus` is meaningful. */
-  unit: "percent" | "multiplier" | "bonus";
+  /**
+   * percent: 1 = 100%. multiplier: plain number. bonus: only `bonus` and `flat`
+   * are meaningful. count: only `flat` is.
+   */
+  unit: "percent" | "multiplier" | "bonus" | "count";
   /** For Ability Efficiency: energy cost relative to base, max(2 − E, 0.25). */
   energyCostMultiplier?: number;
 }
@@ -74,6 +84,18 @@ export interface SlotResult {
   relation: SlotRelation | null;
 }
 
+export interface ArcaneSlotResult {
+  slotId: string;
+  arcaneId: string | null;
+  rank: number;
+}
+
+export interface ShardSlotResult {
+  slotId: string;
+  shardId: string | null;
+  effectId: string | null;
+}
+
 /** Output of the engine (master plan §10.5). */
 export interface BuildCalculationResult {
   valid: boolean;
@@ -85,6 +107,9 @@ export interface BuildCalculationResult {
     remaining: number;
   };
   slots: SlotResult[];
+  /** Every arcane and shard slot, empty ones included. */
+  arcanes: ArcaneSlotResult[];
+  shards: ShardSlotResult[];
   forma: FormaCount;
   /** Flat map of calculated values (ability stats as fractions, e.g. 1.3 = 130%). */
   stats: Record<string, number>;

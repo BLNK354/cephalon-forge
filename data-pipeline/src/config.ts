@@ -22,12 +22,19 @@ export const WFCD_SOURCE = {
   license: "MIT (WFCD/warframe-items). Game data © Digital Extremes Ltd.",
   attribution:
     "Catalog data from WFCD/warframe-items (https://github.com/WFCD/warframe-items), MIT licence, compiled from Digital Extremes' public data exports.",
-  files: ["Warframes.json", "Mods.json"] as const,
+  files: ["Warframes.json", "Mods.json", "Arcanes.json"] as const,
   fileUrl: (version: string, file: string) =>
     `https://raw.githubusercontent.com/WFCD/warframe-items/${version}/data/json/${file}`,
   readmeUrl: (version: string) =>
     `https://raw.githubusercontent.com/WFCD/warframe-items/${version}/README.md`,
 };
+
+/**
+ * Archon Shards aren't in warframe-items. Our list is authored in
+ * src/authored/shards.ts from these two sources, checked against each other.
+ */
+export const SHARD_ATTRIBUTION =
+  "Archon Shard values authored from the Warframe Wiki (https://wiki.warframe.com/w/Archon_Shard), cross-checked with WFCD/warframe-worldstate-data v3.21.2 (MIT).";
 
 export type SourceFile = (typeof WFCD_SOURCE.files)[number];
 

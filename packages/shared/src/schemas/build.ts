@@ -19,6 +19,7 @@ export const ModSlotSchema = z.object({
 export const ShardSlotSchema = z.object({
   slotId: Id,
   shardId: Id.nullable(),
+  /** Id of the chosen shard effect. */
   configuration: Id.optional(),
 });
 

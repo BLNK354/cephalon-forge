@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { isPickable } from "@cephalon-forge/build-engine";
-import { getWarframe, manifest, mods, warframes } from "@cephalon-forge/game-data";
+import { arcanes, getWarframe, manifest, mods, shards, warframes } from "@cephalon-forge/game-data";
 import type { Mod, Warframe } from "@cephalon-forge/shared";
 import { BuildEditor } from "@/components/builder/BuildEditor";
 
@@ -46,6 +46,12 @@ async function Editor({ params }: { params: Promise<{ id: string }> }) {
   const warframe = getWarframe(id);
   if (!warframe) notFound();
   return (
-    <BuildEditor warframe={warframe} mods={modsFor(warframe)} gameDataVersion={manifest.version} />
+    <BuildEditor
+      warframe={warframe}
+      mods={modsFor(warframe)}
+      arcanes={arcanes}
+      shards={shards}
+      gameDataVersion={manifest.version}
+    />
   );
 }

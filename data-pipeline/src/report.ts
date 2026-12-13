@@ -75,7 +75,7 @@ export function renderReport(input: {
     "## Not in this release",
     "",
     "- Machine-readable mod effects and drain-per-rank rules (authored and verified in Milestones C/D).",
-    "- Arcanes and Archon Shards (source coverage for Warframe arcanes is partial; shards aren't a source category).",
+    "- Weapon, Operator and Amp arcanes (the builder only covers Warframes).",
     "- Images (Digital Extremes artwork; licensing not cleared).",
     "",
   );

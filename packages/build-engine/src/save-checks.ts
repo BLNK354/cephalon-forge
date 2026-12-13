@@ -12,6 +12,9 @@ export const DATA_INTEGRITY_ERRORS: ReadonlySet<string> = new Set([
   "DUPLICATE_SLOT",
   "INVALID_RANK",
   "INVALID_POLARITY",
+  "UNKNOWN_ARCANE",
+  "UNKNOWN_SHARD",
+  "INVALID_SHARD_EFFECT",
 ]);
 
 export function blockingSaveErrors(result: BuildCalculationResult): BuildIssue[] {

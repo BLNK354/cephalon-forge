@@ -137,13 +137,51 @@ export const ModSchema = z.object({
   source: SourceRefSchema,
 });
 
+/** A Warframe arcane. Weapon, Operator and Amp arcanes aren't in the catalog yet. */
+export const ArcaneSchema = z.object({
+  id: Id,
+  name: z.string().min(1),
+  rarity: z.string().min(1),
+  maxRank: z.number().int().nonnegative(),
+  /** Display text per rank (index = rank). Not machine-readable effects. */
+  rankDescriptions: z.array(z.array(z.string()).min(1)).min(1),
+  wikiUrl: z.url().nullable(),
+  source: SourceRefSchema,
+});
+
+export const SHARD_COLORS = ["crimson", "amber", "azure", "topaz", "violet", "emerald"] as const;
+
+/** One of the bonuses a player can choose when socketing a shard. */
+export const ShardEffectSchema = z.object({
+  id: Id,
+  text: z.string().min(1),
+  uniqueName: z.string().min(1),
+});
+
+/** An Archon Shard. Tauforged shards are their own records with their own effect text. */
+export const ShardSchema = z.object({
+  id: Id,
+  name: z.string().min(1),
+  color: z.enum(SHARD_COLORS),
+  tauforged: z.boolean(),
+  effects: z.array(ShardEffectSchema).min(1),
+  wikiUrl: z.url().nullable(),
+  source: SourceRefSchema,
+});
+
 export type Polarity = z.infer<typeof PolaritySchema>;
 export type WarframeVariant = z.infer<typeof WarframeVariantSchema>;
 export type Warframe = z.infer<typeof WarframeSchema>;
 export type Ability = z.infer<typeof AbilitySchema>;
 export type ModCompatibility = z.infer<typeof ModCompatibilitySchema>;
 export type Mod = z.infer<typeof ModSchema>;
+export type Arcane = z.infer<typeof ArcaneSchema>;
+export type ShardColor = (typeof SHARD_COLORS)[number];
+export type ShardEffect = z.infer<typeof ShardEffectSchema>;
+export type Shard = z.infer<typeof ShardSchema>;
 
 export const WarframeListSchema = z.array(WarframeSchema);
 export const AbilityListSchema = z.array(AbilitySchema);
 export const ModListSchema = z.array(ModSchema);
+export const ArcaneListSchema = z.array(ArcaneSchema);
+export const ShardListSchema = z.array(ShardSchema);

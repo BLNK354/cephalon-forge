@@ -54,6 +54,18 @@ export const RawModSchema = z.looseObject({
   wikiaUrl: z.string().optional(),
 });
 
+export const RawArcaneSchema = z.looseObject({
+  uniqueName: z.string().min(1),
+  name: z.string().min(1),
+  /** Missing on a few unreleased entries. */
+  type: z.string().optional(),
+  rarity: z.string().optional(),
+  levelStats: z.array(z.looseObject({ stats: z.array(z.string()) })).optional(),
+  excludeFromCodex: z.boolean().optional(),
+  wikiaUrl: z.string().optional(),
+});
+
+export type RawArcane = z.infer<typeof RawArcaneSchema>;
 export type RawWarframe = z.infer<typeof RawWarframeSchema>;
 export type RawAbility = z.infer<typeof RawAbilitySchema>;
 export type RawMod = z.infer<typeof RawModSchema>;

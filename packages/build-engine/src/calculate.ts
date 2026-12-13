@@ -1,10 +1,12 @@
 import { slotCompatibility } from "./compatibility";
+import { rankEffects } from "./effects";
+import { resolveExtras } from "./extras";
 import { modFamily } from "./families";
 import { countForma } from "./forma";
 import { auraBonus, modDrain, SETTABLE_POLARITIES, UMBRA, type DrainResult } from "./polarity";
 import { EXILUS_UNCONFIRMED, RULES, type RuleKey } from "./rules/registry";
 import { slotLayout } from "./slots";
-import { calculateStats, type EquippedMod } from "./stats";
+import { calculateStats, type EffectSource } from "./stats";
 import type {
   BuildCalculationResult,
   BuildEngineInput,
@@ -60,7 +62,7 @@ export function calculateBuild(
   }
 
   const families = new Map<string, string>();
-  const equipped: EquippedMod[] = [];
+  const equipped: EffectSource[] = [];
   const slots: SlotResult[] = [];
   let used = 0;
   let aura = 0;
@@ -151,7 +153,13 @@ export function calculateBuild(
       continue;
     }
     families.set(family, mod.name);
-    equipped.push({ mod, rank: cfg.rank, slotId: def.slotId });
+    equipped.push({
+      kind: "mod",
+      id: mod.id,
+      name: mod.name,
+      slotId: def.slotId,
+      ...rankEffects(mod, cfg.rank),
+    });
 
     const drain: DrainResult =
       def.kind === "aura" ? auraBonus(mod, cfg.rank, polarity) : modDrain(mod, cfg.rank, polarity);
@@ -187,13 +195,18 @@ export function calculateBuild(
     slots.map((s) => s.polarity),
   );
 
-  // Stats only use mods that passed validation; invalid ones are already errors.
-  const statsResult = calculateStats(warframe, equipped);
+  const extras = resolveExtras(input.configuration, warframe, catalog);
+  errors.push(...extras.errors);
+  warnings.push(...extras.warnings);
+  extras.rules.forEach((r) => rulesUsed.add(r));
+
+  // Stats only use items that passed validation; invalid ones are already errors.
+  const statsResult = calculateStats(warframe, [...equipped, ...extras.sources]);
   statsResult.rules.forEach((r) => rulesUsed.add(r));
   if (statsResult.unsupportedCount > 0) {
     warnings.push({
       code: "EFFECTS_NOT_CALCULATED",
-      message: `${statsResult.unsupportedCount} mod effect${statsResult.unsupportedCount === 1 ? " isn't" : "s aren't"} calculated (conditional or other mechanics). See effect coverage.`,
+      message: `${statsResult.unsupportedCount} effect${statsResult.unsupportedCount === 1 ? " isn't" : "s aren't"} calculated (conditional or other mechanics). See effect coverage.`,
     });
   }
   for (const name of statsResult.setMods) {
@@ -207,6 +220,8 @@ export function calculateBuild(
     valid: errors.length === 0,
     capacity: { base, auraBonus: aura, maximum, used, remaining },
     slots,
+    arcanes: extras.arcanes,
+    shards: extras.shards,
     forma,
     stats: statsResult.stats,
     statLines: statsResult.lines,
@@ -237,6 +252,8 @@ function emptyResult(errors: BuildIssue[]): BuildCalculationResult {
     valid: false,
     capacity: { base: 0, auraBonus: 0, maximum: 0, used: 0, remaining: 0 },
     slots: [],
+    arcanes: [],
+    shards: [],
     forma: { forma: 0, "umbra-forma": 0, "omni-forma": 0, total: 0 },
     stats: {},
     statLines: [],
