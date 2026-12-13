@@ -175,7 +175,7 @@ updates the shared copy. `/community/[id]` reads that copy on the server, as a s
   batch, and the rules refuse a stamp less than 15 seconds after the last. Names change once a minute.
 - **Unique names.** `usernames/{name in lower case}` and `profiles/{uid}` change in one batch, and the
   rules check each against the other, so a player holds exactly one name. Builds store only the
-  author's id, so a new name shows everywhere.
+  author's id, so a new name shows everywhere. Players set and change it on `/profile`.
 - **Reports** are named `<build>_<reporter>`, which allows one per player per build.
 - Goals, content types, report reasons and reserved names are in `packages/shared` and repeated in
   `firestore.rules`; a rules test fails if they differ.

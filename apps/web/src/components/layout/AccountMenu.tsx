@@ -25,6 +25,9 @@ export function AccountMenu() {
       <Link href="/builds" className={link}>
         My builds
       </Link>
+      <Link href="/profile" className={link}>
+        Profile
+      </Link>
       <button
         type="button"
         onClick={() => signOut(getFirebase().auth)}

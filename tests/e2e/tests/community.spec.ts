@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { equipMod, openBuilder, save, signUp, slot, type Account } from "./helpers";
 
 const DOCS =
@@ -8,16 +8,16 @@ const OOB = "http://127.0.0.1:9099/emulator/v1/projects/demo-cephalon-forge/oobC
 
 const dialog = (page: Page) => page.getByRole("dialog");
 
-/** Asks for the verification email in the open window and follows its link. */
-async function verifyEmail(page: Page, account: Account) {
-  await dialog(page).getByRole("button", { name: "Send verification email" }).click();
-  await expect(dialog(page).getByText(/^Sent to/)).toBeVisible();
+/** Asks for the verification email in the open window (or `within`) and follows its link. */
+async function verifyEmail(page: Page, account: Account, within: Page | Locator = dialog(page)) {
+  await within.getByRole("button", { name: "Send verification email" }).click();
+  await expect(within.getByText(/^Sent to/)).toBeVisible();
   const { oobCodes } = (await (await page.request.get(OOB)).json()) as {
     oobCodes: { email: string; oobLink: string }[];
   };
   const link = oobCodes.findLast((c) => c.email === account.email)!.oobLink;
   expect((await page.request.get(link)).ok()).toBe(true);
-  await dialog(page).getByRole("button", { name: "I've verified it" }).click();
+  await within.getByRole("button", { name: "I've verified it" }).click();
 }
 
 const uniqueName = (prefix: string) => `${prefix}-${randomUUID().slice(0, 8)}`;
@@ -242,5 +242,44 @@ test("a player's page lists their public builds, a page at a time", async ({ pag
   await expect(cards).toHaveCount(24);
 
   await page.goto("/players/nobody-has-this-name");
+  await expect(page.getByRole("heading", { name: "Player not found" })).toBeVisible();
+});
+
+test("the author name is chosen and changed on the profile page", async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.goto("/profile");
+  await page.getByRole("main").getByRole("link", { name: "Sign in" }).click();
+  await expect(page).toHaveURL(/\/sign-in\?next=/);
+  const account = await signUp(page, undefined, "/profile");
+  await verifyEmail(page, account, page);
+  const first = uniqueName("Mesa");
+  await page.getByLabel("Public name").fill(first);
+  await page.getByRole("button", { name: "Use this name" }).click();
+  await expect(page.getByText(first, { exact: true })).toBeVisible();
+
+  // Names can change once a minute, so age the first one. "owner" skips rules in the emulator.
+  const headers = { Authorization: "Bearer owner" };
+  const names = DOCS.replace(/published$/, "usernames");
+  const { fields } = (await (
+    await page.request.get(`${names}/${first.toLowerCase()}`, { headers })
+  ).json()) as { fields: { uid: { stringValue: string } } };
+  const profile = `${DOCS.replace(/published$/, "profiles")}/${fields.uid.stringValue}`;
+
+  const second = uniqueName("Mirage");
+  await page.getByRole("button", { name: "Change name" }).click();
+  await page.getByLabel("Public name").fill(second);
+  await page.getByRole("button", { name: "Use this name" }).click();
+  await expect(page.getByText(/once a minute/)).toBeVisible();
+  const aged = await page.request.patch(`${profile}?updateMask.fieldPaths=updatedAt`, {
+    headers,
+    data: { fields: { updatedAt: { timestampValue: "2025-01-01T00:00:00Z" } } },
+  });
+  expect(aged.ok()).toBe(true);
+  await page.getByRole("button", { name: "Use this name" }).click();
+  await expect(page.getByText(/^Saved\./)).toBeVisible();
+
+  await page.getByRole("link", { name: "View public page" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(second);
+  await page.goto(`/players/${first}`);
   await expect(page.getByRole("heading", { name: "Player not found" })).toBeVisible();
 });
