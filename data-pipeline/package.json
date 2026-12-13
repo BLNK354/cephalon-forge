@@ -8,6 +8,7 @@
     "fetch-snapshot": "tsx src/cli/fetch.ts",
     "build-release": "tsx src/cli/build.ts",
     "publish-release": "tsx src/cli/publish.ts",
+    "import-images": "tsx src/cli/images.ts",
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run"
@@ -18,6 +19,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.20.7",
+    "sharp": "0.35.5",
     "tsx": "^4.23.15",
     "typescript": "~6.0.3",
     "vitest": "^5.1.2"

@@ -3,8 +3,7 @@
 import { SETTABLE_POLARITIES, UMBRA, type SlotResult } from "@cephalon-forge/build-engine";
 import { ArcanePanel } from "./ArcanePanel";
 import { useCalculation, useEditor, useEditorCatalog } from "./EditorContext";
-import { ModPicker } from "./ModPicker";
-import { PanelFrame, RankControl, RemoveButton } from "./PanelParts";
+import { EmptyHint, PanelFrame, RankControl, RemoveButton } from "./PanelParts";
 import { ShardPanel } from "./ShardPanel";
 import { polarityLabel, RELATION_COLOR, RELATION_TEXT } from "./labels";
 
@@ -88,10 +87,11 @@ function ModPanel({ slot }: { slot: SlotResult }) {
           />
           <RemoveButton onClick={() => remove(slot.slotId)}>Remove mod</RemoveButton>
         </div>
-      ) : null}
+      ) : (
+        <EmptyHint>Choose a mod from the collection, or drag one onto the slot.</EmptyHint>
+      )}
 
       <PolarityControl slot={slot} />
-      <ModPicker key={slot.slotId} slot={slot} />
     </PanelFrame>
   );
 }

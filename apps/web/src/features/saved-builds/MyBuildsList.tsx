@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { SavedWarframeBuild } from "@cephalon-forge/shared";
+import { GameArt } from "@/components/game/GameArt";
 import { useAuth } from "@/features/authentication/AuthProvider";
 import { buildErrorMessage, deleteBuild, listMyBuilds } from "@/services/builds";
 
@@ -95,10 +96,12 @@ function AccountBuilds(props: Props) {
   return (
     <ul className="space-y-3">
       {state.builds.map((b) => (
-        <li
-          key={b.id}
-          className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-800 bg-slate-900/60 p-4"
-        >
+        <li key={b.id} className="hud flex flex-wrap items-center justify-between gap-3 p-3">
+          <GameArt
+            folder="warframes"
+            id={b.warframeId}
+            className="h-16 w-16 object-contain object-bottom"
+          />
           <Link
             href={`/builder/${b.warframeId}?build=${b.id}`}
             className="min-w-0 flex-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"

@@ -21,6 +21,9 @@ export { slotCompatibility, isPickable } from "./compatibility";
 export { RULES, EXILUS_UNCONFIRMED, type GameRule, type RuleStatus } from "./rules/registry";
 export {
   createConfiguration,
+  moveArcane,
+  moveMod,
+  moveShard,
   setMod,
   setRank,
   setPolarity,

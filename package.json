@@ -21,7 +21,8 @@
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
     "data:fetch": "pnpm --filter @cephalon-forge/data-pipeline run fetch-snapshot",
     "data:build": "pnpm --filter @cephalon-forge/data-pipeline run build-release",
-    "data:publish": "pnpm --filter @cephalon-forge/data-pipeline run publish-release"
+    "data:publish": "pnpm --filter @cephalon-forge/data-pipeline run publish-release",
+    "data:images": "pnpm --filter @cephalon-forge/data-pipeline run import-images"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

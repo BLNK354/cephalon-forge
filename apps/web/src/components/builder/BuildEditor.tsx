@@ -3,14 +3,18 @@
 import Link from "next/link";
 import { Suspense, useEffect } from "react";
 import type { Arcane, Mod, Shard, Warframe } from "@cephalon-forge/shared";
+import { GameArt } from "@/components/game/GameArt";
+import { Collection } from "./Collection";
+import { DragLayer } from "./DragLayer";
 import { EditorProvider, useEditor } from "./EditorContext";
-import { ExtrasGrid } from "./ExtrasGrid";
+import { FormaDock } from "./FormaDock";
+import { FrameStage } from "./FrameStage";
 import { SaveControls } from "./SaveControls";
 import { SavedBuildLoader } from "./SavedBuildLoader";
 import { SlotGrid } from "./SlotGrid";
 import { SlotPanel } from "./SlotPanel";
 import { CoveragePanel, StatsPanel } from "./StatsPanel";
-import { CapacityPanel, FormaPanel, IssuesPanel } from "./StatusPanels";
+import { CapacityPanel, IssuesPanel } from "./StatusPanels";
 
 function EditorHeader() {
   const warframe = useEditor((s) => s.warframe);
@@ -20,7 +24,7 @@ function EditorHeader() {
 
   return (
     <header className="space-y-4">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
         <div>
           <nav aria-label="Breadcrumb" className="text-sm text-slate-400">
             <Link href="/builder" className="hover:text-cyan-300">
@@ -28,34 +32,39 @@ function EditorHeader() {
             </Link>{" "}
             / <span className="text-slate-300">{warframe.name}</span>
           </nav>
-          <h1 className="mt-1 text-3xl font-semibold tracking-tight text-slate-50">
+          <h1 className="font-display text-4xl leading-none font-semibold tracking-wide text-slate-50 uppercase">
             {warframe.name}
           </h1>
         </div>
-        <Suspense fallback={null}>
-          <SaveControls />
-        </Suspense>
-      </div>
-      <div className="flex flex-wrap items-center gap-3">
-        <label className="flex min-h-10 cursor-pointer items-center gap-2 rounded-md border border-slate-700 px-3 text-sm text-slate-200">
-          <input
-            type="checkbox"
-            checked={reactor}
-            onChange={(e) => toggleReactor(e.target.checked)}
-            className="h-4 w-4 accent-cyan-400"
-          />
-          Orokin Reactor
-        </label>
-        <button
-          type="button"
-          onClick={() => {
-            if (window.confirm("Remove all mods, arcanes, shards and Forma from this build?"))
-              reset();
-          }}
-          className="min-h-10 rounded-md border border-slate-700 px-3 text-sm text-slate-300 hover:border-slate-500 focus-visible:outline-2 focus-visible:outline-cyan-300"
-        >
-          Clear build
-        </button>
+        <div className="flex flex-wrap items-center gap-3">
+          <label className="reactor relative flex min-h-10 items-center gap-2 pr-3 pl-1 text-sm">
+            <input
+              type="checkbox"
+              checked={reactor}
+              onChange={(e) => toggleReactor(e.target.checked)}
+              className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+            />
+            <GameArt folder="items" id="orokin-reactor" eager className="h-9 w-9 object-contain" />
+            <span>
+              Orokin Reactor <span aria-hidden>{reactor ? "· on" : "· off"}</span>
+            </span>
+          </label>
+          <button
+            type="button"
+            onClick={() => {
+              if (window.confirm("Remove all mods, arcanes, shards and Forma from this build?"))
+                reset();
+            }}
+            className="min-h-10 rounded-md border border-slate-700 px-3 text-sm text-slate-300 hover:border-slate-500 focus-visible:outline-2 focus-visible:outline-cyan-300"
+          >
+            Clear build
+          </button>
+        </div>
+        <div className="w-full sm:ml-auto sm:w-auto">
+          <Suspense fallback={null}>
+            <SaveControls />
+          </Suspense>
+        </div>
       </div>
       <Suspense fallback={null}>
         <SavedBuildLoader />
@@ -92,25 +101,30 @@ export function BuildEditor(props: {
       gameDataVersion={props.gameDataVersion}
     >
       <UnsavedChangesGuard />
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
-        <EditorHeader />
-        <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-          <div className="space-y-6">
-            <SlotGrid />
-            <ExtrasGrid />
-            <div className="grid gap-6 sm:grid-cols-2">
+      <DragLayer>
+        <div className="arsenal mx-auto max-w-[110rem] px-4 py-5 sm:px-6">
+          <EditorHeader />
+          <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[20rem_minmax(0,1fr)_20rem] 2xl:grid-cols-[25rem_minmax(0,1fr)_23rem]">
+            {/* On phones the columns dissolve, so the collection can stick to the bottom of
+                the screen all the way from the Warframe down. */}
+            <div className="contents lg:block lg:space-y-4">
+              <FrameStage />
               <CapacityPanel />
-              <FormaPanel />
+              <FormaDock />
             </div>
-            <StatsPanel />
-            <IssuesPanel />
-            <CoveragePanel />
-          </div>
-          <div className="lg:sticky lg:top-6 lg:self-start">
-            <SlotPanel />
+            <div className="contents min-w-0 lg:block lg:space-y-4">
+              <SlotGrid />
+              <Collection />
+            </div>
+            <div className="space-y-4 lg:col-span-2 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4 lg:space-y-0 xl:col-span-1 xl:block xl:space-y-4">
+              <SlotPanel />
+              <StatsPanel />
+              <IssuesPanel />
+              <CoveragePanel />
+            </div>
           </div>
         </div>
-      </div>
+      </DragLayer>
     </EditorProvider>
   );
 }

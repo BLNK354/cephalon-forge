@@ -45,14 +45,11 @@ export function StatsPanel() {
   const efficiency = ability.find((l) => l.statId === "abilityEfficiency");
 
   return (
-    <section
-      aria-labelledby="stats-heading"
-      className="rounded-lg border border-slate-800 bg-slate-900/60 p-5"
-    >
-      <h2 id="stats-heading" className="text-sm font-semibold text-slate-200">
+    <section aria-labelledby="stats-heading" className="hud p-4">
+      <h2 id="stats-heading" className="hud-title">
         Stats
       </h2>
-      <div className="mt-3 grid gap-6 sm:grid-cols-2">
+      <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
         <div>
           <h3 className="text-xs font-semibold tracking-wide text-slate-500 uppercase">
             Abilities
@@ -111,10 +108,7 @@ export function CoveragePanel() {
   const calculated = coverage.filter((c) => c.implementation === "implemented").length;
 
   return (
-    <section
-      aria-labelledby="coverage-heading"
-      className="rounded-lg border border-slate-800 bg-slate-900/60 p-5"
-    >
+    <section aria-labelledby="coverage-heading" className="hud p-4">
       <details>
         <summary className="cursor-pointer text-sm font-semibold text-slate-200">
           <span id="coverage-heading">Effect coverage</span>{" "}

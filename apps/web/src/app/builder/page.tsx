@@ -17,11 +17,13 @@ export default function BuilderIndexPage() {
   }));
 
   return (
-    <div className="mx-auto max-w-5xl px-6 py-10">
-      <h1 className="text-3xl font-semibold tracking-tight text-slate-50">New build</h1>
+    <div className="arsenal mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      <h1 className="font-display text-4xl font-semibold tracking-wide text-slate-50 uppercase">
+        New build
+      </h1>
       <p className="mt-2 max-w-2xl text-slate-400">Choose a Warframe to open it in the builder.</p>
-      <div className="mt-8">
-        <WarframeCatalog warframes={summaries} hrefBase="/builder" />
+      <div className="mt-6">
+        <WarframeCatalog warframes={summaries} hrefBase="/builder" carousel />
       </div>
     </div>
   );

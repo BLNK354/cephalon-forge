@@ -1,9 +1,10 @@
 @import "tailwindcss";
 
-/* Provisional palette: final brand colours are still an open decision. */
 :root {
-  --background: #070b12;
+  color-scheme: dark;
+  --background: #05080e;
   --foreground: #e2e8f0;
+  --gold: #e8cf8f;
 }
 
 @theme inline {
@@ -11,10 +12,469 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-rajdhani);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* ---- Arsenal look -------------------------------------------------------- */
+
+@layer components {
+  /* Metal trim, set per item. */
+  .rarity-common {
+    --rarity: #d8a27c;
+  }
+  .rarity-uncommon {
+    --rarity: #cfd8e6;
+  }
+  .rarity-rare {
+    --rarity: #f0d27a;
+  }
+  .rarity-legendary {
+    --rarity: #f4f1ff;
+  }
+
+  .arsenal {
+    position: relative;
+    isolation: isolate;
+  }
+  /* Light falling from above. */
+  .arsenal::before {
+    content: "";
+    position: fixed;
+    pointer-events: none;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(60rem 30rem at 18% 8%, rgb(56 120 150 / 0.28), transparent 70%),
+      radial-gradient(50rem 26rem at 78% 0%, rgb(150 120 60 / 0.16), transparent 70%);
+  }
+
+  .hud {
+    position: relative;
+    border: 1px solid rgb(148 190 210 / 0.18);
+    border-radius: 0.5rem;
+    background: linear-gradient(160deg, rgb(18 30 44 / 0.82), rgb(7 12 20 / 0.82));
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+  }
+  .hud::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 1rem;
+    width: 3rem;
+    height: 2px;
+    background: var(--gold);
+    opacity: 0.7;
+  }
+  .hud-title {
+    font-family: var(--font-rajdhani), sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .hud-tab {
+    min-height: 2.25rem;
+    padding: 0 0.8rem;
+    border-bottom: 2px solid rgb(148 163 184 / 0.2);
+    font-family: var(--font-rajdhani), sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #94a3b8;
+    cursor: pointer;
+  }
+  .hud-tab:hover {
+    color: #e2e8f0;
+  }
+  .hud-tab[aria-pressed="true"] {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .hud-tab:focus-visible {
+    outline: 2px solid #67e8f9;
+    outline-offset: -2px;
+  }
+
+  /* ---- The Warframe on its platform ---- */
+  .frame-scene {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    background: radial-gradient(90% 60% at 50% 45%, rgb(70 140 170 / 0.3), transparent 75%);
+    perspective: 900px;
+  }
+  .frame-halo,
+  .frame-platform,
+  .frame-portrait {
+    position: absolute;
+    transition: transform 250ms ease-out;
+  }
+  .frame-halo {
+    inset: 4% 12% 18%;
+    border-radius: 50%;
+    border: 1px solid rgb(232 207 143 / 0.4);
+    box-shadow:
+      0 0 0 10px rgb(232 207 143 / 0.05),
+      0 0 0 11px rgb(232 207 143 / 0.2),
+      inset 0 0 60px rgb(103 200 230 / 0.18);
+    transform: translateZ(-80px) translate(calc(var(--tx, 0) * -22px), calc(var(--ty, 0) * -14px));
+  }
+  .frame-platform {
+    left: 8%;
+    right: 8%;
+    bottom: -18%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    transform: rotateX(78deg) translateZ(-20px) rotateZ(calc(var(--tx, 0) * 24deg));
+    background:
+      repeating-conic-gradient(rgb(232 207 143 / 0.5) 0 1.5deg, transparent 1.5deg 15deg),
+      radial-gradient(circle, rgb(103 232 249 / 0.5), rgb(20 50 70 / 0.6) 45%, transparent 70%);
+    mask: radial-gradient(circle, #000 40%, rgb(0 0 0 / 0.9) 60%, transparent 70%);
+  }
+  .frame-portrait {
+    inset: 0;
+    transform: translateZ(40px) translate(calc(var(--tx, 0) * 26px), calc(var(--ty, 0) * 12px))
+      rotateY(calc(var(--tx, 0) * 14deg));
+    /* The source art is cut off at the waist; fade it into the platform. */
+    mask:
+      linear-gradient(#000 72%, transparent 97%),
+      linear-gradient(90deg, transparent, #000 12% 88%, transparent);
+    mask-composite: intersect;
+    filter: drop-shadow(0 12px 22px rgb(0 0 0 / 0.7));
+  }
+
+  .shard-socket {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+    background: linear-gradient(150deg, rgb(148 190 210 / 0.5), rgb(40 60 80 / 0.6));
+  }
+  .shard-socket::before {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    clip-path: inherit;
+    background: radial-gradient(circle, #16283a, #070d16);
+  }
+  .shard-socket > * {
+    position: absolute;
+    inset: 12%;
+  }
+  .shard-socket.slot-selected {
+    background: #67e8f9;
+  }
+  .shard-socket.slot-ready {
+    background: var(--gold);
+  }
+  .shard-socket.slot-over {
+    background: #fff;
+  }
+  .shard-socket.slot-error {
+    background: #fb7185;
+  }
+
+  /* ---- Choosing a Warframe ---- */
+  .frame-ring {
+    position: relative;
+    overflow: hidden;
+    perspective: 1100px;
+    user-select: none;
+  }
+  .frame-ring-item {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    width: min(24rem, 72vw);
+    height: 92%;
+    cursor: inherit;
+    transform: translateX(calc(-50% + var(--offset) * min(13rem, 34vw)))
+      translateZ(calc(var(--distance) * -190px)) rotateY(calc(var(--offset) * -26deg));
+    transition:
+      transform 420ms cubic-bezier(0.2, 0.8, 0.3, 1),
+      filter 420ms,
+      opacity 420ms;
+    filter: brightness(calc(1 - var(--distance) * 0.26));
+    opacity: calc(1.15 - var(--distance) * 0.28);
+    mask: linear-gradient(#000 70%, transparent 98%);
+  }
+  .frame-ring-floor {
+    position: absolute;
+    left: 50%;
+    bottom: -14rem;
+    width: 34rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    transform: translateX(-50%) rotateX(76deg);
+    background:
+      repeating-conic-gradient(rgb(232 207 143 / 0.45) 0 1deg, transparent 1deg 10deg),
+      radial-gradient(circle, rgb(103 232 249 / 0.4), transparent 68%);
+    mask: radial-gradient(circle, #000 50%, transparent 70%);
+  }
+  .frame-card {
+    /* Off-screen cards aren't drawn until they're scrolled to. */
+    content-visibility: auto;
+    contain-intrinsic-size: auto 14rem;
+  }
+  .frame-card-art {
+    transition: transform 250ms ease-out;
+  }
+  .frame-card:hover .frame-card-art {
+    transform: scale(1.12) translate(calc(var(--tx, 0) * 14px), calc(var(--ty, 0) * 8px));
+  }
+
+  /* ---- Slots ---- */
+  .slot {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--rarity, #64809a) 45%, transparent);
+    border-radius: 0.4rem;
+    background: linear-gradient(165deg, rgb(30 46 64 / 0.75), rgb(8 13 22 / 0.85));
+    cursor: pointer;
+  }
+  .slot:hover {
+    border-color: var(--rarity, #94a3b8);
+  }
+  .slot:focus-visible {
+    outline: 2px solid #67e8f9;
+    outline-offset: 2px;
+  }
+  .slot-selected:not(.shard-socket) {
+    border-color: #67e8f9;
+    box-shadow:
+      0 0 0 1px #67e8f9,
+      0 0 18px rgb(103 232 249 / 0.3);
+  }
+  .slot-error:not(.shard-socket) {
+    border-color: #fb7185;
+  }
+  .slot-ready:not(.shard-socket) {
+    border-color: var(--gold);
+    border-style: dashed;
+  }
+  .slot-over:not(.shard-socket) {
+    border-style: solid;
+    box-shadow:
+      0 0 0 2px var(--gold),
+      0 0 28px rgb(232 207 143 / 0.5);
+  }
+  .slot-blocked:not(.shard-socket) {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  .tilt {
+    transition:
+      transform 160ms ease-out,
+      box-shadow 160ms ease-out,
+      border-color 160ms;
+    transform: perspective(700px) rotateY(calc(var(--tx, 0) * 16deg))
+      rotateX(calc(var(--ty, 0) * -14deg));
+  }
+  :hover > .tilt:not(:disabled) {
+    transform: perspective(700px) rotateY(calc(var(--tx, 0) * 16deg))
+      rotateX(calc(var(--ty, 0) * -14deg)) translateZ(18px);
+  }
+  /* On wide screens the columns curve towards the player like a cockpit display. */
+  @media (width >= 64rem) {
+    .slot-wall {
+      perspective: 1400px;
+    }
+    .slot-wall > div > :nth-child(4n + 1) {
+      transform: rotateY(9deg);
+    }
+    .slot-wall > div > :nth-child(4n + 2) {
+      transform: rotateY(3deg) translateZ(-8px);
+    }
+    .slot-wall > div > :nth-child(4n + 3) {
+      transform: rotateY(-3deg) translateZ(-8px);
+    }
+    .slot-wall > div > :nth-child(4n) {
+      transform: rotateY(-9deg);
+    }
+  }
+
+  .slot-fill {
+    animation: slot-land 320ms cubic-bezier(0.2, 1.3, 0.4, 1);
+  }
+  .forma-applied {
+    animation: forma-burst 800ms ease-out;
+  }
+  .forma-picker {
+    transform: translate(-50%, -50%);
+    animation: forma-open 180ms ease-out;
+  }
+  .forma-token {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.4rem 0.2rem;
+    border: 1px solid transparent;
+    border-radius: 0.4rem;
+    text-align: center;
+    cursor: grab;
+    transition: transform 160ms ease-out;
+  }
+  .forma-token:hover {
+    border-color: rgb(232 207 143 / 0.4);
+    transform: translateY(-2px);
+  }
+  .forma-token[aria-pressed="true"] {
+    border-color: var(--gold);
+    background: rgb(232 207 143 / 0.12);
+  }
+  .forma-token:focus-visible {
+    outline: 2px solid #67e8f9;
+  }
+
+  .reactor {
+    border: 1px solid rgb(148 163 184 / 0.25);
+    border-radius: 0.4rem;
+    color: #94a3b8;
+  }
+  .reactor img {
+    filter: grayscale(1) brightness(0.6);
+  }
+  .reactor:has(:checked) {
+    border-color: rgb(232 207 143 / 0.55);
+    color: #f1f5f9;
+  }
+  .reactor:has(:checked) img {
+    filter: drop-shadow(0 0 6px rgb(120 200 255 / 0.7));
+  }
+  .reactor:has(:focus-visible) {
+    outline: 2px solid #67e8f9;
+  }
+
+  .capacity-bar {
+    height: 0.5rem;
+    overflow: hidden;
+    border-radius: 1px;
+    background: #14202e;
+    transform: skewX(-24deg);
+  }
+
+  /* ---- Collection ---- */
+  .card-face {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--rarity, #64809a) 60%, transparent);
+    border-radius: 0.4rem;
+    box-shadow: inset 0 0 0 2px rgb(0 0 0 / 0.5);
+  }
+  .card-face:hover {
+    border-color: var(--rarity);
+  }
+  .collection-list {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(148 190 210 / 0.35) transparent;
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    overflow-x: auto;
+    padding: 0.4rem 0.25rem;
+    overscroll-behavior-x: contain;
+  }
+  .collection-card {
+    flex: 0 0 7.5rem;
+    /* Off-screen cards aren't drawn until they're scrolled to. */
+    content-visibility: auto;
+    contain-intrinsic-size: 7.5rem 10rem;
+  }
+  .collection-card button,
+  .slot,
+  .forma-token {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: manipulation;
+  }
+  .collection-card button:not(:disabled) {
+    cursor: grab;
+  }
+  .collection-remove {
+    border-color: rgb(251 113 133 / 0.6);
+  }
+  .collection-remove-over {
+    background: rgb(136 19 55 / 0.35);
+  }
+  @media (width < 64rem) {
+    /* Stays in reach while scrolling past the slots, so cards can be dragged up to them. */
+    .collection {
+      position: sticky;
+      bottom: 0;
+      z-index: 30;
+      background: rgb(7 12 20 / 0.97);
+    }
+  }
+  @media (width >= 64rem) {
+    .collection-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+      max-height: 27rem;
+      overflow: hidden auto;
+    }
+  }
+
+  .held-item {
+    transform: perspective(600px) rotateY(calc(var(--lean, 0) * 28deg))
+      rotateZ(calc(var(--lean, 0) * 7deg)) scale(1.06);
+    transition: transform 140ms ease-out;
+    filter: drop-shadow(0 18px 18px rgb(0 0 0 / 0.6));
+  }
+}
+
+@keyframes slot-land {
+  from {
+    transform: scale(1.35);
+    opacity: 0;
+    filter: brightness(2.4);
+  }
+}
+@keyframes forma-burst {
+  from {
+    box-shadow: 0 0 0 0 rgb(232 207 143 / 0.9);
+    transform: scale(1.9) rotate(-90deg);
+    filter: brightness(2.5);
+  }
+  to {
+    box-shadow: 0 0 0 26px rgb(232 207 143 / 0);
+  }
+}
+@keyframes forma-open {
+  from {
+    transform: translate(-50%, -50%) scale(0.6) rotate(-8deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt,
+  :hover > .tilt:not(:disabled),
+  .held-item,
+  .frame-portrait,
+  .frame-halo,
+  .frame-card:hover .frame-card-art {
+    transform: none;
+    transition: none;
+  }
+  .frame-ring-item {
+    transition: none;
+  }
+  .slot-fill,
+  .forma-applied,
+  .forma-picker {
+    animation: none;
+  }
 }

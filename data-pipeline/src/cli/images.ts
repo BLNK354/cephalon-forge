@@ -1,0 +1,159 @@
+/**
+ * Downloads game art for the current release and writes it, resized, into the web app.
+ *   pnpm data:images
+ * Files are named by our own ids, so the app can work out every URL itself. Items without
+ * art are listed in the generated file. The art belongs to Digital Extremes: see
+ * docs/DATA_SOURCES.md before changing what's used or how.
+ */
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import sharp from "sharp";
+import { CURRENT_POINTER, rawDirFor, RELEASES_DIR, REPO_ROOT, WFCD_SOURCE } from "../config";
+import { readRelease } from "../release-io";
+
+const OUT_DIR = join(REPO_ROOT, "apps/web/public/game");
+const GENERATED = join(REPO_ROOT, "apps/web/src/lib/gameArt.generated.ts");
+
+interface RawItem {
+  uniqueName: string;
+  name?: string;
+  imageName?: string;
+}
+interface Job {
+  folder: string;
+  id: string;
+  imageName: string | undefined;
+  /** Drawn over the image, e.g. a Tauforged shard's glow over the plain gem. */
+  overlayName?: string | undefined;
+  size: number;
+}
+
+const { currentVersion } = JSON.parse(readFileSync(CURRENT_POINTER, "utf8")) as {
+  currentVersion: string;
+};
+const { catalog, manifest } = readRelease(join(RELEASES_DIR, currentVersion));
+const tag = manifest.source.sourceVersion;
+
+const readRaw = (file: string) =>
+  JSON.parse(readFileSync(join(rawDirFor(tag), file), "utf8")) as RawItem[];
+const imageByUniqueName = (file: string) =>
+  new Map(readRaw(file).map((i) => [i.uniqueName, i.imageName]));
+
+const frames = imageByUniqueName("Warframes.json");
+const mods = imageByUniqueName("Mods.json");
+const arcanes = imageByUniqueName("Arcanes.json");
+
+// Forma, Reactor and shard icons live in a file the catalog doesn't need.
+const misc = (await (await get(WFCD_SOURCE.fileUrl(tag, "Misc.json"))).json()) as RawItem[];
+const miscImage = (name: string) => misc.find((i) => i.name === name && i.imageName)?.imageName;
+
+const jobs: Job[] = [
+  ...catalog.warframes.map((w) => ({
+    folder: "warframes",
+    id: w.id,
+    imageName: frames.get(w.source.uniqueName),
+    size: 512,
+  })),
+  ...catalog.mods.map((m) => ({
+    folder: "mods",
+    id: m.id,
+    imageName: mods.get(m.source.uniqueName),
+    size: 256,
+  })),
+  ...catalog.arcanes.map((a) => ({
+    folder: "arcanes",
+    id: a.id,
+    imageName: arcanes.get(a.source.uniqueName),
+    size: 160,
+  })),
+  ...catalog.shards.map((s) => ({
+    folder: "shards",
+    id: s.id,
+    // The source's Tauforged art is only the glow, without the gem.
+    imageName: miscImage(s.name.replace(/^Tauforged /, "")),
+    overlayName: s.tauforged ? miscImage(s.name) : undefined,
+    size: 160,
+  })),
+  ...[
+    ["forma", "Forma"],
+    ["umbra-forma", "Umbra Forma"],
+    ["omni-forma", "Omni Forma"],
+    ["orokin-reactor", "Orokin Reactor"],
+  ].map(([id, name]) => ({ folder: "items", id: id!, imageName: miscImage(name!), size: 160 })),
+];
+
+async function get(url: string): Promise<Response> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const res = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+      if (res.ok || res.status === 404) return res;
+      throw new Error(`${res.status} for ${url}`);
+    } catch (err) {
+      if (attempt === 4) throw err;
+      await new Promise((r) => setTimeout(r, attempt * 1000));
+    }
+  }
+}
+
+// Several items share one image, so download each only once.
+const downloads = new Map<string, Promise<Buffer | null>>();
+function download(imageName: string): Promise<Buffer | null> {
+  let pending = downloads.get(imageName);
+  if (!pending) {
+    const url = `https://raw.githubusercontent.com/${WFCD_SOURCE.repo}/${tag}/data/img/${encodeURIComponent(imageName)}`;
+    pending = get(url).then(async (r) => (r.ok ? Buffer.from(await r.arrayBuffer()) : null));
+    downloads.set(imageName, pending);
+  }
+  return pending;
+}
+
+rmSync(OUT_DIR, { recursive: true, force: true });
+const missing: string[] = [];
+let bytes = 0;
+const queue = [...jobs];
+await Promise.all(
+  Array.from({ length: 12 }, async () => {
+    for (let job = queue.shift(); job; job = queue.shift()) {
+      const source = job.imageName ? await download(job.imageName) : null;
+      if (!source) {
+        missing.push(`${job.folder}/${job.id}`);
+        continue;
+      }
+      const overlay = job.overlayName ? await download(job.overlayName) : null;
+      const { width, height } = await sharp(source).metadata();
+      const combined = overlay
+        ? await sharp(source)
+            .ensureAlpha()
+            .composite([
+              { input: await sharp(overlay).resize(width, height).toBuffer(), blend: "screen" },
+            ])
+            .png()
+            .toBuffer()
+        : source;
+      const image = await sharp(combined)
+        .resize(job.size, job.size, { fit: "inside", withoutEnlargement: true })
+        .webp({ quality: 80 })
+        .toBuffer();
+      mkdirSync(join(OUT_DIR, job.folder), { recursive: true });
+      writeFileSync(join(OUT_DIR, job.folder, `${job.id}.webp`), image);
+      bytes += image.length;
+    }
+  }),
+);
+
+missing.sort();
+writeFileSync(
+  GENERATED,
+  `// Generated by \`pnpm data:images\`. Do not edit by hand.
+/** Data release the art was downloaded for. */
+export const ART_RELEASE = "${currentVersion}";
+
+/** Items with no art, as "folder/id". */
+export const MISSING_ART: readonly string[] = ${JSON.stringify(missing)};
+`,
+  "utf8",
+);
+console.log(
+  `Wrote ${jobs.length - missing.length} images (${(bytes / 1e6).toFixed(1)} MB) for ${currentVersion}.`,
+);
+console.log(missing.length ? `No art for: ${missing.join(", ")}` : "Every item has art.");

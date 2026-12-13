@@ -4,8 +4,8 @@ import { AccountMenu } from "./AccountMenu";
 
 export function SiteHeader() {
   return (
-    <header className="border-b border-slate-800 px-6 py-4">
-      <div className="mx-auto flex max-w-5xl items-center justify-between">
+    <header className="border-b border-slate-800 px-4 py-3 sm:px-6">
+      <div className="mx-auto flex max-w-[110rem] items-center justify-between">
         <Link
           href="/"
           className="font-mono text-sm font-semibold tracking-[0.25em] text-cyan-300 uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"

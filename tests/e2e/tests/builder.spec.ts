@@ -1,5 +1,13 @@
 import { expect, test } from "@playwright/test";
-import { equipArcane, equipMod, openBuilder, panel, slot, socketShard } from "./helpers";
+import {
+  collection,
+  equipArcane,
+  equipMod,
+  openBuilder,
+  panel,
+  slot,
+  socketShard,
+} from "./helpers";
 
 test.beforeEach(({ page }) => openBuilder(page, "saryn-prime"));
 
@@ -49,7 +57,7 @@ test("arcanes and shards change stats, and what isn't calculated is listed", asy
 
   await equipArcane(page, "Arcane 1", "Molt Augmented");
   await slot(page, "Arcane 2").click();
-  await expect(panel(page).getByRole("button", { name: /^Molt Augmented\b/ })).toBeDisabled();
+  await expect(collection(page).getByRole("button", { name: /^Molt Augmented\b/ })).toBeDisabled();
 
   await socketShard(page, "Shard 1", "Crimson", "+10% Ability Strength");
   await expect(stats).toContainText(/Ability Strength\s*110%/);

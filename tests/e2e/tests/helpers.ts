@@ -63,10 +63,15 @@ export function panel(page: Page): Locator {
   return page.getByRole("region", { name: / slot$/ });
 }
 
+/** The cards that can go in the selected slot. */
+export function collection(page: Page): Locator {
+  return page.getByRole("region", { name: "Collection" });
+}
+
 export async function equipMod(page: Page, slotLabel: string, mod: string) {
   await slot(page, slotLabel).click();
   await page.getByLabel("Add a mod").fill(mod);
-  await panel(page)
+  await collection(page)
     .getByRole("button", { name: new RegExp(`^${mod}\\b`) })
     .click();
   await expect(slot(page, slotLabel)).toHaveAccessibleName(new RegExp(`: ${mod} rank`));
@@ -74,8 +79,8 @@ export async function equipMod(page: Page, slotLabel: string, mod: string) {
 
 export async function equipArcane(page: Page, slotLabel: string, arcane: string) {
   await slot(page, slotLabel).click();
-  await panel(page).getByRole("searchbox").fill(arcane);
-  await panel(page)
+  await collection(page).getByRole("searchbox").fill(arcane);
+  await collection(page)
     .getByRole("button", { name: new RegExp(`^${arcane}\\b`) })
     .click();
   await expect(slot(page, slotLabel)).toHaveAccessibleName(new RegExp(`: ${arcane} rank`));

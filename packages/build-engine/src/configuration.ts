@@ -39,6 +39,42 @@ export function setMod(
   return updateSlot(config, slotId, (s) => ({ ...s, modId, rank: modId ? rank : 0 }));
 }
 
+/** Moves a mod to another slot, swapping with whatever is there. Polarities stay with their slots. */
+export function moveMod(config: BuildConfiguration, from: string, to: string): BuildConfiguration {
+  const held = (slotId: string) => config.slots.find((s) => s.slotId === slotId);
+  const a = held(from);
+  const b = held(to);
+  if (from === to || !a?.modId) return config;
+  const placed = setMod(config, to, a.modId, a.rank);
+  return setMod(placed, from, b?.modId ?? null, b?.rank ?? 0);
+}
+
+/** Moves an arcane to another slot, swapping with whatever is there. */
+export function moveArcane(
+  config: BuildConfiguration,
+  from: string,
+  to: string,
+): BuildConfiguration {
+  const swap = (slotId: string) => (slotId === from ? to : slotId === to ? from : slotId);
+  const arcanes = config.arcanes
+    .map((s) => ({ ...s, slotId: swap(s.slotId) }))
+    .sort((a, b) => a.slotId.localeCompare(b.slotId));
+  return { ...config, arcanes };
+}
+
+/** Moves a shard to another slot, swapping with whatever is there. */
+export function moveShard(
+  config: BuildConfiguration,
+  from: string,
+  to: string,
+): BuildConfiguration {
+  const swap = (slotId: string) => (slotId === from ? to : slotId === to ? from : slotId);
+  const shards = config.shards
+    .map((s) => ({ ...s, slotId: swap(s.slotId) }))
+    .sort((a, b) => a.slotId.localeCompare(b.slotId));
+  return { ...config, shards };
+}
+
 export function setRank(
   config: BuildConfiguration,
   slotId: string,

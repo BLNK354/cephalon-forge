@@ -10,11 +10,8 @@ export function PanelFrame({ slotId, children }: { slotId: string; children: Rea
   const slotErrors = errors.filter((e) => e.slotId === slotId);
   const noEffect = warnings.filter((w) => w.slotId === slotId && w.code === "SHARD_NO_EFFECT");
   return (
-    <section
-      aria-labelledby="slot-panel-heading"
-      className="space-y-5 rounded-lg border border-slate-800 bg-slate-900/60 p-5"
-    >
-      <h2 id="slot-panel-heading" className="text-sm font-semibold text-slate-200">
+    <section aria-labelledby="slot-panel-heading" className="hud space-y-4 p-4">
+      <h2 id="slot-panel-heading" className="hud-title">
         {slotLabel(slotId)} slot
       </h2>
       {slotErrors.length > 0 && (
@@ -32,6 +29,10 @@ export function PanelFrame({ slotId, children }: { slotId: string; children: Rea
       {children}
     </section>
   );
+}
+
+export function EmptyHint({ children }: { children: ReactNode }) {
+  return <p className="text-sm text-slate-400">{children}</p>;
 }
 
 export function RankControl(props: {

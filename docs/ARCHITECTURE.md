@@ -55,6 +55,18 @@ pinned source tag ──fetch──▶ raw/ (local, SHA-256 recorded)
 Every saved build records `gameDataVersion`, `schemaVersion` (`SCHEMA_VERSION` in shared) and
 `calculationVersion` (`CALCULATION_VERSION` in the engine).
 
+## Arsenal interface
+
+- **Drag and drop** (`components/builder/DragLayer.tsx`, dnd-kit) covers mods, arcanes, shards and
+  Forma. `drag.ts` decides what fits where, using the engine's own rules. Every drag also has a
+  click path (choose a slot, press a card; pick up a Forma, press a slot), which is what keyboard
+  and screen reader users rely on, so keep both working.
+- **Shards need an effect**, so a placed shard is a `shardDraft` in the editor store and only joins
+  the build once an effect is chosen.
+- **3D effects are CSS only.** `tilt.ts` sets two CSS variables from the pointer and `globals.css`
+  does the rest, without React renders. All of it is off under `prefers-reduced-motion`.
+- **Art** goes through `lib/gameArt.ts`, and every use has a fallback. See `docs/DATA_SOURCES.md`.
+
 ## Build engine (Milestone C)
 
 `calculateBuild(input, catalog)` is pure: the caller passes the Warframe and mod data in, so the

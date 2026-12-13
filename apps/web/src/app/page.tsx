@@ -1,38 +1,44 @@
 import Link from "next/link";
 import { PRODUCT_NAME, SCHEMA_VERSION } from "@cephalon-forge/shared";
 import { CALCULATION_VERSION } from "@cephalon-forge/build-engine";
+import { FrameScene } from "@/components/game/FrameScene";
 import { BackendStatus } from "@/components/shared/BackendStatus";
 
 const roadmap = [
   { label: "Warframe catalog ✓", detail: "Browse frames, variants, base stats and abilities." },
   { label: "Build editor ✓", detail: "Mods, ranks, Aura and Exilus, polarities and Forma." },
   { label: "Honest calculations ✓", detail: "Capacity and supported stats, with gaps flagged." },
-  { label: "Private builds", detail: "Sign in with Google or email and keep your builds." },
+  { label: "Private builds ✓", detail: "Sign in with Google or email and keep your builds." },
 ];
 
 export default function HomePage() {
   return (
-    <div className="mx-auto max-w-5xl px-6 py-16">
-      <p className="font-mono text-xs tracking-[0.3em] text-cyan-400 uppercase">
-        Goal-driven Warframe builds
-      </p>
-      <h1 className="mt-4 text-4xl font-semibold tracking-tight text-slate-50 sm:text-5xl">
-        {PRODUCT_NAME}
-      </h1>
-      <p className="mt-4 max-w-2xl text-lg text-slate-300">
-        A build lab that does the maths deterministically, tells you what it can and can&apos;t
-        calculate yet, and explains why a build works.
-      </p>
-      <Link
-        href="/warframes"
-        className="mt-8 inline-flex min-h-11 items-center rounded-md bg-cyan-400 px-5 font-medium text-slate-950 hover:bg-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
-      >
-        Browse Warframes
-      </Link>
+    <div className="arsenal mx-auto max-w-6xl px-6 py-12">
+      <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_24rem]">
+        <div>
+          <p className="font-mono text-xs tracking-[0.3em] text-cyan-400 uppercase">
+            Goal-driven Warframe builds
+          </p>
+          <h1 className="mt-4 font-display text-6xl leading-none font-semibold tracking-wide text-slate-50 uppercase">
+            {PRODUCT_NAME}
+          </h1>
+          <p className="mt-4 max-w-2xl text-lg text-slate-300">
+            A build lab that does the maths deterministically, tells you what it can and can&apos;t
+            calculate yet, and explains why a build works.
+          </p>
+          <Link
+            href="/builder"
+            className="mt-8 inline-flex min-h-11 items-center rounded-md bg-cyan-400 px-5 font-medium text-slate-950 hover:bg-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+          >
+            Enter the Arsenal
+          </Link>
+        </div>
+        <FrameScene id="excalibur-umbra" name="Excalibur Umbra" className="h-96" />
+      </div>
 
       <section aria-labelledby="roadmap-heading" className="mt-12">
         <h2 id="roadmap-heading" className="text-sm font-semibold text-slate-200">
-          Coming in V0.1
+          In V0.1
         </h2>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
           {roadmap.map((item) => (

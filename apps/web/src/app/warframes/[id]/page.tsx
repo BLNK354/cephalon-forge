@@ -10,6 +10,7 @@ import {
   warframes,
 } from "@cephalon-forge/game-data";
 import { DataSourceNote } from "@/components/shared/DataSourceNote";
+import { FrameScene } from "@/components/game/FrameScene";
 import { GameText } from "@/components/shared/GameText";
 import { VARIANT_LABEL } from "@/components/warframes/labels";
 
@@ -83,7 +84,7 @@ async function WarframeDetail({ params }: { params: Promise<{ id: string }> }) {
   ];
 
   return (
-    <div className="mx-auto max-w-5xl px-6 py-10">
+    <div className="arsenal mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <nav aria-label="Breadcrumb" className="text-sm text-slate-400">
         <Link
           href="/warframes"
@@ -94,42 +95,45 @@ async function WarframeDetail({ params }: { params: Promise<{ id: string }> }) {
         / <span className="text-slate-300">{warframe.name}</span>
       </nav>
 
-      <header className="mt-4">
-        <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-3xl font-semibold tracking-tight text-slate-50 sm:text-4xl">
-            {warframe.name}
-          </h1>
-          <span className="rounded border border-cyan-400/40 px-2 py-0.5 text-xs text-cyan-200">
-            {VARIANT_LABEL[warframe.variant]}
-          </span>
-          {warframe.vaulted && (
-            <span className="rounded border border-amber-400/40 px-2 py-0.5 text-xs text-amber-200">
-              Vaulted
+      <header className="mt-4 grid items-center gap-6 md:grid-cols-[20rem_minmax(0,1fr)]">
+        <FrameScene id={warframe.id} name={warframe.name} className="h-80" />
+        <div>
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="font-display text-5xl leading-none font-semibold tracking-wide text-slate-50 uppercase">
+              {warframe.name}
+            </h1>
+            <span className="rounded border border-cyan-400/40 px-2 py-0.5 text-xs text-cyan-200">
+              {VARIANT_LABEL[warframe.variant]}
             </span>
-          )}
-        </div>
-        {warframe.description && (
-          <p className="mt-3 max-w-3xl text-slate-300">{warframe.description}</p>
-        )}
-        {variants.length > 0 && (
-          <p className="mt-3 text-sm text-slate-400">
-            Other variants:{" "}
-            {variants.map((v, i) => (
-              <span key={v.id}>
-                {i > 0 && ", "}
-                <Link href={`/warframes/${v.id}`} className="text-cyan-300 hover:underline">
-                  {v.name}
-                </Link>
+            {warframe.vaulted && (
+              <span className="rounded border border-amber-400/40 px-2 py-0.5 text-xs text-amber-200">
+                Vaulted
               </span>
-            ))}
-          </p>
-        )}
-        <Link
-          href={`/builder/${warframe.id}`}
-          className="mt-5 inline-flex min-h-11 items-center rounded-md bg-cyan-400 px-5 font-medium text-slate-950 hover:bg-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
-        >
-          Build {warframe.name}
-        </Link>
+            )}
+          </div>
+          {warframe.description && (
+            <p className="mt-3 max-w-3xl text-slate-300">{warframe.description}</p>
+          )}
+          {variants.length > 0 && (
+            <p className="mt-3 text-sm text-slate-400">
+              Other variants:{" "}
+              {variants.map((v, i) => (
+                <span key={v.id}>
+                  {i > 0 && ", "}
+                  <Link href={`/warframes/${v.id}`} className="text-cyan-300 hover:underline">
+                    {v.name}
+                  </Link>
+                </span>
+              ))}
+            </p>
+          )}
+          <Link
+            href={`/builder/${warframe.id}`}
+            className="mt-5 inline-flex min-h-11 items-center rounded-md bg-cyan-400 px-5 font-medium text-slate-950 hover:bg-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+          >
+            Build {warframe.name}
+          </Link>
+        </div>
       </header>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_2fr]">

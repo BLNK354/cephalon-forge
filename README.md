@@ -107,6 +107,7 @@ If it looks right:
 
 ```powershell
 pnpm data:publish --release v3
+pnpm data:images   # refresh the art for the new release
 ```
 
 Published releases are never overwritten. The build refuses to change the id of an existing record,
@@ -199,7 +200,9 @@ The Firebase web config identifies the project; it isn't a secret. Never put rea
 - A build saved with an older data release opens with a notice and is updated to the current
   release when you save it again. The previous version isn't kept.
 - No App Check yet (free on Spark); worth enabling before sharing the site widely.
-- No images: Warframe artwork belongs to Digital Extremes and isn't licensed for this project.
+- The Warframe art belongs to Digital Extremes and is used non-commercially. See
+  [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md#images) for the rules and how to switch it off.
+- The 3D look comes from layered 2D art; there are no 3D models.
 - Catalog search/filter state isn't kept in the URL yet.
 - Nothing has been deployed yet; it's all verified against the local emulators. See "Deploying for
   free" above.

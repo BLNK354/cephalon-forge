@@ -17,6 +17,7 @@
     "@cephalon-forge/build-engine": "workspace:*",
     "@cephalon-forge/game-data": "workspace:*",
     "@cephalon-forge/shared": "workspace:*",
+    "@dnd-kit/core": "^6.3.1",
     "firebase": "^13.4.0",
     "next": "16.4.6",
     "react": "19.3.0",

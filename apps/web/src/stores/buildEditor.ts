@@ -2,6 +2,9 @@ import { createStore } from "zustand/vanilla";
 import type { BuildConfiguration, SavedWarframeBuild, Warframe } from "@cephalon-forge/shared";
 import {
   createConfiguration,
+  moveArcane,
+  moveMod,
+  moveShard,
   setArcane,
   setMod,
   setPolarity,
@@ -18,6 +21,9 @@ export interface SavedRef {
   calculationVersion: string;
 }
 
+/** A Forma the player picked up: the next slot they choose receives it. */
+export type FormaToken = "forma" | "umbra-forma" | "omni-forma";
+
 /**
  * Local editor state for one build. Edits stay in the browser; only an
  * explicit save writes to the backend.
@@ -29,6 +35,12 @@ export interface BuildEditorState {
   saved: SavedRef | null;
   selectedSlotId: string;
   dirty: boolean;
+  /** Forma in hand, after clicking one instead of dragging it. */
+  heldForma: FormaToken | null;
+  /** Slot that received a plain Forma and still needs a polarity. */
+  formaSlotId: string | null;
+  /** Shard placed in a slot that still needs an effect. Not part of the build yet. */
+  shardDraft: { slotId: string; shardId: string } | null;
 
   selectSlot: (slotId: string) => void;
   equip: (slotId: string, modId: string, rank: number) => void;
@@ -39,6 +51,12 @@ export interface BuildEditorState {
   socketShard: (slotId: string, shard: { shardId: string; effectId: string } | null) => void;
   toggleReactor: (installed: boolean) => void;
   rename: (name: string) => void;
+  moveMod: (from: string, to: string) => void;
+  moveArcane: (from: string, to: string) => void;
+  moveShard: (from: string, to: string) => void;
+  holdForma: (token: FormaToken | null) => void;
+  askPolarity: (slotId: string | null) => void;
+  draftShard: (slotId: string, shardId: string) => void;
   reset: () => void;
   /** Back to a new, unsaved build, as if the page had just been opened. */
   startNew: () => void;
@@ -55,28 +73,48 @@ export function createBuildEditorStore(warframe: Warframe) {
     const edit = (change: (c: BuildConfiguration) => BuildConfiguration) =>
       set((s) => ({ configuration: change(s.configuration), dirty: true }));
 
+    const idle = { heldForma: null, formaSlotId: null, shardDraft: null };
     const fresh = () => ({
       configuration: createConfiguration(warframe),
       name: `${warframe.name} build`,
       saved: null,
       selectedSlotId: "aura-1",
       dirty: false,
+      ...idle,
     });
 
     return {
       warframe,
       ...fresh(),
 
-      selectSlot: (slotId) => set({ selectedSlotId: slotId }),
+      selectSlot: (slotId) => set({ selectedSlotId: slotId, formaSlotId: null, shardDraft: null }),
       equip: (slotId, modId, rank) => edit((c) => setMod(c, slotId, modId, rank)),
       remove: (slotId) => edit((c) => setMod(c, slotId, null)),
       changeRank: (slotId, rank) => edit((c) => setRank(c, slotId, rank)),
-      changePolarity: (slotId, polarity) => edit((c) => setPolarity(c, slotId, polarity)),
+      changePolarity: (slotId, polarity) => {
+        edit((c) => setPolarity(c, slotId, polarity));
+        set({ heldForma: null, formaSlotId: null });
+      },
       equipArcane: (slotId, arcaneId, rank) => edit((c) => setArcane(c, slotId, arcaneId, rank)),
-      socketShard: (slotId, shard) => edit((c) => setShard(c, slotId, shard)),
+      socketShard: (slotId, shard) => {
+        edit((c) => setShard(c, slotId, shard));
+        set({ shardDraft: null });
+      },
+      moveMod: (from, to) => edit((c) => moveMod(c, from, to)),
+      moveArcane: (from, to) => edit((c) => moveArcane(c, from, to)),
+      moveShard: (from, to) => edit((c) => moveShard(c, from, to)),
+      holdForma: (token) => set({ heldForma: token, formaSlotId: null }),
+      askPolarity: (slotId) =>
+        set(
+          slotId
+            ? { formaSlotId: slotId, selectedSlotId: slotId, heldForma: null, shardDraft: null }
+            : { formaSlotId: null },
+        ),
+      draftShard: (slotId, shardId) =>
+        set({ selectedSlotId: slotId, shardDraft: { slotId, shardId }, formaSlotId: null }),
       toggleReactor: (installed) => edit((c) => setReactor(c, installed)),
       rename: (name) => set({ name, dirty: true }),
-      reset: () => set({ configuration: createConfiguration(warframe), dirty: true }),
+      reset: () => set({ configuration: createConfiguration(warframe), dirty: true, ...idle }),
       startNew: () => set(fresh()),
       load: (build) =>
         set({
@@ -89,6 +127,7 @@ export function createBuildEditorStore(warframe: Warframe) {
             calculationVersion: build.calculationVersion,
           },
           dirty: false,
+          ...idle,
         }),
       markSaved: (saved) => set({ saved, dirty: false }),
     };

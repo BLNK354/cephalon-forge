@@ -8,12 +8,9 @@ export function CapacityPanel() {
   const pct = capacity.maximum > 0 ? Math.min(100, (capacity.used / capacity.maximum) * 100) : 0;
 
   return (
-    <section
-      aria-labelledby="capacity-heading"
-      className="rounded-lg border border-slate-800 bg-slate-900/60 p-5"
-    >
+    <section aria-labelledby="capacity-heading" className="hud p-4">
       <div className="flex items-baseline justify-between">
-        <h2 id="capacity-heading" className="text-sm font-semibold text-slate-200">
+        <h2 id="capacity-heading" className="hud-title">
           Capacity
         </h2>
         <p className={`font-mono text-lg ${over ? "text-rose-300" : "text-slate-100"}`}>
@@ -22,7 +19,7 @@ export function CapacityPanel() {
         </p>
       </div>
       <div
-        className="mt-3 h-2 overflow-hidden rounded-full bg-slate-800"
+        className="capacity-bar mt-3"
         role="meter"
         aria-label="Capacity used"
         aria-valuemin={0}
@@ -30,7 +27,7 @@ export function CapacityPanel() {
         aria-valuenow={capacity.used}
       >
         <div
-          className={`h-full ${over ? "bg-rose-500" : "bg-cyan-400"}`}
+          className={`h-full transition-[width] duration-300 ${over ? "bg-rose-500" : "bg-cyan-300"}`}
           style={{ width: `${over ? 100 : pct}%` }}
         />
       </div>
@@ -52,50 +49,13 @@ export function CapacityPanel() {
   );
 }
 
-export function FormaPanel() {
-  const { forma } = useCalculation();
-  const rows = [
-    { label: "Forma", value: forma.forma },
-    { label: "Umbra Forma", value: forma["umbra-forma"] },
-    { label: "Omni Forma", value: forma["omni-forma"] },
-  ];
-  return (
-    <section
-      aria-labelledby="forma-heading"
-      className="rounded-lg border border-slate-800 bg-slate-900/60 p-5"
-    >
-      <div className="flex items-baseline justify-between">
-        <h2 id="forma-heading" className="text-sm font-semibold text-slate-200">
-          Forma needed
-        </h2>
-        <p className="font-mono text-lg text-slate-100">{forma.total}</p>
-      </div>
-      <dl className="mt-2 space-y-1 text-xs">
-        {rows.map((r) => (
-          <div key={r.label} className="flex justify-between">
-            <dt className="text-slate-500">{r.label}</dt>
-            <dd className="font-mono text-slate-200">{r.value}</dd>
-          </div>
-        ))}
-      </dl>
-      <p className="mt-3 text-xs text-slate-500">
-        Minimum count, assuming polarities are moved between slots with the free Swap Polarities
-        action.
-      </p>
-    </section>
-  );
-}
-
 export function IssuesPanel() {
   const { errors, warnings, rules, valid } = useCalculation();
   const uncertain = rules.filter((r) => r.status !== "verified");
 
   return (
-    <section
-      aria-labelledby="issues-heading"
-      className="rounded-lg border border-slate-800 bg-slate-900/60 p-5"
-    >
-      <h2 id="issues-heading" className="text-sm font-semibold text-slate-200">
+    <section aria-labelledby="issues-heading" className="hud p-4">
+      <h2 id="issues-heading" className="hud-title">
         Validation
       </h2>
       <p className={`mt-2 text-sm ${valid ? "text-emerald-300" : "text-rose-300"}`} role="status">

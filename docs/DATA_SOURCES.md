@@ -53,5 +53,21 @@ Recheck this file by hand when a game update changes shards; the importer can't 
 
 ## Images
 
-Not used. Warframe artwork belongs to Digital Extremes. WFCD's image CDN redistributes it, but that
-doesn't grant us a licence. Revisit before adding any game imagery.
+Frame portraits, mod art, arcane, shard, Forma and Reactor icons come from the `data/img` folder of
+the same pinned warframe-items tag. `pnpm data:images` downloads, shrinks and saves them in
+`apps/web/public/game`, named by our own ids. Run it again after publishing a data release.
+
+**The art belongs to Digital Extremes**; the MIT licence covers WFCD's collection, not the art.
+Digital Extremes' [content policy](https://www.warframe.com/en/contentpolicy) (dated 2020-07-16,
+read 2026-12-13) says fan use of Warframe assets must be non-commercial. It mentions fan sites, but
+doesn't say outright whether a site may show official art. So:
+
+- Never charge for access, or for features that rely on the art.
+- Never use the Warframe or Digital Extremes logos, or other fans' art.
+- Keep the "unofficial fan project" notice on every page.
+- If Digital Extremes objects, set `NEXT_PUBLIC_GAME_ART=off` and redeploy: the site then shows
+  text and shapes instead. Delete `apps/web/public/game` as well, because files there stay
+  reachable by URL.
+
+Polarity symbols are our own simplified drawings. There are no 3D models: Digital Extremes doesn't
+offer them for reuse.

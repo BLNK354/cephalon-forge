@@ -3,6 +3,9 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { WarframeVariant } from "@cephalon-forge/shared";
+import { GameArt } from "@/components/game/GameArt";
+import { tiltHandlers } from "@/components/game/tilt";
+import { FrameCarousel } from "./FrameCarousel";
 import { VARIANT_LABEL } from "./labels";
 
 export interface WarframeSummary {
@@ -26,10 +29,13 @@ const FILTERS: { value: VariantFilter; label: string }[] = [
 export function WarframeCatalog({
   warframes,
   hrefBase = "/warframes",
+  carousel = false,
 }: {
   warframes: WarframeSummary[];
   /** Where each card links: the detail page by default, or the builder. */
   hrefBase?: string;
+  /** Show the results as a 3D ring above the list too. */
+  carousel?: boolean;
 }) {
   const [query, setQuery] = useState("");
   const [variant, setVariant] = useState<VariantFilter>("all");
@@ -80,24 +86,37 @@ export function WarframeCatalog({
         {results.length} of {warframes.length} Warframes
       </p>
 
+      {carousel && (
+        // Keyed by the filters, so a new search starts at its first result.
+        <FrameCarousel key={`${query}|${variant}`} warframes={results} hrefBase={hrefBase} />
+      )}
+
       {results.length === 0 ? (
         <p className="mt-8 text-slate-400">No Warframes match that search.</p>
       ) : (
-        <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6">
           {results.map((w) => (
-            <li key={w.id}>
+            <li key={w.id} className="frame-card" {...tiltHandlers}>
               <Link
                 href={`${hrefBase}/${w.id}`}
-                className="flex h-full items-center gap-4 rounded-lg border border-slate-800 bg-slate-900/60 p-4 hover:border-cyan-400/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+                className="tilt hud block h-full overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
               >
-                <span
-                  aria-hidden="true"
-                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md border border-slate-700 bg-slate-950 font-mono text-lg text-cyan-300"
-                >
-                  {w.familyName.slice(0, 2).toUpperCase()}
+                <span aria-hidden className="block h-40 overflow-hidden">
+                  <GameArt
+                    folder="warframes"
+                    id={w.id}
+                    className="frame-card-art h-full w-full object-contain object-bottom"
+                    fallback={
+                      <span className="flex h-full items-center justify-center font-display text-5xl text-cyan-300/60">
+                        {w.familyName.slice(0, 2).toUpperCase()}
+                      </span>
+                    }
+                  />
                 </span>
-                <span className="min-w-0">
-                  <span className="block truncate font-medium text-slate-100">{w.name}</span>
+                <span className="block border-t border-slate-700/50 px-3 py-2">
+                  <span className="block truncate font-display text-lg leading-tight font-semibold text-slate-100">
+                    {w.name}
+                  </span>
                   <span className="block text-xs text-slate-400">{VARIANT_LABEL[w.variant]}</span>
                 </span>
               </Link>
