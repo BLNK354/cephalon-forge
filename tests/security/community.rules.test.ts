@@ -19,6 +19,7 @@ import {
   doc,
   getDoc,
   getDocs,
+  limit,
   query,
   serverTimestamp,
   setDoc,
@@ -254,10 +255,24 @@ describe("publishing", () => {
       { description: 4 },
       { formaCount: -1 },
       { likes: 999 },
+      { terms: "saryn" },
+      { terms: Array.from({ length: 151 }, () => "a") },
+      { terms: ["x".repeat(2501)] },
+      { basedOn: "someone-elses" },
       { createdAt: LONG_AGO },
       { updatedAt: LONG_AGO },
     ])
       await assertFails(publish(db("alice"), "a1", "alice", change));
+  });
+
+  it("accepts search terms, and the source of a copied build", async () => {
+    await admin((store) =>
+      setDoc(doc(store, "builds/a-copy"), { ...saved("a-copy", "alice"), basedOn: "b9" }),
+    );
+    await assertFails(publish(db("alice"), "a-copy", "alice"));
+    await assertSucceeds(
+      publish(db("alice"), "a-copy", "alice", { basedOn: "b9", terms: ["nu", "nuke"] }),
+    );
   });
 
   it("makes players wait between publishes", async () => {
@@ -295,7 +310,19 @@ describe("publishing", () => {
     await assertSucceeds(deleteDoc(doc(db("alice"), "published/never-published")));
   });
 
-  it("only lists a player's own published builds", async () => {
+  it("lists public builds for anyone, a page at a time, and never unlisted ones", async () => {
+    const list = (...filters: Parameters<typeof query>[1][]) =>
+      getDocs(query(collection(db(null), "published"), ...filters));
+    const open = where("visibility", "==", "public");
+    await assertSucceeds(list(open, limit(25)));
+    await assertSucceeds(list(open, where("goal", "==", "nuke"), limit(25)));
+    await assertFails(list(open));
+    await assertFails(list(open, limit(51)));
+    await assertFails(list(limit(25)));
+    await assertFails(list(where("visibility", "==", "unlisted"), limit(25)));
+  });
+
+  it("lists all of a player's own published builds only to them", async () => {
     const mine = (uid: string) =>
       query(collection(db(uid), "published"), where("authorId", "==", "alice"));
     await assertSucceeds(getDocs(mine("alice")));

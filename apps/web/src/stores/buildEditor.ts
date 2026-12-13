@@ -19,6 +19,8 @@ export interface SavedRef {
   ownerId: string;
   gameDataVersion: string;
   calculationVersion: string;
+  /** Shared build this one came from, if any. */
+  basedOn?: string;
 }
 
 /** A Forma the player picked up: the next slot they choose receives it. */
@@ -125,6 +127,7 @@ export function createBuildEditorStore(warframe: Warframe) {
             ownerId: build.ownerId,
             gameDataVersion: build.gameDataVersion,
             calculationVersion: build.calculationVersion,
+            basedOn: build.basedOn,
           },
           dirty: false,
           ...idle,

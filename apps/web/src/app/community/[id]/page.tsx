@@ -2,23 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { calculateBuild, type EngineCatalog } from "@cephalon-forge/build-engine";
-import { arcanes, getWarframe, manifest, mods, shards, warframes } from "@cephalon-forge/game-data";
+import { calculateBuild } from "@cephalon-forge/build-engine";
+import { getWarframe, manifest } from "@cephalon-forge/game-data";
 import { BUILD_CONTENT, BUILD_GOALS } from "@cephalon-forge/shared";
 import { CoveragePanel, StatsPanel } from "@/components/builder/StatsPanel";
 import { CapacityPanel, IssuesPanel } from "@/components/builder/StatusPanels";
 import { FrameScene } from "@/components/game/FrameScene";
+import { AuthorLink } from "@/features/community/AuthorLink";
+import { formatDate } from "@/features/community/dates";
 import { SharedBuildActions } from "@/features/community/SharedBuildActions";
 import { SharedShards, SharedSlots } from "@/features/community/SharedLoadout";
+import { engineCatalog as catalog } from "@/lib/engineCatalog";
 import { artUrl } from "@/lib/gameArt";
 import { getSharedBuild } from "@/services/publishedBuild";
-
-const catalog: EngineCatalog = {
-  warframes: new Map(warframes.map((w) => [w.id, w])),
-  mods: new Map(mods.map((m) => [m.id, m])),
-  arcanes: new Map(arcanes.map((a) => [a.id, a])),
-  shards: new Map(shards.map((s) => [s.id, s])),
-};
 
 export async function generateMetadata(props: PageProps<"/community/[id]">): Promise<Metadata> {
   await connection();
@@ -29,7 +25,7 @@ export async function generateMetadata(props: PageProps<"/community/[id]">): Pro
   const title = `${build.name} · ${warframe.name}`;
   const description =
     build.description.slice(0, 160) ||
-    `${BUILD_GOALS[build.goal]} build for ${warframe.name} by ${authorName}.`;
+    `${BUILD_GOALS[build.goal]} build for ${warframe.name} by ${authorName ?? "a player"}.`;
   const art = artUrl("warframes", warframe.id);
   return {
     title,
@@ -62,8 +58,6 @@ function Notice({ title, children }: { title: string; children: React.ReactNode 
   );
 }
 
-const date = new Intl.DateTimeFormat("en", { dateStyle: "medium", timeZone: "UTC" });
-
 async function SharedBuildView({ params }: { params: Promise<{ id: string }> }) {
   // Read only for a real visit: pre-rendering would cut the request off, and the
   // error below would end up in the cached page.
@@ -89,6 +83,9 @@ async function SharedBuildView({ params }: { params: Promise<{ id: string }> }) 
   }
 
   const { build, authorName } = shared;
+  // Credit only while the original is still public. A failure here just hides the credit.
+  const source = build.basedOn ? await getSharedBuild(build.basedOn).catch(() => null) : null;
+  const original = source?.build.visibility === "public" ? source : null;
   // Always recalculated here, so nothing the author's browser claimed is shown as fact.
   const result = calculateBuild(
     {
@@ -103,7 +100,7 @@ async function SharedBuildView({ params }: { params: Promise<{ id: string }> }) 
     ["Made for", BUILD_CONTENT[build.content]],
     ["Forma", String(result.forma.total)],
     ["Orokin Reactor", build.configuration.orokinReactor ? "Installed" : "Not installed"],
-    ["Updated", date.format(build.updatedAt)],
+    ["Updated", formatDate(build.updatedAt)],
     ["Game data", build.gameDataVersion],
   ];
 
@@ -115,17 +112,39 @@ async function SharedBuildView({ params }: { params: Promise<{ id: string }> }) 
             <Link href={`/warframes/${warframe.id}`} className="text-cyan-300 hover:underline">
               {warframe.name}
             </Link>{" "}
-            build by <span className="font-medium text-slate-200">{authorName}</span>
+            build by <AuthorLink name={authorName} />
             {build.visibility === "unlisted" && " · Unlisted"}
           </p>
           <h1 className="mt-1 font-display text-4xl leading-tight font-semibold tracking-wide break-words text-slate-50">
             {build.name}
           </h1>
+          {original && (
+            <p className="mt-1 text-sm text-slate-400">
+              Based on{" "}
+              <Link
+                href={`/community/${original.build.id}`}
+                className="text-cyan-300 hover:underline"
+              >
+                {original.build.name}
+              </Link>{" "}
+              by <AuthorLink name={original.authorName} />
+            </p>
+          )}
         </div>
         <SharedBuildActions
           buildId={build.id}
           authorId={build.authorId}
           warframeId={build.warframeId}
+          source={{
+            request: {
+              name: build.name,
+              warframeId: build.warframeId,
+              gameDataVersion: manifest.version,
+              configuration: build.configuration,
+            },
+            check: { valid: result.valid, errors: result.errors, warnings: result.warnings },
+            basedOn: build.visibility === "public" ? build.id : null,
+          }}
         />
       </header>
 

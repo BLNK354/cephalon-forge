@@ -1,7 +1,7 @@
 # Cephalon Forge
 
 A goal-driven Warframe build platform: a versioned game-data catalog, a deterministic build engine,
-and (later) community builds and AI-assisted generation.
+community builds and (later) AI-assisted generation.
 
 > Cephalon Forge is an unofficial fan project and is not affiliated with or endorsed by Digital
 > Extremes. Warframe and related content are trademarks of Digital Extremes Ltd.
@@ -134,7 +134,7 @@ exact document shape, size limits and server timestamps.
 2. **Authentication → Sign-in method:** enable **Google** and **Email/Password**.
 3. **Firestore Database → Create database** (production mode; our rules replace the defaults).
 4. **Project settings → Your apps → Web app:** register an app and keep its config values.
-5. Deploy the rules and the "my builds" index from this repo:
+5. Deploy the rules and the list indexes from this repo:
 
 ```powershell
 npx firebase login
@@ -170,14 +170,15 @@ The Firebase web config identifies the project; it isn't a secret. Never put rea
 ## V0.2 milestones
 
 - [x] **1. Sharing:** public names, shared build pages, reports
-- [ ] **2. Browsing:** Community page, search, filters, copying a build, player pages
+- [x] **2. Browsing:** Community page, search, filters, copying a build, player pages
 - [ ] **3. Likes and moderation:** one like per player, popular and picked builds, moderator page
 - [ ] **4. Comments**
 
 Reports are handled in the Firebase console for now: [docs/MODERATION.md](docs/MODERATION.md).
 
-When `firestore.rules` changes, deploy the rules **before** the website. An older site keeps working
-with newer rules, but not the other way round.
+When `firestore.rules` or `firestore.indexes.json` changes, deploy them **before** the website. An
+older site keeps working with newer rules, but not the other way round. New indexes take a few minutes
+to build, and lists that need them fail until then. The emulators don't check indexes.
 
 ## Known limitations
 

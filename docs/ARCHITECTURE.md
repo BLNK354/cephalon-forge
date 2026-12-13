@@ -181,6 +181,22 @@ updates the shared copy. `/community/[id]` reads that copy on the server, as a s
   `firestore.rules`; a rules test fails if they differ.
 - Moderation is by hand for now: `docs/MODERATION.md`.
 
+## Browsing shared builds (V0.2, part 2)
+
+`/community` and `/players/[name]` are rendered on the server from `services/publishedBuild.ts`. The
+filters live in the address, so a search can be linked and the Back button works.
+
+- **Pages of 24**, last updated first, starting after the last build's exact time (`?after=`). The
+  rules refuse longer lists, and unlisted builds never appear in one.
+- **Text search** uses `terms`: every beginning of every word in the build and Warframe names.
+  Firestore can match one, so it gets the longest word and the server checks the rest within that
+  page. Builds shared before search existed have no `terms` until their author updates them. The
+  author's browser writes `terms`, so a wrong one can only bring up a build that can be reported.
+- **Indexes** are one per filter, all starting with `visibility` and ending with `updatedAt`.
+  Firestore merges them for any combination. A new filter needs its own index.
+- **Copying** saves a private build from the shared configuration. Copies of public builds keep
+  `basedOn`, which never changes, and their shared page credits the original while it's public.
+
 ## Security rules
 
 | Path                     | Read                                       | Write                                      |
@@ -188,7 +204,7 @@ updates the shared copy. `/community/[id]` reads that copy on the server, as a s
 | `system/gameDataCurrent` | anyone                                     | nobody                                     |
 | `users/{uid}`            | that user                                  | nobody (reserved)                          |
 | `builds/{id}`            | owner (`ownerId`) only                     | owner only, strictly validated (see above) |
-| `published/{id}`         | anyone with the id; authors list their own | author only, copy of a valid saved build   |
+| `published/{id}`         | anyone with the id; lists only public ones | author only, copy of a valid saved build   |
 | `profiles`, `usernames`  | anyone, by id                              | that user, verified, both together         |
 | `activity/{uid}`         | that user                                  | that user, timestamps only                 |
 | `reports/{id}`           | the reporter                               | create only, verified                      |

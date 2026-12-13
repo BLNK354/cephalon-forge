@@ -65,6 +65,8 @@ export const SavedWarframeBuildSchema = z.object({
   }),
 
   visibility: BuildVisibilitySchema,
+  /** Shared build this one was copied from, to credit its author. Never changes. */
+  basedOn: Id.optional(),
   createdAt: z.number().int().nonnegative(),
   updatedAt: z.number().int().nonnegative(),
 });

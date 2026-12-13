@@ -3,7 +3,8 @@
 import { sendEmailVerification, type User } from "firebase/auth";
 import { useState } from "react";
 import { authErrorMessage } from "@/features/authentication/authErrors";
-import { ErrorText, plainButton, primaryButton } from "./ui";
+import { plainButton, primaryButton } from "./styles";
+import { ErrorText } from "./ui";
 
 /**
  * Reads the latest state from the server, then renews the sign-in token, because

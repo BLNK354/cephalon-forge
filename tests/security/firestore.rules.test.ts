@@ -204,6 +204,15 @@ describe("updating builds", () => {
     await assertFails(updateDoc(ref, { ...edit, visibility: "public" }));
   });
 
+  it("keeps the source of a copied build", async () => {
+    const ref = doc(db("alice"), "builds/copy");
+    await assertFails(setDoc(ref, build("alice", "copy", { basedOn: 7 })));
+    await assertSucceeds(setDoc(ref, build("alice", "copy", { basedOn: "shared-1" })));
+    await assertSucceeds(updateDoc(ref, edit));
+    await assertFails(updateDoc(ref, { ...edit, basedOn: "shared-2" }));
+    await assertFails(updateDoc(doc(db("alice"), "builds/alice-build"), { ...edit, basedOn: "x" }));
+  });
+
   it("requires a fresh server timestamp", async () => {
     await assertFails(updateDoc(doc(db("alice"), "builds/alice-build"), { name: "No timestamp" }));
   });

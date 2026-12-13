@@ -6,35 +6,41 @@ import { REPORT_DETAILS_MAX, REPORT_REASONS, type ReportReason } from "@cephalon
 import type { User } from "firebase/auth";
 import { useAuth } from "@/features/authentication/AuthProvider";
 import { communityErrorMessage, hasReported, reportBuild } from "@/services/community";
+import { CopyBuildButton, type CopySource } from "./CopyBuildButton";
 import { CopyLinkButton } from "./CopyLinkButton";
-import { Dialog, ErrorText, fieldClass, plainButton, primaryButton } from "./ui";
+import { fieldClass, plainButton, primaryButton } from "./styles";
+import { Dialog, ErrorText } from "./ui";
 import { VerifyEmail } from "./VerifyEmail";
 
-/** Copy link for everyone, then Edit for the author or Report for everyone else. */
+/** Edit for the author; copying and reporting for everyone else. */
 export function SharedBuildActions(props: {
   buildId: string;
   authorId: string;
   warframeId: string;
+  source: CopySource;
 }) {
   const { user, ready } = useAuth();
   const [reporting, setReporting] = useState(false);
   const path = `/community/${props.buildId}`;
 
   return (
-    <div className="flex flex-wrap gap-2">
-      <CopyLinkButton path={path} />
+    <div className="flex flex-wrap items-center gap-2">
       {!ready ? null : user?.uid === props.authorId ? (
         <Link href={`/builder/${props.warframeId}?build=${props.buildId}`} className={plainButton}>
           Edit build
         </Link>
       ) : user ? (
+        <CopyBuildButton user={user} source={props.source} />
+      ) : (
+        <Link href={`/sign-in?next=${encodeURIComponent(path)}`} className={plainButton}>
+          Sign in to copy or report
+        </Link>
+      )}
+      <CopyLinkButton path={path} />
+      {user && user.uid !== props.authorId && (
         <button type="button" onClick={() => setReporting(true)} className={plainButton}>
           Report
         </button>
-      ) : (
-        <Link href={`/sign-in?next=${encodeURIComponent(path)}`} className={plainButton}>
-          Sign in to report
-        </Link>
       )}
       {reporting && user && (
         <ReportDialog user={user} buildId={props.buildId} onClose={() => setReporting(false)} />

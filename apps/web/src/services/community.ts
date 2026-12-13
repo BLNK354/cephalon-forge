@@ -16,6 +16,7 @@ import {
   PublishDetailsSchema,
   PublishedBuildSchema,
   REPORT_DETAILS_MAX,
+  searchTerms,
   type PublishDetails,
   type PublishedBuild,
   type ReportReason,
@@ -131,7 +132,7 @@ export async function publishBuild(
   uid: string,
   buildId: string,
   details: PublishDetails,
-  formaCount: number,
+  facts: { formaCount: number; warframeName: string },
 ): Promise<void> {
   const parsed = PublishDetailsSchema.safeParse(details);
   if (!parsed.success) throw new CommunityError("Check the description and choices.");
@@ -152,7 +153,9 @@ export async function publishBuild(
     calculationVersion: saved.calculationVersion,
     configuration: saved.configuration,
     ...parsed.data,
-    formaCount,
+    ...(saved.basedOn && { basedOn: saved.basedOn }),
+    formaCount: facts.formaCount,
+    terms: searchTerms(saved.name, facts.warframeName),
     createdAt: existing.data()?.createdAt ?? serverTimestamp(),
     updatedAt: serverTimestamp(),
   });

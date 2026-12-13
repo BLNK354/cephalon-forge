@@ -31,6 +31,7 @@ export function SaveControls() {
   const saved = useEditor((s) => s.saved);
   const dirty = useEditor((s) => s.dirty);
   const warframeId = useEditor((s) => s.warframe.id);
+  const warframeName = useEditor((s) => s.warframe.name);
   const result = useCalculation();
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const [sharing, setSharing] = useState(false);
@@ -57,7 +58,7 @@ export function SaveControls() {
         await updateBuild(saved.buildId, request, result);
         buildId = saved.buildId;
       } else {
-        buildId = await createBuild(user.uid, request, result);
+        buildId = await createBuild(user.uid, request, result, saved?.basedOn);
       }
       if (asCopy) store.getState().rename(request.name);
       store.getState().markSaved({
@@ -65,6 +66,7 @@ export function SaveControls() {
         ownerId: user.uid,
         gameDataVersion,
         calculationVersion: CALCULATION_VERSION,
+        basedOn: saved?.basedOn,
       });
       setStatus({
         kind: "done",
@@ -180,6 +182,7 @@ export function SaveControls() {
           buildId={saved.buildId}
           buildName={name}
           formaCount={result.forma.total}
+          warframeName={warframeName}
           problem={
             dirty
               ? "Save your changes first, then share the build."

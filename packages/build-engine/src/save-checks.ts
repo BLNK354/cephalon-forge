@@ -17,6 +17,6 @@ export const DATA_INTEGRITY_ERRORS: ReadonlySet<string> = new Set([
   "INVALID_SHARD_EFFECT",
 ]);
 
-export function blockingSaveErrors(result: BuildCalculationResult): BuildIssue[] {
+export function blockingSaveErrors(result: Pick<BuildCalculationResult, "errors">): BuildIssue[] {
   return result.errors.filter((e) => DATA_INTEGRITY_ERRORS.has(e.code));
 }

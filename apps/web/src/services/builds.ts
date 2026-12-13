@@ -36,10 +36,13 @@ import { getFirebase } from "@/lib/firebase/client";
 
 const BUILDS = "builds";
 
+/** The part of an engine result that saving looks at. */
+export type SaveCheck = Pick<BuildCalculationResult, "valid" | "errors" | "warnings">;
+
 export class SaveRejected extends Error {}
 
 /** Checks a build before saving. Throws SaveRejected with a readable message. */
-function checkBeforeSave(request: SaveBuildRequest, result: BuildCalculationResult) {
+function checkBeforeSave(request: SaveBuildRequest, result: SaveCheck) {
   const parsed = SaveBuildRequestSchema.safeParse(request);
   if (!parsed.success) throw new SaveRejected("The build data is malformed.");
   if (!parsed.data.name.trim()) throw new SaveRejected("Give the build a name first.");
@@ -48,7 +51,7 @@ function checkBeforeSave(request: SaveBuildRequest, result: BuildCalculationResu
   return parsed.data;
 }
 
-function storedFields(request: SaveBuildRequest, result: BuildCalculationResult) {
+function storedFields(request: SaveBuildRequest, result: SaveCheck) {
   return {
     name: request.name.trim(),
     gameDataVersion: request.gameDataVersion,
@@ -69,7 +72,8 @@ function storedFields(request: SaveBuildRequest, result: BuildCalculationResult)
 export async function createBuild(
   uid: string,
   request: SaveBuildRequest,
-  result: BuildCalculationResult,
+  result: SaveCheck,
+  basedOn?: string,
 ): Promise<string> {
   const checked = checkBeforeSave(request, result);
   const ref = doc(collection(getFirebase().db, BUILDS));
@@ -78,6 +82,7 @@ export async function createBuild(
     id: ref.id,
     ownerId: uid,
     warframeId: checked.warframeId,
+    ...(basedOn && { basedOn }),
     createdAt: serverTimestamp(),
   });
   return ref.id;
@@ -87,7 +92,7 @@ export async function createBuild(
 export async function updateBuild(
   buildId: string,
   request: SaveBuildRequest,
-  result: BuildCalculationResult,
+  result: SaveCheck,
 ): Promise<void> {
   const checked = checkBeforeSave(request, result);
   await updateDoc(doc(getFirebase().db, BUILDS, buildId), storedFields(checked, result));

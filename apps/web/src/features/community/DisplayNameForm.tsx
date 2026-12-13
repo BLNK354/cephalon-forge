@@ -2,7 +2,8 @@
 
 import { useState, type FormEvent } from "react";
 import { communityErrorMessage, setDisplayName } from "@/services/community";
-import { ErrorText, fieldClass, plainButton, primaryButton } from "./ui";
+import { fieldClass, plainButton, primaryButton } from "./styles";
+import { ErrorText } from "./ui";
 
 export function DisplayNameForm(props: {
   uid: string;

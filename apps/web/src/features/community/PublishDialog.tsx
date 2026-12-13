@@ -21,13 +21,14 @@ import {
 } from "@/services/community";
 import { CopyLinkButton } from "./CopyLinkButton";
 import { DisplayNameForm } from "./DisplayNameForm";
-import { dangerButton, Dialog, ErrorText, fieldClass, primaryButton } from "./ui";
+import { dangerButton, fieldClass, primaryButton } from "./styles";
+import { Dialog, ErrorText } from "./ui";
 import { VerifyEmail } from "./VerifyEmail";
 
 const VISIBILITY: Record<PublishVisibility, { label: string; hint: string }> = {
   public: {
     label: "Public",
-    hint: "Anyone can open it. It will be listed when the Community page opens.",
+    hint: "Anyone can open it. It's listed on the Community page.",
   },
   unlisted: { label: "Unlisted", hint: "Only people you give the link to can open it." },
 };
@@ -47,6 +48,7 @@ export function PublishDialog(props: {
   buildId: string;
   buildName: string;
   formaCount: number;
+  warframeName: string;
   /** Why the saved build can't be published right now, if it can't. */
   problem: string | null;
   onClose: () => void;
@@ -107,6 +109,7 @@ function PublishForm(props: {
   buildId: string;
   buildName: string;
   formaCount: number;
+  warframeName: string;
   problem: string | null;
   authorName: string;
   published: PublishDetails | null;
@@ -140,7 +143,7 @@ function PublishForm(props: {
   function submit(e: FormEvent) {
     e.preventDefault();
     run(
-      () => publishBuild(props.user.uid, props.buildId, details, props.formaCount),
+      () => publishBuild(props.user.uid, props.buildId, details, props),
       live ? "The shared build is up to date." : "Your build is shared.",
       true,
     );

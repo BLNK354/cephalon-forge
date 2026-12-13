@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { plainButton } from "./ui";
+import { plainButton } from "./styles";
 
 export function CopyLinkButton({ path }: { path: string }) {
   const [state, setState] = useState<"idle" | "copied" | "failed">("idle");

@@ -2,6 +2,8 @@ import { randomUUID } from "node:crypto";
 import { expect, test, type Page } from "@playwright/test";
 import { equipMod, openBuilder, save, signUp, slot, type Account } from "./helpers";
 
+const DOCS =
+  "http://127.0.0.1:8080/v1/projects/demo-cephalon-forge/databases/(default)/documents/published";
 const OOB = "http://127.0.0.1:9099/emulator/v1/projects/demo-cephalon-forge/oobCodes";
 
 const dialog = (page: Page) => page.getByRole("dialog");
@@ -21,11 +23,11 @@ async function verifyEmail(page: Page, account: Account) {
 const uniqueName = (prefix: string) => `${prefix}-${randomUUID().slice(0, 8)}`;
 
 /** New account with a saved Saryn Prime build, shared under `name`. Ends with the window open. */
-async function shareNewBuild(page: Page, name: string): Promise<string> {
+async function shareNewBuild(page: Page, name: string, build = "Spore storm"): Promise<string> {
   const account = await signUp(page);
   await openBuilder(page, "saryn-prime");
   await equipMod(page, "Mod 1", "Intensify");
-  await page.getByLabel("Build name").fill("Spore storm");
+  await page.getByLabel("Build name").fill(build);
   const id = await save(page);
   await page.getByRole("button", { name: "Share" }).click();
   await verifyEmail(page, account);
@@ -54,7 +56,7 @@ test("a build is shared, updated and unshared", async ({ page, browser }) => {
   const slots = visitor.getByRole("region", { name: "Mods and arcanes" });
   await expect(slots.getByText("Intensify", { exact: true })).toBeVisible();
   await expect(visitor.getByRole("region", { name: "Stats" })).toContainText("130%");
-  await expect(visitor.getByRole("link", { name: "Sign in to report" })).toBeVisible();
+  await expect(visitor.getByRole("link", { name: "Sign in to copy or report" })).toBeVisible();
 
   // Edits stay private until the author updates the shared copy.
   await dialog(page).getByRole("button", { name: "Close" }).click();
@@ -105,7 +107,7 @@ test("another player reports a build; taken names are refused", async ({ page, b
 
   const other = await (await browser.newContext()).newPage();
   await other.goto(`/community/${id}`);
-  await other.getByRole("link", { name: "Sign in to report" }).click();
+  await other.getByRole("link", { name: "Sign in to copy or report" }).click();
   await expect(other).toHaveURL(/\/sign-in\?next=/);
   const account = await signUp(other, undefined, `/community/${id}`);
   await other.getByRole("button", { name: "Report" }).click();
@@ -138,4 +140,107 @@ test("deleting a saved build also removes its shared page", async ({ page }) => 
   await expect(page.getByText("No saved builds yet.")).toBeVisible();
   await page.goto(`/community/${id}`);
   await expect(page.getByRole("heading", { name: "This build isn't shared" })).toBeVisible();
+});
+
+test("a build is found by searching, copied and credited", async ({ page, browser }) => {
+  test.setTimeout(90_000);
+  const author = uniqueName("Nova");
+  const word = `zq${randomUUID().slice(0, 8)}`;
+  const id = await shareNewBuild(page, author, `${word} nuke`);
+
+  const other = await (await browser.newContext()).newPage();
+  const card = other.getByRole("link", { name: `${word} nuke` });
+  await other.goto("/community");
+  const search = other.getByRole("search");
+  // The beginning of a word is enough, and the Warframe's name counts too.
+  await search.getByLabel("Search builds").fill(`${word.slice(0, 7).toUpperCase()} sary`);
+  await search.getByLabel("Search builds").press("Enter");
+  await expect(other).toHaveURL(/\/community\?q=/);
+  await expect(card).toBeVisible();
+
+  // Menus apply at once, and the address keeps them.
+  await search.getByLabel("Goal").selectOption("Nuke");
+  await expect(other).toHaveURL(/goal=nuke/);
+  await search.getByLabel("Warframe", { exact: true }).selectOption("Saryn");
+  await expect(other).toHaveURL(/warframe=/);
+  await search.getByLabel("Forma").selectOption("No Forma");
+  await expect(other).toHaveURL(/forma=0/);
+  await search.getByLabel(/current game data/).check();
+  await expect(other).toHaveURL(/current=1/);
+  await other.reload();
+  await expect(card).toBeVisible();
+  await search.getByLabel("Made for").selectOption("Archon Hunts");
+  await expect(other.getByText(/^No builds match/)).toBeVisible();
+  await other.goBack();
+  await expect(card).toBeVisible();
+  await expect(search.getByLabel("Made for")).toHaveValue("");
+
+  await card.click();
+  await expect(other).toHaveURL(`/community/${id}`);
+  await other.getByRole("link", { name: "Sign in to copy or report" }).click();
+  await expect(other).toHaveURL(/\/sign-in\?next=/);
+  const account = await signUp(other, undefined, `/community/${id}`);
+  await other.getByRole("button", { name: "Copy to my builds" }).click();
+  await expect(other).toHaveURL(/\/builder\/saryn-prime\?build=/);
+  await expect(slot(other, "Mod 1")).toHaveAccessibleName(/Intensify/);
+
+  // Sharing the copy credits the original, even after it's edited.
+  await equipMod(other, "Mod 2", "Stretch");
+  await save(other);
+  const copyId = new URL(other.url()).searchParams.get("build")!;
+  expect(copyId).not.toBe(id);
+  await other.getByRole("button", { name: "Share" }).click();
+  await verifyEmail(other, account);
+  await dialog(other).getByLabel("Public name").fill(uniqueName("Mag"));
+  await dialog(other).getByRole("button", { name: "Use this name" }).click();
+  await dialog(other).getByRole("button", { name: "Publish" }).click();
+  await expect(dialog(other).getByText("Your build is shared.")).toBeVisible();
+  await page.goto(`/community/${copyId}`);
+  await expect(page.getByText(/^Based on/)).toContainText(`${word} nuke by ${author}`);
+});
+
+test("a player's page lists their public builds, a page at a time", async ({ page, request }) => {
+  test.setTimeout(60_000);
+  const author = uniqueName("Rhino");
+  const id = await shareNewBuild(page, author);
+
+  // 25 older copies and an unlisted one. "owner" skips rules in the emulator.
+  const headers = { Authorization: "Bearer owner" };
+  const { fields } = (await (await request.get(`${DOCS}/${id}`, { headers })).json()) as {
+    fields: Record<string, object>;
+  };
+  const copy = async (n: number, extra: object) => {
+    const key = `${id}-${n}`;
+    const res = await request.patch(`${DOCS}/${key}`, {
+      headers,
+      data: {
+        fields: {
+          ...fields,
+          id: { stringValue: key },
+          name: { stringValue: `Copy ${n}` },
+          updatedAt: { timestampValue: new Date(Date.UTC(2025, 0, 1 + n)).toISOString() },
+          ...extra,
+        },
+      },
+    });
+    expect(res.ok()).toBe(true);
+  };
+  for (let n = 1; n <= 25; n++) await copy(n, {});
+  await copy(26, { visibility: { stringValue: "unlisted" } });
+
+  await page.goto(`/community/${id}`);
+  await page.getByRole("link", { name: author }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(author);
+  const cards = page.getByRole("main").getByRole("heading", { level: 3 });
+  await expect(cards).toHaveCount(24);
+  await expect(cards.first()).toHaveText("Spore storm");
+  await expect(page.getByText("Copy 26")).toHaveCount(0);
+  await page.getByRole("link", { name: "Older builds" }).click();
+  await expect(cards).toHaveText(["Copy 2", "Copy 1"]);
+  await expect(page.getByRole("link", { name: "Older builds" })).toHaveCount(0);
+  await page.getByRole("link", { name: "Back to newest" }).click();
+  await expect(cards).toHaveCount(24);
+
+  await page.goto("/players/nobody-has-this-name");
+  await expect(page.getByRole("heading", { name: "Player not found" })).toBeVisible();
 });

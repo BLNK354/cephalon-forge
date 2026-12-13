@@ -9,6 +9,8 @@ const roadmap = [
   { label: "Build editor ✓", detail: "Mods, ranks, Aura and Exilus, polarities and Forma." },
   { label: "Honest calculations ✓", detail: "Capacity and supported stats, with gaps flagged." },
   { label: "Private builds ✓", detail: "Sign in with Google or email and keep your builds." },
+  { label: "Shared builds ✓", detail: "Publish a build, or find and copy one from other players." },
+  { label: "Coming next", detail: "Likes, popular builds and comments." },
 ];
 
 export default function HomePage() {
@@ -26,19 +28,27 @@ export default function HomePage() {
             A build lab that does the maths deterministically, tells you what it can and can&apos;t
             calculate yet, and explains why a build works.
           </p>
-          <Link
-            href="/builder"
-            className="mt-8 inline-flex min-h-11 items-center rounded-md bg-cyan-400 px-5 font-medium text-slate-950 hover:bg-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
-          >
-            Enter the Arsenal
-          </Link>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link
+              href="/builder"
+              className="inline-flex min-h-11 items-center rounded-md bg-cyan-400 px-5 font-medium text-slate-950 hover:bg-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+            >
+              Enter the Arsenal
+            </Link>
+            <Link
+              href="/community"
+              className="inline-flex min-h-11 items-center rounded-md border border-slate-600 px-5 text-slate-100 hover:border-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+            >
+              Community builds
+            </Link>
+          </div>
         </div>
         <FrameScene id="excalibur-umbra" name="Excalibur Umbra" className="h-96" />
       </div>
 
       <section aria-labelledby="roadmap-heading" className="mt-12">
         <h2 id="roadmap-heading" className="text-sm font-semibold text-slate-200">
-          In V0.1
+          Where things stand
         </h2>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
           {roadmap.map((item) => (

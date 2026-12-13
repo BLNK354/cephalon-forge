@@ -107,6 +107,7 @@ export const PublishedBuildSchema = SavedWarframeBuildSchema.pick({
   schemaVersion: true,
   calculationVersion: true,
   configuration: true,
+  basedOn: true,
   createdAt: true,
   updatedAt: true,
 }).extend({
@@ -114,6 +115,35 @@ export const PublishedBuildSchema = SavedWarframeBuildSchema.pick({
   authorId: SavedWarframeBuildSchema.shape.ownerId,
   /** For filtering lists. Pages show the engine's own count. */
   formaCount: z.number().int().min(0).max(20),
+  /** What text search looks at (see `searchTerms`). Missing on builds shared before search. */
+  terms: z.array(z.string()).optional(),
 });
 
 export type PublishedBuild = z.infer<typeof PublishedBuildSchema>;
+
+const TERM_MIN = 2;
+const TERM_MAX = 15;
+export const TERMS_MAX = 150;
+
+/** Words of a text for searching: lower case, no accents, at least two characters. */
+export function searchWords(text: string): string[] {
+  return text
+    .normalize("NFKD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter((w) => w.length >= TERM_MIN)
+    .map((w) => w.slice(0, TERM_MAX));
+}
+
+/**
+ * Every beginning of every word, because Firestore can only match whole list
+ * entries: "Saryn" gives sa, sar, sary and saryn, so typing "sar" finds it.
+ */
+export function searchTerms(...texts: string[]): string[] {
+  const terms = new Set<string>();
+  for (const word of texts.flatMap(searchWords)) {
+    for (let n = TERM_MIN; n <= word.length; n++) terms.add(word.slice(0, n));
+  }
+  return [...terms].slice(0, TERMS_MAX);
+}
