@@ -151,7 +151,10 @@ test.describe("editor state after leaving the page", () => {
   async function newSarynBuild(page: Page) {
     await page.getByRole("banner").getByRole("link", { name: "My builds" }).click();
     await page.getByRole("link", { name: "New build" }).click();
-    await page.getByRole("link", { name: /Saryn Prime/ }).click();
+    // My builds also has a "Saryn Prime" link (the saved build), so wait until it's gone.
+    await expect(page).toHaveURL("/builder");
+    await expect(page.getByRole("heading", { name: "New build" })).toBeVisible();
+    await page.getByRole("link", { name: "Saryn Prime Prime", exact: true }).click();
     await expect(page).toHaveURL("/builder/saryn-prime");
   }
 
