@@ -60,6 +60,7 @@ export function SaveControls() {
       if (asCopy) store.getState().rename(request.name);
       store.getState().markSaved({
         buildId,
+        ownerId: user.uid,
         gameDataVersion,
         calculationVersion: CALCULATION_VERSION,
       });
@@ -79,7 +80,9 @@ export function SaveControls() {
     setStatus({ kind: "busy", label: "Deleting…" });
     try {
       await deleteBuild(saved.buildId);
-      store.getState().markSaved({ ...saved }); // clears the unsaved-changes guard
+      // Next keeps this page in memory, so leave it ready for another build.
+      store.getState().startNew();
+      setStatus({ kind: "idle" });
       router.push("/builds");
     } catch (err) {
       setStatus({ kind: "error", text: buildErrorMessage(err) });
@@ -89,7 +92,7 @@ export function SaveControls() {
   const statusText =
     status.kind === "busy"
       ? status.label
-      : status.kind === "done" && !dirty
+      : status.kind === "done" && saved && !dirty
         ? status.text
         : status.kind === "error"
           ? status.text

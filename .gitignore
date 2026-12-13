@@ -8,6 +8,8 @@ dist/
 functions/lib/
 *.tsbuildinfo
 coverage/
+test-results/
+playwright-report/
 
 # env files: commit only the examples
 .env

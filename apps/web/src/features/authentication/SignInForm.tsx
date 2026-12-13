@@ -7,7 +7,7 @@ import {
   signInWithPopup,
 } from "firebase/auth";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useLayoutEffect, useState, type FormEvent } from "react";
 import { getFirebase } from "@/lib/firebase/client";
 import { useAuth } from "./AuthProvider";
 import { authErrorMessage } from "./authErrors";
@@ -30,6 +30,17 @@ export function SignInForm() {
   useEffect(() => {
     if (ready && user) router.replace(next);
   }, [ready, user, next, router]);
+
+  // Next keeps this page in memory after leaving it; don't keep the password too.
+  useLayoutEffect(
+    () => () => {
+      setEmail("");
+      setPassword("");
+      setMode("sign-in");
+      setError(null);
+    },
+    [],
+  );
 
   async function run(action: () => Promise<unknown>) {
     setBusy(true);

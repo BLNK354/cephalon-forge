@@ -13,10 +13,18 @@ type State =
 
 const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" });
 
-export function MyBuildsList(props: {
+interface Props {
   warframeNames: Record<string, string>;
   currentDataVersion: string;
-}) {
+}
+
+/** Keyed by account, so one account's list is never shown to the next. */
+export function MyBuildsList(props: Props) {
+  const { user } = useAuth();
+  return <AccountBuilds key={user?.uid ?? "signed-out"} {...props} />;
+}
+
+function AccountBuilds(props: Props) {
   const { user, ready } = useAuth();
   const [state, setState] = useState<State>({ kind: "loading" });
   const [deleting, setDeleting] = useState<string | null>(null);

@@ -13,6 +13,7 @@ import {
 /** The saved copy this editor is working on, if any. */
 export interface SavedRef {
   buildId: string;
+  ownerId: string;
   gameDataVersion: string;
   calculationVersion: string;
 }
@@ -39,6 +40,8 @@ export interface BuildEditorState {
   toggleReactor: (installed: boolean) => void;
   rename: (name: string) => void;
   reset: () => void;
+  /** Back to a new, unsaved build, as if the page had just been opened. */
+  startNew: () => void;
   /** Replaces the editor contents with a saved build. */
   load: (build: SavedWarframeBuild) => void;
   /** Records a successful save. */
@@ -52,13 +55,17 @@ export function createBuildEditorStore(warframe: Warframe) {
     const edit = (change: (c: BuildConfiguration) => BuildConfiguration) =>
       set((s) => ({ configuration: change(s.configuration), dirty: true }));
 
-    return {
-      warframe,
+    const fresh = () => ({
       configuration: createConfiguration(warframe),
       name: `${warframe.name} build`,
       saved: null,
       selectedSlotId: "aura-1",
       dirty: false,
+    });
+
+    return {
+      warframe,
+      ...fresh(),
 
       selectSlot: (slotId) => set({ selectedSlotId: slotId }),
       equip: (slotId, modId, rank) => edit((c) => setMod(c, slotId, modId, rank)),
@@ -70,12 +77,14 @@ export function createBuildEditorStore(warframe: Warframe) {
       toggleReactor: (installed) => edit((c) => setReactor(c, installed)),
       rename: (name) => set({ name, dirty: true }),
       reset: () => set({ configuration: createConfiguration(warframe), dirty: true }),
+      startNew: () => set(fresh()),
       load: (build) =>
         set({
           configuration: build.configuration,
           name: build.name,
           saved: {
             buildId: build.id,
+            ownerId: build.ownerId,
             gameDataVersion: build.gameDataVersion,
             calculationVersion: build.calculationVersion,
           },

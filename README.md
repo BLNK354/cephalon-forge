@@ -67,17 +67,25 @@ first so `java` resolves to 21.
 
 ## Scripts
 
-| Command           | What it does                                      |
-| ----------------- | ------------------------------------------------- |
-| `pnpm dev`        | Start the Next.js dev server                      |
-| `pnpm emulators`  | Start the Auth and Firestore emulators            |
-| `pnpm test`       | Unit tests (Vitest) in every package              |
-| `pnpm test:rules` | Firestore rules tests inside a temporary emulator |
-| `pnpm lint`       | ESLint in every package                           |
-| `pnpm typecheck`  | TypeScript in every package                       |
-| `pnpm format`     | Prettier write                                    |
-| `pnpm check`      | format check + lint + typecheck + unit tests      |
-| `pnpm build`      | Build every package that has a build step         |
+| Command           | What it does                                                     |
+| ----------------- | ---------------------------------------------------------------- |
+| `pnpm dev`        | Start the Next.js dev server                                     |
+| `pnpm emulators`  | Start the Auth and Firestore emulators                           |
+| `pnpm test`       | Unit tests (Vitest) in every package                             |
+| `pnpm test:rules` | Firestore rules tests inside a temporary emulator                |
+| `pnpm test:e2e`   | Browser tests against a production build and temporary emulators |
+| `pnpm lint`       | ESLint in every package                                          |
+| `pnpm typecheck`  | TypeScript in every package                                      |
+| `pnpm format`     | Prettier write                                                   |
+| `pnpm check`      | format check + lint + typecheck + unit tests                     |
+| `pnpm build`      | Build every package that has a build step                        |
+
+`pnpm test:e2e` uses the Microsoft Edge installed on Windows (set `E2E_CHANNEL=chrome` for Chrome), so
+there's no browser to download. Stop `pnpm emulators` first; both need the same ports. It always
+uses the emulators, never the real Firebase project.
+
+GitHub Actions runs the checks, rules tests and browser tests on every push to `main` and every pull
+request (`.github/workflows/ci.yml`).
 
 ## Game data
 

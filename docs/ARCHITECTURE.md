@@ -143,6 +143,11 @@ Builder (browser)
   Opening an older build shows a notice; saving explicitly migrates it to the current release.
 - **Routes.** `/builds` lists your builds; `/builder/[warframe]?build=[id]` edits one;
   `/builds/[id]` resolves the Warframe and redirects there.
+- **Pages stay in memory.** With Cache Components, Next hides recently visited pages instead of
+  unmounting them, so their state comes back. The editor starts a new build when it's reopened
+  without `?build=` while holding a saved one, and drops a saved build when its owner signs out. The
+  sign-in form clears itself on leaving, and My builds is keyed by account. New stateful pages need
+  the same care; `tests/e2e` covers these cases.
 
 ## Security rules (V0.1)
 

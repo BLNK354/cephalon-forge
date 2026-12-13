@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { CALCULATION_VERSION } from "@cephalon-forge/build-engine";
 import { useAuth } from "@/features/authentication/AuthProvider";
 import { getMyBuild } from "@/services/builds";
@@ -29,6 +29,20 @@ export function SavedBuildLoader() {
   const saved = useEditor((s) => s.saved);
   const currentData = useGameDataVersion();
   const [failure, setFailure] = useState<FetchResult | null>(null);
+
+  // Next keeps visited pages in memory, so this editor can come back still holding
+  // a saved build. Opened without `?build=`, it must be a new one, or saving would
+  // overwrite the old build. Unsaved new builds are kept (e.g. across signing in).
+  // Runs only when the page is shown: just after a save, the URL lags behind.
+  useLayoutEffect(() => {
+    const named = new URLSearchParams(window.location.search).has("build");
+    if (!named && store.getState().saved) store.getState().startNew();
+  }, [store]);
+
+  // Never leave someone's saved build on screen after they sign out.
+  useLayoutEffect(() => {
+    if (ready && saved && saved.ownerId !== user?.uid) store.getState().startNew();
+  }, [ready, saved, user, store]);
 
   // The editor already shows this build (just loaded, or just saved).
   const showing = Boolean(buildId) && saved?.buildId === buildId;

@@ -2,6 +2,7 @@ packages:
   - apps/*
   - packages/*
   - tests/security
+  - tests/e2e
   - data-pipeline
 
 # Install scripts we deliberately skip. None are needed: esbuild ships its
