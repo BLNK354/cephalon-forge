@@ -19,6 +19,10 @@ export interface CommunityFilters {
   forma: number | null;
   /** Only builds made with the current game data. */
   current: boolean;
+  /** Only builds picked by moderators. */
+  picked: boolean;
+  /** Most liked first, instead of last updated. */
+  popular: boolean;
 }
 
 type Params = Record<string, string | string[] | undefined>;
@@ -37,6 +41,8 @@ export function readFilters(params: Params, families: ReadonlySet<string>): Comm
     content: Object.hasOwn(BUILD_CONTENT, one("content")) ? (one("content") as BuildContent) : "",
     forma: FORMA_LIMITS.find((n) => String(n) === forma) ?? null,
     current: one("current") === "1",
+    picked: one("picked") === "1",
+    popular: one("sort") === "popular",
   };
 }
 
@@ -49,6 +55,8 @@ export function communityHref(f: CommunityFilters, after?: string): string {
   if (f.content) p.set("content", f.content);
   if (f.forma !== null) p.set("forma", String(f.forma));
   if (f.current) p.set("current", "1");
+  if (f.picked) p.set("picked", "1");
+  if (f.popular) p.set("sort", "popular");
   if (after) p.set("after", after);
   const query = p.toString();
   return query ? `/community?${query}` : "/community";

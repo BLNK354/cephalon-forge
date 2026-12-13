@@ -7,6 +7,8 @@ import { engineCatalog } from "@/lib/engineCatalog";
 import type { SharedBuild } from "@/services/publishedBuild";
 import { AuthorLink } from "./AuthorLink";
 import { formatDate } from "./dates";
+import { likesText } from "./likes";
+import { PickedBadge } from "./PickedBadge";
 
 function BuildCard({ shared, showAuthor }: { shared: SharedBuild; showAuthor: boolean }) {
   const { build, authorName } = shared;
@@ -41,7 +43,10 @@ function BuildCard({ shared, showAuthor }: { shared: SharedBuild; showAuthor: bo
               {build.name}
             </Link>
           </h3>
-          <p className="mt-0.5 text-sm text-slate-300">{warframe.name}</p>
+          <p className="mt-0.5 text-sm text-slate-300">
+            {warframe.name}
+            {build.picked && <PickedBadge />}
+          </p>
           {showAuthor && (
             <p className="relative z-10 mt-0.5 w-fit text-sm text-slate-400">
               by <AuthorLink name={authorName} />
@@ -67,6 +72,12 @@ function BuildCard({ shared, showAuthor }: { shared: SharedBuild; showAuthor: bo
         <span>{BUILD_GOALS[build.goal]}</span>
         <span>{BUILD_CONTENT[build.content]}</span>
         <span>{result.forma.total} Forma</span>
+        {build.likeCount > 0 && (
+          <span className="text-rose-200">
+            <span aria-hidden>♥ {build.likeCount}</span>
+            <span className="sr-only">{likesText(build.likeCount)}</span>
+          </span>
+        )}
         <span className="ml-auto text-slate-400">{formatDate(build.updatedAt)}</span>
       </p>
     </li>

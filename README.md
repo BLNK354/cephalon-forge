@@ -171,10 +171,10 @@ The Firebase web config identifies the project; it isn't a secret. Never put rea
 
 - [x] **1. Sharing:** public names, shared build pages, reports
 - [x] **2. Browsing:** Community page, search, filters, copying a build, player pages
-- [ ] **3. Likes and moderation:** one like per player, popular and picked builds, moderator page
+- [x] **3. Likes and moderation:** one like per player, popular and picked builds, moderator page
 - [ ] **4. Comments**
 
-Reports are handled in the Firebase console for now: [docs/MODERATION.md](docs/MODERATION.md).
+How to become a moderator and handle reports: [docs/MODERATION.md](docs/MODERATION.md).
 
 When `firestore.rules` or `firestore.indexes.json` changes, deploy them **before** the website. An
 older site keeps working with newer rules, but not the other way round. New indexes take a few minutes

@@ -22,6 +22,21 @@ function Select(props: { name: string; label: string; value: string; children: R
   );
 }
 
+function Check(props: { name: string; label: string; checked: boolean }) {
+  return (
+    <label className="flex min-h-6 items-center gap-2 text-sm text-slate-300">
+      <input
+        type="checkbox"
+        name={props.name}
+        value="1"
+        defaultChecked={props.checked}
+        className="accent-cyan-400"
+      />
+      {props.label}
+    </label>
+  );
+}
+
 const options = (labels: Record<string, string>) =>
   Object.entries(labels).map(([id, label]) => (
     <option key={id} value={id}>
@@ -83,7 +98,7 @@ export function FilterForm(props: {
           </Link>
         )}
       </div>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
         <Select name="warframe" label="Warframe" value={f.warframe}>
           <option value="">All Warframes</option>
           {families.map((x) => (
@@ -108,17 +123,15 @@ export function FilterForm(props: {
             </option>
           ))}
         </Select>
+        <Select name="sort" label="Sort by" value={f.popular ? "popular" : ""}>
+          <option value="">Recently updated</option>
+          <option value="popular">Most liked</option>
+        </Select>
       </div>
-      <label className="flex w-fit items-center gap-2 text-sm text-slate-300">
-        <input
-          type="checkbox"
-          name="current"
-          value="1"
-          defaultChecked={f.current}
-          className="accent-cyan-400"
-        />
-        Only builds using the current game data
-      </label>
+      <div className="flex flex-wrap gap-x-6 gap-y-2">
+        <Check name="picked" label="Moderators' picks" checked={f.picked} />
+        <Check name="current" label="Only builds using the current game data" checked={f.current} />
+      </div>
     </form>
   );
 }

@@ -1,37 +1,39 @@
 # Moderation
 
-Until the moderator page exists (V0.2 part 3), reports are handled by hand in the
-[Firebase console](https://console.firebase.google.com/) under **Firestore Database**. Changes made
-there skip the security rules, so check the id before deleting anything.
+Moderators handle reports on the site, at `/moderation` (linked from their Profile page). Nothing
+notifies you about new reports, so look regularly.
 
-## Read reports
+## Become a moderator
 
-Open the `reports` collection. Each document is named `<build id>_<reporter id>` and has a `reason`,
-optional `details` and `status: "open"`. The build's page is `/community/<build id>`. Set `status`
-to `closed` once you've dealt with it.
+Moderators are added by hand in the [Firebase console](https://console.firebase.google.com/), so
+nobody can appoint themselves.
 
-Nothing notifies you about new reports, so look regularly while builds can be shared.
+1. Sign in on the site with the account, and verify its email address. Google accounts already are.
+2. In the console, open **Authentication → Users** and copy the account's **User UID**.
+3. Open **Firestore Database** and choose **Start collection** (or open `moderators` if it exists).
+   Collection ID: `moderators`. Document ID: the User UID. The document needs no fields; if the
+   console asks for one, add `name` with any text.
+4. Reload the site. Profile now has a **Moderation** button.
 
-## Remove a build
+Delete the document to take the role away.
 
-1. In `publishBlocks`, add a document whose id is the build id. It can be empty. This stops the
-   author from sharing that build again.
-2. Delete the document with that id in `published`. The page is gone immediately.
+## What moderators can do
 
-The author keeps their private saved build. They could save a copy and share that, which is when to
-block the player.
+On `/moderation`:
 
-## Block a player
+- **Nothing wrong** closes a build's reports and leaves the build alone.
+- **Remove build** takes it off the site, stops it from being shared again and closes its reports. The
+  author keeps their private copy. They could copy it and share that, which is when to block them.
+- **Block player** takes down everything they shared. They can't share, like, or change their public
+  name, but can still use the builder. Moderators can't be blocked.
+- **Allow again** undoes a block. Removed builds don't come back by themselves; the author has to
+  share them again.
 
-1. Copy `authorId` from the build in `published`.
-2. In `publishBlocks`, add a document with that id. They can't share or update builds, or change
-   their public name. They can still use the builder and stop sharing their builds.
-3. Delete their documents in `published` (filter by `authorId`).
+On a shared build's page, the moderator bar has the last two, and:
 
-Delete the `publishBlocks` document to undo a block.
+- **Pick build** shows a "Moderators' pick" badge and lists it under that filter. The pick goes away
+  when the author updates the shared build, because it was for the version you saw.
+- **Remove name** takes away an offensive public name. Nobody can use it again, and the player can
+  choose another. Until then their builds say "an unknown player".
 
-## Remove an offensive name
-
-Edit `displayName` in `profiles/<player id>`, and set `nameKey` to the same name in lower case. Then
-create `usernames/<new name in lower case>` with a string field `uid` holding the player id, and
-delete the old name's document in `usernames`. Shared pages show the new name straight away.
+To give a removed name back, delete its document in `usernames` in the Firebase console.

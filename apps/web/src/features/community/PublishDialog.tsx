@@ -40,7 +40,7 @@ const NEW_DETAILS: PublishDetails = {
   visibility: "public",
 };
 
-type Loaded = { name: string | null; details: PublishDetails | null };
+type Loaded = { name: string | null; details: PublishDetails | null; picked: boolean };
 
 /** Everything between a saved build and its public page. */
 export function PublishDialog(props: {
@@ -65,6 +65,7 @@ export function PublishDialog(props: {
         if (cancelled) return;
         setLoaded({
           name,
+          picked: published?.picked ?? false,
           details: published && {
             description: published.description,
             goal: published.goal,
@@ -95,7 +96,14 @@ export function PublishDialog(props: {
       />
     );
   } else {
-    body = <PublishForm {...props} authorName={loaded.name} published={loaded.details} />;
+    body = (
+      <PublishForm
+        {...props}
+        authorName={loaded.name}
+        published={loaded.details}
+        picked={loaded.picked}
+      />
+    );
   }
   return (
     <Dialog title="Share build" onClose={props.onClose}>
@@ -113,6 +121,7 @@ function PublishForm(props: {
   problem: string | null;
   authorName: string;
   published: PublishDetails | null;
+  picked: boolean;
   onClose: () => void;
 }) {
   const [live, setLive] = useState(props.published !== null);
@@ -242,6 +251,12 @@ function PublishForm(props: {
         ))}
       </fieldset>
 
+      {props.picked && live && (
+        <p className="text-amber-200">
+          A moderator picked this build. Updating it removes the pick, because the pick is for the
+          version they saw.
+        </p>
+      )}
       {props.problem && <p className="text-amber-200">{props.problem}</p>}
       <ErrorText>{error}</ErrorText>
       {done && (

@@ -4,6 +4,7 @@ import {
   doc,
   getDoc,
   getDocs,
+  increment,
   query,
   serverTimestamp,
   Timestamp,
@@ -156,6 +157,8 @@ export async function publishBuild(
     ...(saved.basedOn && { basedOn: saved.basedOn }),
     formaCount: facts.formaCount,
     terms: searchTerms(saved.name, facts.warframeName),
+    // Left out on purpose: `picked`. Moderators picked the version they saw.
+    likeCount: existing.data()?.likeCount ?? 0,
     createdAt: existing.data()?.createdAt ?? serverTimestamp(),
     updatedAt: serverTimestamp(),
   });
@@ -170,6 +173,36 @@ export async function publishBuild(
 
 export async function unpublishBuild(buildId: string): Promise<void> {
   await deleteDoc(doc(getFirebase().db, "published", buildId));
+}
+
+// ── Likes ────────────────────────────────────────────────────────────────────
+
+/** A like counts for one sharing of a build: unsharing and sharing again starts over. */
+async function readLike(uid: string, buildId: string) {
+  const { db } = getFirebase();
+  const like = doc(db, "likes", `${buildId}_${uid}`);
+  const shared = doc(db, "published", buildId);
+  const [likeSnap, sharedSnap] = await Promise.all([getDoc(like), getDoc(shared)]);
+  const sharedAt = sharedSnap.data()?.createdAt as Timestamp | undefined;
+  const likedAt = likeSnap.data()?.sharedAt as Timestamp | undefined;
+  const liked = sharedAt !== undefined && likedAt?.isEqual(sharedAt) === true;
+  return { like, shared, sharedAt, liked };
+}
+
+export async function hasLiked(uid: string, buildId: string): Promise<boolean> {
+  return (await readLike(uid, buildId)).liked;
+}
+
+/** Adds or takes back a like. The rules check that the count moves with it. */
+export async function setLiked(uid: string, buildId: string, on: boolean): Promise<void> {
+  const { like, shared, sharedAt, liked } = await readLike(uid, buildId);
+  if (!sharedAt) throw new CommunityError("This build isn't shared any more.");
+  if (liked === on) return;
+  const batch = writeBatch(getFirebase().db);
+  if (on) batch.set(like, { buildId, uid, sharedAt });
+  else batch.delete(like);
+  batch.update(shared, { likeCount: increment(on ? 1 : -1) });
+  await batch.commit();
 }
 
 // ── Reports ──────────────────────────────────────────────────────────────────

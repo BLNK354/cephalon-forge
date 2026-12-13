@@ -117,6 +117,9 @@ export const PublishedBuildSchema = SavedWarframeBuildSchema.pick({
   formaCount: z.number().int().min(0).max(20),
   /** What text search looks at (see `searchTerms`). Missing on builds shared before search. */
   terms: z.array(z.string()).optional(),
+  likeCount: z.number().int().min(0).default(0),
+  /** Chosen by a moderator. Goes away when the author updates the shared copy. */
+  picked: z.boolean().default(false),
 });
 
 export type PublishedBuild = z.infer<typeof PublishedBuildSchema>;

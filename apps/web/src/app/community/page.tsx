@@ -56,7 +56,7 @@ async function Results(props: { searchParams: PageProps<"/community">["searchPar
   });
 
   let empty = "No builds match. Try fewer filters or another word.";
-  if (page?.next) empty = "Nothing on this page matches. Older builds might.";
+  if (page?.next) empty = "Nothing on this page matches. The next page might have more.";
   else if (after) empty = "That's everything.";
   else if (href === "/community")
     empty = "Nobody has shared a build yet. Yours could be the first.";
@@ -69,7 +69,7 @@ async function Results(props: { searchParams: PageProps<"/community">["searchPar
       </div>
       <section aria-labelledby="results-heading" className="mt-6">
         <h2 id="results-heading" className="mb-3 text-sm font-semibold text-slate-300">
-          Recently updated
+          {filters.popular ? "Most liked" : "Recently updated"}
         </h2>
         {!page ? (
           <p role="alert" className="text-rose-200">

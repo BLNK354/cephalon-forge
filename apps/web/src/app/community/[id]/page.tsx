@@ -10,6 +10,8 @@ import { CapacityPanel, IssuesPanel } from "@/components/builder/StatusPanels";
 import { FrameScene } from "@/components/game/FrameScene";
 import { AuthorLink } from "@/features/community/AuthorLink";
 import { formatDate } from "@/features/community/dates";
+import { ModeratorTools } from "@/features/community/ModeratorTools";
+import { PickedBadge } from "@/features/community/PickedBadge";
 import { SharedBuildActions } from "@/features/community/SharedBuildActions";
 import { SharedShards, SharedSlots } from "@/features/community/SharedLoadout";
 import { engineCatalog as catalog } from "@/lib/engineCatalog";
@@ -114,6 +116,7 @@ async function SharedBuildView({ params }: { params: Promise<{ id: string }> }) 
             </Link>{" "}
             build by <AuthorLink name={authorName} />
             {build.visibility === "unlisted" && " · Unlisted"}
+            {build.picked && <PickedBadge />}
           </p>
           <h1 className="mt-1 font-display text-4xl leading-tight font-semibold tracking-wide break-words text-slate-50">
             {build.name}
@@ -135,6 +138,7 @@ async function SharedBuildView({ params }: { params: Promise<{ id: string }> }) 
           buildId={build.id}
           authorId={build.authorId}
           warframeId={build.warframeId}
+          likeCount={build.likeCount}
           source={{
             request: {
               name: build.name,
@@ -147,6 +151,14 @@ async function SharedBuildView({ params }: { params: Promise<{ id: string }> }) 
           }}
         />
       </header>
+      <ModeratorTools
+        buildId={build.id}
+        buildName={build.name}
+        authorId={build.authorId}
+        authorName={authorName}
+        picked={build.picked}
+        isPublic={build.visibility === "public"}
+      />
 
       {build.gameDataVersion !== manifest.version && (
         <p

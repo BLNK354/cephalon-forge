@@ -64,27 +64,35 @@ export const getSharedBuild = cache(async (buildId: string): Promise<SharedBuild
   return build && withAuthor(build);
 });
 
-/** A page's starting point in the address: the last build's exact time. */
-const encodeCursor = (t: Timestamp) => `${t.seconds}-${t.nanoseconds}`;
+/** A page's starting point in the address: the last build's likes (if sorted by them) and time. */
+function encodeCursor(data: DocumentData, popular: boolean): string | null {
+  const t: unknown = data.updatedAt;
+  if (!(t instanceof Timestamp)) return null;
+  return `${popular ? `${data.likeCount}-` : ""}${t.seconds}-${t.nanoseconds}`;
+}
 
-function decodeCursor(cursor: string | undefined): Timestamp | null {
-  const m = /^(\d{9,11})-(\d{1,9})$/.exec(cursor ?? "");
-  return m ? new Timestamp(Number(m[1]), Number(m[2])) : null;
+function decodeCursor(cursor: string | undefined, popular: boolean): unknown[] | null {
+  const m = /^(?:(\d{1,9})-)?(\d{9,11})-(\d{1,9})$/.exec(cursor ?? "");
+  if (!m || popular !== (m[1] !== undefined)) return null;
+  const time = new Timestamp(Number(m[2]), Number(m[3]));
+  return popular ? [Number(m[1]), time] : [time];
 }
 
 async function listPublic(
   filters: QueryConstraint[],
   after: string | undefined,
+  popular = false,
   keep: (build: PublishedBuild) => boolean = () => true,
 ): Promise<SharedBuildPage> {
-  const start = decodeCursor(after);
+  const start = decodeCursor(after, popular);
   const snap = await getDocs(
     query(
       collection(getPublicFirestore(), "published"),
       where("visibility", "==", "public"),
       ...filters,
+      ...(popular ? [orderBy("likeCount", "desc")] : []),
       orderBy("updatedAt", "desc"),
-      ...(start ? [startAfter(start)] : []),
+      ...(start ? [startAfter(...start)] : []),
       // One extra tells whether there's another page.
       limit(PAGE_SIZE + 1),
     ),
@@ -94,14 +102,14 @@ async function listPublic(
     const build = toBuild(d.data());
     return build && keep(build) ? [build] : [];
   });
-  const last: unknown = docs.at(-1)?.data().updatedAt;
+  const last = docs.at(-1);
   return {
     builds: await Promise.all(builds.map(withAuthor)),
-    next: snap.docs.length > PAGE_SIZE && last instanceof Timestamp ? encodeCursor(last) : null,
+    next: snap.docs.length > PAGE_SIZE && last ? encodeCursor(last.data(), popular) : null,
   };
 }
 
-/** Public builds, last updated first. */
+/** Public builds, last updated or most liked first. */
 export function listCommunityBuilds(f: CommunityFilters, after?: string): Promise<SharedBuildPage> {
   const filters: QueryConstraint[] = [];
   if (f.warframe) {
@@ -116,10 +124,12 @@ export function listCommunityBuilds(f: CommunityFilters, after?: string): Promis
   }
   if (f.current) filters.push(where("gameDataVersion", "==", manifest.version));
 
+  if (f.picked) filters.push(where("picked", "==", true));
+
   // Firestore can look for one word. It gets the longest; the rest are checked here.
   const words = searchWords(f.q).sort((a, b) => b.length - a.length);
   if (words[0]) filters.push(where("terms", "array-contains", words[0]));
-  return listPublic(filters, after, (b) => words.every((w) => b.terms?.includes(w)));
+  return listPublic(filters, after, f.popular, (b) => words.every((w) => b.terms?.includes(w)));
 }
 
 export interface Player {

@@ -105,8 +105,29 @@ service cloud.firestore {
       return signedIn() && request.auth.token.get('email_verified', false) == true;
     }
 
-    // Added by hand in the Firebase console, named after a player or build id,
-    // to stop that player or build from being published. See docs/MODERATION.md.
+    // Moderators are added by hand in the Firebase console, named after the
+    // player's id. See docs/MODERATION.md.
+    match /moderators/{userId} {
+      allow get: if isOwner(userId);
+    }
+
+    function moderator() {
+      return verified() && exists(/databases/$(database)/documents/moderators/$(request.auth.uid));
+    }
+
+    // Named after a player or build id, to stop it from being published.
+    match /publishBlocks/{id} {
+      allow read: if moderator();
+      allow create: if moderator()
+        && !exists(/databases/$(database)/documents/moderators/$(id))
+        && request.resource.data.keys().hasOnly(['kind', 'label', 'by', 'createdAt'])
+        && request.resource.data.kind in ['build', 'player']
+        && shortString(request.resource.data.label, 80)
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.createdAt == request.time;
+      allow delete: if moderator();
+    }
+
     function blocked(id) {
       return exists(/databases/$(database)/documents/publishBlocks/$(id));
     }
@@ -152,6 +173,8 @@ service cloud.firestore {
               && (request.resource.data.nameKey == resource.data.nameKey
                   || !existsAfter(
                        /databases/$(database)/documents/usernames/$(resource.data.nameKey))));
+      // Takes an offensive name away. The player can choose another.
+      allow delete: if moderator();
     }
 
     function validProfile(p) {
@@ -179,6 +202,8 @@ service cloud.firestore {
       allow delete: if signedIn()
         && resource.data.uid == request.auth.uid
         && nameKeyAfter() != nameKey;
+      // Keeps a removed name from being chosen again.
+      allow update: if moderator() && request.resource.data == {'uid': 'removed'};
     }
 
     function publishedFields() {
@@ -188,7 +213,7 @@ service cloud.firestore {
     }
 
     function validPublished(d, buildId) {
-      return d.keys().hasOnly(publishedFields().concat(['basedOn', 'terms']))
+      return d.keys().hasOnly(publishedFields().concat(['basedOn', 'terms', 'likeCount']))
         && d.keys().hasAll(publishedFields())
         && d.id == buildId
         && d.authorId == request.auth.uid
@@ -228,28 +253,96 @@ service cloud.firestore {
         && copiesSavedBuild(request.resource.data, buildId);
     }
 
+    // A like belongs to one sharing of a build: after unsharing and sharing again,
+    // `createdAt` differs, the count starts over and old likes no longer match.
+    function likePath(buildId) {
+      return /databases/$(database)/documents/likes/$(buildId + '_' + request.auth.uid);
+    }
+
+    // The count moves by one, together with this player's own like.
+    function countsOwnLike(buildId) {
+      let shared = resource.data.createdAt;
+      let before = exists(likePath(buildId)) && get(likePath(buildId)).data.sharedAt == shared;
+      let after = existsAfter(likePath(buildId))
+        && getAfter(likePath(buildId)).data.sharedAt == shared;
+      return verified()
+        && !blocked(request.auth.uid)
+        && resource.data.authorId != request.auth.uid
+        && changedOnly('likeCount')
+        && before != after
+        && request.resource.data.likeCount
+             == resource.data.get('likeCount', 0) + (after ? 1 : -1);
+    }
+
+    function changedOnly(field) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly([field]);
+    }
+
+    function picksBuild() {
+      return moderator()
+        && changedOnly('picked')
+        && request.resource.data.get('picked', true) == true
+        && request.resource.data.visibility == 'public';
+    }
+
     match /published/{buildId} {
       // Anyone with the id, which is how unlisted builds are shared. Lists only hold
       // public builds, a page at a time, except for the author's own.
       allow get: if true;
       allow list: if (resource.data.visibility == 'public' && request.query.limit <= 50)
-        || (signedIn() && resource.data.authorId == request.auth.uid);
+        || (signedIn() && resource.data.authorId == request.auth.uid)
+        || moderator();
 
       allow create: if canPublish(buildId)
+        && request.resource.data.get('likeCount', 0) == 0
         && request.resource.data.createdAt == request.time;
 
-      allow update: if resource.data.authorId == request.auth.uid
-        && canPublish(buildId)
-        && request.resource.data.createdAt == resource.data.createdAt;
+      // An author's update keeps the likes and drops the pick (validPublished refuses
+      // `picked`): moderators picked the version they saw.
+      allow update: if (resource.data.authorId == request.auth.uid
+          && canPublish(buildId)
+          && request.resource.data.get('likeCount', 0) == resource.data.get('likeCount', 0)
+          && request.resource.data.createdAt == resource.data.createdAt)
+        || countsOwnLike(buildId)
+        || picksBuild();
 
       // `resource == null`: deleting a saved build also deletes its public copy, if any.
       allow delete: if signedIn()
-        && (resource == null || resource.data.authorId == request.auth.uid);
+        && (resource == null || resource.data.authorId == request.auth.uid || moderator());
     }
 
-    // One report per player per build. Only the reporter can read it back.
+    // One like per player per build, changed together with the build's count.
+    match /likes/{likeId} {
+      function shared(buildId) {
+        return get(/databases/$(database)/documents/published/$(buildId)).data;
+      }
+      function counted(buildId, change) {
+        return getAfter(/databases/$(database)/documents/published/$(buildId)).data.likeCount
+          == shared(buildId).get('likeCount', 0) + change;
+      }
+
+      allow get: if signedIn() && likeId.matches('.*_' + request.auth.uid);
+      // An update replaces a like from an earlier sharing.
+      allow create, update: if signedIn()
+        && request.resource.data.keys().hasOnly(['buildId', 'uid', 'sharedAt'])
+        && request.resource.data.uid == request.auth.uid
+        && likeId == request.resource.data.buildId + '_' + request.auth.uid
+        && request.resource.data.sharedAt == shared(request.resource.data.buildId).createdAt
+        && (resource == null || resource.data.sharedAt != request.resource.data.sharedAt)
+        && counted(request.resource.data.buildId, 1);
+      allow delete: if signedIn()
+        && resource.data.uid == request.auth.uid
+        && resource.data.sharedAt == shared(resource.data.buildId).createdAt
+        && counted(resource.data.buildId, -1);
+    }
+
+    // One report per player per build. Only the reporter and moderators can read it.
     match /reports/{reportId} {
       allow get: if signedIn() && reportId.matches('.*_' + request.auth.uid);
+      allow read: if moderator();
+      allow update: if moderator()
+        && changedOnly('status')
+        && request.resource.data.status == 'closed';
       allow create: if verified()
         && request.resource.data.keys().hasOnly(
              ['buildId', 'reporterId', 'reason', 'details', 'status', 'createdAt'])

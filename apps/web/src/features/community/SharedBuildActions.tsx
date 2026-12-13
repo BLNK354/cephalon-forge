@@ -8,6 +8,7 @@ import { useAuth } from "@/features/authentication/AuthProvider";
 import { communityErrorMessage, hasReported, reportBuild } from "@/services/community";
 import { CopyBuildButton, type CopySource } from "./CopyBuildButton";
 import { CopyLinkButton } from "./CopyLinkButton";
+import { LikeButton } from "./LikeButton";
 import { fieldClass, plainButton, primaryButton } from "./styles";
 import { Dialog, ErrorText } from "./ui";
 import { VerifyEmail } from "./VerifyEmail";
@@ -17,6 +18,7 @@ export function SharedBuildActions(props: {
   buildId: string;
   authorId: string;
   warframeId: string;
+  likeCount: number;
   source: CopySource;
 }) {
   const { user, ready } = useAuth();
@@ -25,6 +27,7 @@ export function SharedBuildActions(props: {
 
   return (
     <div className="flex flex-wrap items-center gap-2">
+      <LikeButton buildId={props.buildId} authorId={props.authorId} likeCount={props.likeCount} />
       {!ready ? null : user?.uid === props.authorId ? (
         <Link href={`/builder/${props.warframeId}?build=${props.buildId}`} className={plainButton}>
           Edit build

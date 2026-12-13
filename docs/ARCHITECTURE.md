@@ -179,7 +179,8 @@ updates the shared copy. `/community/[id]` reads that copy on the server, as a s
 - **Reports** are named `<build>_<reporter>`, which allows one per player per build.
 - Goals, content types, report reasons and reserved names are in `packages/shared` and repeated in
   `firestore.rules`; a rules test fails if they differ.
-- Moderation is by hand for now: `docs/MODERATION.md`.
+- After following a verification link, the stored sign-in token still says "unverified" for up to an
+  hour, and the rules look at the token. `AuthProvider` renews it on the next page load.
 
 ## Browsing shared builds (V0.2, part 2)
 
@@ -192,21 +193,39 @@ filters live in the address, so a search can be linked and the Back button works
   Firestore can match one, so it gets the longest word and the server checks the rest within that
   page. Builds shared before search existed have no `terms` until their author updates them. The
   author's browser writes `terms`, so a wrong one can only bring up a build that can be reported.
-- **Indexes** are one per filter, all starting with `visibility` and ending with `updatedAt`.
-  Firestore merges them for any combination. A new filter needs its own index.
+- **Indexes** are one per filter and sort order, all starting with `visibility` and ending with
+  `updatedAt` or `likeCount, updatedAt`. Firestore merges them for any combination of filters. A new
+  filter needs two indexes.
 - **Copying** saves a private build from the shared configuration. Copies of public builds keep
   `basedOn`, which never changes, and their shared page credits the original while it's public.
 
+## Likes and moderation (V0.2, part 3)
+
+- **Likes without a backend.** `likes/{build}_{player}` and `published.likeCount` change in one batch,
+  and the rules check each against the other: the count moves by exactly one, and only with the
+  player's own like. It takes a verified email, and authors can't like their own builds.
+- **A like belongs to one sharing.** It stores the shared copy's `createdAt`. After unsharing and
+  sharing again the count starts at 0, and old likes no longer match. Updates keep the likes.
+- **Popular** sorts by `likeCount`, then `updatedAt`. Builds shared before likes existed have no
+  `likeCount` and are missing from that order until they're liked or updated.
+- **Moderators** are documents in `moderators/{uid}`, made only in the Firebase console. The rules check
+  that document for every moderator action; the site only uses it to show the buttons.
+- **Picks** are set by moderators and dropped by the author's next update, since they vouch for one
+  version.
+- Who can do what, and how: `docs/MODERATION.md`.
+
 ## Security rules
 
-| Path                     | Read                                       | Write                                      |
-| ------------------------ | ------------------------------------------ | ------------------------------------------ |
-| `system/gameDataCurrent` | anyone                                     | nobody                                     |
-| `users/{uid}`            | that user                                  | nobody (reserved)                          |
-| `builds/{id}`            | owner (`ownerId`) only                     | owner only, strictly validated (see above) |
-| `published/{id}`         | anyone with the id; lists only public ones | author only, copy of a valid saved build   |
-| `profiles`, `usernames`  | anyone, by id                              | that user, verified, both together         |
-| `activity/{uid}`         | that user                                  | that user, timestamps only                 |
-| `reports/{id}`           | the reporter                               | create only, verified                      |
-| `publishBlocks/{id}`     | nobody                                     | nobody (Firebase console)                  |
-| anything else            | denied                                     | denied                                     |
+| Path                     | Read                                       | Write                                        |
+| ------------------------ | ------------------------------------------ | -------------------------------------------- |
+| `system/gameDataCurrent` | anyone                                     | nobody                                       |
+| `users/{uid}`            | that user                                  | nobody (reserved)                            |
+| `builds/{id}`            | owner (`ownerId`) only                     | owner only, strictly validated (see above)   |
+| `published/{id}`         | anyone with the id; lists only public ones | author; likes by one; moderators pick/remove |
+| `profiles`, `usernames`  | anyone, by id                              | that user, verified, both together           |
+| `activity/{uid}`         | that user                                  | that user, timestamps only                   |
+| `reports/{id}`           | the reporter, moderators                   | create, verified; moderators close           |
+| `likes/{id}`             | that player                                | that player, together with the count         |
+| `moderators/{uid}`       | that user                                  | nobody (Firebase console)                    |
+| `publishBlocks/{id}`     | moderators                                 | moderators                                   |
+| anything else            | denied                                     | denied                                       |

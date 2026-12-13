@@ -8,15 +8,20 @@ const OOB = "http://127.0.0.1:9099/emulator/v1/projects/demo-cephalon-forge/oobC
 
 const dialog = (page: Page) => page.getByRole("dialog");
 
-/** Asks for the verification email in the open window (or `within`) and follows its link. */
-async function verifyEmail(page: Page, account: Account, within: Page | Locator = dialog(page)) {
-  await within.getByRole("button", { name: "Send verification email" }).click();
-  await expect(within.getByText(/^Sent to/)).toBeVisible();
+/** Follows the link in the account's latest verification email. */
+async function openVerificationLink(page: Page, account: Account) {
   const { oobCodes } = (await (await page.request.get(OOB)).json()) as {
     oobCodes: { email: string; oobLink: string }[];
   };
   const link = oobCodes.findLast((c) => c.email === account.email)!.oobLink;
   expect((await page.request.get(link)).ok()).toBe(true);
+}
+
+/** Asks for the verification email in the open window (or `within`) and follows its link. */
+async function verifyEmail(page: Page, account: Account, within: Page | Locator = dialog(page)) {
+  await within.getByRole("button", { name: "Send verification email" }).click();
+  await expect(within.getByText(/^Sent to/)).toBeVisible();
+  await openVerificationLink(page, account);
   await within.getByRole("button", { name: "I've verified it" }).click();
 }
 
@@ -202,7 +207,8 @@ test("a build is found by searching, copied and credited", async ({ page, browse
 test("a player's page lists their public builds, a page at a time", async ({ page, request }) => {
   test.setTimeout(60_000);
   const author = uniqueName("Rhino");
-  const id = await shareNewBuild(page, author);
+  const word = `zq${randomUUID().slice(0, 8)}`;
+  const id = await shareNewBuild(page, author, `${word} storm`);
 
   // 25 older copies and an unlisted one. "owner" skips rules in the emulator.
   const headers = { Authorization: "Bearer owner" };
@@ -225,7 +231,9 @@ test("a player's page lists their public builds, a page at a time", async ({ pag
     });
     expect(res.ok()).toBe(true);
   };
-  for (let n = 1; n <= 25; n++) await copy(n, {});
+  for (let n = 1; n <= 25; n++) {
+    await copy(n, { likeCount: { integerValue: String(Math.ceil(n / 5)) } });
+  }
   await copy(26, { visibility: { stringValue: "unlisted" } });
 
   await page.goto(`/community/${id}`);
@@ -233,13 +241,20 @@ test("a player's page lists their public builds, a page at a time", async ({ pag
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(author);
   const cards = page.getByRole("main").getByRole("heading", { level: 3 });
   await expect(cards).toHaveCount(24);
-  await expect(cards.first()).toHaveText("Spore storm");
+  await expect(cards.first()).toHaveText(`${word} storm`);
   await expect(page.getByText("Copy 26")).toHaveCount(0);
-  await page.getByRole("link", { name: "Older builds" }).click();
+  await page.getByRole("link", { name: "More builds" }).click();
   await expect(cards).toHaveText(["Copy 2", "Copy 1"]);
-  await expect(page.getByRole("link", { name: "Older builds" })).toHaveCount(0);
-  await page.getByRole("link", { name: "Back to newest" }).click();
+  await expect(page.getByRole("link", { name: "More builds" })).toHaveCount(0);
+  await page.getByRole("link", { name: "Back to first page" }).click();
   await expect(cards).toHaveCount(24);
+
+  // Sorted by likes, then by date among equals, also across pages.
+  await page.goto(`/community?q=${word}&sort=popular`);
+  await expect(cards).toHaveCount(24);
+  await expect(cards.nth(5)).toHaveText("Copy 20");
+  await page.getByRole("link", { name: "More builds" }).click();
+  await expect(cards).toHaveText(["Copy 1", `${word} storm`]);
 
   await page.goto("/players/nobody-has-this-name");
   await expect(page.getByRole("heading", { name: "Player not found" })).toBeVisible();
@@ -282,4 +297,165 @@ test("the author name is chosen and changed on the profile page", async ({ page 
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(second);
   await page.goto(`/players/${first}`);
   await expect(page.getByRole("heading", { name: "Player not found" })).toBeVisible();
+});
+
+/** A new verified account. Pages it opens afterwards stay signed in. */
+async function verifiedPlayer(page: Page): Promise<Account> {
+  await page.goto("/sign-in?next=/profile");
+  const account = await signUp(page, undefined, "/profile");
+  await verifyEmail(page, account, page);
+  await expect(page.getByLabel("Public name")).toBeVisible();
+  return account;
+}
+
+test("builds are liked once per player and sorted by likes", async ({ page, browser }) => {
+  test.setTimeout(120_000);
+  const word = `zq${randomUUID().slice(0, 8)}`;
+  const author = uniqueName("Volt");
+  const id = await shareNewBuild(page, author, `${word} first`);
+  await page.goto(`/community/${id}`);
+  await expect(page.getByRole("button", { name: "Edit build" })).toHaveCount(0);
+  await expect(page.getByText("0 likes")).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Like/ })).toHaveCount(0);
+
+  // A newer build without likes, so the two orders differ.
+  const headers = { Authorization: "Bearer owner" };
+  const { fields } = (await (await page.request.get(`${DOCS}/${id}`, { headers })).json()) as {
+    fields: Record<string, object>;
+  };
+  const newer = await page.request.patch(`${DOCS}/${id}-2`, {
+    headers,
+    data: {
+      fields: {
+        ...fields,
+        id: { stringValue: `${id}-2` },
+        name: { stringValue: `${word} second` },
+        updatedAt: { timestampValue: new Date(Date.now() + 60_000).toISOString() },
+      },
+    },
+  });
+  expect(newer.ok()).toBe(true);
+
+  const fan = await (await browser.newContext()).newPage();
+  await fan.goto(`/community/${id}`);
+  await fan.getByRole("link", { name: /^Sign in to like/ }).click();
+  await expect(fan).toHaveURL(/\/sign-in\?next=/);
+  const account = await signUp(fan, undefined, `/community/${id}`);
+  const like = fan.getByRole("button", { name: /^Like/ });
+  await like.click();
+  await verifyEmail(fan, account);
+  await expect(like).toHaveAccessibleName("Like. 1 like");
+  await expect(like).toHaveAttribute("aria-pressed", "true");
+  await fan.reload();
+  await expect(like).toHaveAttribute("aria-pressed", "true");
+  await expect(like).toHaveAccessibleName("Like. 1 like");
+
+  const cards = fan.getByRole("main").getByRole("heading", { level: 3 });
+  await fan.goto(`/community?q=${word}`);
+  await expect(cards).toHaveText([`${word} second`, `${word} first`]);
+  await fan.getByLabel("Sort by").selectOption("Most liked");
+  await expect(fan).toHaveURL(/sort=popular/);
+  await expect(cards).toHaveText([`${word} first`, `${word} second`]);
+
+  await fan.goto(`/community/${id}`);
+  await expect(like).toHaveAttribute("aria-pressed", "true");
+  await like.click();
+  await expect(like).toHaveAccessibleName("Like. 0 likes");
+  await fan.reload();
+  await expect(like).toHaveAccessibleName("Like. 0 likes");
+  await expect(like).toHaveAttribute("aria-pressed", "false");
+});
+
+test("a moderator picks, handles reports, removes and blocks", async ({ page, browser }) => {
+  test.setTimeout(150_000);
+  const author = uniqueName("Loki");
+  const word = `zq${randomUUID().slice(0, 8)}`;
+  const id = await shareNewBuild(page, author, `${word} trick`);
+
+  const mod = await (await browser.newContext()).newPage();
+  mod.on("dialog", (d) => d.accept());
+  const account = await verifiedPlayer(mod);
+  await mod.goto("/moderation");
+  await expect(mod.getByText(/^This page is for moderators/)).toBeVisible();
+
+  // Moderators are added by hand, as in docs/MODERATION.md.
+  const headers = { Authorization: "Bearer owner" };
+  const users = (await (
+    await mod.request.post(
+      "http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/projects/demo-cephalon-forge/accounts:query",
+      { headers, data: {} },
+    )
+  ).json()) as { userInfo: { localId: string; email: string }[] };
+  const uid = users.userInfo.find((u) => u.email === account.email)!.localId;
+  const add = (path: string, fields: object) =>
+    mod.request.patch(`${DOCS.replace(/published$/, path)}`, { headers, data: { fields } });
+  expect((await add(`moderators/${uid}`, {})).ok()).toBe(true);
+  const report = {
+    buildId: { stringValue: id },
+    reporterId: { stringValue: "someone" },
+    reason: { stringValue: "spam" },
+    details: { stringValue: `Advert ${word}` },
+    status: { stringValue: "open" },
+    createdAt: { timestampValue: new Date().toISOString() },
+  };
+  await add(`reports/${id}_someone`, report);
+
+  // Pick it.
+  await mod.goto(`/community/${id}`);
+  await mod.getByRole("button", { name: "Pick build" }).click();
+  await expect(mod.getByRole("button", { name: "Remove pick" })).toBeVisible();
+  await mod.goto(`/community?q=${word}&picked=1`);
+  await expect(mod.getByRole("link", { name: `${word} trick` })).toBeVisible();
+
+  // Dismiss a report, then act on a new one.
+  await mod.goto("/profile");
+  await mod.getByRole("link", { name: "Moderation" }).click();
+  const item = mod.getByRole("listitem").filter({ hasText: `${word} trick` });
+  await expect(item.getByText(`Advert ${word}`)).toBeVisible();
+  await item.getByRole("button", { name: "Nothing wrong" }).click();
+  await expect(item).toHaveCount(0);
+  await add(`reports/${id}_other`, { ...report, reporterId: { stringValue: "other" } });
+  await mod.reload();
+  await item.getByRole("button", { name: "Remove build" }).click();
+  await expect(item.getByRole("button", { name: `Allow ${word} trick again` })).toBeVisible();
+  await expect(mod.getByText(`Advert ${word}`)).toHaveCount(0);
+  await page.goto(`/community/${id}`);
+  await expect(page.getByRole("heading", { name: "This build isn't shared" })).toBeVisible();
+
+  // Allowed again, the author can share it; then the name and the player go.
+  await item.getByRole("button", { name: `Allow ${word} trick again` }).click();
+  await expect(item).toHaveCount(0);
+  await page.goto(`/builder/saryn-prime?build=${id}`);
+  await page.getByRole("button", { name: "Share" }).click();
+  await expect(async () => {
+    await dialog(page).getByRole("button", { name: "Publish" }).click();
+    await expect(dialog(page).getByText("Your build is shared.")).toBeVisible({ timeout: 2_000 });
+  }).toPass({ timeout: 25_000 });
+  await mod.goto(`/community/${id}`);
+  await mod.getByRole("button", { name: "Remove name" }).click();
+  await expect(mod.getByText("an unknown player")).toBeVisible();
+  await mod.getByRole("button", { name: "Block player" }).click();
+  await expect(mod.getByRole("heading", { name: "This build isn't shared" })).toBeVisible();
+
+  // Visitors never see the tools.
+  const other = await shareNewBuild(
+    await (await browser.newContext()).newPage(),
+    uniqueName("Nyx"),
+  );
+  await page.goto(`/community/${other}`);
+  await expect(page.getByRole("button", { name: "Report" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Moderator tools" })).toHaveCount(0);
+});
+
+test("a verified email counts after a reload, without pressing the button", async ({ page }) => {
+  await page.goto("/sign-in?next=/profile");
+  const account = await signUp(page, undefined, "/profile");
+  await page.getByRole("button", { name: "Send verification email" }).click();
+  await expect(page.getByText(/^Sent to/)).toBeVisible();
+  await openVerificationLink(page, account);
+  await page.reload();
+  const name = uniqueName("Ember");
+  await page.getByLabel("Public name").fill(name);
+  await page.getByRole("button", { name: "Use this name" }).click();
+  await expect(page.getByText(name, { exact: true })).toBeVisible();
 });

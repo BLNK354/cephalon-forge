@@ -8,11 +8,13 @@ import { DisplayNameForm } from "./DisplayNameForm";
 import { plainButton } from "./styles";
 import { ErrorText } from "./ui";
 import { useDisplayName } from "./useDisplayName";
+import { useModerator } from "./useModerator";
 import { VerifyEmail } from "./VerifyEmail";
 
 /** Keyed by account, so one account's name is never shown to the next. */
 export function ProfilePanel() {
   const { user, ready } = useAuth();
+  const moderator = useModerator();
   if (!ready) return <p className="text-slate-400">Loading…</p>;
   if (!user) {
     return (
@@ -33,6 +35,11 @@ export function ProfilePanel() {
         </h2>
         <p className="mt-2 text-sm break-words text-slate-300">{user.email}</p>
         <p className="mt-1 text-xs text-slate-400">Only you can see your email.</p>
+        {moderator && (
+          <Link href="/moderation" className={`mt-3 ${plainButton}`}>
+            Moderation
+          </Link>
+        )}
       </section>
     </div>
   );

@@ -18,12 +18,15 @@ import {
   deleteDoc,
   doc,
   getDoc,
+  deleteField,
   getDocs,
+  increment,
   limit,
   query,
   serverTimestamp,
   setDoc,
   Timestamp,
+  updateDoc,
   where,
   writeBatch,
 } from "firebase/firestore";
@@ -255,6 +258,8 @@ describe("publishing", () => {
       { description: 4 },
       { formaCount: -1 },
       { likes: 999 },
+      { likeCount: 1 },
+      { picked: true },
       { terms: "saryn" },
       { terms: Array.from({ length: 151 }, () => "a") },
       { terms: ["x".repeat(2501)] },
@@ -353,5 +358,168 @@ describe("reports", () => {
     await assertFails(report(db("bob"), "a-live", "bob", { reason: "meh" }));
     await assertFails(report(db("bob"), "a-live", "bob", { details: "x".repeat(501) }));
     await assertFails(report(db("bob"), "a-live", "bob", { status: "closed" }));
+  });
+});
+
+/** Adds or takes back a like, with the count. `count` and `sharedAt` can be forged. */
+function like(
+  store: Db,
+  uid: string,
+  on: boolean,
+  { count = on ? 1 : -1, sharedAt = LONG_AGO as unknown, build = "a-live" } = {},
+) {
+  const batch = writeBatch(store);
+  const ref = doc(store, "likes", `${build}_${uid}`);
+  if (on) batch.set(ref, { buildId: build, uid, sharedAt });
+  else batch.delete(ref);
+  if (count) batch.update(doc(store, "published", build), { likeCount: increment(count) });
+  return batch.commit();
+}
+
+const likeCount = async () =>
+  (await getDoc(doc(db(null), "published/a-live"))).data()!.likeCount as number;
+
+describe("likes", () => {
+  it("counts one like per player, which they can take back", async () => {
+    await assertSucceeds(like(db("bob"), "bob", true));
+    await assertFails(like(db("bob"), "bob", true));
+    await assertSucceeds(like(db("carol"), "carol", true));
+    expect(await likeCount()).toBe(2);
+    await assertSucceeds(like(db("bob"), "bob", false));
+    await assertFails(like(db("bob"), "bob", false));
+    expect(await likeCount()).toBe(1);
+  });
+
+  it("refuses a count without a like, a like without a count, and wrong counts", async () => {
+    const store = db("bob");
+    await assertFails(updateDoc(doc(store, "published/a-live"), { likeCount: increment(1) }));
+    await assertFails(like(store, "bob", true, { count: 0 }));
+    await assertFails(like(store, "bob", true, { count: 5 }));
+    await assertFails(like(store, "bob", true, { count: -1 }));
+    await assertFails(like(store, "carol", true));
+    await assertFails(like(store, "bob", true, { sharedAt: now() }));
+    await assertFails(
+      updateDoc(doc(store, "published/a-live"), { likeCount: increment(1), name: "Hacked" }),
+    );
+    await assertSucceeds(like(store, "bob", true));
+    await assertFails(like(store, "bob", false, { count: 0 }));
+    await assertFails(like(store, "bob", false, { count: 1 }));
+  });
+
+  it("refuses the author, unverified, blocked and signed-out players", async () => {
+    await assertFails(like(db("alice"), "alice", true));
+    await assertFails(like(db("bob", false), "bob", true));
+    await assertFails(like(db(null), "bob", true));
+    await admin((store) => setDoc(doc(store, "publishBlocks/bob"), {}));
+    await assertFails(like(db("bob"), "bob", true));
+  });
+
+  it("starts over when a build is shared again", async () => {
+    await assertSucceeds(like(db("bob"), "bob", true));
+    const again = Timestamp.fromMillis(LONG_AGO.toMillis() + 5000);
+    await admin((store) =>
+      setDoc(
+        doc(store, "published/a-live"),
+        published("a-live", "alice", { createdAt: again, updatedAt: again }),
+      ),
+    );
+    // The old like can't lower the new count.
+    await assertFails(like(db("bob"), "bob", false));
+    await assertSucceeds(like(db("bob"), "bob", true, { sharedAt: again }));
+    expect(await likeCount()).toBe(1);
+  });
+
+  it("keeps likes private, and survives the author's updates", async () => {
+    await assertSucceeds(like(db("bob"), "bob", true));
+    await assertSucceeds(getDoc(doc(db("bob"), "likes/a-live_bob")));
+    await assertFails(getDoc(doc(db("alice"), "likes/a-live_bob")));
+    await admin((store) => setDoc(doc(store, "builds/a-live"), saved("a-live", "alice")));
+    const update = (overrides: object) =>
+      publish(db("alice"), "a-live", "alice", { createdAt: LONG_AGO, ...overrides });
+    await assertFails(update({}));
+    await assertFails(update({ likeCount: 50 }));
+    await assertSucceeds(update({ likeCount: 1 }));
+  });
+});
+
+describe("moderators", () => {
+  const block = (uid: string, id: string, kind = "build") =>
+    setDoc(doc(db(uid), "publishBlocks", id), {
+      kind,
+      label: "Nuke Saryn",
+      by: uid,
+      createdAt: now(),
+    });
+
+  beforeEach(async () => {
+    await admin((store) => setDoc(doc(store, "moderators/mo"), {}));
+    await assertSucceeds(report(db("bob"), "a-live", "bob"));
+  });
+
+  it("can't be self-appointed, and need a verified email", async () => {
+    await assertFails(setDoc(doc(db("bob"), "moderators/bob"), {}));
+    await assertFails(setDoc(doc(db("mo"), "moderators/bob"), {}));
+    await assertFails(getDoc(doc(db("bob"), "moderators/mo")));
+    await assertSucceeds(getDoc(doc(db("mo"), "moderators/mo")));
+    await assertFails(deleteDoc(doc(db("mo", false), "published/a-live")));
+  });
+
+  it("read and close reports", async () => {
+    const open = (uid: string) =>
+      query(collection(db(uid), "reports"), where("status", "==", "open"), limit(100));
+    await assertSucceeds(getDocs(open("mo")));
+    await assertFails(getDocs(open("alice")));
+    const ref = doc(db("mo"), "reports/a-live_bob");
+    await assertFails(updateDoc(ref, { status: "closed", details: "edited" }));
+    await assertFails(updateDoc(doc(db("bob"), "reports/a-live_bob"), { status: "closed" }));
+    await assertSucceeds(updateDoc(ref, { status: "closed" }));
+  });
+
+  it("pick builds, until the author updates them", async () => {
+    const ref = doc(db("mo"), "published/a-live");
+    await assertFails(updateDoc(doc(db("alice"), "published/a-live"), { picked: true }));
+    await assertFails(updateDoc(ref, { picked: "yes" }));
+    await assertFails(updateDoc(ref, { picked: true, name: "Edited" }));
+    await assertFails(updateDoc(ref, { likeCount: 99 }));
+    await assertSucceeds(updateDoc(ref, { picked: true }));
+    await assertSucceeds(like(db("bob"), "bob", true));
+    await admin((store) => setDoc(doc(store, "builds/a-live"), saved("a-live", "alice")));
+    const update = { createdAt: LONG_AGO, likeCount: 1 };
+    await assertFails(publish(db("alice"), "a-live", "alice", { ...update, picked: true }));
+    await assertSucceeds(publish(db("alice"), "a-live", "alice", update));
+    await assertSucceeds(updateDoc(ref, { picked: true }));
+    await assertSucceeds(updateDoc(ref, { picked: deleteField() }));
+  });
+
+  it("remove and block builds and players, but not other moderators", async () => {
+    await assertFails(block("bob", "a-live"));
+    await assertFails(block("mo", "mo", "player"));
+    await assertSucceeds(block("mo", "a-live"));
+    await assertSucceeds(block("mo", "alice", "player"));
+    await assertFails(getDocs(collection(db("bob"), "publishBlocks")));
+    await assertSucceeds(getDocs(collection(db("mo"), "publishBlocks")));
+    const theirs = query(collection(db("mo"), "published"), where("authorId", "==", "alice"));
+    await assertSucceeds(getDocs(theirs));
+    await assertSucceeds(deleteDoc(doc(db("mo"), "published/a-live")));
+    await assertFails(publish(db("alice"), "a1", "alice"));
+    await assertFails(deleteDoc(doc(db("alice"), "publishBlocks/alice")));
+    await assertSucceeds(deleteDoc(doc(db("mo"), "publishBlocks/alice")));
+    await assertSucceeds(publish(db("alice"), "a1", "alice"));
+  });
+
+  it("take a name away for good", async () => {
+    const remove = (uid: string) => {
+      const store = db(uid);
+      const batch = writeBatch(store);
+      batch.delete(doc(store, "profiles/alice"));
+      batch.update(doc(store, "usernames/alice"), { uid: "removed" });
+      return batch.commit();
+    };
+    await assertFails(remove("bob"));
+    await assertFails(remove("alice"));
+    await assertFails(updateDoc(doc(db("mo"), "usernames/alice"), { uid: "mo" }));
+    await assertSucceeds(remove("mo"));
+    await assertFails(claimName(db("alice"), "alice", "alice"));
+    await assertSucceeds(claimName(db("alice"), "alice", "Alicia"));
   });
 });

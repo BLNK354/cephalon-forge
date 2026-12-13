@@ -9,8 +9,11 @@ const roadmap = [
   { label: "Build editor ✓", detail: "Mods, ranks, Aura and Exilus, polarities and Forma." },
   { label: "Honest calculations ✓", detail: "Capacity and supported stats, with gaps flagged." },
   { label: "Private builds ✓", detail: "Sign in with Google or email and keep your builds." },
-  { label: "Shared builds ✓", detail: "Publish a build, or find and copy one from other players." },
-  { label: "Coming next", detail: "Likes, popular builds and comments." },
+  {
+    label: "Shared builds ✓",
+    detail: "Publish a build, or find, like and copy other players' builds.",
+  },
+  { label: "Coming next", detail: "Comments on shared builds." },
 ];
 
 export default function HomePage() {
