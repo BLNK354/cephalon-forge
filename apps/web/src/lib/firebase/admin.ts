@@ -2,7 +2,7 @@ import { cert, getApps, initializeApp, type App } from "firebase-admin/app";
 import { EMULATOR_HOST, EMULATOR_PORTS, firebaseConfig, useEmulators } from "./config";
 
 /*
- * Firebase with full access, for the sign-up code routes only. Everything else goes
+ * Firebase with full access, for the emailed code routes only. Everything else goes
  * through firestore.rules. The key is the one real secret: server env only, never
  * NEXT_PUBLIC_*. Null when it isn't set up.
  */

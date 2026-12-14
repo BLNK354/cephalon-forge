@@ -150,3 +150,85 @@ test("the code routes refuse visitors, and an address changed after sending", as
   });
   expect(res.status()).toBe(400);
 });
+
+test("a forgotten password is replaced with an emailed code", async ({ page }) => {
+  const account = await signUp(page);
+  const elsewhere = await (await page.context().browser()!.newContext()).newPage();
+  const tokenFor = async (password: string) => {
+    const res = await page.request.post(`${AUTH}/accounts:signInWithPassword?key=demo-api-key`, {
+      data: { email: account.email, password, returnSecureToken: true },
+    });
+    return res.ok();
+  };
+
+  await elsewhere.goto("/sign-in");
+  await expect(async () => {
+    await elsewhere.getByRole("button", { name: "Forgot password?" }).click({ timeout: 500 });
+    await expect(elsewhere.getByRole("button", { name: "Send code" })).toBeVisible({
+      timeout: 500,
+    });
+  }).toPass();
+  await elsewhere.getByLabel("Email").fill("not an address");
+  await elsewhere.getByRole("button", { name: "Send code" }).click();
+  await expect(alert(elsewhere)).toHaveText("That email address isn't valid.");
+  const signUpCode = await emailedCode(page, account.email);
+  await elsewhere.getByLabel("Email").fill(account.email);
+  await elsewhere.getByRole("button", { name: "Send code" }).click();
+  // The email goes out after the page has its answer.
+  await expect(elsewhere.getByLabel("Code from the email")).toBeVisible();
+  await expect.poll(() => emailedCode(page, account.email)).not.toBe(signUpCode);
+  const code = await emailedCode(page, account.email);
+
+  const password = `new-${account.password}`;
+  const submit = async (digits: string, first = password, repeat = first) => {
+    await elsewhere.getByLabel("Code from the email").fill(digits);
+    await elsewhere.getByLabel("New password", { exact: true }).fill(first);
+    await elsewhere.getByLabel("Repeat new password").fill(repeat);
+    await elsewhere.getByRole("button", { name: "Save password" }).click();
+  };
+  await submit(code, password, "different");
+  await expect(alert(elsewhere)).toHaveText("The two passwords don't match.");
+  await submit(code, "short");
+  await expect(alert(elsewhere)).toHaveText("Use a password with at least 6 characters.");
+  await submit(wrong(code));
+  await expect(alert(elsewhere)).toContainText("That code isn't right or no longer works.");
+  expect(await tokenFor(account.password)).toBe(true);
+
+  await submit(code);
+  await expect(elsewhere).toHaveURL("/builds");
+  expect(await tokenFor(account.password)).toBe(false);
+  expect(await tokenFor(password)).toBe(true);
+
+  // A code works once.
+  const again = await page.request.post("/api/password-reset/check", {
+    data: { email: account.email, code, password: "another one" },
+  });
+  expect(again.status()).toBe(400);
+});
+
+test("password resets don't tell who has an account, and stop guessing", async ({ page }) => {
+  const account = newAccount();
+  await submitSignUp(page, account);
+  await expect(page.getByLabel("Verification code")).toBeVisible();
+  const verifying = await emailedCode(page, account.email);
+  const send = async (email: string) => {
+    const res = await page.request.post("/api/password-reset/send", { data: { email } });
+    return [res.status(), await res.json()];
+  };
+  const check = async (email: string, code: string) => {
+    const data = { email, code, password: "a new password" };
+    const res = await page.request.post("/api/password-reset/check", { data });
+    return [res.status(), await res.json()];
+  };
+  const stranger = newAccount().email;
+
+  expect(await send(account.email)).toEqual(await send(stranger));
+  await expect.poll(() => emailedCode(page, account.email)).not.toBe(verifying);
+  const code = await emailedCode(page, account.email);
+  const refusal = await check(stranger, code);
+  expect(refusal[0]).toBe(400);
+  // The sign-up code doesn't reset the password.
+  expect(await check(account.email, verifying)).toEqual(refusal);
+  for (let i = 0; i < 4; i++) expect(await check(account.email, wrong(code))).toEqual(refusal);
+  expect(await check(account.email, code)).toEqual(refusal);
+});

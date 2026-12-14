@@ -5,7 +5,14 @@ export function mailReady(): boolean {
   return Boolean(process.env.SMTP_USER && process.env.SMTP_PASS);
 }
 
-export async function sendCodeEmail(to: string, code: string, minutes: number): Promise<void> {
+export type CodeKind = "verification" | "password reset";
+
+export async function sendCodeEmail(
+  to: string,
+  code: string,
+  minutes: number,
+  kind: CodeKind,
+): Promise<void> {
   const user = process.env.SMTP_USER!;
   const port = Number(process.env.SMTP_PORT ?? 465);
   const transport = createTransport({
@@ -22,10 +29,10 @@ export async function sendCodeEmail(to: string, code: string, minutes: number): 
   await transport.sendMail({
     from: { name: "Cephalon Forge", address: process.env.MAIL_FROM ?? user },
     to: { name: "", address: to },
-    subject: `${code} is your Cephalon Forge code`,
-    text: `Your Cephalon Forge verification code is ${code}.\n\n${note}`,
+    subject: `${code} is your Cephalon Forge ${kind} code`,
+    text: `Your Cephalon Forge ${kind} code is ${code}.\n\n${note}`,
     html: `<div style="font-family:sans-serif;font-size:16px">
-<p>Your Cephalon Forge verification code is</p>
+<p>Your Cephalon Forge ${kind} code is</p>
 <p style="font-size:32px;font-weight:bold;letter-spacing:6px">${code}</p>
 <p>${note}</p></div>`,
   });

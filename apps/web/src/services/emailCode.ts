@@ -1,16 +1,16 @@
 import type { User } from "firebase/auth";
 import { CommunityError, getDisplayName, setDisplayName } from "./community";
 
-/* The browser's side of verifying an email address with a 6-digit code. */
+/* The browser's side of the 6-digit codes: verifying an address, choosing a new password. */
 
-async function post(user: User, action: "send" | "check", body: object = {}) {
+async function post(path: string, body: object, user?: User) {
   let res: Response;
   try {
-    res = await fetch(`/api/email-code/${action}`, {
+    res = await fetch(`/api/${path}`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${await user.getIdToken()}`,
+        ...(user && { Authorization: `Bearer ${await user.getIdToken()}` }),
       },
       body: JSON.stringify(body),
     });
@@ -31,11 +31,11 @@ async function post(user: User, action: "send" | "check", body: object = {}) {
  * `verified` when there's nothing left to do.
  */
 export function sendEmailCode(user: User): Promise<{ verified?: boolean; wait?: number }> {
-  return post(user, "send");
+  return post("email-code/send", {}, user);
 }
 
 export async function checkEmailCode(user: User, code: string): Promise<void> {
-  await post(user, "check", { code });
+  await post("email-code/check", { code }, user);
 }
 
 /**
@@ -54,4 +54,13 @@ export async function finishVerifying(user: User): Promise<string | null> {
     if (err instanceof CommunityError) return null;
     throw err;
   }
+}
+
+/** Emails a code if the address has an account. Doesn't tell whether it does. */
+export async function sendResetCode(email: string): Promise<void> {
+  await post("password-reset/send", { email });
+}
+
+export async function resetPassword(email: string, code: string, password: string): Promise<void> {
+  await post("password-reset/check", { email, code, password });
 }

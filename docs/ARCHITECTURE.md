@@ -23,7 +23,7 @@ provisional name "Warframe Build Lab"). This file records the decisions actually
 - **`packages/build-engine`** never imports React, browser APIs, Firebase or AI code. Its tsconfig
   excludes DOM types to enforce this.
 - **`packages/shared`** holds the contracts (Zod schemas) used by the web app, pipeline and engine.
-- **The browser writes user data directly** (Spark has no Cloud Functions; sign-up codes are the one
+- **The browser writes user data directly** (Spark has no Cloud Functions; emailed codes are the one
   exception, see "Signing up"). `firestore.rules` is the
   only server-side guard, so it validates every write field by field; see "Saved builds".
 - **Game data is static, versioned JSON**, published as immutable releases with a manifest
@@ -218,8 +218,9 @@ filters live in the address, so a search can be linked and the Back button works
 ## Signing up
 
 Name, email, password twice, then a 6-digit code from the email. Firebase can only email links, so two
-Next.js routes do the codes with `firebase-admin` (`lib/emailCode.ts`). They're the only code with full
-access to the project, and do nothing but mark the caller's own address as verified.
+Next.js routes do the codes with `firebase-admin` (`lib/emailCode.ts`), and do nothing but mark the
+caller's own address as verified. They and the password reset routes are the only code with full access
+to the project.
 
 - **Order.** The browser creates the account in Firebase Auth, so the password never reaches our server.
   The account is unverified until the code is entered, and unverified accounts can't share, like, report
@@ -231,6 +232,22 @@ access to the project, and do nothing but mark the caller's own address as verif
   tries. An account gets one a minute and 5 a day, so guessing has about a 1 in 40,000 chance per day.
 - **A code belongs to one address.** Changing the account's address after it's sent makes it useless.
 - **Emulators** send nothing. The code goes to the log and to `testMail/{address}`, for the tests.
+
+## Forgotten passwords
+
+The email address, then a code from the email with the new password twice (`lib/passwordReset.ts`). It
+works like the sign-up codes, except that the caller isn't signed in:
+
+- **Answers never tell whether an address has an account.** Asking for a code always gets the same
+  answer, before the work is done; a code that's wrong, expired, locked or for no account gets one
+  refusal. So a failed email only shows in the Vercel log.
+- **3 codes a day, not 5**, because a guessed one takes over the account: about a 1 in 67,000 chance per
+  day. The other side: someone who keeps asking can use up a player's codes for the day.
+- **Separate codes**, in `resetCodes/{uid}`, so a sign-up code can't change a password.
+- The new password reaches our server, unlike at sign-up, and goes straight to Firebase. Other devices
+  are signed out, within an hour.
+- It doesn't verify the address. An unfinished sign-up still gets asked for its own code.
+- A Google account gets a password too, and keeps Google sign-in.
 
 ## Security rules
 
@@ -247,4 +264,5 @@ access to the project, and do nothing but mark the caller's own address as verif
 | `moderators/{uid}`       | that user                                  | nobody (Firebase console)                    |
 | `publishBlocks/{id}`     | moderators                                 | moderators                                   |
 | `emailCodes/{uid}`       | nobody (server only)                       | nobody (server only)                         |
+| `resetCodes/{uid}`       | nobody (server only)                       | nobody (server only)                         |
 | anything else            | denied                                     | denied                                       |

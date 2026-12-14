@@ -9,7 +9,7 @@ import {
   updateProfile,
 } from "firebase/auth";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useLayoutEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useState, type FormEvent } from "react";
 import { DisplayNameForm } from "@/features/community/DisplayNameForm";
 import { VerifyEmail } from "@/features/community/VerifyEmail";
 import { getFirebase } from "@/lib/firebase/client";
@@ -17,6 +17,8 @@ import { checkNameFree, CommunityError } from "@/services/community";
 import { sendEmailCode } from "@/services/emailCode";
 import { useAuth } from "./AuthProvider";
 import { authErrorMessage } from "./authErrors";
+import { ForgotPassword } from "./ForgotPassword";
+import { Field, Step } from "./formParts";
 
 /** Only same-site paths are allowed as a post-sign-in destination. */
 function safeNext(next: string | null): string {
@@ -30,7 +32,7 @@ export function SignInForm() {
   const router = useRouter();
   const next = safeNext(useSearchParams().get("next"));
   const { user, ready } = useAuth();
-  const [mode, setMode] = useState<"sign-in" | "sign-up">("sign-in");
+  const [mode, setMode] = useState<"sign-in" | "sign-up" | "forgot">("sign-in");
   const [fields, setFields] = useState(EMPTY);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -84,13 +86,12 @@ export function SignInForm() {
     setFields(EMPTY);
   }
 
+  const signIn = (email: string, password: string) =>
+    signInWithEmailAndPassword(getFirebase().auth, email, password);
+
   function onSubmit(e: FormEvent) {
     e.preventDefault();
-    run(() =>
-      mode === "sign-in"
-        ? signInWithEmailAndPassword(getFirebase().auth, fields.email, fields.password)
-        : signUp(),
-    );
+    run(() => (mode === "sign-in" ? signIn(fields.email, fields.password) : signUp()));
   }
 
   if (user && needsName) {
@@ -124,6 +125,21 @@ export function SignInForm() {
           Use a different account
         </button>
       </Step>
+    );
+  }
+
+  if (mode === "forgot") {
+    return (
+      <ForgotPassword
+        email={fields.email}
+        onCancel={() => setMode("sign-in")}
+        onReset={(email, password) => {
+          // If signing in fails, its form is there to try again.
+          setMode("sign-in");
+          setFields({ ...EMPTY, email });
+          run(() => signIn(email, password));
+        }}
+      />
     );
   }
 
@@ -182,6 +198,19 @@ export function SignInForm() {
             />
           )}
 
+          {!signingUp && (
+            <button
+              type="button"
+              onClick={() => {
+                setMode("forgot");
+                setError(null);
+              }}
+              className="text-sm text-cyan-300 hover:underline"
+            >
+              Forgot password?
+            </button>
+          )}
+
           {error && (
             <p role="alert" className="text-sm text-rose-300">
               {error}
@@ -212,50 +241,5 @@ export function SignInForm() {
         </p>
       </div>
     </Step>
-  );
-}
-
-function Step(props: { title: string; intro: string; children: ReactNode }) {
-  return (
-    <>
-      <h1 className="text-2xl font-semibold text-slate-50">{props.title}</h1>
-      <p className="mt-2 text-sm text-slate-400">{props.intro}</p>
-      <div className="mt-8">{props.children}</div>
-    </>
-  );
-}
-
-function Field(props: {
-  id: string;
-  label: string;
-  value: string;
-  onChange: (value: string) => void;
-  autoComplete: string;
-  type?: string;
-  maxLength?: number;
-  hint?: string;
-}) {
-  return (
-    <div>
-      <label htmlFor={props.id} className="text-sm font-medium text-slate-300">
-        {props.label}
-      </label>
-      <input
-        id={props.id}
-        type={props.type ?? "text"}
-        autoComplete={props.autoComplete}
-        maxLength={props.maxLength}
-        required
-        value={props.value}
-        onChange={(e) => props.onChange(e.target.value)}
-        aria-describedby={props.hint && `${props.id}-hint`}
-        className="mt-1 w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2 text-slate-100 focus:border-cyan-400 focus:outline-none"
-      />
-      {props.hint && (
-        <p id={`${props.id}-hint`} className="mt-1 text-xs text-slate-400">
-          {props.hint}
-        </p>
-      )}
-    </div>
   );
 }

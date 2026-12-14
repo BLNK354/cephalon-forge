@@ -124,7 +124,7 @@ Everything runs on free tiers. Nothing here needs a payment method.
 | Saved builds      | Cloud Firestore, **Spark** plan         | Daily free quota; if it's exceeded, writes stop until the next day; you're never billed |
 | Website (Next.js) | **Vercel Hobby**                        | Non-commercial use only (no ads)                                                        |
 
-There are no Cloud Functions (they need the paid Blaze plan). Except for sign-up codes (below), the
+There are no Cloud Functions (they need the paid Blaze plan). Except for emailed codes (below), the
 browser writes directly and `firestore.rules` enforces everything a backend would: owner-only access, private visibility,
 exact document shape, size limits and server timestamps.
 
@@ -157,12 +157,12 @@ npx firebase deploy --only firestore --project <your-project-id>
 4. Deploy. Then in Firebase **Authentication → Settings → Authorized domains**, add your
    `*.vercel.app` domain so Google sign-in works there.
 
-### 3. Sign-up codes
+### 3. Emailed codes
 
-New email accounts are verified with a 6-digit code. Two small routes on Vercel
-(`/api/email-code/*`) make and check it, and need two secrets: a Firebase key, to mark the address as
-verified, and a mailbox, to send from. Without them, email accounts can't be verified; Google
-sign-in still works.
+New email accounts are verified with a 6-digit code, and forgotten passwords are replaced with one.
+Small routes on Vercel (`/api/email-code/*`, `/api/password-reset/*`) make and check them, and need two
+secrets: a Firebase key, to mark the address as verified or set the password, and a mailbox, to send
+from. Without them neither works; Google sign-in still does.
 
 1. **Mailbox.** Make a separate Gmail account for the site, because players may see its address. Then
    either:

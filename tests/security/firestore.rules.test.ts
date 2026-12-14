@@ -245,6 +245,8 @@ describe("other collections", () => {
     await assertFails(getDoc(doc(db("alice"), "emailCodes/alice")));
     await assertFails(setDoc(doc(db("alice"), "emailCodes/alice"), { hash: "x" }));
     await assertFails(deleteDoc(doc(db("alice"), "emailCodes/alice")));
+    await assertFails(getDoc(doc(db("alice"), "resetCodes/alice")));
+    await assertFails(setDoc(doc(db("alice"), "resetCodes/alice"), { hash: "x" }));
   });
 
   it("denies unknown collections", async () => {

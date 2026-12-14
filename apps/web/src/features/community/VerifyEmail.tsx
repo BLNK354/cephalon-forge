@@ -3,7 +3,8 @@
 import type { User } from "firebase/auth";
 import { useState, type FormEvent } from "react";
 import { checkEmailCode, finishVerifying, sendEmailCode } from "@/services/emailCode";
-import { fieldClass, plainButton, primaryButton } from "./styles";
+import { CodeField } from "./CodeField";
+import { plainButton, primaryButton } from "./styles";
 import { ErrorText } from "./ui";
 import { useAction } from "./useAction";
 
@@ -69,20 +70,7 @@ export function VerifyEmail(props: {
         <strong className="break-words text-slate-100">{user.email}</strong>. It works for 30
         minutes, and may land in spam.
       </p>
-      <div>
-        <label htmlFor="email-code" className="font-medium text-slate-300">
-          Verification code
-        </label>
-        <input
-          id="email-code"
-          value={code}
-          onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
-          inputMode="numeric"
-          autoComplete="one-time-code"
-          autoFocus
-          className={`${fieldClass} text-center font-mono !text-2xl tracking-[0.4em]`}
-        />
-      </div>
+      <CodeField label="Verification code" value={code} onChange={setCode} />
       {note && (
         <p role="status" className="text-slate-300">
           {note}
