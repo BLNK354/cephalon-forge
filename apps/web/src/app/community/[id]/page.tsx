@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { calculateBuild } from "@cephalon-forge/build-engine";
+import { calculateBuild, scoreGoals } from "@cephalon-forge/build-engine";
 import { getWarframe, manifest } from "@cephalon-forge/game-data";
 import { BUILD_CONTENT, BUILD_GOALS } from "@cephalon-forge/shared";
+import { ScorePanel } from "@/components/builder/ScorePanel";
 import { CoveragePanel, StatsPanel } from "@/components/builder/StatsPanel";
 import { CapacityPanel, IssuesPanel } from "@/components/builder/StatusPanels";
 import { FrameScene } from "@/components/game/FrameScene";
@@ -202,6 +203,7 @@ async function SharedBuildView({ params }: { params: Promise<{ id: string }> }) 
         </div>
         <div className="space-y-4 lg:col-span-2 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4 lg:space-y-0 xl:col-span-1 xl:block xl:space-y-4">
           <StatsPanel result={result} />
+          <ScorePanel key={build.id} {...scoreGoals(result)} initialGoal={build.goal} />
           <IssuesPanel result={result} />
           <CoveragePanel result={result} />
         </div>

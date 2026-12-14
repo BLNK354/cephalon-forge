@@ -47,3 +47,11 @@ export {
   type ItemComparison,
   type StatComparison,
 } from "./compare";
+export {
+  GOAL_RULES,
+  scoreBuild,
+  scoreGoals,
+  type GoalScore,
+  type GoalScores,
+  type ScorePart,
+} from "./score";

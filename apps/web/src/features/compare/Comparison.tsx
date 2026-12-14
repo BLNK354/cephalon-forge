@@ -1,12 +1,13 @@
 import type { ReactNode } from "react";
 import {
   compareBuilds,
+  scoreGoals,
   type BuildCalculationResult,
   type ComparedItem,
   type ItemComparison,
   type StatComparison,
 } from "@cephalon-forge/build-engine";
-import type { Warframe } from "@cephalon-forge/shared";
+import { BUILD_GOALS, type Warframe } from "@cephalon-forge/shared";
 import { SHARD_STYLE } from "@/components/builder/labels";
 import { pct, signedPct, statValue } from "@/components/builder/statText";
 import { GameArt } from "@/components/game/GameArt";
@@ -101,6 +102,10 @@ function NumbersTable(props: { a: Side; b: Side; stats: StatComparison[]; sameWa
   const [a, b] = [props.a.result, props.b.result];
   const group = (g: StatComparison["group"]) => stats.filter((s) => s.group === g).map(statRow);
   const yesNo = (value: boolean) => (value ? "Yes" : "No");
+  const scoresB = scoreGoals(b).scores;
+  const scoreRows = scoreGoals(a).scores.map((s, i) =>
+    countRow(BUILD_GOALS[s.goal], s.score, scoresB[i]!.score, "more"),
+  );
   const groups: [string, Row[]][] = [
     ["Abilities", [...group("ability"), energyCostRow(a, b)]],
     ["Bonuses", [...group("survivability"), ...group("movement")]],
@@ -119,6 +124,7 @@ function NumbersTable(props: { a: Side; b: Side; stats: StatComparison[]; sameWa
         countRow("Problems", a.errors.length, b.errors.length, "less"),
       ],
     ],
+    ["Goal scores, out of 100", scoreRows],
   ];
   return (
     <section aria-labelledby="numbers-heading" className="hud p-4">
@@ -184,8 +190,9 @@ function NumbersTable(props: { a: Side; b: Side; stats: StatComparison[]; sameWa
         {props.sameWarframe
           ? "Health, Shields, Energy and Armor show bonuses, not totals."
           : "These are different Warframes. Health, Shields, Energy and Armor bonuses add to each one's own base value, so they aren't compared."}{" "}
-        More of a stat isn&apos;t always better for a build. Effects marked &ldquo;not
-        calculated&rdquo; below aren&apos;t in these numbers.
+        Goal scores are a guide, based on the calculated stats alone. They don&apos;t know how
+        strong a Warframe&apos;s abilities are. More of a stat isn&apos;t always better for a build.
+        Effects marked &ldquo;not calculated&rdquo; below aren&apos;t in these numbers.
       </p>
     </section>
   );

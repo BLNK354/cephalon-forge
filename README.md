@@ -204,7 +204,7 @@ The Firebase web config identifies the project; it isn't a secret. Never put rea
 ## V0.3 milestones
 
 - [x] **1. Comparing:** two builds side by side, saved or shared
-- [ ] **2. Goal scores**
+- [x] **2. Goal scores:** how well a build fits a goal, with the points explained
 - [ ] **3. "Why this mod?"**
 - [ ] **4. Suggestions**
 

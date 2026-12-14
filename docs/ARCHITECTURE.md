@@ -242,6 +242,21 @@ for everyone, and one with a saved build only for its owner.
   on a base value the game data lacks. Ability stats and Sprint Speed are complete numbers.
 - The page marks which number is higher, and says that more isn't always better. It gives no verdict.
 
+## Goal scores (V0.3, part 2)
+
+`scoreBuild` in the build engine gives a build 0 to 100 for one of the community goals. `GOAL_RULES`
+in `score.ts` is the whole rule set: the points each stat is worth per goal (100 in all) and the
+amount that earns them all. Points grow in a straight line up to there, and more earns nothing extra.
+
+- **The points and targets are our judgement**, not game data, and the panel says so. Tune them there.
+- **Only calculated stats count.** Every goal names what it can't see, such as ability damage, and
+  the panel counts the effects that were left out.
+- **The build is scored, not the Warframe.** Base values and which stats its abilities use don't count.
+- Health, Shields and Armor are one measure, so a build can be tough in its own way. Flat amounts
+  count against a round, typical base, because rank 30 values aren't in the data.
+- Scores are worked out when shown and never stored. They aren't on the community cards and can't
+  be sorted by, because they aren't a ranking.
+
 ## Signing up
 
 Name, email, password twice, then a 6-digit code from the email. Firebase can only email links, so two

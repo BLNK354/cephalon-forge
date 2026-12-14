@@ -12,6 +12,7 @@ import { FormaDock } from "./FormaDock";
 import { FrameStage } from "./FrameStage";
 import { SaveControls } from "./SaveControls";
 import { SavedBuildLoader } from "./SavedBuildLoader";
+import { EditorScorePanel } from "./ScorePanel";
 import { SlotGrid } from "./SlotGrid";
 import { SlotPanel } from "./SlotPanel";
 import { CoveragePanel, StatsPanel } from "./StatsPanel";
@@ -125,6 +126,7 @@ export function BuildEditor(props: {
             <div className="space-y-4 lg:col-span-2 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4 lg:space-y-0 xl:col-span-1 xl:block xl:space-y-4">
               <SlotPanel />
               <Calculated panel={StatsPanel} />
+              <Calculated panel={EditorScorePanel} />
               <Calculated panel={IssuesPanel} />
               <Calculated panel={CoveragePanel} />
             </div>
