@@ -14,3 +14,8 @@ ignoredBuiltDependencies:
   - re2
   - sharp
   - unrs-resolver
+
+# firebase-admin loads jose through jwks-rsa with require(), and jose 6 is ESM only, which
+# Vercel's functions refuse to load that way. Version 5 has both formats.
+overrides:
+  "jwks-rsa>jose": ^5.10.0

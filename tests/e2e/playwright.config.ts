@@ -32,6 +32,8 @@ export default defineConfig({
     timeout: 300_000,
     reuseExistingServer: false,
     env: {
+      // Vercel's functions can't require() ES modules, so neither can the server here.
+      NODE_OPTIONS: "--no-experimental-require-module",
       // These win over any .env file, so tests can never reach the real project.
       NEXT_PUBLIC_USE_FIREBASE_EMULATORS: "true",
       NEXT_PUBLIC_FIREBASE_API_KEY: "demo-api-key",
