@@ -6,6 +6,7 @@ import { useCalculation, useEditor, useEditorCatalog } from "./EditorContext";
 import { EmptyHint, PanelFrame, RankControl, RemoveButton } from "./PanelParts";
 import { ShardPanel } from "./ShardPanel";
 import { polarityLabel, RELATION_COLOR, RELATION_TEXT } from "./labels";
+import { WhyPanel } from "./WhyPanel";
 
 function PolarityControl({ slot }: { slot: SlotResult }) {
   const changePolarity = useEditor((s) => s.changePolarity);
@@ -86,6 +87,7 @@ function ModPanel({ slot }: { slot: SlotResult }) {
             onChange={(rank) => changeRank(slot.slotId, rank)}
           />
           <RemoveButton onClick={() => remove(slot.slotId)}>Remove mod</RemoveButton>
+          <WhyPanel slotId={slot.slotId} kind="mod" />
         </div>
       ) : (
         <EmptyHint>Choose a mod from the collection, or drag one onto the slot.</EmptyHint>

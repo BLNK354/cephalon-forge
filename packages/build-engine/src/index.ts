@@ -56,3 +56,4 @@ export {
   type ScorePart,
 } from "./score";
 export { LEVEL_TEST, survivableLevel, type SurvivableLevel } from "./level";
+export { explainItem, type ItemExplanation } from "./explain";

@@ -5,8 +5,10 @@ import { useStore } from "zustand";
 import type { Arcane, Mod, Shard, Warframe } from "@cephalon-forge/shared";
 import {
   calculateBuild,
+  explainItem,
   type BuildCalculationResult,
   type EngineCatalog,
+  type ItemExplanation,
 } from "@cephalon-forge/build-engine";
 import {
   createBuildEditorStore,
@@ -95,5 +97,16 @@ export function useCalculation(): BuildCalculationResult {
   return useMemo(
     () => calculateBuild({ warframeId: warframe.id, gameDataVersion, configuration }, catalog),
     [catalog, configuration, gameDataVersion, warframe.id],
+  );
+}
+
+/** What the item in a slot does for the current build, or null when the slot is empty. */
+export function useItemExplanation(slotId: string): ItemExplanation | null {
+  const { catalog, gameDataVersion } = useEditorContext();
+  const warframe = useEditor((s) => s.warframe);
+  const configuration = useEditor((s) => s.configuration);
+  return useMemo(
+    () => explainItem({ warframeId: warframe.id, gameDataVersion, configuration }, catalog, slotId),
+    [catalog, configuration, gameDataVersion, slotId, warframe.id],
   );
 }

@@ -3,6 +3,7 @@
 import type { ArcaneSlotResult } from "@cephalon-forge/build-engine";
 import { useEditor, useEditorCatalog } from "./EditorContext";
 import { EmptyHint, PanelFrame, RankControl, RemoveButton } from "./PanelParts";
+import { WhyPanel } from "./WhyPanel";
 
 /** Details and controls for the selected arcane slot. */
 export function ArcanePanel({ slot }: { slot: ArcaneSlotResult }) {
@@ -29,6 +30,7 @@ export function ArcanePanel({ slot }: { slot: ArcaneSlotResult }) {
             onChange={(rank) => equipArcane(slot.slotId, arcane.id, rank)}
           />
           <RemoveButton onClick={() => equipArcane(slot.slotId, null)}>Remove arcane</RemoveButton>
+          <WhyPanel slotId={slot.slotId} kind="arcane" />
         </div>
       ) : (
         <EmptyHint>Choose an arcane from the collection, or drag one here.</EmptyHint>

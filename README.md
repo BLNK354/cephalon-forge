@@ -206,7 +206,7 @@ The Firebase web config identifies the project; it isn't a secret. Never put rea
 - [x] **1. Comparing:** two builds side by side, saved or shared
 - [x] **2. Goal scores:** how well a build fits a goal, with the points explained
 - [x] **Max level:** the exact enemy level a build survives
-- [ ] **3. "Why this mod?"**
+- [x] **3. "Why this mod?":** what each mod, arcane and shard adds to the build
 - [ ] **4. Suggestions**
 
 How to become a moderator and handle reports: [docs/MODERATION.md](docs/MODERATION.md).

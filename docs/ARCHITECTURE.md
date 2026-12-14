@@ -257,6 +257,18 @@ amount that earns them all. Points grow in a straight line up to there, and more
 - Scores are worked out when shown and never stored. They aren't on the community cards and can't
   be sorted by, because they aren't a ranking.
 
+## "Why this mod?" (V0.3, part 3)
+
+`explainItem` in the build engine (`explain.ts`) calculates the build twice, with and without the item in
+one slot, and returns what differs: stats, energy cost, Max level, goal scores and capacity. The builder
+shows it in the slot's panel (`WhyPanel.tsx`), for mods, arcanes and shards.
+
+- **Nothing is written by hand.** The same rules that calculate the build explain it, so the two can't
+  disagree, and new mods are covered as soon as they're in the data.
+- **It's about this build.** The same mod can explain differently elsewhere. For example, Ability
+  Efficiency adds nothing once energy costs are at their minimum.
+- Effects that aren't calculated are listed in the game's own words, never left out or guessed.
+
 ## Max level
 
 `survivableLevel` in the build engine (`level.ts`) gives one exact number: the highest enemy level at

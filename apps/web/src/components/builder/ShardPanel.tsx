@@ -5,6 +5,7 @@ import type { ShardSlotResult } from "@cephalon-forge/build-engine";
 import { useEditor, useEditorCatalog } from "./EditorContext";
 import { PanelFrame, RemoveButton } from "./PanelParts";
 import { SHARD_STYLE } from "./labels";
+import { WhyPanel } from "./WhyPanel";
 
 /** Controls for the selected Archon Shard slot: color, Tauforged, then one effect. */
 export function ShardPanel({ slot }: { slot: ShardSlotResult }) {
@@ -44,6 +45,7 @@ export function ShardPanel({ slot }: { slot: ShardSlotResult }) {
             </p>
           </div>
           <RemoveButton onClick={() => socketShard(slot.slotId, null)}>Remove shard</RemoveButton>
+          <WhyPanel slotId={slot.slotId} kind="shard" />
         </div>
       )}
 
