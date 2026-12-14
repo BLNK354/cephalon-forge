@@ -5,6 +5,8 @@ import {
   getDoc,
   getDocs,
   increment,
+  limit,
+  orderBy,
   query,
   serverTimestamp,
   Timestamp,
@@ -138,6 +140,20 @@ export async function listMyPublished(
   return Object.fromEntries(
     snap.docs.map((d) => [d.id, d.data().visibility as PublishedBuild["visibility"]]),
   );
+}
+
+/** The latest public builds for a Warframe. */
+export async function listSharedFor(warframeId: string): Promise<PublishedBuild[]> {
+  const snap = await getDocs(
+    query(
+      collection(getFirebase().db, "published"),
+      where("visibility", "==", "public"),
+      where("warframeId", "==", warframeId),
+      orderBy("updatedAt", "desc"),
+      limit(12),
+    ),
+  );
+  return snap.docs.flatMap((d) => toPublished(d.data()) ?? []);
 }
 
 /** Publishes the saved copy of a build, or replaces what's already published. */

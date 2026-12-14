@@ -228,6 +228,20 @@ filters live in the address, so a search can be linked and the Back button works
   **Deleting** is for the writer, the build's author and moderators.
 - **Reports** work as for builds, with a `commentId`, and are named `<comment>_<reporter>`.
 
+## Comparing builds (V0.3, part 1)
+
+`/compare?a=…&b=…`. A shared build is its id; one of your own saved builds is `my.` and its id, because
+the private and shared copies have the same id and can differ. So a link with only shared builds works
+for everyone, and one with a saved build only for its owner.
+
+- **Who does what.** The browser loads both builds, since only it can read the private ones, and passes
+  them to a server function (`features/compare/actions.tsx`) that returns the finished comparison. The
+  game data stays on the server. The function stores nothing and reads no account, and checks its input.
+- **The comparison** is `compareBuilds` in the build engine. Items match wherever they're slotted.
+- **Different Warframes** can be compared, except for Health, Shields, Energy and Armor: those are bonuses
+  on a base value the game data lacks. Ability stats and Sprint Speed are complete numbers.
+- The page marks which number is higher, and says that more isn't always better. It gives no verdict.
+
 ## Signing up
 
 Name, email, password twice, then a 6-digit code from the email. Firebase can only email links, so two

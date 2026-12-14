@@ -6,6 +6,7 @@ import type { SavedWarframeBuild } from "@cephalon-forge/shared";
 import { GameArt } from "@/components/game/GameArt";
 import { useAuth } from "@/features/authentication/AuthProvider";
 import { PublicName } from "@/features/community/PublicName";
+import { compareHref, myBuildRef } from "@/features/compare/compareLink";
 import { listMyPublished } from "@/services/community";
 import { buildErrorMessage, deleteBuild, listMyBuilds } from "@/services/builds";
 
@@ -148,6 +149,14 @@ function AccountBuilds(props: Props) {
                 {shared[b.id] === "public" ? "Public" : "Unlisted"}
               </Link>
             )}
+            <Link
+              href={compareHref(myBuildRef(b.id), null)}
+              prefetch={false}
+              aria-label={`Compare ${b.name}`}
+              className="inline-flex min-h-10 items-center rounded-md border border-slate-700 px-3 text-sm text-slate-300 hover:border-cyan-300 hover:text-cyan-200 focus-visible:outline-2 focus-visible:outline-cyan-300"
+            >
+              Compare
+            </Link>
             <button
               type="button"
               disabled={deleting === b.id}

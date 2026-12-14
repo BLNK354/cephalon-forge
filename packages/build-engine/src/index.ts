@@ -40,3 +40,10 @@ export {
 } from "./effects";
 export { calculateStats, STAT_DEFINITIONS } from "./stats";
 export { DATA_INTEGRITY_ERRORS, blockingSaveErrors } from "./save-checks";
+export {
+  compareBuilds,
+  type BuildComparison,
+  type ComparedItem,
+  type ItemComparison,
+  type StatComparison,
+} from "./compare";

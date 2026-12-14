@@ -30,7 +30,11 @@ export default function CommunityPage(props: PageProps<"/community">) {
             Community builds
           </h1>
           <p className="mt-1 text-sm text-slate-300">
-            Shared by players. Open one to see its stats or copy it.
+            Shared by players. Open one to see its stats or copy it, or{" "}
+            <Link href="/compare" className="text-cyan-300 hover:underline">
+              compare two builds
+            </Link>
+            .
           </p>
         </div>
         <Link href="/builds" className={primaryButton}>

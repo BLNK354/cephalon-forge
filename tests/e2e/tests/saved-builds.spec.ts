@@ -66,7 +66,7 @@ test("a build survives saving, reloading, editing, copying and deleting", async 
   await page.getByRole("button", { name: "Delete Spore test 2 (copy)" }).click();
   await expect(page.getByRole("listitem").filter({ hasText: "Spore test 2" })).toHaveCount(1);
 
-  await page.getByRole("link", { name: /Spore test 2/ }).click();
+  await page.getByRole("link", { name: /^Spore test 2/ }).click();
   await expect(slot(page, "Mod 3")).toHaveAccessibleName(/Intensify/);
   await page.getByRole("button", { name: "Delete", exact: true }).click();
   await expect(page).toHaveURL("/builds");

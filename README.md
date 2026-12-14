@@ -201,6 +201,13 @@ The Firebase web config identifies the project; it isn't a secret. Never put rea
 - [x] **3. Likes and moderation:** one like per player, popular and picked builds, moderator page
 - [x] **4. Comments:** comments and replies on shared builds, with reports
 
+## V0.3 milestones
+
+- [x] **1. Comparing:** two builds side by side, saved or shared
+- [ ] **2. Goal scores**
+- [ ] **3. "Why this mod?"**
+- [ ] **4. Suggestions**
+
 How to become a moderator and handle reports: [docs/MODERATION.md](docs/MODERATION.md).
 
 When `firestore.rules` or `firestore.indexes.json` changes, deploy them **before** the website. An

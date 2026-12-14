@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useAuth } from "@/features/authentication/AuthProvider";
+import { compareHref } from "@/features/compare/compareLink";
 import { CopyBuildButton, type CopySource } from "./CopyBuildButton";
 import { CopyLinkButton } from "./CopyLinkButton";
 import { LikeButton } from "./LikeButton";
@@ -35,6 +36,9 @@ export function SharedBuildActions(props: {
           Sign in to copy or report
         </Link>
       )}
+      <Link href={compareHref(props.buildId, null)} prefetch={false} className={plainButton}>
+        Compare
+      </Link>
       <CopyLinkButton path={path} />
       {user && user.uid !== props.authorId && (
         <button type="button" onClick={() => setReporting(true)} className={plainButton}>

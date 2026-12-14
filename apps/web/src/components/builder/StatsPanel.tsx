@@ -1,7 +1,5 @@
 import type { BuildCalculationResult, StatLine } from "@cephalon-forge/build-engine";
-
-const pct = (n: number) => `${Math.round(n * 1000) / 10}%`;
-const signedPct = (n: number) => `${n >= 0 ? "+" : ""}${pct(n)}`;
+import { pct, signedPct, statValue } from "./statText";
 
 function bonusClass(bonus: number) {
   if (bonus > 0) return "text-emerald-300";
@@ -10,14 +8,6 @@ function bonusClass(bonus: number) {
 }
 
 function StatRow({ line, note }: { line: StatLine; note?: string }) {
-  let value: string;
-  if (line.unit === "percent") value = pct(line.value ?? 1);
-  else if (line.unit === "multiplier") value = (line.value ?? 0).toFixed(2);
-  else if (line.unit === "count") value = `+${line.flat}`;
-  else if (line.flat === 0) value = signedPct(line.bonus);
-  else if (line.bonus === 0) value = `+${line.flat}`;
-  else value = `${signedPct(line.bonus)}, +${line.flat}`;
-
   return (
     <div className="flex items-baseline justify-between gap-3 py-1.5 text-sm">
       <dt className="text-slate-300">
@@ -25,7 +15,7 @@ function StatRow({ line, note }: { line: StatLine; note?: string }) {
         {note && <span className="block text-xs text-slate-500">{note}</span>}
       </dt>
       <dd className="text-right font-mono">
-        <span className="text-slate-100">{value}</span>
+        <span className="text-slate-100">{statValue(line)}</span>
         {line.unit !== "bonus" && line.bonus !== 0 && (
           <span className={`ml-2 text-xs ${bonusClass(line.bonus)}`}>{signedPct(line.bonus)}</span>
         )}
