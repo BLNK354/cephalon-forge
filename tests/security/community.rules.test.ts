@@ -9,12 +9,14 @@ import {
 import {
   BUILD_CONTENT,
   BUILD_GOALS,
+  COMMENT_MAX,
   PUBLISH_VISIBILITIES,
   REPORT_REASONS,
   RESERVED_NAMES,
 } from "@cephalon-forge/shared";
 import {
   collection,
+  collectionGroup,
   deleteDoc,
   doc,
   getDoc,
@@ -22,6 +24,7 @@ import {
   getDocs,
   increment,
   limit,
+  orderBy,
   query,
   serverTimestamp,
   setDoc,
@@ -521,5 +524,144 @@ describe("moderators", () => {
     await assertSucceeds(remove("mo"));
     await assertFails(claimName(db("alice"), "alice", "alice"));
     await assertSucceeds(claimName(db("alice"), "alice", "Alicia"));
+  });
+});
+
+describe("comments", () => {
+  const thread = { threadAt: LONG_AGO, createdAt: LONG_AGO };
+
+  function comment(
+    store: Db,
+    uid: string,
+    id: string,
+    overrides: Record<string, unknown> = {},
+    { build = "a-live", stamp = true } = {},
+  ) {
+    const batch = writeBatch(store);
+    batch.set(doc(store, "published", build, "comments", id), {
+      authorId: uid,
+      text: "Nice build.",
+      threadAt: now(),
+      createdAt: now(),
+      ...overrides,
+    });
+    if (stamp) batch.set(doc(store, "activity", uid), { commentedAt: now() }, { merge: true });
+    return batch.commit();
+  }
+  const at = (store: Db, id: string) => doc(store, "published/a-live/comments", id);
+  const reportComment = (uid: string, id: string) => {
+    const store = db(uid);
+    const batch = writeBatch(store);
+    batch.set(doc(store, "reports", `${id}_${uid}`), {
+      buildId: "a-live",
+      commentId: id,
+      reporterId: uid,
+      reason: "offensive",
+      details: "",
+      status: "open",
+      createdAt: now(),
+    });
+    batch.set(doc(store, "activity", uid), { reportedAt: now() }, { merge: true });
+    return batch.commit();
+  };
+
+  beforeEach(() =>
+    admin(async (store) => {
+      await setDoc(at(store, "first"), { authorId: "bob", text: "Hi", ...thread });
+      await setDoc(at(store, "answer"), {
+        authorId: "alice",
+        text: "Hello",
+        replyTo: "first",
+        ...thread,
+      });
+      await setDoc(doc(store, "moderators/mo"), {});
+    }),
+  );
+
+  it("are written by verified players with a name, and read by anyone", async () => {
+    await assertSucceeds(comment(db("bob"), "bob", "c1"));
+    await assertSucceeds(comment(db("alice"), "alice", "c2", { text: "x".repeat(COMMENT_MAX) }));
+    const list = (n?: number) =>
+      getDocs(
+        query(
+          collection(db(null), "published/a-live/comments"),
+          orderBy("threadAt", "desc"),
+          orderBy("createdAt"),
+          ...(n ? [limit(n)] : []),
+        ),
+      );
+    await assertSucceeds(list(50));
+    await assertFails(list(51));
+    await assertFails(list());
+  });
+
+  it("refuse unverified, nameless, blocked and signed-out players", async () => {
+    await assertFails(comment(db("bob", false), "bob", "c1"));
+    await assertFails(comment(db("carol"), "carol", "c1"));
+    await assertFails(comment(db(null), "bob", "c1"));
+    await admin((store) => setDoc(doc(store, "publishBlocks/bob"), {}));
+    await assertFails(comment(db("bob"), "bob", "c1"));
+  });
+
+  it("refuse bad texts, forged fields and builds that aren't shared", async () => {
+    for (const bad of [
+      { text: "" },
+      { text: " \n " },
+      { text: "x".repeat(COMMENT_MAX + 1) },
+      { text: 5 },
+      { authorId: "alice" },
+      { createdAt: LONG_AGO },
+      { threadAt: LONG_AGO },
+      { extra: true },
+    ]) {
+      await assertFails(comment(db("bob"), "bob", "c1", bad));
+    }
+    await assertFails(comment(db("bob"), "bob", "c1", {}, { build: "a1" }));
+  });
+
+  it("need a wait in between, and can't be edited", async () => {
+    await assertFails(comment(db("bob"), "bob", "c1", {}, { stamp: false }));
+    await assertSucceeds(comment(db("bob"), "bob", "c1"));
+    await assertFails(comment(db("bob"), "bob", "c2"));
+    await assertFails(updateDoc(at(db("bob"), "c1"), { text: "Changed" }));
+  });
+
+  it("can answer a first comment only, in its thread", async () => {
+    const reply = (id: string, replyTo: string, threadAt: unknown = LONG_AGO) =>
+      comment(db("bob"), "bob", id, { replyTo, threadAt });
+    await assertFails(reply("r1", "first", now()));
+    await assertFails(reply("r1", "answer"));
+    await assertFails(reply("r1", "missing"));
+    await assertSucceeds(reply("r1", "first"));
+  });
+
+  it("are deleted by their writer, the build's author or a moderator", async () => {
+    await assertFails(deleteDoc(at(db("carol"), "first")));
+    await assertFails(deleteDoc(at(db(null), "first")));
+    await assertFails(deleteDoc(at(db("bob"), "answer")));
+    await assertSucceeds(deleteDoc(at(db("mo"), "answer")));
+    await assertSucceeds(deleteDoc(at(db("alice"), "first")));
+    await assertSucceeds(comment(db("bob"), "bob", "c1"));
+    await assertSucceeds(deleteDoc(at(db("bob"), "c1")));
+  });
+
+  it("disappear with their build, except for moderators", async () => {
+    await assertSucceeds(getDoc(at(db(null), "first")));
+    await admin((store) => deleteDoc(doc(store, "published/a-live")));
+    await assertFails(getDoc(at(db("bob"), "first")));
+    await assertSucceeds(getDoc(at(db("mo"), "first")));
+    const byBob = (uid: string) =>
+      getDocs(query(collectionGroup(db(uid), "comments"), where("authorId", "==", "bob")));
+    await assertSucceeds(byBob("mo"));
+    await assertFails(byBob("bob"));
+    await assertSucceeds(deleteDoc(at(db("bob"), "first")));
+  });
+
+  it("are reported once per player, not by their writer", async () => {
+    await assertSucceeds(reportComment("alice", "first"));
+    await assertFails(reportComment("bob", "first"));
+    await assertFails(reportComment("bob", "missing"));
+    await assertFails(report(db("carol"), "a-live", "carol", { commentId: "first" }));
+    await assertSucceeds(reportComment("carol", "first"));
   });
 });

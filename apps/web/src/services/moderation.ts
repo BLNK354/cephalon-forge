@@ -1,5 +1,6 @@
 import {
   collection,
+  collectionGroup,
   deleteDoc,
   deleteField,
   doc,
@@ -13,9 +14,11 @@ import {
   where,
   writeBatch,
   type DocumentReference,
+  type QueryConstraint,
 } from "firebase/firestore";
 import type { PublishedBuild, ReportReason } from "@cephalon-forge/shared";
 import { getFirebase } from "@/lib/firebase/client";
+import { deleteComment } from "./comments";
 import { getDisplayName, getPublishedBuild } from "./community";
 
 /*
@@ -43,41 +46,59 @@ export interface Report {
   createdAt: number;
 }
 
-export interface ReportedBuild {
+export interface Reported {
   buildId: string;
+  /** Set when the reports are about a comment under the build, not the build. */
+  commentId: string | null;
+  /** The comment's text. Null when it's a build, or the comment is gone. */
+  text: string | null;
   /** Null when it's no longer shared. */
   build: PublishedBuild | null;
+  /** Who wrote the comment or shared the build. Null when that's gone. */
+  authorId: string | null;
   authorName: string | null;
   reports: Report[];
 }
 
 const millis = (v: unknown) => (v instanceof Timestamp ? v.toMillis() : 0);
 
-/** Builds with open reports, most reported first. Handles up to 100 reports at a time. */
-export async function listReportedBuilds(): Promise<ReportedBuild[]> {
+type Group = Pick<Reported, "buildId" | "commentId" | "reports">;
+
+/** Builds and comments with open reports, most reported first. Takes 100 reports at a time. */
+export async function listReported(): Promise<Reported[]> {
   const snap = await getDocs(
     query(collection(getFirebase().db, "reports"), where("status", "==", "open"), limit(100)),
   );
-  const groups = new Map<string, Report[]>();
+  const groups = new Map<string, Group>();
   for (const d of snap.docs) {
     const r = d.data();
-    const group = groups.get(r.buildId) ?? [];
-    group.push({
+    const commentId: string | null = r.commentId ?? null;
+    const key = commentId ?? r.buildId;
+    const group: Group = groups.get(key) ?? { buildId: r.buildId, commentId, reports: [] };
+    group.reports.push({
       id: d.id,
       reason: r.reason,
       details: r.details,
       createdAt: millis(r.createdAt),
     });
-    groups.set(r.buildId, group);
+    groups.set(key, group);
   }
-  const builds = await Promise.all(
-    [...groups].map(async ([buildId, reports]) => {
-      const build = await getPublishedBuild(buildId);
-      const authorName = build && (await getDisplayName(build.authorId));
-      return { buildId, build, authorName, reports };
+  const items = await Promise.all(
+    [...groups.values()].map(async (group): Promise<Reported> => {
+      const { buildId, commentId } = group;
+      const [build, comment] = await Promise.all([
+        getPublishedBuild(buildId),
+        commentId
+          ? getDoc(doc(getFirebase().db, "published", buildId, "comments", commentId))
+          : null,
+      ]);
+      const authorId: string | null =
+        (commentId ? comment?.data()?.authorId : build?.authorId) ?? null;
+      const authorName = authorId && (await getDisplayName(authorId));
+      return { ...group, text: comment?.data()?.text ?? null, build, authorId, authorName };
     }),
   );
-  return builds.sort((a, b) => b.reports.length - a.reports.length);
+  return items.sort((a, b) => b.reports.length - a.reports.length);
 }
 
 /** Writes in groups, because one batch holds a limited number. */
@@ -92,18 +113,27 @@ async function inBatches(
   }
 }
 
-export async function closeReports(buildId: string): Promise<void> {
+async function closeWhere(
+  filters: QueryConstraint[],
+  matches: (commentId: string | null) => boolean = () => true,
+): Promise<void> {
   const snap = await getDocs(
-    query(
-      collection(getFirebase().db, "reports"),
-      where("buildId", "==", buildId),
-      where("status", "==", "open"),
-    ),
+    query(collection(getFirebase().db, "reports"), ...filters, where("status", "==", "open")),
   );
   await inBatches(
-    snap.docs.map((d) => d.ref),
+    snap.docs.filter((d) => matches(d.data().commentId ?? null)).map((d) => d.ref),
     (batch, ref) => batch.update(ref, { status: "closed" }),
   );
+}
+
+/** Closes the reports about a build, or about one comment under it. */
+export function closeReports(buildId: string, commentId: string | null): Promise<void> {
+  return closeWhere([where("buildId", "==", buildId)], (id) => id === commentId);
+}
+
+export async function removeComment(buildId: string, commentId: string): Promise<void> {
+  await deleteComment(buildId, commentId);
+  await closeReports(buildId, commentId);
 }
 
 async function block(by: string, id: string, kind: Block["kind"], label: string) {
@@ -118,20 +148,27 @@ async function block(by: string, id: string, kind: Block["kind"], label: string)
 export async function removeBuild(by: string, buildId: string, name: string): Promise<void> {
   await block(by, buildId, "build", name);
   await deleteDoc(doc(getFirebase().db, "published", buildId));
-  await closeReports(buildId);
+  // Its comments went with it.
+  await closeWhere([where("buildId", "==", buildId)]);
 }
 
-/** Stops a player from sharing, and takes down everything they shared. */
+/** Stops a player from sharing and commenting, and takes down everything they posted. */
 export async function blockPlayer(by: string, uid: string, name: string | null): Promise<void> {
   await block(by, uid, "player", name ?? "Unknown player");
-  const snap = await getDocs(
-    query(collection(getFirebase().db, "published"), where("authorId", "==", uid)),
-  );
+  const { db } = getFirebase();
+  const [builds, comments] = await Promise.all([
+    getDocs(query(collection(db, "published"), where("authorId", "==", uid))),
+    getDocs(query(collectionGroup(db, "comments"), where("authorId", "==", uid))),
+  ]);
   await inBatches(
-    snap.docs.map((d) => d.ref),
+    [...builds.docs, ...comments.docs].map((d) => d.ref),
     (batch, ref) => batch.delete(ref),
   );
-  for (const d of snap.docs) await closeReports(d.id);
+  for (const d of builds.docs) await closeWhere([where("buildId", "==", d.id)]);
+  if (comments.size > 0) {
+    const gone = new Set(comments.docs.map((d) => d.id));
+    await closeWhere([], (id) => id !== null && gone.has(id));
+  }
 }
 
 /** Takes a public name away and keeps it from being chosen again. */

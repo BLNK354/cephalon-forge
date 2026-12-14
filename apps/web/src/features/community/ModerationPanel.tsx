@@ -7,15 +7,16 @@ import { communityErrorMessage } from "@/services/community";
 import {
   closeReports,
   listBlocks,
-  listReportedBuilds,
+  listReported,
   removeBlock,
+  removeComment,
   type Block,
-  type ReportedBuild,
+  type Reported,
 } from "@/services/moderation";
 import { AuthorLink } from "./AuthorLink";
 import { formatDate } from "./dates";
-import { RemovalButtons } from "./ModeratorTools";
-import { plainButton } from "./styles";
+import { PlayerButtons, RemoveBuildButton } from "./ModeratorTools";
+import { dangerButton, plainButton } from "./styles";
 import { ErrorText } from "./ui";
 import { useAction } from "./useAction";
 import { useModerator } from "./useModerator";
@@ -42,14 +43,14 @@ export function ModerationPanel() {
 }
 
 function Lists({ by }: { by: string }) {
-  const [data, setData] = useState<{ builds: ReportedBuild[]; blocks: Block[] } | null>(null);
+  const [data, setData] = useState<{ reported: Reported[]; blocks: Block[] } | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const load = useCallback(
     () =>
-      Promise.all([listReportedBuilds(), listBlocks()])
-        .then(([builds, blocks]) => {
-          setData({ builds, blocks });
+      Promise.all([listReported(), listBlocks()])
+        .then(([reported, blocks]) => {
+          setData({ reported, blocks });
           setError(null);
         })
         .catch((err) => setError(communityErrorMessage(err))),
@@ -69,12 +70,12 @@ function Lists({ by }: { by: string }) {
         <h2 id="reports-heading" className="text-lg font-semibold text-slate-100">
           Open reports
         </h2>
-        {data.builds.length === 0 ? (
+        {data.reported.length === 0 ? (
           <p className="mt-2 text-slate-300">No open reports.</p>
         ) : (
           <ul className="mt-3 space-y-3">
-            {data.builds.map((b) => (
-              <ReportedItem key={b.buildId} item={b} by={by} onDone={load} />
+            {data.reported.map((r) => (
+              <ReportedItem key={r.commentId ?? r.buildId} item={r} by={by} onDone={load} />
             ))}
           </ul>
         )}
@@ -97,12 +98,19 @@ function Lists({ by }: { by: string }) {
   );
 }
 
-function ReportedItem(props: { item: ReportedBuild; by: string; onDone: () => void }) {
-  const { buildId, build, authorName, reports } = props.item;
+function ReportedItem(props: { item: Reported; by: string; onDone: () => void }) {
+  const { buildId, commentId, text, build, authorId, authorName, reports } = props.item;
+  const { by, onDone } = props;
   const { busy, error, run } = useAction();
+  const act = (action: () => Promise<void>, warning?: string) =>
+    run(async () => {
+      await action();
+      onDone();
+    }, warning);
   return (
     <li className="hud p-4 text-sm">
       <h3 className="font-display text-xl font-semibold break-words text-slate-50">
+        {commentId && "Comment on "}
         {build ? (
           <Link
             href={`/community/${buildId}`}
@@ -111,14 +119,23 @@ function ReportedItem(props: { item: ReportedBuild; by: string; onDone: () => vo
           >
             {build.name}
           </Link>
+        ) : commentId ? (
+          "a build no longer shared"
         ) : (
           "No longer shared"
         )}
       </h3>
-      {build && (
+      {authorId ? (
         <p className="text-slate-400">
           by <AuthorLink name={authorName} />
         </p>
+      ) : (
+        commentId && <p className="text-slate-400">The comment was deleted.</p>
+      )}
+      {text && (
+        <blockquote className="mt-2 max-w-prose border-l-2 border-slate-600 pl-3 break-words whitespace-pre-line text-slate-100">
+          {text}
+        </blockquote>
       )}
       <ul className="mt-3 space-y-2">
         {reports.map((r) => (
@@ -133,26 +150,25 @@ function ReportedItem(props: { item: ReportedBuild; by: string; onDone: () => vo
         <button
           type="button"
           disabled={busy}
-          onClick={() =>
-            run(async () => {
-              await closeReports(buildId);
-              props.onDone();
-            })
-          }
+          onClick={() => act(() => closeReports(buildId, commentId))}
           className={plainButton}
         >
-          {build ? "Nothing wrong" : "Close reports"}
+          {authorId ? "Nothing wrong" : "Close reports"}
         </button>
-        {build && (
-          <RemovalButtons
-            buildId={buildId}
-            buildName={build.name}
-            authorId={build.authorId}
-            authorName={authorName}
-            by={props.by}
-            onDone={props.onDone}
-          />
+        {commentId && authorId && (
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => act(() => removeComment(buildId, commentId), "Delete this comment?")}
+            className={dangerButton}
+          >
+            Delete comment
+          </button>
         )}
+        {!commentId && build && (
+          <RemoveBuildButton buildId={buildId} buildName={build.name} by={by} onDone={onDone} />
+        )}
+        {authorId && <PlayerButtons uid={authorId} name={authorName} by={by} onDone={onDone} />}
         <ErrorText>{error}</ErrorText>
       </div>
     </li>
@@ -178,7 +194,7 @@ function BlockedItem({ item, onDone }: { item: Block; onDone: () => void }) {
           run(async () => {
             await removeBlock(item.id);
             onDone();
-          }, `Allow "${item.label}" to be shared again?`)
+          }, `Allow "${item.label}" again?`)
         }
         className={plainButton}
       >

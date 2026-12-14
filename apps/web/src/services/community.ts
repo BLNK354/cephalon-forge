@@ -33,9 +33,9 @@ import { getMyBuild } from "./builds";
 /** A refusal we can explain to the player. */
 export class CommunityError extends Error {}
 
-const WAIT = "Wait a few seconds and try again.";
+export const WAIT = "Wait a few seconds and try again.";
 
-function denied(err: unknown): boolean {
+export function denied(err: unknown): boolean {
   return (err as { code?: string }).code === "permission-denied";
 }
 
@@ -219,20 +219,29 @@ export async function setLiked(uid: string, buildId: string, on: boolean): Promi
 
 // ── Reports ──────────────────────────────────────────────────────────────────
 
-export async function hasReported(uid: string, buildId: string): Promise<boolean> {
-  return (await getDoc(doc(getFirebase().db, "reports", `${buildId}_${uid}`))).exists();
+/** A shared build, or one comment under it. */
+export interface ReportSubject {
+  buildId: string;
+  commentId?: string;
 }
 
-export async function reportBuild(
+const reportRef = (uid: string, { buildId, commentId }: ReportSubject) =>
+  doc(getFirebase().db, "reports", `${commentId ?? buildId}_${uid}`);
+
+export async function hasReported(uid: string, subject: ReportSubject): Promise<boolean> {
+  return (await getDoc(reportRef(uid, subject))).exists();
+}
+
+export async function sendReport(
   uid: string,
-  buildId: string,
+  subject: ReportSubject,
   reason: ReportReason,
   details: string,
 ): Promise<void> {
   const { db } = getFirebase();
   const batch = writeBatch(db);
-  batch.set(doc(db, "reports", `${buildId}_${uid}`), {
-    buildId,
+  batch.set(reportRef(uid, subject), {
+    ...subject,
     reporterId: uid,
     reason,
     details: details.trim().slice(0, REPORT_DETAILS_MAX),

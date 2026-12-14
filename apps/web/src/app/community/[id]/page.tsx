@@ -9,6 +9,7 @@ import { CoveragePanel, StatsPanel } from "@/components/builder/StatsPanel";
 import { CapacityPanel, IssuesPanel } from "@/components/builder/StatusPanels";
 import { FrameScene } from "@/components/game/FrameScene";
 import { AuthorLink } from "@/features/community/AuthorLink";
+import { Comments } from "@/features/community/Comments";
 import { formatDate } from "@/features/community/dates";
 import { ModeratorTools } from "@/features/community/ModeratorTools";
 import { PickedBadge } from "@/features/community/PickedBadge";
@@ -205,6 +206,7 @@ async function SharedBuildView({ params }: { params: Promise<{ id: string }> }) 
           <CoveragePanel result={result} />
         </div>
       </div>
+      <Comments key={build.id} buildId={build.id} buildAuthorId={build.authorId} />
     </article>
   );
 }

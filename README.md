@@ -199,7 +199,7 @@ The Firebase web config identifies the project; it isn't a secret. Never put rea
 - [x] **1. Sharing:** public names, shared build pages, reports
 - [x] **2. Browsing:** Community page, search, filters, copying a build, player pages
 - [x] **3. Likes and moderation:** one like per player, popular and picked builds, moderator page
-- [ ] **4. Comments**
+- [x] **4. Comments:** comments and replies on shared builds, with reports
 
 How to become a moderator and handle reports: [docs/MODERATION.md](docs/MODERATION.md).
 

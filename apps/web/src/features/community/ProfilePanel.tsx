@@ -62,7 +62,7 @@ function PublicNameCard({ user }: { user: User }) {
         <p className="font-display text-3xl font-semibold break-words text-slate-50">{name}</p>
         {changed && (
           <p role="status" className="mt-1 text-emerald-300">
-            Saved. All your shared builds show this name now.
+            Saved. Your shared builds and comments show this name now.
           </p>
         )}
         <div className="mt-3 flex flex-wrap gap-2">

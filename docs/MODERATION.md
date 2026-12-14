@@ -21,19 +21,21 @@ Delete the document to take the role away.
 
 On `/moderation`:
 
-- **Nothing wrong** closes a build's reports and leaves the build alone.
+- **Nothing wrong** closes the reports about a build or comment and leaves it alone.
 - **Remove build** takes it off the site, stops it from being shared again and closes its reports. The
   author keeps their private copy. They could copy it and share that, which is when to block them.
-- **Block player** takes down everything they shared. They can't share, like, or change their public
-  name, but can still use the builder. Moderators can't be blocked.
-- **Allow again** undoes a block. Removed builds don't come back by themselves; the author has to
+- **Delete comment** removes one comment. Replies to it stay.
+- **Block player** takes down everything they shared and all their comments. They can't share, comment,
+  like, or change their public name, but can still use the builder. Moderators can't be blocked.
+- **Remove name** takes away an offensive public name. Nobody can use it again, and the player can
+  choose another. Until then their builds and comments say "an unknown player".
+- **Allow again** undoes a block. Removed builds and comments don't come back by themselves; the author has to
   share them again.
 
-On a shared build's page, the moderator bar has the last two, and:
+On a shared build's page, the moderator bar can remove the build, its author's name or the author. Each
+comment has **Delete** and, under **Moderate**, the same for its writer. The bar also has:
 
 - **Pick build** shows a "Moderators' pick" badge and lists it under that filter. The pick goes away
   when the author updates the shared build, because it was for the version you saw.
-- **Remove name** takes away an offensive public name. Nobody can use it again, and the player can
-  choose another. Until then their builds say "an unknown player".
 
 To give a removed name back, delete its document in `usernames` in the Firebase console.

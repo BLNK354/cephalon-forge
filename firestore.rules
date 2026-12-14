@@ -141,12 +141,13 @@ service cloud.firestore {
             && (before == null || request.time > before + duration.value(seconds, 's')));
     }
 
-    // When a player last published and reported. Publishing and reporting must
+    // When a player last published, reported and commented. Each of those must
     // update it in the same write, which is what enforces the wait between them.
     match /activity/{userId} {
       allow get: if isOwner(userId);
       allow create, update: if isOwner(userId)
-        && request.resource.data.keys().hasOnly(['publishedAt', 'reportedAt'])
+        && request.resource.data.keys().hasOnly(['publishedAt', 'reportedAt', 'commentedAt'])
+        && stamped('commentedAt', 15)
         && stamped('publishedAt', 15)
         && stamped('reportedAt', 15);
     }
@@ -309,6 +310,51 @@ service cloud.firestore {
       // `resource == null`: deleting a saved build also deletes its public copy, if any.
       allow delete: if signedIn()
         && (resource == null || resource.data.authorId == request.auth.uid || moderator());
+
+      // Comments can be read while their build is shared. They can't be edited, so
+      // nobody's answer ends up under a changed text.
+      match /comments/{commentId} {
+        function threadStart(id) {
+          return get(/databases/$(database)/documents/published/$(buildId)/comments/$(id)).data;
+        }
+        function isShared() {
+          return exists(/databases/$(database)/documents/published/$(buildId));
+        }
+
+        allow get: if isShared();
+        allow list: if request.query.limit <= 50 && isShared();
+
+        // `threadAt` is when the thread's first comment was written, which keeps answers
+        // next to it in one sorted list. Only first comments can be answered.
+        allow create: if verified()
+          && !blocked(request.auth.uid)
+          && exists(/databases/$(database)/documents/profiles/$(request.auth.uid))
+          && isShared()
+          && request.resource.data.keys().hasOnly(
+               ['authorId', 'text', 'replyTo', 'threadAt', 'createdAt'])
+          && request.resource.data.authorId == request.auth.uid
+          && shortString(request.resource.data.text, 1000)
+          && request.resource.data.text.trim().size() > 0
+          && request.resource.data.createdAt == request.time
+          && ('replyTo' in request.resource.data
+              ? !('replyTo' in threadStart(request.resource.data.replyTo))
+                && request.resource.data.threadAt
+                     == threadStart(request.resource.data.replyTo).threadAt
+              : request.resource.data.threadAt == request.time)
+          && activityNow('commentedAt');
+
+        // Its writer, the build's author, or a moderator.
+        allow delete: if signedIn()
+          && (resource.data.authorId == request.auth.uid
+              || moderator()
+              || get(/databases/$(database)/documents/published/$(buildId)).data.authorId
+                   == request.auth.uid);
+      }
+    }
+
+    // For moderators: every comment by a player, also under builds no longer shared.
+    match /{path=**}/comments/{commentId} {
+      allow read: if moderator();
     }
 
     // One like per player per build, changed together with the build's count.
@@ -336,8 +382,15 @@ service cloud.firestore {
         && counted(resource.data.buildId, -1);
     }
 
-    // One report per player per build. Only the reporter and moderators can read it.
+    // One report per player per build or comment. Only the reporter and moderators can
+    // read it. With `commentId`, it's about that comment under the build.
     match /reports/{reportId} {
+      function reportedAuthor(r) {
+        return ('commentId' in r
+          ? get(/databases/$(database)/documents/published/$(r.buildId)/comments/$(r.commentId))
+          : get(/databases/$(database)/documents/published/$(r.buildId))).data.authorId;
+      }
+
       allow get: if signedIn() && reportId.matches('.*_' + request.auth.uid);
       allow read: if moderator();
       allow update: if moderator()
@@ -345,17 +398,17 @@ service cloud.firestore {
         && request.resource.data.status == 'closed';
       allow create: if verified()
         && request.resource.data.keys().hasOnly(
-             ['buildId', 'reporterId', 'reason', 'details', 'status', 'createdAt'])
+             ['buildId', 'commentId', 'reporterId', 'reason', 'details', 'status', 'createdAt'])
         && request.resource.data.reporterId == request.auth.uid
-        && reportId == request.resource.data.buildId + '_' + request.auth.uid
+        && reportId == request.resource.data.get('commentId', request.resource.data.buildId)
+             + '_' + request.auth.uid
         && request.resource.data.reason in
              ['spam', 'offensive', 'impersonation', 'misleading', 'other']
         && request.resource.data.details is string
         && request.resource.data.details.size() <= 500
         && request.resource.data.status == 'open'
         && request.resource.data.createdAt == request.time
-        && get(/databases/$(database)/documents/published/$(request.resource.data.buildId))
-             .data.authorId != request.auth.uid
+        && reportedAuthor(request.resource.data) != request.auth.uid
         && activityNow('reportedAt');
     }
   }

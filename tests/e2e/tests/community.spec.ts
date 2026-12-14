@@ -20,6 +20,23 @@ const DOCS = `${FIRESTORE}/published`;
 
 const dialog = (page: Page) => page.getByRole("dialog");
 
+async function uidOf(page: Page, email: string): Promise<string> {
+  const res = await page.request.post(`${AUTH}/projects/demo-cephalon-forge/accounts:lookup`, {
+    headers: OWNER,
+    data: { email: [email] },
+  });
+  return ((await res.json()) as { users: { localId: string }[] }).users[0]!.localId;
+}
+
+/** Writes a document past the rules. */
+async function seed(page: Page, path: string, fields: object) {
+  const res = await page.request.patch(`${FIRESTORE}/${path}`, {
+    headers: OWNER,
+    data: { fields },
+  });
+  expect(res.ok()).toBe(true);
+}
+
 /** Asks for a code in the open window and enters it. */
 async function verifyEmail(page: Page, email: string) {
   await dialog(page).getByRole("button", { name: "Send code" }).click();
@@ -361,17 +378,9 @@ test("a moderator picks, handles reports, removes and blocks", async ({ page, br
   await expect(mod.getByText(/^This page is for moderators/)).toBeVisible();
 
   // Moderators are added by hand, as in docs/MODERATION.md.
-  const headers = OWNER;
-  const users = (await (
-    await mod.request.post(`${AUTH}/projects/demo-cephalon-forge/accounts:query`, {
-      headers,
-      data: {},
-    })
-  ).json()) as { userInfo: { localId: string; email: string }[] };
-  const uid = users.userInfo.find((u) => u.email === account.email)!.localId;
-  const add = (path: string, fields: object) =>
-    mod.request.patch(`${DOCS.replace(/published$/, path)}`, { headers, data: { fields } });
-  expect((await add(`moderators/${uid}`, {})).ok()).toBe(true);
+  const uid = await uidOf(mod, account.email);
+  const add = (path: string, fields: object) => seed(mod, path, fields);
+  await add(`moderators/${uid}`, {});
   const report = {
     buildId: { stringValue: id },
     reporterId: { stringValue: "someone" },
@@ -427,4 +436,90 @@ test("a moderator picks, handles reports, removes and blocks", async ({ page, br
   await page.goto(`/community/${other}`);
   await expect(page.getByRole("button", { name: "Report" })).toBeVisible();
   await expect(page.getByRole("region", { name: "Moderator tools" })).toHaveCount(0);
+});
+
+test("players comment, answer, report and delete", async ({ page, browser }) => {
+  test.setTimeout(150_000);
+  const author = uniqueName("Mag");
+  const id = await shareNewBuild(page, author);
+  const thread = (p: Page, text: string) =>
+    p.getByRole("region", { name: "Comments" }).getByRole("listitem").filter({ hasText: text });
+
+  // Someone without a verified email or a name gets both on the way.
+  const fan = await (await browser.newContext()).newPage();
+  fan.on("dialog", (d) => d.accept());
+  await fan.goto(`/community/${id}`);
+  await expect(fan.getByText("No comments yet.")).toBeVisible();
+  await expect(fan.getByRole("link", { name: "Sign in to comment" })).toBeVisible();
+  const { email } = await signInToOldAccount(fan);
+  await fan.goto(`/community/${id}`);
+  await fan.getByLabel("Add a comment").fill("Does this work\nwithout Forma?");
+  await fan.getByRole("button", { name: "Post comment" }).click();
+  await verifyEmail(fan, email);
+  const fanName = uniqueName("Fan");
+  await dialog(fan).getByLabel("Public name").fill(fanName);
+  await dialog(fan).getByRole("button", { name: "Use this name" }).click();
+  await expect(thread(fan, "without Forma?")).toContainText(fanName);
+  await expect(fan.getByLabel("Add a comment")).toHaveValue("");
+
+  // One right after the other is refused, and the text stays.
+  await fan.getByLabel("Add a comment").fill("Hello?");
+  await fan.getByRole("button", { name: "Post comment" }).click();
+  await expect(fan.getByText(/^The comment couldn't be posted/)).toBeVisible();
+  await expect(fan.getByLabel("Add a comment")).toHaveValue("Hello?");
+
+  await page.goto(`/community/${id}`);
+  await thread(page, "without Forma?").getByRole("button", { name: "Reply" }).click();
+  await page.getByLabel(`Reply to ${fanName}`).fill("Yes, barely.");
+  await page.getByRole("button", { name: "Post reply" }).click();
+  await expect(page.getByLabel(`Reply to ${fanName}`)).toHaveCount(0);
+  await fan.reload();
+  const answer = thread(fan, "without Forma?").getByRole("listitem");
+  await expect(answer).toContainText("Yes, barely.");
+  await expect(answer.getByText("Author", { exact: true })).toBeVisible();
+  await expect(answer.getByRole("button", { name: "Delete" })).toHaveCount(0);
+
+  await answer.getByRole("button", { name: "Report comment" }).click();
+  await expect(dialog(fan).getByLabel("Misleading description")).toHaveCount(0);
+  await dialog(fan).getByLabel("Offensive or harassing text").check();
+  await dialog(fan).getByRole("button", { name: "Send report" }).click();
+  await expect(dialog(fan).getByText("Thanks, your report is in.")).toBeVisible();
+  await dialog(fan).getByRole("button", { name: "Close" }).click();
+
+  // Deleting the first comment leaves the answer.
+  await thread(fan, "without Forma?").getByRole("button", { name: "Delete" }).first().click();
+  await expect(thread(fan, "This comment was deleted.")).toContainText("Yes, barely.");
+
+  // A moderator deals with the report, then blocks the fan, which removes their comments.
+  const mod = await (await browser.newContext()).newPage();
+  mod.on("dialog", (d) => d.accept());
+  const account = await signUp(mod);
+  await seed(mod, `moderators/${await uidOf(mod, account.email)}`, {});
+  await mod.goto("/moderation");
+  const item = mod.getByRole("listitem").filter({ hasText: author });
+  await expect(item.getByRole("heading")).toHaveText("Comment on Spore storm");
+  await expect(item.getByText("Yes, barely.")).toBeVisible();
+  await item.getByRole("button", { name: "Delete comment" }).click();
+  await expect(item).toHaveCount(0);
+
+  const uid = await uidOf(fan, email);
+  for (let i = 1; i <= 21; i++) {
+    const at = { timestampValue: new Date(Date.now() - i * 60_000).toISOString() };
+    await seed(mod, `published/${id}/comments/seed-${i}`, {
+      authorId: { stringValue: uid },
+      text: { stringValue: `Comment ${i}.` },
+      threadAt: at,
+      createdAt: at,
+    });
+  }
+  await mod.goto(`/community/${id}`);
+  await expect(thread(mod, "Comment 20.")).toBeVisible();
+  await expect(thread(mod, "Comment 21.")).toHaveCount(0);
+  await mod.getByRole("button", { name: "Show more comments" }).click();
+  await expect(thread(mod, "Comment 21.")).toBeVisible();
+  await expect(mod.getByRole("button", { name: "Show more comments" })).toHaveCount(0);
+  await thread(mod, "Comment 5.").getByText("Moderate").click();
+  await thread(mod, "Comment 5.").getByRole("button", { name: "Block player" }).click();
+  await expect(mod.getByText("No comments yet.")).toBeVisible();
+  await expect(mod.getByRole("heading", { level: 1 })).toHaveText("Spore storm");
 });

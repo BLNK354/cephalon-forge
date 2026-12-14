@@ -215,6 +215,19 @@ filters live in the address, so a search can be linked and the Back button works
   version.
 - Who can do what, and how: `docs/MODERATION.md`.
 
+## Comments (V0.2, part 4)
+
+- **Where.** `published/{build}/comments/{id}`, so the rules can check that the build is shared. Visitors
+  can't read them otherwise. Stopping sharing hides them; sharing again brings them back.
+- **Order.** Each comment stores `threadAt`, when its thread's first comment was written. Sorting by that,
+  then by `createdAt`, gives whole threads in one query, 20 comments at a time. Replies go one level deep.
+- **Loaded by the browser**, not the server, so search engines and link previews cost no reads.
+- **No editing**, so nobody's reply ends up under a changed text. A deleted first comment shows as deleted
+  while it has replies.
+- **Writing** takes a verified email, a public name, no block and 15 seconds since the last one.
+  **Deleting** is for the writer, the build's author and moderators.
+- **Reports** work as for builds, with a `commentId`, and are named `<comment>_<reporter>`.
+
 ## Signing up
 
 Name, email, password twice, then a 6-digit code from the email. Firebase can only email links, so two
@@ -251,18 +264,19 @@ works like the sign-up codes, except that the caller isn't signed in:
 
 ## Security rules
 
-| Path                     | Read                                       | Write                                        |
-| ------------------------ | ------------------------------------------ | -------------------------------------------- |
-| `system/gameDataCurrent` | anyone                                     | nobody                                       |
-| `users/{uid}`            | that user                                  | nobody (reserved)                            |
-| `builds/{id}`            | owner (`ownerId`) only                     | owner only, strictly validated (see above)   |
-| `published/{id}`         | anyone with the id; lists only public ones | author; likes by one; moderators pick/remove |
-| `profiles`, `usernames`  | anyone, by id                              | that user, verified, both together           |
-| `activity/{uid}`         | that user                                  | that user, timestamps only                   |
-| `reports/{id}`           | the reporter, moderators                   | create, verified; moderators close           |
-| `likes/{id}`             | that player                                | that player, together with the count         |
-| `moderators/{uid}`       | that user                                  | nobody (Firebase console)                    |
-| `publishBlocks/{id}`     | moderators                                 | moderators                                   |
-| `emailCodes/{uid}`       | nobody (server only)                       | nobody (server only)                         |
-| `resetCodes/{uid}`       | nobody (server only)                       | nobody (server only)                         |
-| anything else            | denied                                     | denied                                       |
+| Path                     | Read                                       | Write                                         |
+| ------------------------ | ------------------------------------------ | --------------------------------------------- |
+| `system/gameDataCurrent` | anyone                                     | nobody                                        |
+| `users/{uid}`            | that user                                  | nobody (reserved)                             |
+| `builds/{id}`            | owner (`ownerId`) only                     | owner only, strictly validated (see above)    |
+| `published/{id}`         | anyone with the id; lists only public ones | author; likes by one; moderators pick/remove  |
+| `profiles`, `usernames`  | anyone, by id                              | that user, verified, both together            |
+| `activity/{uid}`         | that user                                  | that user, timestamps only                    |
+| `reports/{id}`           | the reporter, moderators                   | create, verified; moderators close            |
+| `published/*/comments`   | anyone, while the build is shared          | create, verified; writer, author, mods delete |
+| `likes/{id}`             | that player                                | that player, together with the count          |
+| `moderators/{uid}`       | that user                                  | nobody (Firebase console)                     |
+| `publishBlocks/{id}`     | moderators                                 | moderators                                    |
+| `emailCodes/{uid}`       | nobody (server only)                       | nobody (server only)                          |
+| `resetCodes/{uid}`       | nobody (server only)                       | nobody (server only)                          |
+| anything else            | denied                                     | denied                                        |

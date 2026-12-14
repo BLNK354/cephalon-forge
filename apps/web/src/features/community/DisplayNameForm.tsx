@@ -43,7 +43,8 @@ export function DisplayNameForm(props: {
           className={fieldClass}
         />
         <p id="display-name-hint" className="mt-1 text-xs text-slate-400">
-          Shown on every build you share. 3 to 24 letters, numbers, dots, dashes or underscores.
+          Shown on builds you share and comments you write. 3 to 24 letters, numbers, dots, dashes
+          or underscores.
         </p>
       </div>
       <ErrorText>{error}</ErrorText>

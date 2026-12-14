@@ -49,6 +49,7 @@ const keys = <T extends object>(o: T) => Object.keys(o) as [keyof T & string];
 
 export const DESCRIPTION_MAX = 1000;
 export const REPORT_DETAILS_MAX = 500;
+export const COMMENT_MAX = 1000;
 
 /** Names nobody may take, because they look official. */
 export const RESERVED_NAMES = [
