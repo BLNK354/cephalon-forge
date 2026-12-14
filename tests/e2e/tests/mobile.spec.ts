@@ -10,6 +10,9 @@ test("the builder works on a phone without sideways scrolling", async ({ page })
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );
   expect(overflow).toBe(0);
+  // Every collection tab is in view too.
+  const tabs = collection(page).getByRole("group", { name: "Collection type" });
+  expect(await tabs.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0);
 });
 
 test("cards can be dragged by touch, and a shard can be set from the collection", async ({

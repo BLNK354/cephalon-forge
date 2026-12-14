@@ -10,6 +10,7 @@ import {
   STANDARD_POLARITIES,
   type SlotKind,
 } from "@cephalon-forge/build-engine";
+import type { Mod } from "@cephalon-forge/shared";
 import { ArcaneCardFace, ModCardFace, ShardCardFace, ShardGem } from "@/components/game/ItemCards";
 import { PolarityGlyph } from "@/components/game/PolarityGlyph";
 import { tiltHandlers } from "@/components/game/tilt";
@@ -21,15 +22,34 @@ import { polarityLabel, slotLabel } from "./labels";
 const TABS = [
   { id: "aura", label: "Auras" },
   { id: "mod", label: "Mods" },
+  { id: "exilus", label: "Exilus" },
+  { id: "augment", label: "Augments" },
   { id: "arcane", label: "Arcanes" },
   { id: "shard", label: "Shards" },
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
 
-function tabFor(kind: SlotKind | undefined, slotId: string): Tab {
-  if (kind === "aura") return "aura";
-  if (kind) return "mod";
+/** The tabs a normal mod slot can take from. */
+type ModTab = Extract<Tab, "mod" | "exilus" | "augment">;
+const isModTab = (tab: Tab): tab is ModTab =>
+  tab === "mod" || tab === "exilus" || tab === "augment";
+
+function tabFor(kind: SlotKind | undefined, slotId: string, modTab: ModTab): Tab {
+  if (kind === "normal") return modTab;
+  if (kind) return kind;
   return slotId.startsWith("arcane") ? "arcane" : "shard";
+}
+
+/**
+ * Whether a mod is listed under a tab. Mods made for certain Warframes are the augments: the
+ * source's own augment flag is set on nearly everything. Some are Exilus mods too, and are
+ * under both.
+ */
+function inModTab(mod: Mod, tab: ModTab): boolean {
+  const augment = mod.compatibility.kind === "warframe-specific";
+  if (tab === "augment") return augment;
+  if (tab === "exilus") return mod.sourceFlags.isUtility;
+  return !augment && !mod.sourceFlags.isUtility;
 }
 
 /** One card in the collection: press it to use it in the selected slot, or drag it to any slot. */
@@ -74,7 +94,14 @@ function CardList(props: { count: number; noun: string; hint: string; children: 
   );
 }
 
-function ModCards({ kind, query, polarity }: { kind: SlotKind; query: string; polarity: string }) {
+function ModCards(props: {
+  kind: SlotKind;
+  /** Null lists every mod that fits the slot. */
+  modTab: ModTab | null;
+  query: string;
+  polarity: string;
+}) {
+  const { kind, modTab, query, polarity } = props;
   const selectedSlotId = useEditor((s) => s.selectedSlotId);
   const warframe = useEditor((s) => s.warframe);
   const equip = useEditor((s) => s.equip);
@@ -100,6 +127,7 @@ function ModCards({ kind, query, polarity }: { kind: SlotKind; query: string; po
     };
     return mods
       .filter((m) => isPickable(m, kind, warframe))
+      .filter((m) => !modTab || inModTab(m, modTab))
       .filter((m) => !polarity || m.polarity === polarity)
       .filter(
         (m) =>
@@ -109,7 +137,7 @@ function ModCards({ kind, query, polarity }: { kind: SlotKind; query: string; po
         // Best name match first, so typing "vitality" shows Vitality before Umbral Vitality.
         (a, b) => nameHit(b.name) - nameHit(a.name) || a.name.localeCompare(b.name),
       );
-  }, [mods, query, polarity, kind, warframe]);
+  }, [mods, modTab, query, polarity, kind, warframe]);
 
   return (
     <CardList count={candidates.length} noun="mod" hint="cost shown at max rank in this slot">
@@ -243,25 +271,32 @@ export function Collection() {
   const result = useCalculation();
   const [query, setQuery] = useState("");
   const [polarity, setPolarity] = useState("");
+  const [modTab, setModTab] = useState<ModTab>("mod");
   const { setNodeRef, isOver, active } = useDroppable({ id: COLLECTION_DROP_ID });
   const held = active?.data.current as DragItem | undefined;
   const removing = Boolean(held && "from" in held && held.from);
 
   const kind = result.slots.find((s) => s.slotId === selectedSlotId)?.kind;
-  const tab = tabFor(kind, selectedSlotId);
+  const tab = tabFor(kind, selectedSlotId, modTab);
 
-  /** Opens a tab by selecting its first empty slot. */
+  /** Opens a tab, selecting its first empty slot unless the selected one can use it. */
   function openTab(next: Tab) {
+    setQuery("");
+    if (isModTab(next)) setModTab(next);
+    // With the Exilus slot taken, its mods can still go in the normal slot that's selected.
+    const exilusSlot = result.slots.find((s) => s.kind === "exilus");
+    const toExilus = next === "exilus" && (kind !== "normal" || !exilusSlot?.modId);
+    if (kind === "normal" && isModTab(next) && !toExilus) return;
+    const slotKind = next === "aura" ? "aura" : toExilus ? "exilus" : "normal";
     const slots =
       next === "arcane"
         ? result.arcanes.map((s) => ({ id: s.slotId, empty: !s.arcaneId }))
         : next === "shard"
           ? result.shards.map((s) => ({ id: s.slotId, empty: !s.shardId }))
           : result.slots
-              .filter((s) => s.kind === (next === "aura" ? "aura" : "normal"))
+              .filter((s) => s.kind === slotKind)
               .map((s) => ({ id: s.slotId, empty: !s.modId }));
     const target = slots.find((s) => s.empty) ?? slots[0];
-    setQuery("");
     if (target) selectSlot(target.id);
   }
 
@@ -272,7 +307,7 @@ export function Collection() {
       className={`hud collection p-3 ${removing ? "collection-remove" : ""} ${removing && isOver ? "collection-remove-over" : ""}`}
     >
       <div className="flex flex-wrap items-center gap-x-2">
-        <div role="group" aria-label="Collection type" className="flex">
+        <div role="group" aria-label="Collection type" className="flex max-w-full overflow-x-auto">
           {TABS.map((t) => (
             <button
               key={t.id}
@@ -304,7 +339,7 @@ export function Collection() {
             placeholder="Search by name or effect"
             className="min-w-0 flex-1 rounded border border-slate-700 bg-slate-950/80 px-3 py-1.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
           />
-          {tab === "mod" && (
+          {isModTab(tab) && (
             <div role="group" aria-label="Filter by polarity" className="hidden gap-1 sm:flex">
               {STANDARD_POLARITIES.slice(0, 4).map((p) => (
                 <button
@@ -325,7 +360,13 @@ export function Collection() {
       )}
 
       {kind ? (
-        <ModCards kind={kind} query={query} polarity={tab === "mod" ? polarity : ""} />
+        <ModCards
+          kind={kind}
+          // Searching from Mods finds every mod that fits, so nothing seems to be missing.
+          modTab={kind === "normal" && !(modTab === "mod" && query.trim()) ? modTab : null}
+          query={query}
+          polarity={isModTab(tab) ? polarity : ""}
+        />
       ) : tab === "arcane" ? (
         <ArcaneCards query={query} />
       ) : (

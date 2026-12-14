@@ -81,15 +81,23 @@ body {
   }
   .hud-tab {
     min-height: 2.25rem;
-    padding: 0 0.8rem;
+    flex: none;
+    padding: 0 0.25rem;
     border-bottom: 2px solid rgb(148 163 184 / 0.2);
     font-family: var(--font-rajdhani), sans-serif;
-    font-size: 1rem;
+    font-size: 0.8rem;
     font-weight: 600;
-    letter-spacing: 0.04em;
+    letter-spacing: 0;
     text-transform: uppercase;
     color: #94a3b8;
     cursor: pointer;
+  }
+  @media (min-width: 40rem) {
+    .hud-tab {
+      padding: 0 0.8rem;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+    }
   }
   .hud-tab:hover {
     color: #e2e8f0;
