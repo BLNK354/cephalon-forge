@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
-import { calculateBuild, scoreGoals } from "@cephalon-forge/build-engine";
+import { calculateBuild, scoreGoals, survivableLevel } from "@cephalon-forge/build-engine";
 import { getWarframe, manifest } from "@cephalon-forge/game-data";
 import { BUILD_CONTENT, BUILD_GOALS } from "@cephalon-forge/shared";
+import { LevelCounter } from "@/components/builder/LevelCounter";
 import { ScorePanel } from "@/components/builder/ScorePanel";
 import { CoveragePanel, StatsPanel } from "@/components/builder/StatsPanel";
 import { CapacityPanel, IssuesPanel } from "@/components/builder/StatusPanels";
@@ -120,9 +121,15 @@ async function SharedBuildView({ params }: { params: Promise<{ id: string }> }) 
             {build.visibility === "unlisted" && " · Unlisted"}
             {build.picked && <PickedBadge />}
           </p>
-          <h1 className="mt-1 font-display text-4xl leading-tight font-semibold tracking-wide break-words text-slate-50">
-            {build.name}
-          </h1>
+          <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <h1 className="min-w-0 font-display text-4xl leading-tight font-semibold tracking-wide break-words text-slate-50">
+              {build.name}
+            </h1>
+            {/* On its own line on phones, so its details stay on the screen. */}
+            <div className="max-sm:basis-full">
+              <LevelCounter survival={survivableLevel(warframe, result)} />
+            </div>
+          </div>
           {original && (
             <p className="mt-1 text-sm text-slate-400">
               Based on{" "}

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Suspense, useEffect, type ComponentType } from "react";
-import type { BuildCalculationResult } from "@cephalon-forge/build-engine";
+import { survivableLevel, type BuildCalculationResult } from "@cephalon-forge/build-engine";
 import type { Arcane, Mod, Shard, Warframe } from "@cephalon-forge/shared";
 import { GameArt } from "@/components/game/GameArt";
 import { Collection } from "./Collection";
@@ -10,6 +10,7 @@ import { DragLayer } from "./DragLayer";
 import { EditorProvider, useCalculation, useEditor } from "./EditorContext";
 import { FormaDock } from "./FormaDock";
 import { FrameStage } from "./FrameStage";
+import { LevelCounter } from "./LevelCounter";
 import { SaveControls } from "./SaveControls";
 import { SavedBuildLoader } from "./SavedBuildLoader";
 import { EditorScorePanel } from "./ScorePanel";
@@ -23,6 +24,7 @@ function EditorHeader() {
   const reactor = useEditor((s) => s.configuration.orokinReactor);
   const toggleReactor = useEditor((s) => s.toggleReactor);
   const reset = useEditor((s) => s.reset);
+  const result = useCalculation();
 
   return (
     <header className="space-y-4">
@@ -39,6 +41,7 @@ function EditorHeader() {
           </h1>
         </div>
         <div className="flex flex-wrap items-center gap-3">
+          <LevelCounter survival={survivableLevel(warframe, result)} />
           <label className="reactor relative flex min-h-10 items-center gap-2 pr-3 pl-1 text-sm">
             <input
               type="checkbox"

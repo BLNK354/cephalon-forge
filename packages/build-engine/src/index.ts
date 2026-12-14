@@ -55,3 +55,4 @@ export {
   type GoalScores,
   type ScorePart,
 } from "./score";
+export { LEVEL_TEST, survivableLevel, type SurvivableLevel } from "./level";

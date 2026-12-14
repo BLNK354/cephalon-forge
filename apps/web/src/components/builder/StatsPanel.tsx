@@ -73,7 +73,7 @@ export function StatsPanel({ result }: { result: BuildCalculationResult }) {
           </dl>
           <p className="mt-2 text-xs text-slate-500">
             Percentages multiply the Warframe&apos;s rank 30 value, and flat amounts are added
-            after. The data source doesn&apos;t include rank 30 values, so totals aren&apos;t shown.
+            after. Open Max level at the top for the final Health, Shields and Armor.
           </p>
         </div>
       </div>

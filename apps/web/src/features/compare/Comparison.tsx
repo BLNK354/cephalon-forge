@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import {
   compareBuilds,
   scoreGoals,
+  survivableLevel,
   type BuildCalculationResult,
   type ComparedItem,
   type ItemComparison,
@@ -106,7 +107,9 @@ function NumbersTable(props: { a: Side; b: Side; stats: StatComparison[]; sameWa
   const scoreRows = scoreGoals(a).scores.map((s, i) =>
     countRow(BUILD_GOALS[s.goal], s.score, scoresB[i]!.score, "more"),
   );
+  const level = (side: Side) => survivableLevel(side.warframe, side.result).level;
   const groups: [string, Row[]][] = [
+    ["Survival", [countRow("Max level", level(props.a), level(props.b), "more")]],
     ["Abilities", [...group("ability"), energyCostRow(a, b)]],
     ["Bonuses", [...group("survivability"), ...group("movement")]],
     [
@@ -190,9 +193,10 @@ function NumbersTable(props: { a: Side; b: Side; stats: StatComparison[]; sameWa
         {props.sameWarframe
           ? "Health, Shields, Energy and Armor show bonuses, not totals."
           : "These are different Warframes. Health, Shields, Energy and Armor bonuses add to each one's own base value, so they aren't compared."}{" "}
-        Goal scores are a guide, based on the calculated stats alone. They don&apos;t know how
-        strong a Warframe&apos;s abilities are. More of a stat isn&apos;t always better for a build.
-        Effects marked &ldquo;not calculated&rdquo; below aren&apos;t in these numbers.
+        Max level is the highest enemy level a build survives without abilities or healing. Goal
+        scores are a guide, based on the calculated stats alone. They don&apos;t know how strong a
+        Warframe&apos;s abilities are. More of a stat isn&apos;t always better for a build. Effects
+        marked &ldquo;not calculated&rdquo; below aren&apos;t in these numbers.
       </p>
     </section>
   );

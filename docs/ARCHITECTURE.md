@@ -257,6 +257,19 @@ amount that earns them all. Points grow in a straight line up to there, and more
 - Scores are worked out when shown and never stored. They aren't on the community cards and can't
   be sorted by, because they aren't a ranking.
 
+## Max level
+
+`survivableLevel` in the build engine (`level.ts`) gives one exact number: the highest enemy level at
+which a build survives 30 hits in a row from a Corrupted Heavy Gunner, with no healing or abilities.
+
+- **From the wiki:** the enemy damage curve, the enemy's damage, how armor and shields reduce damage,
+  and what each Warframe gains by rank 30. Sources are in the file. **Our choice:** the enemy and the
+  30 hits.
+- **Add new Warframes to `OTHER_GAINS`** if they don't gain the usual 100 Health and 100 Shields by
+  rank 30. The game data has rank 0 values only.
+- It's about surviving. Weapons, abilities, healing, conditional damage reduction, damage types and
+  shield gating aren't modelled, and the counter says what it leaves out.
+
 ## Signing up
 
 Name, email, password twice, then a 6-digit code from the email. Firebase can only email links, so two
