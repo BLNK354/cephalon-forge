@@ -2,13 +2,15 @@
 
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
 import { useStore } from "zustand";
-import type { Arcane, Mod, Shard, Warframe } from "@cephalon-forge/shared";
+import type { Arcane, BuildGoal, Mod, Shard, Warframe } from "@cephalon-forge/shared";
 import {
   calculateBuild,
   explainItem,
+  suggestMods,
   type BuildCalculationResult,
   type EngineCatalog,
   type ItemExplanation,
+  type ModSuggestions,
 } from "@cephalon-forge/build-engine";
 import {
   createBuildEditorStore,
@@ -108,5 +110,20 @@ export function useItemExplanation(slotId: string): ItemExplanation | null {
   return useMemo(
     () => explainItem({ warframeId: warframe.id, gameDataVersion, configuration }, catalog, slotId),
     [catalog, configuration, gameDataVersion, slotId, warframe.id],
+  );
+}
+
+/** Mods that would raise the current build's score for a goal. */
+export function useSuggestions(goal: BuildGoal, exclude: ReadonlySet<string>): ModSuggestions {
+  const { catalog, gameDataVersion } = useEditorContext();
+  const warframe = useEditor((s) => s.warframe);
+  const configuration = useEditor((s) => s.configuration);
+  return useMemo(
+    () =>
+      suggestMods({ warframeId: warframe.id, gameDataVersion, configuration }, catalog, goal, {
+        exclude,
+        limit: 8,
+      }),
+    [catalog, configuration, exclude, gameDataVersion, goal, warframe.id],
   );
 }

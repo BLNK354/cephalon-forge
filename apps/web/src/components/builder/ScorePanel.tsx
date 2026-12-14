@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useId, useMemo, useState, type ReactNode } from "react";
 import {
   scoreGoals,
   type BuildCalculationResult,
@@ -9,6 +9,7 @@ import {
 } from "@cephalon-forge/build-engine";
 import { BUILD_GOALS, type BuildGoal } from "@cephalon-forge/shared";
 import { fieldClass } from "@/features/community/styles";
+import { Suggestions } from "./Suggestions";
 import { pct, signedPct } from "./statText";
 
 function PartRow({ part }: { part: ScorePart }) {
@@ -36,7 +37,13 @@ function PartRow({ part }: { part: ScorePart }) {
 }
 
 /** How well a build fits a goal, and where each point comes from. */
-export function ScorePanel(props: GoalScores & { initialGoal?: BuildGoal }) {
+export function ScorePanel(
+  props: GoalScores & {
+    initialGoal?: BuildGoal;
+    /** Shown under the score, for the chosen goal. */
+    renderForGoal?: (goal: BuildGoal) => ReactNode;
+  },
+) {
   const [goal, setGoal] = useState<BuildGoal>(props.initialGoal ?? "general");
   const selectId = useId();
   const current = props.scores.find((s) => s.goal === goal);
@@ -74,6 +81,7 @@ export function ScorePanel(props: GoalScores & { initialGoal?: BuildGoal }) {
           This build has problems to fix, so it can&apos;t be used as it is.
         </p>
       )}
+      {props.renderForGoal?.(goal)}
       <ul className="mt-2 divide-y divide-slate-800">
         {current.parts.map((p) => (
           <PartRow key={p.measure} part={p} />
@@ -106,5 +114,5 @@ export function ScorePanel(props: GoalScores & { initialGoal?: BuildGoal }) {
 /** The score of the build being edited. */
 export function EditorScorePanel({ result }: { result: BuildCalculationResult }) {
   const scores = useMemo(() => scoreGoals(result), [result]);
-  return <ScorePanel {...scores} />;
+  return <ScorePanel {...scores} renderForGoal={(goal) => <Suggestions goal={goal} />} />;
 }

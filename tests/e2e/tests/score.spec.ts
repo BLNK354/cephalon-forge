@@ -6,7 +6,9 @@ const score = (page: Page) => page.getByRole("region", { name: "Goal score" });
 test("a build is scored for a goal, and shared with its author's goal", async ({ page }) => {
   await signUp(page, newAccount(uniqueName("Saryn")));
   await openBuilder(page, "saryn-prime");
-  const strength = score(page).getByRole("listitem").filter({ hasText: "Ability Strength" });
+  const strength = score(page)
+    .getByRole("listitem")
+    .filter({ hasText: /Ability Strength.* now,/ });
   await score(page).getByLabel("Goal").selectOption("Nuke");
   await expect(strength).toContainText("13 / 35");
   await expect(strength).toContainText("100% now, all points at 200%");

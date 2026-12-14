@@ -10,7 +10,7 @@ import {
 } from "@cephalon-forge/build-engine";
 import { BUILD_GOALS, type Warframe } from "@cephalon-forge/shared";
 import { SHARD_STYLE } from "@/components/builder/labels";
-import { pct, signedPct, statValue } from "@/components/builder/statText";
+import { changeText, pct, signed, signedPct, statValue } from "@/components/builder/statText";
 import { GameArt } from "@/components/game/GameArt";
 import { rarityClass, ShardGem } from "@/components/game/ItemCards";
 import { engineCatalog as catalog } from "@/lib/engineCatalog";
@@ -50,17 +50,6 @@ interface Row {
   change: string;
   /** The build this row speaks for, if either. */
   better: "a" | "b" | null;
-}
-
-const signed = (n: number) => `${n > 0 ? "+" : ""}${Math.round(n * 100) / 100}`;
-
-function changeText(change: StatComparison["change"]): string {
-  if (!change) return "—";
-  const parts = [
-    change.percent !== 0 && signedPct(change.percent),
-    change.flat !== 0 && signed(change.flat),
-  ].filter(Boolean);
-  return parts.length > 0 ? parts.join(", ") : "Same";
 }
 
 function statRow(s: StatComparison): Row {

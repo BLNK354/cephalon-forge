@@ -269,6 +269,20 @@ shows it in the slot's panel (`WhyPanel.tsx`), for mods, arcanes and shards.
   Efficiency adds nothing once energy costs are at their minimum.
 - Effects that aren't calculated are listed in the game's own words, never left out or guessed.
 
+## Suggestions (V0.3, part 4)
+
+`suggestMods` in the build engine (`suggest.ts`) tries every mod that fits the Warframe, recalculates the
+build each time, and keeps the ones that raise the chosen goal's score. No AI and no server: it runs in
+the browser on every edit, in a few milliseconds. The builder lists the best three under the goal score, and up to eight on request.
+
+- **Everything suggested works as it is:** right slot, enough capacity, no rule broken. Mods are tried at
+  their highest rank with the polarities the build has. A better mod that doesn't fit is named separately.
+- **Order:** an empty slot if there is one, or else a swap. Equipped mods can be ranked up.
+- **It can't see everything**, so a mod with effects that aren't calculated is never replaced, and one with
+  no calculated effects is never suggested. The panel says so.
+- **One step at a time.** It finds the best next mod, not the best whole build.
+- "Don't have it" hides a mod. The list is kept in the browser (`missingMods.ts`), not in the account.
+
 ## Max level
 
 `survivableLevel` in the build engine (`level.ts`) gives one exact number: the highest enemy level at
