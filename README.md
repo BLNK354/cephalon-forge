@@ -58,7 +58,8 @@ pnpm dev
 - Emulator UI: http://127.0.0.1:4000
 
 Local development uses the `demo-cephalon-forge` project id, which the emulators accept without a
-real Firebase project. Sign-in works locally too: create an email account on `/sign-in`, or use
+real Firebase project. Sign-in works locally too: create an email account on `/sign-in` (the code is
+in the `pnpm dev` log), or use
 "Continue with Google", which the Auth emulator answers with a fake account picker. Emulator
 accounts and builds disappear when the emulators stop.
 
@@ -123,8 +124,8 @@ Everything runs on free tiers. Nothing here needs a payment method.
 | Saved builds      | Cloud Firestore, **Spark** plan         | Daily free quota; if it's exceeded, writes stop until the next day; you're never billed |
 | Website (Next.js) | **Vercel Hobby**                        | Non-commercial use only (no ads)                                                        |
 
-There are no Cloud Functions (they need the paid Blaze plan). The browser writes builds directly
-and `firestore.rules` enforces everything a backend would: owner-only access, private visibility,
+There are no Cloud Functions (they need the paid Blaze plan). Except for sign-up codes (below), the
+browser writes directly and `firestore.rules` enforces everything a backend would: owner-only access, private visibility,
 exact document shape, size limits and server timestamps.
 
 ### 1. Firebase (Spark)
@@ -155,6 +156,32 @@ npx firebase deploy --only firestore --project <your-project-id>
    `NEXT_PUBLIC_USE_FIREBASE_EMULATORS` there.
 4. Deploy. Then in Firebase **Authentication → Settings → Authorized domains**, add your
    `*.vercel.app` domain so Google sign-in works there.
+
+### 3. Sign-up codes
+
+New email accounts are verified with a 6-digit code. Two small routes on Vercel
+(`/api/email-code/*`) make and check it, and need two secrets: a Firebase key, to mark the address as
+verified, and a mailbox, to send from. Without them, email accounts can't be verified; Google
+sign-in still works.
+
+1. **Mailbox.** Make a separate Gmail account for the site, because players may see its address. Then
+   either:
+   - **Brevo** (used by the live site; free, 300 emails a day): sign up with that address, verify it as a
+     sender, and generate an SMTP key under Settings → SMTP & API. IP blocking for SMTP keys
+     (Settings → Security → Authorized IPs) must be off, because Vercel's addresses change.
+   - **Gmail itself** (about 500 a day): turn on 2-Step Verification and create an app password at
+     [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords). Google doesn't
+     offer them on every account.
+2. **Firebase key.** Firebase console → Project settings → Service accounts → **Generate new private
+   key**. It gives full access to the project: don't commit, share or paste it anywhere but Vercel,
+   and delete the downloaded file afterwards.
+3. **Vercel → Settings → Environment Variables**, for Production only, marked **Sensitive**:
+   `FIREBASE_SERVICE_ACCOUNT` (everything in the file), `SMTP_USER` and `SMTP_PASS`. For Brevo
+   those are its SMTP login and key, plus `SMTP_HOST` (`smtp-relay.brevo.com`) and `MAIL_FROM` (the
+   sender address). For Gmail, the address and the app password.
+4. Redeploy; new variables only apply to new deployments.
+
+Locally no email is sent: the code is printed in the `pnpm dev` log.
 
 The Firebase web config identifies the project; it isn't a secret. Never put real secrets in any
 `NEXT_PUBLIC_*` variable.

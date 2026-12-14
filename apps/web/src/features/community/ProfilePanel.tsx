@@ -47,7 +47,9 @@ export function ProfilePanel() {
 
 function PublicNameCard({ user }: { user: User }) {
   const { name, setName, error } = useDisplayName(user);
-  const [verified, setVerified] = useState(user.emailVerified);
+  // This page can be in memory from before the email was verified during sign-up.
+  const [justVerified, setJustVerified] = useState(false);
+  const verified = justVerified || user.emailVerified;
   const [editing, setEditing] = useState(false);
   const [changed, setChanged] = useState(false);
 
@@ -78,7 +80,10 @@ function PublicNameCard({ user }: { user: User }) {
       <VerifyEmail
         user={user}
         purpose="to choose a public name"
-        onVerified={() => setVerified(true)}
+        onVerified={(n) => {
+          setName(n);
+          setJustVerified(true);
+        }}
       />
     );
   } else {

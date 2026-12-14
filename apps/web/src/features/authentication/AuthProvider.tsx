@@ -14,8 +14,8 @@ interface AuthState {
 const AuthContext = createContext<AuthState>({ user: null, ready: false });
 
 /**
- * After following the link in a verification email, the account is verified but the
- * stored sign-in token still says it isn't, for up to an hour. The database rules
+ * An account verified elsewhere, say in another tab, keeps a stored sign-in token
+ * that says it isn't, for up to an hour. The database rules
  * look at the token, so they would refuse to share, like or report.
  */
 async function renewOldToken(user: User): Promise<void> {

@@ -1,43 +1,40 @@
 import { randomUUID } from "node:crypto";
-import { expect, test, type Locator, type Page } from "@playwright/test";
-import { equipMod, openBuilder, save, signUp, slot, type Account } from "./helpers";
+import { expect, test, type Page } from "@playwright/test";
+import {
+  AUTH,
+  emailedCode,
+  enterCode,
+  equipMod,
+  FIRESTORE,
+  newAccount,
+  openBuilder,
+  OWNER,
+  save,
+  signInToOldAccount,
+  signUp,
+  slot,
+  uniqueName,
+} from "./helpers";
 
-const DOCS =
-  "http://127.0.0.1:8080/v1/projects/demo-cephalon-forge/databases/(default)/documents/published";
-const OOB = "http://127.0.0.1:9099/emulator/v1/projects/demo-cephalon-forge/oobCodes";
+const DOCS = `${FIRESTORE}/published`;
 
 const dialog = (page: Page) => page.getByRole("dialog");
 
-/** Follows the link in the account's latest verification email. */
-async function openVerificationLink(page: Page, account: Account) {
-  const { oobCodes } = (await (await page.request.get(OOB)).json()) as {
-    oobCodes: { email: string; oobLink: string }[];
-  };
-  const link = oobCodes.findLast((c) => c.email === account.email)!.oobLink;
-  expect((await page.request.get(link)).ok()).toBe(true);
+/** Asks for a code in the open window and enters it. */
+async function verifyEmail(page: Page, email: string) {
+  await dialog(page).getByRole("button", { name: "Send code" }).click();
+  await expect(dialog(page).getByLabel("Verification code")).toBeVisible();
+  await enterCode(dialog(page), await emailedCode(page, email));
 }
-
-/** Asks for the verification email in the open window (or `within`) and follows its link. */
-async function verifyEmail(page: Page, account: Account, within: Page | Locator = dialog(page)) {
-  await within.getByRole("button", { name: "Send verification email" }).click();
-  await expect(within.getByText(/^Sent to/)).toBeVisible();
-  await openVerificationLink(page, account);
-  await within.getByRole("button", { name: "I've verified it" }).click();
-}
-
-const uniqueName = (prefix: string) => `${prefix}-${randomUUID().slice(0, 8)}`;
 
 /** New account with a saved Saryn Prime build, shared under `name`. Ends with the window open. */
 async function shareNewBuild(page: Page, name: string, build = "Spore storm"): Promise<string> {
-  const account = await signUp(page);
+  await signUp(page, newAccount(name));
   await openBuilder(page, "saryn-prime");
   await equipMod(page, "Mod 1", "Intensify");
   await page.getByLabel("Build name").fill(build);
   const id = await save(page);
   await page.getByRole("button", { name: "Share" }).click();
-  await verifyEmail(page, account);
-  await dialog(page).getByLabel("Public name").fill(name);
-  await dialog(page).getByRole("button", { name: "Use this name" }).click();
   await dialog(page).getByLabel("Description").fill("Press 1, then 4.\nRepeat.");
   await dialog(page).getByLabel("Goal").selectOption("Nuke");
   await dialog(page).getByLabel("Made for").selectOption("Steel Path");
@@ -111,12 +108,10 @@ test("another player reports a build; taken names are refused", async ({ page, b
   const id = await shareNewBuild(page, author);
 
   const other = await (await browser.newContext()).newPage();
+  const { email } = await signInToOldAccount(other);
   await other.goto(`/community/${id}`);
-  await other.getByRole("link", { name: "Sign in to copy or report" }).click();
-  await expect(other).toHaveURL(/\/sign-in\?next=/);
-  const account = await signUp(other, undefined, `/community/${id}`);
   await other.getByRole("button", { name: "Report" }).click();
-  await verifyEmail(other, account);
+  await verifyEmail(other, email);
   await dialog(other).getByRole("button", { name: "Send report" }).click();
   await expect(dialog(other).getByRole("alert")).toHaveText("Choose a reason.");
   await dialog(other).getByLabel("Misleading description").check();
@@ -184,7 +179,7 @@ test("a build is found by searching, copied and credited", async ({ page, browse
   await expect(other).toHaveURL(`/community/${id}`);
   await other.getByRole("link", { name: "Sign in to copy or report" }).click();
   await expect(other).toHaveURL(/\/sign-in\?next=/);
-  const account = await signUp(other, undefined, `/community/${id}`);
+  await signUp(other, undefined, `/community/${id}`);
   await other.getByRole("button", { name: "Copy to my builds" }).click();
   await expect(other).toHaveURL(/\/builder\/saryn-prime\?build=/);
   await expect(slot(other, "Mod 1")).toHaveAccessibleName(/Intensify/);
@@ -195,13 +190,12 @@ test("a build is found by searching, copied and credited", async ({ page, browse
   const copyId = new URL(other.url()).searchParams.get("build")!;
   expect(copyId).not.toBe(id);
   await other.getByRole("button", { name: "Share" }).click();
-  await verifyEmail(other, account);
-  await dialog(other).getByLabel("Public name").fill(uniqueName("Mag"));
-  await dialog(other).getByRole("button", { name: "Use this name" }).click();
   await dialog(other).getByRole("button", { name: "Publish" }).click();
   await expect(dialog(other).getByText("Your build is shared.")).toBeVisible();
   await page.goto(`/community/${copyId}`);
-  await expect(page.getByText(/^Based on/)).toContainText(`${word} nuke by ${author}`);
+  await expect(page.getByRole("article").getByText(/^Based on/)).toContainText(
+    `${word} nuke by ${author}`,
+  );
 });
 
 test("a player's page lists their public builds, a page at a time", async ({ page, request }) => {
@@ -211,7 +205,7 @@ test("a player's page lists their public builds, a page at a time", async ({ pag
   const id = await shareNewBuild(page, author, `${word} storm`);
 
   // 25 older copies and an unlisted one. "owner" skips rules in the emulator.
-  const headers = { Authorization: "Bearer owner" };
+  const headers = OWNER;
   const { fields } = (await (await request.get(`${DOCS}/${id}`, { headers })).json()) as {
     fields: Record<string, object>;
   };
@@ -265,15 +259,12 @@ test("the author name is chosen and changed on the profile page", async ({ page 
   await page.goto("/profile");
   await page.getByRole("main").getByRole("link", { name: "Sign in" }).click();
   await expect(page).toHaveURL(/\/sign-in\?next=/);
-  const account = await signUp(page, undefined, "/profile");
-  await verifyEmail(page, account, page);
   const first = uniqueName("Mesa");
-  await page.getByLabel("Public name").fill(first);
-  await page.getByRole("button", { name: "Use this name" }).click();
+  await signUp(page, newAccount(first), "/profile");
   await expect(page.getByText(first, { exact: true })).toBeVisible();
 
   // Names can change once a minute, so age the first one. "owner" skips rules in the emulator.
-  const headers = { Authorization: "Bearer owner" };
+  const headers = OWNER;
   const names = DOCS.replace(/published$/, "usernames");
   const { fields } = (await (
     await page.request.get(`${names}/${first.toLowerCase()}`, { headers })
@@ -299,15 +290,6 @@ test("the author name is chosen and changed on the profile page", async ({ page 
   await expect(page.getByRole("heading", { name: "Player not found" })).toBeVisible();
 });
 
-/** A new verified account. Pages it opens afterwards stay signed in. */
-async function verifiedPlayer(page: Page): Promise<Account> {
-  await page.goto("/sign-in?next=/profile");
-  const account = await signUp(page, undefined, "/profile");
-  await verifyEmail(page, account, page);
-  await expect(page.getByLabel("Public name")).toBeVisible();
-  return account;
-}
-
 test("builds are liked once per player and sorted by likes", async ({ page, browser }) => {
   test.setTimeout(120_000);
   const word = `zq${randomUUID().slice(0, 8)}`;
@@ -315,11 +297,11 @@ test("builds are liked once per player and sorted by likes", async ({ page, brow
   const id = await shareNewBuild(page, author, `${word} first`);
   await page.goto(`/community/${id}`);
   await expect(page.getByRole("button", { name: "Edit build" })).toHaveCount(0);
-  await expect(page.getByText("0 likes")).toBeVisible();
+  await expect(page.getByRole("article").getByText("0 likes")).toBeVisible();
   await expect(page.getByRole("button", { name: /^Like/ })).toHaveCount(0);
 
   // A newer build without likes, so the two orders differ.
-  const headers = { Authorization: "Bearer owner" };
+  const headers = OWNER;
   const { fields } = (await (await page.request.get(`${DOCS}/${id}`, { headers })).json()) as {
     fields: Record<string, object>;
   };
@@ -338,12 +320,12 @@ test("builds are liked once per player and sorted by likes", async ({ page, brow
 
   const fan = await (await browser.newContext()).newPage();
   await fan.goto(`/community/${id}`);
-  await fan.getByRole("link", { name: /^Sign in to like/ }).click();
-  await expect(fan).toHaveURL(/\/sign-in\?next=/);
-  const account = await signUp(fan, undefined, `/community/${id}`);
+  await expect(fan.getByRole("link", { name: /^Sign in to like/ })).toBeVisible();
+  const { email } = await signInToOldAccount(fan);
+  await fan.goto(`/community/${id}`);
   const like = fan.getByRole("button", { name: /^Like/ });
   await like.click();
-  await verifyEmail(fan, account);
+  await verifyEmail(fan, email);
   await expect(like).toHaveAccessibleName("Like. 1 like");
   await expect(like).toHaveAttribute("aria-pressed", "true");
   await fan.reload();
@@ -374,17 +356,17 @@ test("a moderator picks, handles reports, removes and blocks", async ({ page, br
 
   const mod = await (await browser.newContext()).newPage();
   mod.on("dialog", (d) => d.accept());
-  const account = await verifiedPlayer(mod);
+  const account = await signUp(mod);
   await mod.goto("/moderation");
   await expect(mod.getByText(/^This page is for moderators/)).toBeVisible();
 
   // Moderators are added by hand, as in docs/MODERATION.md.
-  const headers = { Authorization: "Bearer owner" };
+  const headers = OWNER;
   const users = (await (
-    await mod.request.post(
-      "http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/projects/demo-cephalon-forge/accounts:query",
-      { headers, data: {} },
-    )
+    await mod.request.post(`${AUTH}/projects/demo-cephalon-forge/accounts:query`, {
+      headers,
+      data: {},
+    })
   ).json()) as { userInfo: { localId: string; email: string }[] };
   const uid = users.userInfo.find((u) => u.email === account.email)!.localId;
   const add = (path: string, fields: object) =>
@@ -445,17 +427,4 @@ test("a moderator picks, handles reports, removes and blocks", async ({ page, br
   await page.goto(`/community/${other}`);
   await expect(page.getByRole("button", { name: "Report" })).toBeVisible();
   await expect(page.getByRole("region", { name: "Moderator tools" })).toHaveCount(0);
-});
-
-test("a verified email counts after a reload, without pressing the button", async ({ page }) => {
-  await page.goto("/sign-in?next=/profile");
-  const account = await signUp(page, undefined, "/profile");
-  await page.getByRole("button", { name: "Send verification email" }).click();
-  await expect(page.getByText(/^Sent to/)).toBeVisible();
-  await openVerificationLink(page, account);
-  await page.reload();
-  const name = uniqueName("Ember");
-  await page.getByLabel("Public name").fill(name);
-  await page.getByRole("button", { name: "Use this name" }).click();
-  await expect(page.getByText(name, { exact: true })).toBeVisible();
 });

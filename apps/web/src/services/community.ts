@@ -61,11 +61,23 @@ export async function getDisplayName(uid: string): Promise<string | null> {
   return (snap.data()?.displayName as string | undefined) ?? null;
 }
 
-/** Claims a name (or changes it) and returns it as stored. */
-export async function setDisplayName(uid: string, input: string): Promise<string> {
+function parseName(input: string): string {
   const parsed = DisplayNameSchema.safeParse(input);
   if (!parsed.success) throw new CommunityError(parsed.error.issues[0]!.message);
-  const displayName = parsed.data;
+  return parsed.data;
+}
+
+/** Checks a name before sign-up and returns it as it will be stored. It isn't held yet. */
+export async function checkNameFree(input: string): Promise<string> {
+  const name = parseName(input);
+  const holder = await getDoc(doc(getFirebase().db, "usernames", name.toLowerCase()));
+  if (holder.exists()) throw new CommunityError("That name is taken.");
+  return name;
+}
+
+/** Claims a name (or changes it) and returns it as stored. */
+export async function setDisplayName(uid: string, input: string): Promise<string> {
+  const displayName = parseName(input);
   const nameKey = displayName.toLowerCase();
   const { db } = getFirebase();
   const profile = doc(db, "profiles", uid);

@@ -85,7 +85,14 @@ export function PublishDialog(props: {
     body = error ? <ErrorText>{error}</ErrorText> : <p role="status">Loading…</p>;
   } else if (!verified) {
     body = (
-      <VerifyEmail user={user} purpose="to publish builds" onVerified={() => setVerified(true)} />
+      <VerifyEmail
+        user={user}
+        purpose="to publish builds"
+        onVerified={(name) => {
+          setLoaded({ ...loaded, name });
+          setVerified(true);
+        }}
+      />
     );
   } else if (!loaded.name) {
     body = (

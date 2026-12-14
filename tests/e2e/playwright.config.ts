@@ -14,6 +14,8 @@ export default defineConfig({
   retries: CI ? 1 : 0,
   workers: CI ? 2 : 4,
   reporter: CI ? [["list"], ["html", { open: "never" }]] : "list",
+  // The emulators take a few seconds to answer their first requests.
+  expect: { timeout: 10_000 },
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: "retain-on-failure",

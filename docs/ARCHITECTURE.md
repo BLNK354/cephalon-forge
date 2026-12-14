@@ -23,7 +23,8 @@ provisional name "Warframe Build Lab"). This file records the decisions actually
 - **`packages/build-engine`** never imports React, browser APIs, Firebase or AI code. Its tsconfig
   excludes DOM types to enforce this.
 - **`packages/shared`** holds the contracts (Zod schemas) used by the web app, pipeline and engine.
-- **The browser writes user data directly** (Spark has no Cloud Functions). `firestore.rules` is the
+- **The browser writes user data directly** (Spark has no Cloud Functions; sign-up codes are the one
+  exception, see "Signing up"). `firestore.rules` is the
   only server-side guard, so it validates every write field by field; see "Saved builds".
 - **Game data is static, versioned JSON**, published as immutable releases with a manifest
   (`GameDataManifestSchema`). Firestore only holds the `system/gameDataCurrent` pointer.
@@ -179,7 +180,7 @@ updates the shared copy. `/community/[id]` reads that copy on the server, as a s
 - **Reports** are named `<build>_<reporter>`, which allows one per player per build.
 - Goals, content types, report reasons and reserved names are in `packages/shared` and repeated in
   `firestore.rules`; a rules test fails if they differ.
-- After following a verification link, the stored sign-in token still says "unverified" for up to an
+- An account verified in another tab keeps a stored sign-in token that says "unverified" for up to an
   hour, and the rules look at the token. `AuthProvider` renews it on the next page load.
 
 ## Browsing shared builds (V0.2, part 2)
@@ -214,6 +215,23 @@ filters live in the address, so a search can be linked and the Back button works
   version.
 - Who can do what, and how: `docs/MODERATION.md`.
 
+## Signing up
+
+Name, email, password twice, then a 6-digit code from the email. Firebase can only email links, so two
+Next.js routes do the codes with `firebase-admin` (`lib/emailCode.ts`). They're the only code with full
+access to the project, and do nothing but mark the caller's own address as verified.
+
+- **Order.** The browser creates the account in Firebase Auth, so the password never reaches our server.
+  The account is unverified until the code is entered, and unverified accounts can't share, like, report
+  or hold a name. The name waits in the Auth profile and is claimed after verifying; if someone took it
+  meanwhile, the player picks another.
+- **Unfinished sign-ups** are asked for a code the next time they sign in. They can already save private
+  builds.
+- **Codes** are in `emailCodes/{uid}`, hashed, readable by no browser. They last 30 minutes and 5 wrong
+  tries. An account gets one a minute and 5 a day, so guessing has about a 1 in 40,000 chance per day.
+- **A code belongs to one address.** Changing the account's address after it's sent makes it useless.
+- **Emulators** send nothing. The code goes to the log and to `testMail/{address}`, for the tests.
+
 ## Security rules
 
 | Path                     | Read                                       | Write                                        |
@@ -228,4 +246,5 @@ filters live in the address, so a search can be linked and the Back button works
 | `likes/{id}`             | that player                                | that player, together with the count         |
 | `moderators/{uid}`       | that user                                  | nobody (Firebase console)                    |
 | `publishBlocks/{id}`     | moderators                                 | moderators                                   |
+| `emailCodes/{uid}`       | nobody (server only)                       | nobody (server only)                         |
 | anything else            | denied                                     | denied                                       |

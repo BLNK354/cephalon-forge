@@ -3,6 +3,7 @@ import {
   equipArcane,
   equipMod,
   fillSignInForm,
+  FIRESTORE,
   newAccount,
   openBuilder,
   save,
@@ -11,9 +12,6 @@ import {
   socketShard,
   waitForEditor,
 } from "./helpers";
-
-const FIRESTORE =
-  "http://127.0.0.1:8080/v1/projects/demo-cephalon-forge/databases/(default)/documents";
 
 test("accounts: wrong password, sign in, sign out", async ({ page }) => {
   const account = await signUp(page);
@@ -24,7 +22,7 @@ test("accounts: wrong password, sign in, sign out", async ({ page }) => {
   await page.getByRole("banner").getByRole("link", { name: "Sign in" }).click();
   await expect(page).toHaveURL(/\/sign-in/);
   // Next keeps visited pages in memory; the form must not keep the password.
-  await expect(page.getByLabel("Password")).toHaveValue("");
+  await expect(page.getByLabel("Password", { exact: true })).toHaveValue("");
   await fillSignInForm(page, { ...account, password: "not-the-password" });
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
   await expect(page.getByRole("main").getByRole("alert")).toBeVisible();

@@ -241,6 +241,12 @@ describe("other collections", () => {
     await assertFails(setDoc(doc(db("alice"), "system/gameDataCurrent"), { currentVersion: "x" }));
   });
 
+  it("hides verification codes, even from the account they're for", async () => {
+    await assertFails(getDoc(doc(db("alice"), "emailCodes/alice")));
+    await assertFails(setDoc(doc(db("alice"), "emailCodes/alice"), { hash: "x" }));
+    await assertFails(deleteDoc(doc(db("alice"), "emailCodes/alice")));
+  });
+
   it("denies unknown collections", async () => {
     await assertFails(getDoc(doc(db("alice"), "secrets/anything")));
     await assertFails(setDoc(doc(db("alice"), "secrets/anything"), { x: 1 }));
