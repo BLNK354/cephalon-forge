@@ -59,6 +59,8 @@ export interface BuildEditorState {
   holdForma: (token: FormaToken | null) => void;
   askPolarity: (slotId: string | null) => void;
   draftShard: (slotId: string, shardId: string) => void;
+  /** Replaces the mods and polarities with a made build's. */
+  applyConfiguration: (configuration: BuildConfiguration) => void;
   reset: () => void;
   /** Back to a new, unsaved build, as if the page had just been opened. */
   startNew: () => void;
@@ -116,6 +118,7 @@ export function createBuildEditorStore(warframe: Warframe) {
         set({ selectedSlotId: slotId, shardDraft: { slotId, shardId }, formaSlotId: null }),
       toggleReactor: (installed) => edit((c) => setReactor(c, installed)),
       rename: (name) => set({ name, dirty: true }),
+      applyConfiguration: (configuration) => set({ configuration, dirty: true, ...idle }),
       reset: () => set({ configuration: createConfiguration(warframe), dirty: true, ...idle }),
       startNew: () => set(fresh()),
       load: (build) =>

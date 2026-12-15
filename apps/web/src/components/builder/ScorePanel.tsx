@@ -9,6 +9,7 @@ import {
 } from "@cephalon-forge/build-engine";
 import { BUILD_GOALS, type BuildGoal } from "@cephalon-forge/shared";
 import { fieldClass } from "@/features/community/styles";
+import { BuildMaker } from "./BuildMaker";
 import { Suggestions } from "./Suggestions";
 import { pct, signedPct } from "./statText";
 
@@ -114,5 +115,15 @@ export function ScorePanel(
 /** The score of the build being edited. */
 export function EditorScorePanel({ result }: { result: BuildCalculationResult }) {
   const scores = useMemo(() => scoreGoals(result), [result]);
-  return <ScorePanel {...scores} renderForGoal={(goal) => <Suggestions goal={goal} />} />;
+  return (
+    <ScorePanel
+      {...scores}
+      renderForGoal={(goal) => (
+        <>
+          <Suggestions goal={goal} />
+          <BuildMaker goal={goal} />
+        </>
+      )}
+    />
+  );
 }

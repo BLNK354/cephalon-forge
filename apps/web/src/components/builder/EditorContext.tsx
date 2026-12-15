@@ -6,10 +6,12 @@ import type { Arcane, BuildGoal, Mod, Shard, Warframe } from "@cephalon-forge/sh
 import {
   calculateBuild,
   explainItem,
+  makeBuilds,
   suggestMods,
   type BuildCalculationResult,
   type EngineCatalog,
   type ItemExplanation,
+  type MadeBuild,
   type ModSuggestions,
 } from "@cephalon-forge/build-engine";
 import {
@@ -126,4 +128,21 @@ export function useSuggestions(goal: BuildGoal, exclude: ReadonlySet<string>): M
       }),
     [catalog, configuration, exclude, gameDataVersion, goal, warframe.id],
   );
+}
+
+/** Makes whole builds for a goal from the current one. Slow enough to run only on request. */
+export function useBuildMaker() {
+  const { catalog, gameDataVersion, store } = useEditorContext();
+  return (
+    goal: BuildGoal,
+    options: { maxForma: number; keepMods: boolean; exclude: ReadonlySet<string> },
+  ): MadeBuild[] => {
+    const { warframe, configuration } = store.getState();
+    return makeBuilds(
+      { warframeId: warframe.id, gameDataVersion, configuration },
+      catalog,
+      goal,
+      options,
+    );
+  };
 }

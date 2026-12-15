@@ -58,3 +58,4 @@ export {
 export { LEVEL_TEST, survivableLevel, type SurvivableLevel } from "./level";
 export { explainItem, type ItemExplanation } from "./explain";
 export { suggestMods, type ModSuggestion, type ModSuggestions } from "./suggest";
+export { makeBuilds, arrangeMods, type MadeBuild, type MakeBuildsOptions } from "./generate";

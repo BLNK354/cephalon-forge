@@ -209,6 +209,12 @@ The Firebase web config identifies the project; it isn't a secret. Never put rea
 - [x] **3. "Why this mod?":** what each mod, arcane and shard adds to the build
 - [x] **4. Suggestions:** mods that raise a goal score with the capacity that's left
 
+## V0.4 milestones
+
+- [x] **1. Build maker:** whole builds for a goal within a Forma limit, without AI
+- [ ] **2. Typed requests:** "Saryn nuke for Steel Path, max 4 Forma" turned into build maker settings by AI
+- [ ] **3. Questions:** answers about a build, from its calculated numbers
+
 How to become a moderator and handle reports: [docs/MODERATION.md](docs/MODERATION.md).
 
 When `firestore.rules` or `firestore.indexes.json` changes, deploy them **before** the website. An

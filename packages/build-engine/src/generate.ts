@@ -1,0 +1,296 @@
+import type { BuildConfiguration, BuildGoal, Mod, ModSlot, Warframe } from "@cephalon-forge/shared";
+import { calculateBuild } from "./calculate";
+import { slotCompatibility } from "./compatibility";
+import { rankEffects } from "./effects";
+import { modFamily } from "./families";
+import { auraBonus, modDrain, STANDARD_POLARITIES, UMBRA, UNIVERSAL } from "./polarity";
+import { EXILUS_UNCONFIRMED } from "./rules/registry";
+import { scoreBuild } from "./score";
+import { slotLayout, type SlotDefinition, type SlotKind } from "./slots";
+import type { BuildCalculationResult, BuildEngineInput, EngineCatalog } from "./types";
+
+/*
+ * The build maker: whole builds for a goal, within a Forma limit.
+ *
+ * It adds the mod that raises the goal score most, one at a time, then tries swapping
+ * each one for something better, until nothing helps. Mods go where their polarity costs
+ * least, and Forma goes where it saves the most capacity. Every build is checked by
+ * calculateBuild, so nothing it returns breaks a rule the editor knows.
+ */
+
+export interface MadeBuild {
+  configuration: BuildConfiguration;
+  score: number;
+  /** Forma the build needs, as the editor counts it. */
+  forma: number;
+  capacityLeft: number;
+  /** Mods it chose, not counting the ones the player kept. */
+  added: string[];
+}
+
+export interface MakeBuildsOptions {
+  /** Most Forma a build may use. */
+  maxForma: number;
+  /** Keep the mods in the current build, at their ranks. */
+  keepMods?: boolean;
+  /** Mods the player doesn't have. */
+  exclude?: ReadonlySet<string>;
+}
+
+interface Pick {
+  mod: Mod;
+  rank: number;
+  kind: SlotKind;
+  kept: boolean;
+}
+
+/** What a mod costs in a slot: aura bonuses are negative, so lower is always better. */
+function drainIn(pick: Pick, polarity: string | null): number {
+  return pick.kind === "aura"
+    ? auraBonus(pick.mod, pick.rank, polarity).drain
+    : modDrain(pick.mod, pick.rank, polarity).drain;
+}
+
+/** The polarity Forma could give a slot to suit this mod, if any. */
+function formaTarget(pick: Pick): string | null {
+  const p = pick.mod.polarity;
+  if (p === UMBRA) return pick.kind === "normal" ? UMBRA : null;
+  return (STANDARD_POLARITIES as readonly string[]).includes(p) ? p : null;
+}
+
+/**
+ * Puts mods in slots and spends up to `budget` Forma where it saves the most capacity.
+ * Mods can go in any slot of their kind, so only the polarities matter.
+ */
+export function arrangeMods(layout: SlotDefinition[], picks: Pick[], budget: number): ModSlot[] {
+  const placed = new Map<string, Pick>();
+  const polarity = new Map(layout.map((s) => [s.slotId, s.defaultPolarity]));
+
+  for (const kind of ["aura", "exilus", "normal"] as const) {
+    const free = layout.filter((s) => s.kind === kind);
+    const group = picks
+      .filter((p) => p.kind === kind)
+      .sort((a, b) => Math.abs(b.mod.baseDrain) + b.rank - (Math.abs(a.mod.baseDrain) + a.rank));
+    for (const [i, pick] of group.entries()) {
+      // A slot whose polarity suits a mod still to come is worth keeping for it.
+      const wanted = (slot: SlotDefinition) =>
+        group.slice(i + 1).filter((p) => p.mod.polarity === slot.defaultPolarity).length +
+        (slot.defaultPolarity === null || slot.defaultPolarity === UNIVERSAL ? 0.5 : 0);
+      const slot = free
+        .map((s) => ({ s, drain: drainIn(pick, s.defaultPolarity), wanted: wanted(s) }))
+        .sort((a, b) => a.drain - b.drain || a.wanted - b.wanted)[0];
+      if (!slot) break;
+      placed.set(slot.s.slotId, pick);
+      free.splice(free.indexOf(slot.s), 1);
+    }
+  }
+
+  for (let used = 0; used < budget; used++) {
+    let best: { slotId: string; target: string; saving: number } | null = null;
+    for (const [slotId, pick] of placed) {
+      const target = formaTarget(pick);
+      const now = polarity.get(slotId) ?? null;
+      if (!target || target === now) continue;
+      const saving = drainIn(pick, now) - drainIn(pick, target);
+      if (saving > (best?.saving ?? 0)) best = { slotId, target, saving };
+    }
+    if (!best) break;
+    polarity.set(best.slotId, best.target);
+  }
+
+  return layout.map((s) => {
+    const pick = placed.get(s.slotId);
+    const slot: ModSlot = { slotId: s.slotId, modId: pick?.mod.id ?? null, rank: pick?.rank ?? 0 };
+    const p = polarity.get(s.slotId) ?? null;
+    return p !== s.defaultPolarity && p ? { ...slot, polarityOverride: p } : slot;
+  });
+}
+
+const ROOM: Record<SlotKind, (w: Warframe) => number> = {
+  aura: (w) => slotLayout(w).filter((s) => s.kind === "aura").length,
+  exilus: () => 1,
+  normal: () => 8,
+};
+
+function fitsKind(mod: Mod, kind: SlotKind, warframe: Warframe): boolean {
+  if (slotCompatibility(mod, kind, warframe)) return false;
+  return !(kind === "exilus" && EXILUS_UNCONFIRMED.has(mod.name));
+}
+
+/** "You lose 30% Ability Strength": a cost the stat parser doesn't read. */
+const hurtsYou = (mod: Mod) =>
+  (mod.rankDescriptions?.at(-1) ?? []).some((line) => /\byou lose\b/i.test(line));
+
+/** Makes one build for a goal with at most `budget` Forma. */
+function makeOne(
+  input: BuildEngineInput,
+  catalog: EngineCatalog,
+  warframe: Warframe,
+  goal: BuildGoal,
+  kept: Pick[],
+  candidates: Pick[],
+  budget: number,
+) {
+  const layout = slotLayout(warframe);
+  const room = (kind: SlotKind) => ROOM[kind](warframe);
+  const build = (picks: Pick[], forma = budget) => {
+    const configuration = { ...input.configuration, slots: arrangeMods(layout, picks, forma) };
+    const result = calculateBuild({ ...input, configuration }, catalog);
+    const ok = result.valid && result.forma.total <= forma;
+    return { configuration, result, ok, score: scoreBuild(result, goal).score };
+  };
+  const better = (a: ReturnType<typeof build>, b: ReturnType<typeof build>) =>
+    b.score - a.score || b.result.capacity.remaining - a.result.capacity.remaining;
+
+  let picks = [...kept];
+  // Auras rarely add to a score, but their capacity pays for everything else.
+  if (!picks.some((p) => p.kind === "aura")) {
+    const base = build(picks).score;
+    const slot = layout.find((s) => s.kind === "aura")?.defaultPolarity ?? null;
+    // Most points, then most capacity without Forma, then with it.
+    const aura = candidates
+      .filter((c) => c.kind === "aura")
+      .map((c) => ({ c, b: build([...picks, c]) }))
+      .filter((x) => x.b.ok && x.b.score >= base)
+      .sort(
+        (x, y) =>
+          y.b.score - x.b.score ||
+          drainIn(x.c, slot) - drainIn(y.c, slot) ||
+          better(x.b, y.b) ||
+          x.c.mod.id.localeCompare(y.c.mod.id),
+      )[0];
+    if (aura) picks.push(aura.c);
+  }
+
+  let current = build(picks);
+  const families = () => new Set(picks.map((p) => modFamily(p.mod)));
+  const open = (kind: SlotKind) => picks.filter((p) => p.kind === kind).length < room(kind);
+
+  for (let round = 0; round < 6; round++) {
+    let changed = false;
+    // Add the mod that adds the most points, until none does.
+    for (let step = 0; step < 12; step++) {
+      const taken = families();
+      let best: { picks: Pick[]; b: ReturnType<typeof build> } | null = null;
+      for (const c of candidates) {
+        if (c.kind === "aura" || taken.has(modFamily(c.mod)) || !open(c.kind)) continue;
+        const next = [...picks, c];
+        const b = build(next);
+        if (!b.ok || b.score <= current.score) continue;
+        if (!best || better(best.b, b) > 0) best = { picks: next, b };
+      }
+      if (!best) break;
+      picks = best.picks;
+      current = best.b;
+      changed = true;
+    }
+    // Then swap any chosen mod for one that adds more.
+    let best: { picks: Pick[]; b: ReturnType<typeof build> } | null = null;
+    for (const [i, old] of picks.entries()) {
+      if (old.kept || old.kind === "aura") continue;
+      const others = picks.filter((_, j) => j !== i);
+      const taken = new Set(others.map((p) => modFamily(p.mod)));
+      for (const c of candidates) {
+        if (c.kind !== old.kind || taken.has(modFamily(c.mod)) || c.mod.id === old.mod.id) continue;
+        const next = [...others, c];
+        const b = build(next);
+        if (!b.ok || b.score <= current.score) continue;
+        if (!best || better(best.b, b) > 0) best = { picks: next, b };
+      }
+    }
+    if (best) {
+      picks = best.picks;
+      current = best.b;
+      changed = true;
+    }
+    if (!changed) break;
+  }
+
+  // The same mods often fit with less Forma than the limit.
+  for (let forma = 0; forma < budget; forma++) {
+    const b = build(picks, forma);
+    if (b.ok) return { picks, ...b };
+  }
+  return { picks, ...current };
+}
+
+/**
+ * Makes up to three builds for a goal: the best within the Forma limit, then the best
+ * with about half as much Forma, and with none. Builds with the same mods are shown once.
+ * The arcanes, shards and Reactor setting of the input stay as they are.
+ */
+export function makeBuilds(
+  input: BuildEngineInput,
+  catalog: EngineCatalog,
+  goal: BuildGoal,
+  options: MakeBuildsOptions,
+): MadeBuild[] {
+  const warframe = catalog.warframes.get(input.warframeId);
+  if (!warframe) return [];
+  const maxForma = Math.max(0, Math.floor(options.maxForma));
+
+  const kept: Pick[] = [];
+  if (options.keepMods) {
+    const kinds = new Map(slotLayout(warframe).map((s) => [s.slotId, s.kind]));
+    for (const s of input.configuration.slots) {
+      const mod = s.modId ? catalog.mods.get(s.modId) : undefined;
+      const kind = kinds.get(s.slotId);
+      if (mod && kind) kept.push({ mod, rank: s.rank, kind, kept: true });
+    }
+  }
+  const keptFamilies = new Set(kept.map((p) => modFamily(p.mod)));
+
+  const candidates: Pick[] = [];
+  for (const mod of catalog.mods.values()) {
+    if (options.exclude?.has(mod.id) || mod.sourceVariant === "beginner") continue;
+    if (keptFamilies.has(modFamily(mod))) continue;
+    for (const kind of ["aura", "exilus", "normal"] as const) {
+      if (!fitsKind(mod, kind, warframe)) continue;
+      // Auras are chosen for capacity too, unless they cost you something the score can't
+      // see, like Power Donation. Other mods only help if the score can see them.
+      if (kind === "aura" && hurtsYou(mod)) continue;
+      if (kind !== "aura" && rankEffects(mod, mod.maxRank).effects.length === 0) continue;
+      candidates.push({ mod, rank: mod.maxRank, kind, kept: false });
+    }
+  }
+  // Same order every time, so the same request makes the same builds.
+  candidates.sort((a, b) => a.mod.id.localeCompare(b.mod.id) || a.kind.localeCompare(b.kind));
+
+  const budgets = [...new Set([maxForma, Math.floor(maxForma / 2), 0])];
+  const made: MadeBuild[] = [];
+  const seen = new Set<string>();
+  for (const budget of budgets) {
+    const b = makeOne(input, catalog, warframe, goal, kept, candidates, budget);
+    if (!b.ok) continue;
+    const key = b.picks
+      .map((p) => `${p.mod.id}:${p.rank}`)
+      .sort()
+      .join(",");
+    if (seen.has(key)) continue;
+    seen.add(key);
+    made.push(toMade(b.configuration, b.result, b.score, b.picks));
+  }
+  // A build with less Forma is only worth showing if it gives something up for it.
+  const worse = (a: MadeBuild, b: MadeBuild) =>
+    b.score >= a.score &&
+    b.forma <= a.forma &&
+    (b.score > a.score || b.forma < a.forma || b.capacityLeft > a.capacityLeft);
+  return made
+    .filter((a) => !made.some((b) => b !== a && worse(a, b)))
+    .sort((a, b) => b.score - a.score || a.forma - b.forma);
+}
+
+function toMade(
+  configuration: BuildConfiguration,
+  result: BuildCalculationResult,
+  score: number,
+  picks: Pick[],
+): MadeBuild {
+  return {
+    configuration,
+    score,
+    forma: result.forma.total,
+    capacityLeft: result.capacity.remaining,
+    added: picks.filter((p) => !p.kept).map((p) => p.mod.id),
+  };
+}

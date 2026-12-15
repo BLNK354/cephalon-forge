@@ -283,6 +283,23 @@ the browser on every edit, in a few milliseconds. The builder lists the best thr
 - **One step at a time.** It finds the best next mod, not the best whole build.
 - "Don't have it" hides a mod. The list is kept in the browser (`missingMods.ts`), not in the account.
 
+## Build maker (V0.4, part 1)
+
+`makeBuilds` in the build engine (`generate.ts`) makes whole builds for a goal. Like Suggestions it runs in
+the browser with no AI, but only when the player presses "Make builds" (a few hundred milliseconds).
+
+- **Aura first:** the one that adds the most points, then the most capacity. Auras that cost the player
+  something the score can't see, like Power Donation ("You lose … Ability Strength"), are skipped.
+- **Then mods, greedily:** it adds the mod that adds the most points until none does, then tries swapping
+  each chosen mod for a better one, and repeats until nothing changes.
+- **Placement and Forma** (`arrangeMods`): mods go on slots of their polarity first, and each Forma goes
+  where it saves the most capacity. Afterwards it uses the fewest Forma the same mods fit with.
+- **Up to three builds:** the best within the limit, with about half the Forma, and with none. Builds with
+  the same mods, or that are worse in every way than another, are dropped.
+- Every build is checked by `calculateBuild`. Kept mods stay at their ranks, missing mods are left out,
+  and arcanes, shards and the Reactor stay as they are. "Use this build" can be undone.
+- **Greedy, not exhaustive:** it finds a very good build, not provably the best one.
+
 ## Max level
 
 `survivableLevel` in the build engine (`level.ts`) gives one exact number: the highest enemy level at
