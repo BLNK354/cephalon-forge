@@ -1,6 +1,6 @@
 # Plan: learning from players' builds
 
-Status: steps 1 and 2 done (2026-12-16). Step 2 needs `CRON_SECRET` in Vercel to run live.
+Status: steps 1 to 3 done (2026-12-16). The daily count runs live; nothing uses the counts yet.
 
 ## The idea
 
@@ -96,7 +96,9 @@ visit.
    `apps/web/src/lib/communityStats/job.ts`, the route `/api/cron/community-stats`, and the
    schedule in `apps/web/vercel.json` (04:17 UTC daily). Originally: the stats function in the build engine (pure, unit-tested with made-up builds), then
    the daily job and `communityStats` documents.
-3. **Serving:** the cached route, and a hook in the builder that loads the summary.
+3. **Serving (done):** `GET /api/player-stats/{warframeId}` (6-hour CDN cache), `usePlayerStats` in
+   `apps/web/src/services/playerStats.ts`, and a "Player builds: …" line in "Make a whole build"
+   showing how close the goal is to being learned from. Originally: the cached route, and a hook in the builder that loads the summary.
 4. **Build maker:** per-Warframe targets, the popularity bonus, player arcane and shard picks, augments,
    and card labels.
 5. **Questions:** the facts-sheet section.

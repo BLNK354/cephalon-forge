@@ -8,6 +8,7 @@ import { useBuildMaker, useEditor, useEditorCatalog, useEditorStore } from "./Ed
 import type { ReadRequest } from "@/services/buildRequest";
 import { BuildRequest } from "./BuildRequest";
 import { useMissingMods } from "./missingMods";
+import { playerStatsText, usePlayerStats } from "@/services/playerStats";
 
 const buttonClass =
   "min-h-10 rounded-md border px-3 text-sm focus-visible:outline-2 focus-visible:outline-cyan-300";
@@ -119,6 +120,7 @@ export function BuildMaker({
     fromRequest: boolean;
   } | null>(null);
   const warframeId = useEditor((s) => s.warframe.id);
+  const playerStats = usePlayerStats(warframeId);
   const [working, setWorking] = useState(false);
   const [undo, setUndo] = useState<{ number: number; before: BuildConfiguration } | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -189,6 +191,11 @@ export function BuildMaker({
         Picks every mod for this goal at max rank. It can also fill empty arcane and shard slots;
         ones you&apos;ve filled stay.
       </p>
+      {playerStats && (
+        <p data-testid="player-stats" className="mt-1 text-xs text-slate-500">
+          Player builds: {playerStatsText(goal, playerStats.goals[goal])}
+        </p>
+      )}
       <BuildRequest warframeId={warframeId} maxForma={maxForma} onUse={applyRequest} />
       <div className="mt-2 flex flex-wrap items-end gap-3">
         <div>
