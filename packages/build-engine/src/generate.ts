@@ -5,6 +5,7 @@ import { rankEffects } from "./effects";
 import { modFamily } from "./families";
 import { auraBonus, modDrain, STANDARD_POLARITIES, UMBRA, UNIVERSAL } from "./polarity";
 import { EXILUS_UNCONFIRMED } from "./rules/registry";
+import { survivableLevel } from "./level";
 import { scoreBuild } from "./score";
 import { slotLayout, type SlotDefinition, type SlotKind } from "./slots";
 import type { BuildCalculationResult, BuildEngineInput, EngineCatalog } from "./types";
@@ -209,6 +210,25 @@ function makeOne(
       changed = true;
     }
     if (!changed) break;
+  }
+
+  // Slots the score has no use for still get a mod: the one that raises Max level most
+  // without lowering the score, so a build never comes back with empty slots it could fill.
+  for (let step = 0; step < 12; step++) {
+    const taken = families();
+    let best: { picks: Pick[]; b: ReturnType<typeof build>; level: number } | null = null;
+    for (const c of candidates) {
+      if (c.kind === "aura" || taken.has(modFamily(c.mod)) || !open(c.kind)) continue;
+      const next = [...picks, c];
+      const b = build(next);
+      if (!b.ok || b.score < current.score) continue;
+      const level = survivableLevel(warframe, b.result).level;
+      if (!best || level > best.level || (level === best.level && better(best.b, b) > 0))
+        best = { picks: next, b, level };
+    }
+    if (!best) break;
+    picks = best.picks;
+    current = best.b;
   }
 
   // The same mods often fit with less Forma than the limit.

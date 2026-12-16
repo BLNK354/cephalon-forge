@@ -64,6 +64,15 @@ describe("build maker", () => {
     expect(a).toEqual(b);
   });
 
+  it("fills slots the score has no use for, without lowering the score", () => {
+    for (const warframeId of ["uriel", "rhino-prime"]) {
+      const exclude = new Set(["intensify", "transient-fortitude", "blind-rage"]);
+      for (const b of makeBuilds(input(warframeId), catalog, "nuke", { maxForma: 4, exclude })) {
+        expect(b.configuration.slots.filter((s) => !s.modId)).toEqual([]);
+      }
+    }
+  });
+
   it("keeps the player's mods and leaves out the ones they don't have", () => {
     let c = createConfiguration(catalog.warframes.get("saryn-prime")!);
     c = setMod(c, "mod-3", "vitality", 3);

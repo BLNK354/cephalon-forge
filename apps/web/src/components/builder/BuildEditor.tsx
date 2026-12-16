@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Suspense, useEffect, type ComponentType } from "react";
+import { Suspense, useEffect, type ComponentType, type ReactNode } from "react";
 import { survivableLevel, type BuildCalculationResult } from "@cephalon-forge/build-engine";
 import type { Arcane, Mod, Shard, Warframe } from "@cephalon-forge/shared";
 import { GameArt } from "@/components/game/GameArt";
@@ -11,6 +11,8 @@ import { EditorProvider, useCalculation, useEditor } from "./EditorContext";
 import { FormaDock } from "./FormaDock";
 import { FrameStage } from "./FrameStage";
 import { LevelCounter } from "./LevelCounter";
+import { ArrangeButton, PanelArranger, PanelColumn } from "./PanelColumn";
+import type { PanelId } from "./panelLayout";
 import { SaveControls } from "./SaveControls";
 import { SavedBuildLoader } from "./SavedBuildLoader";
 import { BuildQuestion } from "./BuildQuestion";
@@ -65,6 +67,7 @@ function EditorHeader() {
           >
             Clear build
           </button>
+          <ArrangeButton />
         </div>
         <div className="w-full sm:ml-auto sm:w-auto">
           <Suspense fallback={null}>
@@ -96,6 +99,18 @@ function UnsavedChangesGuard() {
   return null;
 }
 
+/** The panels the player can move between columns. */
+const PANELS: Record<PanelId, ReactNode> = {
+  capacity: <Calculated panel={CapacityPanel} />,
+  forma: <FormaDock />,
+  slot: <SlotPanel />,
+  stats: <Calculated panel={StatsPanel} />,
+  question: <BuildQuestion />,
+  score: <Calculated panel={EditorScorePanel} />,
+  issues: <Calculated panel={IssuesPanel} />,
+  coverage: <Calculated panel={CoveragePanel} />,
+};
+
 export function BuildEditor(props: {
   warframe: Warframe;
   mods: Mod[];
@@ -115,27 +130,24 @@ export function BuildEditor(props: {
       <DragLayer>
         <div className="arsenal mx-auto max-w-[110rem] px-4 py-5 sm:px-6">
           <EditorHeader />
-          <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[20rem_minmax(0,1fr)_20rem] 2xl:grid-cols-[25rem_minmax(0,1fr)_23rem]">
-            {/* On phones the columns dissolve, so the collection can stick to the bottom of
-                the screen all the way from the Warframe down. */}
-            <div className="contents lg:block lg:space-y-4">
-              <FrameStage />
-              <Calculated panel={CapacityPanel} />
-              <FormaDock />
+          <PanelArranger>
+            <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[20rem_minmax(0,1fr)_20rem] 2xl:grid-cols-[25rem_minmax(0,1fr)_23rem]">
+              {/* On phones the columns dissolve, so the collection can stick to the bottom of
+                  the screen all the way from the Warframe down. */}
+              <div className="contents lg:block lg:space-y-4">
+                <FrameStage />
+                <PanelColumn column="left" panels={PANELS} />
+              </div>
+              <div className="contents min-w-0 lg:block lg:space-y-4">
+                <SlotGrid />
+                <Collection />
+                <PanelColumn column="middle" panels={PANELS} />
+              </div>
+              <div className="space-y-4 lg:col-span-2 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4 lg:space-y-0 xl:col-span-1 xl:block xl:space-y-4">
+                <PanelColumn column="right" panels={PANELS} />
+              </div>
             </div>
-            <div className="contents min-w-0 lg:block lg:space-y-4">
-              <SlotGrid />
-              <Collection />
-            </div>
-            <div className="space-y-4 lg:col-span-2 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4 lg:space-y-0 xl:col-span-1 xl:block xl:space-y-4">
-              <SlotPanel />
-              <Calculated panel={StatsPanel} />
-              <BuildQuestion />
-              <Calculated panel={EditorScorePanel} />
-              <Calculated panel={IssuesPanel} />
-              <Calculated panel={CoveragePanel} />
-            </div>
-          </div>
+          </PanelArranger>
         </div>
       </DragLayer>
     </EditorProvider>
