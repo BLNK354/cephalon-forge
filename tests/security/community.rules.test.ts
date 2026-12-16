@@ -665,3 +665,18 @@ describe("comments", () => {
     await assertSucceeds(reportComment("carol", "first"));
   });
 });
+
+describe("player build counts", () => {
+  it("are kept from browsers: only the server reads and writes them", async () => {
+    await admin(async (store) => {
+      await setDoc(doc(store, "communityStats/saryn-prime"), { goals: {} });
+      await setDoc(doc(store, "moderators/mo"), {});
+    });
+    // Not even moderators.
+    for (const store of [db("bob"), db(null), db("mo")]) {
+      await assertFails(getDoc(doc(store, "communityStats/saryn-prime")));
+      await assertFails(getDocs(collection(store, "communityStats")));
+      await assertFails(setDoc(doc(store, "communityStats/saryn-prime"), { goals: {} }));
+    }
+  });
+});
