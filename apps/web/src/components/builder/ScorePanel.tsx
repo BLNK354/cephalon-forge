@@ -42,7 +42,7 @@ export function ScorePanel(
   props: GoalScores & {
     initialGoal?: BuildGoal;
     /** Shown under the score, for the chosen goal. */
-    renderForGoal?: (goal: BuildGoal) => ReactNode;
+    renderForGoal?: (goal: BuildGoal, setGoal: (goal: BuildGoal) => void) => ReactNode;
   },
 ) {
   const [goal, setGoal] = useState<BuildGoal>(props.initialGoal ?? "general");
@@ -82,7 +82,7 @@ export function ScorePanel(
           This build has problems to fix, so it can&apos;t be used as it is.
         </p>
       )}
-      {props.renderForGoal?.(goal)}
+      {props.renderForGoal?.(goal, setGoal)}
       <ul className="mt-2 divide-y divide-slate-800">
         {current.parts.map((p) => (
           <PartRow key={p.measure} part={p} />
@@ -118,10 +118,10 @@ export function EditorScorePanel({ result }: { result: BuildCalculationResult })
   return (
     <ScorePanel
       {...scores}
-      renderForGoal={(goal) => (
+      renderForGoal={(goal, setGoal) => (
         <>
           <Suggestions goal={goal} />
-          <BuildMaker goal={goal} />
+          <BuildMaker goal={goal} setGoal={setGoal} />
         </>
       )}
     />

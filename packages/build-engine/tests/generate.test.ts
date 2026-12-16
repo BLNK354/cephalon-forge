@@ -83,6 +83,20 @@ describe("build maker", () => {
     }
   });
 
+  it("always has the mods asked for, at max rank", () => {
+    const made = makeBuilds(input("saryn-prime"), catalog, "nuke", {
+      maxForma: 4,
+      include: ["vitality", "handspring", "no-such-mod"],
+    });
+    expect(made.length).toBeGreaterThan(0);
+    for (const b of made) {
+      const slots = b.configuration.slots;
+      expect(slots.find((s) => s.modId === "vitality")?.rank).toBe(10);
+      expect(slots.find((s) => s.slotId === "exilus")?.modId).toBe("handspring");
+      expect(b.added).toContain("vitality");
+    }
+  });
+
   it("never picks an aura that costs you something the score can't see", () => {
     for (const goal of Object.keys(GOAL_RULES) as Goal[]) {
       for (const b of makeBuilds(input("volt-prime"), catalog, goal, { maxForma: 4 })) {
@@ -107,6 +121,7 @@ describe("arranging mods", () => {
     rank: mod(id).maxRank,
     kind,
     kept: false,
+    locked: false,
   });
 
   it("puts mods on slots of their polarity first", () => {

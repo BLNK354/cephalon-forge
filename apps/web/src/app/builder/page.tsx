@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getAbility, warframes } from "@cephalon-forge/game-data";
+import { BuildRequest } from "@/components/builder/BuildRequest";
 import { WarframeCatalog, type WarframeSummary } from "@/components/warframes/WarframeCatalog";
 
 export const metadata: Metadata = {
@@ -22,6 +23,9 @@ export default function BuilderIndexPage() {
         New build
       </h1>
       <p className="mt-2 max-w-2xl text-slate-400">Choose a Warframe to open it in the builder.</p>
+      <section aria-label="Describe a build" className="mt-4 max-w-2xl">
+        <BuildRequest />
+      </section>
       <div className="mt-6">
         <WarframeCatalog warframes={summaries} hrefBase="/builder" carousel />
       </div>

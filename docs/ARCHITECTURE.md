@@ -300,6 +300,27 @@ the browser with no AI, but only when the player presses "Make builds" (a few hu
   and arcanes, shards and the Reactor stay as they are. "Use this build" can be undone.
 - **Greedy, not exhaustive:** it finds a very good build, not provably the best one.
 
+## Typed requests (V0.4, part 2)
+
+A signed-in player can describe a build in their own words, on the builder start page
+or in "Make a whole build". `POST /api/build-request` (`apps/web/src/lib/buildRequest/`)
+sends the text to Cloudflare Workers AI (`@cf/google/gemma-4-26b-a4b-it`, free plan)
+with a strict JSON schema. The AI only fills in the build maker's settings: Warframe,
+goal, most Forma, mods to include and mods to leave out, or says the message is off topic.
+The answer is checked again on the server, and names are matched exactly to the game
+data; anything that doesn't match is shown as "Not found", never guessed.
+
+The player sees what the AI read, labelled "Read by AI", and nothing is made until they
+press "Make builds with these". The builds come from `makeBuilds`, as without AI.
+
+- **Limits:** 10 requests per player per day, 10 seconds apart, and 500 for the whole
+  site per day (the free plan allows about 1,200). Counts are in `aiUsage`, which only
+  the server can read or write. A request the AI fails to answer isn't counted.
+- **Slow answers:** the server tries twice, 25 seconds each; the page says it's still
+  working after 6 seconds.
+- **Secrets:** `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_AI_TOKEN`, server env only.
+  Browser tests set `AI_FAKE=1`, a word-matching stand-in that never calls Cloudflare.
+
 ## Max level
 
 `survivableLevel` in the build engine (`level.ts`) gives one exact number: the highest enemy level at

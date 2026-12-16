@@ -35,13 +35,18 @@ export interface MakeBuildsOptions {
   keepMods?: boolean;
   /** Mods the player doesn't have. */
   exclude?: ReadonlySet<string>;
+  /** Mods every build must have, at max rank. Ones that can't go on this Warframe are skipped. */
+  include?: readonly string[];
 }
 
 interface Pick {
   mod: Mod;
   rank: number;
   kind: SlotKind;
+  /** From the player's build. */
   kept: boolean;
+  /** Never swapped out: kept, or asked for. */
+  locked: boolean;
 }
 
 /** What a mod costs in a slot: aura bonuses are negative, so lower is always better. */
@@ -187,7 +192,7 @@ function makeOne(
     // Then swap any chosen mod for one that adds more.
     let best: { picks: Pick[]; b: ReturnType<typeof build> } | null = null;
     for (const [i, old] of picks.entries()) {
-      if (old.kept || old.kind === "aura") continue;
+      if (old.locked || old.kind === "aura") continue;
       const others = picks.filter((_, j) => j !== i);
       const taken = new Set(others.map((p) => modFamily(p.mod)));
       for (const c of candidates) {
@@ -235,8 +240,17 @@ export function makeBuilds(
     for (const s of input.configuration.slots) {
       const mod = s.modId ? catalog.mods.get(s.modId) : undefined;
       const kind = kinds.get(s.slotId);
-      if (mod && kind) kept.push({ mod, rank: s.rank, kind, kept: true });
+      if (mod && kind) kept.push({ mod, rank: s.rank, kind, kept: true, locked: true });
     }
+  }
+  for (const id of options.include ?? []) {
+    const mod = catalog.mods.get(id);
+    if (!mod || kept.some((p) => modFamily(p.mod) === modFamily(mod))) continue;
+    const used = (kind: SlotKind) => kept.filter((p) => p.kind === kind).length;
+    const kind = (["aura", "exilus", "normal"] as const).find(
+      (k) => fitsKind(mod, k, warframe) && used(k) < ROOM[k](warframe),
+    );
+    if (kind) kept.push({ mod, rank: mod.maxRank, kind, kept: false, locked: true });
   }
   const keptFamilies = new Set(kept.map((p) => modFamily(p.mod)));
 
@@ -250,7 +264,7 @@ export function makeBuilds(
       // see, like Power Donation. Other mods only help if the score can see them.
       if (kind === "aura" && hurtsYou(mod)) continue;
       if (kind !== "aura" && rankEffects(mod, mod.maxRank).effects.length === 0) continue;
-      candidates.push({ mod, rank: mod.maxRank, kind, kept: false });
+      candidates.push({ mod, rank: mod.maxRank, kind, kept: false, locked: false });
     }
   }
   // Same order every time, so the same request makes the same builds.

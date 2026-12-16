@@ -212,7 +212,7 @@ The Firebase web config identifies the project; it isn't a secret. Never put rea
 ## V0.4 milestones
 
 - [x] **1. Build maker:** whole builds for a goal within a Forma limit, without AI
-- [ ] **2. Typed requests:** "Saryn nuke for Steel Path, max 4 Forma" turned into build maker settings by AI
+- [x] **2. Typed requests:** "Saryn nuke for Steel Path, max 4 Forma" turned into build maker settings by AI
 - [ ] **3. Questions:** answers about a build, from its calculated numbers
 
 How to become a moderator and handle reports: [docs/MODERATION.md](docs/MODERATION.md).

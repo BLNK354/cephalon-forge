@@ -135,7 +135,12 @@ export function useBuildMaker() {
   const { catalog, gameDataVersion, store } = useEditorContext();
   return (
     goal: BuildGoal,
-    options: { maxForma: number; keepMods: boolean; exclude: ReadonlySet<string> },
+    options: {
+      maxForma: number;
+      keepMods: boolean;
+      exclude: ReadonlySet<string>;
+      include?: readonly string[];
+    },
   ): MadeBuild[] => {
     const { warframe, configuration } = store.getState();
     return makeBuilds(

@@ -5,6 +5,8 @@ import type { MadeBuild } from "@cephalon-forge/build-engine";
 import type { BuildConfiguration, BuildGoal } from "@cephalon-forge/shared";
 import { fieldClass } from "@/features/community/styles";
 import { useBuildMaker, useEditor, useEditorCatalog, useEditorStore } from "./EditorContext";
+import type { ReadRequest } from "@/services/buildRequest";
+import { BuildRequest } from "./BuildRequest";
 import { useMissingMods } from "./missingMods";
 
 const buttonClass =
@@ -52,31 +54,71 @@ function MadeBuildCard(props: { build: MadeBuild; number: number; onUse: () => v
 }
 
 /** Makes whole builds for the chosen goal, within a Forma limit. */
-export function BuildMaker({ goal }: { goal: BuildGoal }) {
+export function BuildMaker({
+  goal,
+  setGoal,
+}: {
+  goal: BuildGoal;
+  setGoal: (goal: BuildGoal) => void;
+}) {
   const make = useBuildMaker();
   const store = useEditorStore();
   const missing = useMissingMods();
   const hasMods = useEditor((s) => s.configuration.slots.some((slot) => slot.modId));
   const [maxForma, setMaxForma] = useState(4);
   const [keepMods, setKeepMods] = useState(true);
-  const [made, setMade] = useState<{ goal: BuildGoal; builds: MadeBuild[] } | null>(null);
+  const [made, setMade] = useState<{
+    goal: BuildGoal;
+    builds: MadeBuild[];
+    /** Mods the typed request asked for that no build could use. */
+    notUsed: string[];
+    fromRequest: boolean;
+  } | null>(null);
+  const warframeId = useEditor((s) => s.warframe.id);
   const [working, setWorking] = useState(false);
   const [undo, setUndo] = useState<{ number: number; before: BuildConfiguration } | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const formaId = useId();
-  const builds = made?.goal === goal ? made.builds : null;
+  const current = made?.goal === goal ? made : null;
+  const builds = current?.builds ?? null;
 
-  function run() {
+  function run(
+    forGoal = goal,
+    forma = maxForma,
+    request?: { include: { id: string; name: string }[]; exclude: string[] },
+  ) {
     setWorking(true);
     setUndo(null);
     // Let "Making builds…" show before the work blocks the page for a moment.
     setTimeout(() => {
+      const include = request?.include ?? [];
+      const includeIds = include.map((m) => m.id);
+      const builds = make(forGoal, {
+        maxForma: forma,
+        keepMods: keepMods && hasMods,
+        exclude: new Set([...missing, ...(request?.exclude ?? [])]),
+        include: includeIds,
+      });
+      const used = new Set(builds.flatMap((b) => b.configuration.slots.map((s) => s.modId)));
       setMade({
-        goal,
-        builds: make(goal, { maxForma, keepMods: keepMods && hasMods, exclude: missing }),
+        goal: forGoal,
+        builds,
+        notUsed: include.filter((m) => !used.has(m.id)).map((m) => m.name),
+        fromRequest: Boolean(request),
       });
       setWorking(false);
     }, 0);
+  }
+
+  function applyRequest(request: ReadRequest) {
+    const forGoal = request.goal ?? "general";
+    const forma = request.maxForma ?? maxForma;
+    setGoal(forGoal);
+    if (FORMA_CHOICES.includes(forma)) setMaxForma(forma);
+    run(forGoal, forma, {
+      include: request.include,
+      exclude: request.exclude.map((m) => m.id),
+    });
   }
 
   function use(build: MadeBuild, number: number) {
@@ -99,6 +141,7 @@ export function BuildMaker({ goal }: { goal: BuildGoal }) {
       <p className="mt-1 text-xs text-slate-400">
         Picks every mod for this goal at max rank. Your arcanes and shards stay.
       </p>
+      <BuildRequest warframeId={warframeId} maxForma={maxForma} onUse={applyRequest} />
       <div className="mt-2 flex flex-wrap items-end gap-3">
         <div>
           <label htmlFor={formaId} className="block text-xs text-slate-400">
@@ -130,7 +173,7 @@ export function BuildMaker({ goal }: { goal: BuildGoal }) {
         )}
         <button
           type="button"
-          onClick={run}
+          onClick={() => run()}
           disabled={working}
           className={`${buttonClass} border-cyan-400/60 text-cyan-100 hover:border-cyan-300 disabled:opacity-60`}
         >
@@ -151,6 +194,15 @@ export function BuildMaker({ goal }: { goal: BuildGoal }) {
             >
               Undo
             </button>
+          </p>
+        )}
+        {current?.fromRequest && builds && builds.length > 0 && (
+          <p>Made from your typed request.</p>
+        )}
+        {current && current.notUsed.length > 0 && (
+          <p>
+            Left out, because {current.notUsed.length === 1 ? "it doesn't" : "they don't"} fit this
+            Warframe: {current.notUsed.join(", ")}.
           </p>
         )}
         {builds?.length === 0 && (

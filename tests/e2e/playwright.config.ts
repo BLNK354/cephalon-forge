@@ -40,6 +40,8 @@ export default defineConfig({
       NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: "demo-cephalon-forge.firebaseapp.com",
       NEXT_PUBLIC_FIREBASE_PROJECT_ID: "demo-cephalon-forge",
       NEXT_PUBLIC_FIREBASE_APP_ID: "demo-app-id",
+      // Typed requests are read by a word-matching stand-in, never the real AI.
+      AI_FAKE: "1",
     },
   },
 });
