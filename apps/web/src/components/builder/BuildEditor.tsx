@@ -13,6 +13,7 @@ import { FrameStage } from "./FrameStage";
 import { LevelCounter } from "./LevelCounter";
 import { SaveControls } from "./SaveControls";
 import { SavedBuildLoader } from "./SavedBuildLoader";
+import { BuildQuestion } from "./BuildQuestion";
 import { EditorScorePanel } from "./ScorePanel";
 import { SlotGrid } from "./SlotGrid";
 import { SlotPanel } from "./SlotPanel";
@@ -129,6 +130,7 @@ export function BuildEditor(props: {
             <div className="space-y-4 lg:col-span-2 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4 lg:space-y-0 xl:col-span-1 xl:block xl:space-y-4">
               <SlotPanel />
               <Calculated panel={StatsPanel} />
+              <BuildQuestion />
               <Calculated panel={EditorScorePanel} />
               <Calculated panel={IssuesPanel} />
               <Calculated panel={CoveragePanel} />

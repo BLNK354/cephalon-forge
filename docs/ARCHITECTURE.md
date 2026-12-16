@@ -313,13 +313,32 @@ data; anything that doesn't match is shown as "Not found", never guessed.
 The player sees what the AI read, labelled "Read by AI", and nothing is made until they
 press "Make builds with these". The builds come from `makeBuilds`, as without AI.
 
-- **Limits:** 10 requests per player per day, 10 seconds apart, and 500 for the whole
-  site per day (the free plan allows about 1,200). Counts are in `aiUsage`, which only
-  the server can read or write. A request the AI fails to answer isn't counted.
-- **Slow answers:** the server tries twice, 25 seconds each; the page says it's still
-  working after 6 seconds.
-- **Secrets:** `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_AI_TOKEN`, server env only.
-  Browser tests set `AI_FAKE=1`, a word-matching stand-in that never calls Cloudflare.
+- **Limits** (`apps/web/src/lib/aiLimits.ts`, shared with questions): 10 requests per
+  player per day, 10 seconds apart, and a daily cap for the whole site of 1,000 units,
+  where a request is 1 and a question 2 (the free plan's 10,000 "neurons" are about
+  1,250 requests). Counts are in `aiUsage`, which only the server can read or write.
+  A request the AI fails to answer isn't counted.
+- **Slow answers:** the server tries up to three times, 25 seconds each, starting none
+  after 30 seconds; the page says it's still working after 6 seconds.
+- **Secrets:** `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_AI_TOKEN`, server env only
+  (`apps/web/src/lib/workersAi.ts`). Browser tests set `AI_FAKE=1`, a stand-in that
+  never calls Cloudflare.
+
+## Questions about a build (V0.4, part 3)
+
+"Ask about this build" in the builder sends a signed-in player's question and the build
+to `POST /api/build-question` (`apps/web/src/lib/buildQuestion/`). The server calculates
+the build itself, never trusting numbers from the browser, and writes a facts sheet:
+stats, capacity, Forma, max level, each equipped item with what it changes, and the
+goal scores. The AI answers from that sheet alone.
+
+- **Checked numbers:** every number in an answer must be in the sheet or the question
+  (small counts up to 10 aside). If one isn't, the AI is asked again; if it still isn't,
+  the answer is dropped and the question isn't counted.
+- **Can't answer:** the AI says so when the sheet doesn't hold the answer (ability
+  damage, for example) or the message isn't about the build.
+- **Labelled:** answers say "Answered by AI", and warn when the build has changed since.
+- **Limits:** 10 questions per player per day, separate from typed requests.
 
 ## Max level
 

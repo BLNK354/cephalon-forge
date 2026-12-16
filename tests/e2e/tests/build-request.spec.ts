@@ -49,5 +49,5 @@ test("says when a message isn't a build request", async ({ page }) => {
   // One request every few seconds per player.
   await page.getByLabel("Describe the build you want").fill("saryn nuke");
   await page.getByRole("button", { name: "Read my request" }).click();
-  await expect(page.getByText(/^Wait \d+ seconds before the next request\.$/)).toBeVisible();
+  await expect(page.getByText(/^Wait \d+ seconds before the next one\.$/)).toBeVisible();
 });
