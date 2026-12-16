@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
-import type { MadeBuild } from "@cephalon-forge/build-engine";
+import { ARCANE_PICKS, type MadeBuild, type ShardChoice } from "@cephalon-forge/build-engine";
 import type { BuildConfiguration, BuildGoal } from "@cephalon-forge/shared";
 import { fieldClass } from "@/features/community/styles";
 import { useBuildMaker, useEditor, useEditorCatalog, useEditorStore } from "./EditorContext";
@@ -13,10 +13,29 @@ const buttonClass =
   "min-h-10 rounded-md border px-3 text-sm focus-visible:outline-2 focus-visible:outline-cyan-300";
 const FORMA_CHOICES = [0, 1, 2, 3, 4, 5, 6, 8, 10];
 const formaText = (n: number) => (n === 0 ? "No Forma" : `${n} Forma`);
+const SHARD_CHOICES: { value: ShardChoice; label: string }[] = [
+  { value: "none", label: "None" },
+  { value: "standard", label: "Archon Shards" },
+  { value: "tauforged", label: "Tauforged too" },
+];
 
-function MadeBuildCard(props: { build: MadeBuild; number: number; onUse: () => void }) {
+function MadeBuildCard(props: {
+  build: MadeBuild;
+  number: number;
+  goal: BuildGoal;
+  onUse: () => void;
+}) {
   const { build, number } = props;
-  const { modById } = useEditorCatalog();
+  const { modById, arcaneById, shardById } = useEditorCatalog();
+  // Same shard and effect together: "Crimson Archon Shard: +10% Ability Strength ×3".
+  const shardCounts = new Map<string, number>();
+  for (const s of build.addedShards) {
+    const shard = shardById.get(s.shardId);
+    const effect = shard?.effects.find((e) => e.id === s.effectId);
+    const text = `${shard?.name ?? s.shardId}: ${effect?.text ?? s.effectId}`;
+    shardCounts.set(text, (shardCounts.get(text) ?? 0) + 1);
+  }
+  const why = new Map(ARCANE_PICKS[props.goal].map((p) => [p.id, p.why]));
   const added = new Set(build.added);
   const mods = build.configuration.slots.filter((s) => s.modId);
   const kept = mods.filter((s) => !added.has(s.modId!)).length;
@@ -41,6 +60,29 @@ function MadeBuildCard(props: { build: MadeBuild; number: number; onUse: () => v
             <li key={s.slotId}>{modById.get(s.modId!)?.name ?? s.modId}</li>
           ))}
       </ul>
+      {shardCounts.size > 0 && (
+        <ul aria-label="Archon Shards added" className="mt-1 text-xs text-slate-300">
+          {[...shardCounts].map(([text, count]) => (
+            <li key={text}>
+              {text}
+              {count > 1 && ` ×${count}`}
+            </li>
+          ))}
+        </ul>
+      )}
+      {build.addedArcanes.length > 0 && (
+        <div className="mt-1 text-xs">
+          <p className="text-slate-400">Arcanes, chosen by this site (not in the score):</p>
+          <ul className="text-slate-300">
+            {build.addedArcanes.map((id) => (
+              <li key={id}>
+                {arcaneById.get(id)?.name ?? id}
+                {why.get(id) && <span className="text-slate-400"> · {why.get(id)}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <button
         type="button"
         onClick={props.onUse}
@@ -67,6 +109,8 @@ export function BuildMaker({
   const hasMods = useEditor((s) => s.configuration.slots.some((slot) => slot.modId));
   const [maxForma, setMaxForma] = useState(4);
   const [keepMods, setKeepMods] = useState(true);
+  const [shards, setShards] = useState<ShardChoice>("none");
+  const [arcanes, setArcanes] = useState(true);
   const [made, setMade] = useState<{
     goal: BuildGoal;
     builds: MadeBuild[];
@@ -79,6 +123,7 @@ export function BuildMaker({
   const [undo, setUndo] = useState<{ number: number; before: BuildConfiguration } | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const formaId = useId();
+  const shardsId = useId();
   const current = made?.goal === goal ? made : null;
   const builds = current?.builds ?? null;
 
@@ -98,6 +143,8 @@ export function BuildMaker({
         keepMods: keepMods && hasMods,
         exclude: new Set([...missing, ...(request?.exclude ?? [])]),
         include: includeIds,
+        shards,
+        arcanes,
       });
       const used = new Set(builds.flatMap((b) => b.configuration.slots.map((s) => s.modId)));
       setMade({
@@ -139,7 +186,8 @@ export function BuildMaker({
         Make a whole build
       </h3>
       <p className="mt-1 text-xs text-slate-400">
-        Picks every mod for this goal at max rank. Your arcanes and shards stay.
+        Picks every mod for this goal at max rank. It can also fill empty arcane and shard slots;
+        ones you&apos;ve filled stay.
       </p>
       <BuildRequest warframeId={warframeId} maxForma={maxForma} onUse={applyRequest} />
       <div className="mt-2 flex flex-wrap items-end gap-3">
@@ -160,6 +208,32 @@ export function BuildMaker({
             ))}
           </select>
         </div>
+        <div>
+          <label htmlFor={shardsId} className="block text-xs text-slate-400">
+            Add shards
+          </label>
+          <select
+            id={shardsId}
+            value={shards}
+            onChange={(e) => setShards(e.target.value as ShardChoice)}
+            className={fieldClass}
+          >
+            {SHARD_CHOICES.map((c) => (
+              <option key={c.value} value={c.value}>
+                {c.label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <label className="flex min-h-10 items-center gap-2 text-sm text-slate-300">
+          <input
+            type="checkbox"
+            checked={arcanes}
+            onChange={(e) => setArcanes(e.target.checked)}
+            className="size-4 accent-cyan-400"
+          />
+          Add arcanes
+        </label>
         {hasMods && (
           <label className="flex min-h-10 items-center gap-2 text-sm text-slate-300">
             <input
@@ -213,11 +287,18 @@ export function BuildMaker({
         <>
           <ul className="divide-y divide-slate-800">
             {builds.map((b, i) => (
-              <MadeBuildCard key={i} build={b} number={i + 1} onUse={() => use(b, i + 1)} />
+              <MadeBuildCard
+                key={i}
+                build={b}
+                number={i + 1}
+                goal={current!.goal}
+                onUse={() => use(b, i + 1)}
+              />
             ))}
           </ul>
           <p className="text-xs text-slate-400">
-            Using a build replaces your mods and Forma. Mods you marked as missing are left out.
+            Using a build replaces your mods and Forma, and fills the arcane and shard slots shown.
+            Mods you marked as missing are left out.
             {builds.length === 1 &&
               builds[0]!.forma > 0 &&
               " With fewer Forma, it would score lower."}

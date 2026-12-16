@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { arcanes, mods, shards, warframes } from "@cephalon-forge/game-data";
 import type { BuildConfiguration } from "@cephalon-forge/shared";
 import {
+  ARCANE_PICKS,
   arrangeMods,
   calculateBuild,
   createConfiguration,
@@ -9,6 +10,7 @@ import {
   makeBuilds,
   scoreBuild,
   setMod,
+  setShard,
   slotLayout,
   type EngineCatalog,
 } from "../src";
@@ -62,6 +64,46 @@ describe("build maker", () => {
     const a = makeBuilds(input("saryn-prime"), catalog, "nuke", { maxForma: 4 });
     const b = makeBuilds(input("saryn-prime"), catalog, "nuke", { maxForma: 4 });
     expect(a).toEqual(b);
+  });
+
+  it("adds Archon Shards and the goal's arcanes when asked, keeping the player's own", () => {
+    const plain = makeBuilds(input("saryn-prime"), catalog, "nuke", { maxForma: 4 })[0]!;
+    expect(plain.configuration.shards).toEqual([]);
+    expect(plain.configuration.arcanes).toEqual([]);
+
+    let c = createConfiguration(catalog.warframes.get("saryn-prime")!);
+    c = setShard(c, "shard-2", { shardId: "azure-archon-shard", effectId: "health" });
+    const made = makeBuilds(input("saryn-prime", c), catalog, "nuke", {
+      maxForma: 4,
+      shards: "standard",
+      arcanes: true,
+    });
+    for (const b of made) {
+      const result = calculateBuild(input("saryn-prime", b.configuration), catalog);
+      expect(result.errors).toEqual([]);
+      expect(scoreBuild(result, "nuke").score).toBe(b.score);
+      expect(b.score).toBeGreaterThan(plain.score);
+      const shards = b.configuration.shards;
+      expect(shards).toHaveLength(5);
+      expect(shards.find((s) => s.slotId === "shard-2")?.configuration).toBe("health");
+      expect(b.addedShards).toHaveLength(4);
+      expect(shards.some((s) => catalog.shards.get(s.shardId ?? "")?.tauforged)).toBe(false);
+      // Nuke wants strength most, so the shards go there.
+      expect(b.addedShards[0]).toEqual({
+        shardId: "crimson-archon-shard",
+        effectId: "ability-strength",
+      });
+      expect(b.addedArcanes).toEqual(ARCANE_PICKS.nuke.map((p) => p.id));
+      expect(b.configuration.arcanes.map((a) => a.arcaneId)).toEqual(b.addedArcanes);
+    }
+    const tauforged = makeBuilds(input("saryn-prime"), catalog, "nuke", {
+      maxForma: 4,
+      shards: "tauforged",
+    })[0]!;
+    expect(tauforged.addedShards.every((s) => catalog.shards.get(s.shardId)?.tauforged)).toBe(true);
+    for (const pick of Object.values(ARCANE_PICKS).flat()) {
+      expect(catalog.arcanes.has(pick.id), pick.id).toBe(true);
+    }
   });
 
   it("fills slots the score has no use for, without lowering the score", () => {

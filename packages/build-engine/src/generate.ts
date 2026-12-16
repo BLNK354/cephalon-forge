@@ -4,6 +4,8 @@ import { slotCompatibility } from "./compatibility";
 import { rankEffects } from "./effects";
 import { modFamily } from "./families";
 import { auraBonus, modDrain, STANDARD_POLARITIES, UMBRA, UNIVERSAL } from "./polarity";
+import { setArcane, setShard } from "./configuration";
+import { ARCANE_SLOTS, SHARD_SLOTS } from "./extras";
 import { EXILUS_UNCONFIRMED } from "./rules/registry";
 import { survivableLevel } from "./level";
 import { scoreBuild } from "./score";
@@ -27,7 +29,58 @@ export interface MadeBuild {
   capacityLeft: number;
   /** Mods it chose, not counting the ones the player kept. */
   added: string[];
+  /** Archon Shards it put in empty shard slots. */
+  addedShards: { shardId: string; effectId: string }[];
+  /** Arcanes it put in empty arcane slots. These don't count in the score. */
+  addedArcanes: string[];
 }
+
+/** Which Archon Shards a build may use: none, the usual ones, or Tauforged ones too. */
+export type ShardChoice = "none" | "standard" | "tauforged";
+
+/*
+ * Arcanes for each goal, two each. Every arcane works only when something happens in a
+ * mission (a kill, an energy pickup, being hit), which isn't calculated, so these are this
+ * site's own picks, not results. Each says why, in the player's words.
+ */
+export const ARCANE_PICKS: Record<BuildGoal, { id: string; why: string }[]> = {
+  general: [
+    { id: "arcane-energize", why: "refills Energy for you and allies" },
+    { id: "molt-augmented", why: "up to +60% Ability Strength from kills" },
+  ],
+  nuke: [
+    { id: "molt-augmented", why: "up to +60% Ability Strength from kills" },
+    { id: "arcane-energize", why: "refills Energy for you and allies" },
+  ],
+  tank: [
+    { id: "arcane-guardian", why: "+900 Armor when you're hit" },
+    { id: "arcane-grace", why: "Health regeneration when you're hit" },
+  ],
+  "ability-spam": [
+    { id: "arcane-energize", why: "refills Energy for you and allies" },
+    { id: "molt-efficiency", why: "up to +36% Ability Duration while your shields are up" },
+  ],
+  "weapon-platform": [
+    { id: "arcane-avenger", why: "+45% Critical Chance when you're hit" },
+    { id: "molt-augmented", why: "up to +60% Ability Strength from kills" },
+  ],
+  support: [
+    { id: "arcane-energize", why: "refills Energy for you and allies" },
+    { id: "arcane-pulse", why: "heals allies when you pick up Health" },
+  ],
+  farming: [
+    { id: "arcane-energize", why: "refills Energy for you and allies" },
+    { id: "molt-efficiency", why: "up to +36% Ability Duration while your shields are up" },
+  ],
+  speed: [
+    { id: "arcane-agility", why: "+60% Parkour Velocity when you're hit" },
+    { id: "arcane-energize", why: "refills Energy for you and allies" },
+  ],
+  endurance: [
+    { id: "arcane-energize", why: "refills Energy for you and allies" },
+    { id: "arcane-guardian", why: "+900 Armor when you're hit" },
+  ],
+};
 
 export interface MakeBuildsOptions {
   /** Most Forma a build may use. */
@@ -38,6 +91,10 @@ export interface MakeBuildsOptions {
   exclude?: ReadonlySet<string>;
   /** Mods every build must have, at max rank. Ones that can't go on this Warframe are skipped. */
   include?: readonly string[];
+  /** Fill empty Archon Shard slots with the effects that help the goal most. */
+  shards?: ShardChoice;
+  /** Fill empty arcane slots with this site's picks for the goal. */
+  arcanes?: boolean;
 }
 
 interface Pick {
@@ -293,26 +350,127 @@ export function makeBuilds(
   const budgets = [...new Set([maxForma, Math.floor(maxForma / 2), 0])];
   const made: MadeBuild[] = [];
   const seen = new Set<string>();
+  const own = input.configuration.shards;
+  const withShards = (c: BuildConfiguration, shards: BuildConfiguration["shards"]) => ({
+    ...c,
+    shards,
+  });
   for (const budget of budgets) {
-    const b = makeOne(input, catalog, warframe, goal, kept, candidates, budget);
+    let b = makeOne(input, catalog, warframe, goal, kept, candidates, budget);
     if (!b.ok) continue;
+    let extras = addExtras(input, catalog, warframe, goal, b.configuration, options);
+    // Shards can do what mods do, which frees mod slots for something else: choose shards
+    // for the build before its mods, make the mods around them, then choose the shards
+    // again for those mods. Keep whichever scores more.
+    if (extras?.added.addedShards.length) {
+      const first = addExtras(input, catalog, warframe, goal, input.configuration, {
+        ...options,
+        arcanes: false,
+      });
+      const around = {
+        ...input,
+        configuration: withShards(input.configuration, first?.configuration.shards ?? own),
+      };
+      const again = makeOne(around, catalog, warframe, goal, kept, candidates, budget);
+      const redo =
+        again.ok &&
+        addExtras(input, catalog, warframe, goal, withShards(again.configuration, own), options);
+      if (redo && redo.score > extras.score) {
+        b = again;
+        extras = redo;
+      }
+    }
     const key = b.picks
       .map((p) => `${p.mod.id}:${p.rank}`)
       .sort()
       .join(",");
     if (seen.has(key)) continue;
     seen.add(key);
-    made.push(toMade(b.configuration, b.result, b.score, b.picks));
+    made.push(
+      extras
+        ? { ...toMade(extras.configuration, extras.result, extras.score, b.picks), ...extras.added }
+        : toMade(b.configuration, b.result, b.score, b.picks),
+    );
   }
   // A build with less Forma is only worth showing if it gives something up for it.
+  // A build with empty mod slots never beats a fuller one.
+  const filled = (m: MadeBuild) => m.configuration.slots.filter((s) => s.modId).length;
   const worse = (a: MadeBuild, b: MadeBuild) =>
+    filled(b) >= filled(a) &&
     b.score >= a.score &&
     b.forma <= a.forma &&
     (b.score > a.score || b.forma < a.forma || b.capacityLeft > a.capacityLeft);
   return made
     .filter((a) => !made.some((b) => b !== a && worse(a, b)))
-    .sort((a, b) => b.score - a.score || a.forma - b.forma);
+    .sort((a, b) => b.score - a.score || filled(b) - filled(a) || a.forma - b.forma);
 }
+
+/**
+ * Puts Archon Shards and arcanes in a made build's empty slots, if asked. Shards go one
+ * slot at a time to the effect that raises the score most (then Max level); arcanes are
+ * the goal's picks. Slots the player filled are left alone.
+ */
+function addExtras(
+  input: BuildEngineInput,
+  catalog: EngineCatalog,
+  warframe: Warframe,
+  goal: BuildGoal,
+  start: BuildConfiguration,
+  options: MakeBuildsOptions,
+) {
+  const shardChoice = options.shards ?? "none";
+  if (shardChoice === "none" && !options.arcanes) return null;
+  let configuration = start;
+  const added: Extras = { addedShards: [], addedArcanes: [] };
+
+  if (shardChoice !== "none") {
+    const pool = [...catalog.shards.values()]
+      .filter((s) => shardChoice === "tauforged" || !s.tauforged)
+      // On a tie the first one wins: a player who has Tauforged shards wants them used.
+      .sort((a, b) => Number(b.tauforged) - Number(a.tauforged))
+      .flatMap((s) => s.effects.map((e) => ({ shardId: s.id, effectId: e.id })));
+    for (const slotId of SHARD_SLOTS) {
+      if (configuration.shards.some((x) => x.slotId === slotId && x.shardId)) continue;
+      let best: {
+        c: BuildConfiguration;
+        score: number;
+        level: number;
+        p: (typeof pool)[0];
+      } | null = null;
+      for (const p of pool) {
+        const c = setShard(configuration, slotId, p);
+        const result = calculateBuild({ ...input, configuration: c }, catalog);
+        if (!result.valid) continue;
+        const score = scoreBuild(result, goal).score;
+        const level = survivableLevel(warframe, result).level;
+        if (!best || score > best.score || (score === best.score && level > best.level))
+          best = { c, score, level, p };
+      }
+      if (!best) break;
+      configuration = best.c;
+      added.addedShards.push(best.p);
+    }
+  }
+
+  if (options.arcanes) {
+    for (const pick of ARCANE_PICKS[goal]) {
+      const arcane = catalog.arcanes.get(pick.id);
+      if (!arcane || configuration.arcanes.some((a) => a.arcaneId === arcane.id)) continue;
+      const free = ARCANE_SLOTS.find(
+        (slotId) => !configuration.arcanes.some((a) => a.slotId === slotId && a.arcaneId),
+      );
+      if (!free) break;
+      configuration = setArcane(configuration, free, arcane.id, arcane.maxRank);
+      added.addedArcanes.push(arcane.id);
+    }
+  }
+
+  const result = calculateBuild({ ...input, configuration }, catalog);
+  if (!result.valid) return null;
+  return { configuration, result, score: scoreBuild(result, goal).score, added };
+}
+
+type Extras = { addedShards: MadeBuild["addedShards"]; addedArcanes: string[] };
 
 function toMade(
   configuration: BuildConfiguration,
@@ -326,5 +484,7 @@ function toMade(
     forma: result.forma.total,
     capacityLeft: result.capacity.remaining,
     added: picks.filter((p) => !p.kept).map((p) => p.mod.id),
+    addedShards: [],
+    addedArcanes: [],
   };
 }

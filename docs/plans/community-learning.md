@@ -1,0 +1,113 @@
+# Plan: learning from players' builds
+
+Status: planned, not started (2026-12-16).
+
+## The idea
+
+The build maker picks mods by a score that only looks at stats. It doesn't know which stats each
+Warframe's abilities use, so Nuke builds come out much the same on every Warframe, and it can't
+choose augments or judge arcanes.
+
+Players do know. Once many players publish builds, the site can count what the well-liked builds
+for each Warframe and goal use, and let the build maker lean on that. No AI model is trained: the
+"learning" is counting, done once a day. Counting is free, shows exactly why something was picked,
+and is easy to fix when it goes wrong.
+
+## What already exists
+
+- Published builds (`published/{id}`) store the Warframe, goal, content, mods, arcanes, shards,
+  Forma count, game data version and `likeCount`.
+- One like per account per build (`likes/{buildId_uid}`), counted by the security rules.
+- Moderators can pick builds and hide reported ones.
+
+So no new data has to be collected. The work is counting it, serving the counts, and using them.
+
+## How it works
+
+### 1. Count once a day
+
+A Vercel daily job (free on Hobby) calls `POST /api/cron/community-stats`, protected by a
+`CRON_SECRET`. It reads the public published builds with the Admin SDK and, for each Warframe and
+goal, works out:
+
+- **Which items liked builds use:** for every mod, augment, arcane and shard effect, the share of
+  builds that use it, weighted by likes.
+- **Which stats liked builds push:** the average Ability Strength, Duration, Efficiency and Range of
+  those builds, calculated by the build engine. This is how the site learns that, say, Saryn Nuke
+  builds favour Range and Strength while Mesa's favour Strength and Efficiency.
+- **How sure it is:** the number of builds, authors and likes behind each number.
+
+It writes one small summary per Warframe to `communityStats/{warframeId}` (server only, like
+`aiUsage`).
+
+### 2. Serve the summaries cheaply
+
+`GET /api/community-stats/{warframeId}` returns the summary with a one-day cache, so Vercel's cache
+answers almost every request and Firestore is read about once per Warframe per day, not once per
+visit.
+
+### 3. Use them
+
+- **Build maker:** a new "Use what players use" option, on when there's enough data. It does two
+  things:
+  - The goal's targets for this Warframe come from what liked builds reach, so builds differ by
+    Warframe.
+  - Items players use often get bonus points when choosing. This is how augments get picked, since
+    the score can't calculate them. Arcane and shard picks also come from players, replacing the
+    site's own picks.
+- **Labels:** anything chosen this way says so on the build card, like "Popular with players: in 72%
+  of liked Nuke builds for Saryn Prime". The goal score itself stays the site's calculation, so
+  numbers never become guesses.
+- **Questions about a build:** the facts sheet gets a short "what players use" section, so the AI can
+  answer "what do most people run on Saryn?" from real counts.
+- **Warframe pages:** a "What players use" box with the top items per goal (optional extra).
+
+## Keeping it honest
+
+- **Enough data first:** a Warframe and goal only count once there are at least 20 builds with at
+  least 3 likes each, from at least 10 different authors. Below that, the build maker works exactly
+  as it does now, and the option says "Not enough player builds yet".
+- **One author can't flood it:** each author's builds count as one vote per item, however many they
+  publish.
+- **Fake likes:** likes only count from accounts with a verified email. This needs a small rules
+  change, since today any signed-in account can like. Moderator-picked builds count double. Hidden
+  and reported builds don't count.
+- **Game updates:** builds made with older game data count for less each update, so the counts follow
+  the game.
+- **Privacy:** only builds players chose to publish publicly are counted, and only as totals. No names
+  or ids go into the summaries. The publish screen and privacy text will say published builds help
+  the build maker.
+
+## Free-tier check
+
+- **Firestore reads (50,000 a day free):** the daily count reads each public build once: about 10,000
+  reads with 10,000 builds. Serving is cached, so it adds only about 120 reads a day (one per
+  Warframe). Past about 30,000 builds, the job switches to reading only builds changed since the last
+  run.
+- **Firestore writes:** about 120 summary writes a day.
+- **Vercel:** one daily job, and the work fits inside a 60-second function.
+- **Cloudflare AI:** unchanged. The AI only reads the summaries through the facts sheet.
+
+## Steps
+
+1. **Rules and trust:** likes from verified accounts only, and a test for it.
+2. **Counting:** the stats function in the build engine (pure, unit-tested with made-up builds), then
+   the daily job and `communityStats` documents.
+3. **Serving:** the cached route, and a hook in the builder that loads the summary.
+4. **Build maker:** per-Warframe targets, the popularity bonus, player arcane and shard picks, augments,
+   and card labels.
+5. **Questions:** the facts-sheet section.
+6. **Test with fake data:** seed the emulator with a few hundred made-up builds, then check that
+   builds differ by Warframe and that thin data is ignored.
+7. **Docs and privacy text.**
+
+Steps 1 to 3 can go live early. They change nothing for players until step 4 turns the counts on.
+
+## What it won't do
+
+- **It won't work at first.** With few players, most Warframes won't reach 20 liked builds. It grows
+  with the site.
+- **It won't make the score itself smarter.** The score stays the calculated one. Players' choices
+  only steer what gets picked and are always labelled.
+- **It won't copy whole builds.** It learns which items and stats are popular, not full builds, so it
+  never republishes someone's build as its own.

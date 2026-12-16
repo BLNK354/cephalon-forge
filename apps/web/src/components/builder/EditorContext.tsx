@@ -12,6 +12,7 @@ import {
   type EngineCatalog,
   type ItemExplanation,
   type MadeBuild,
+  type ShardChoice,
   type ModSuggestions,
 } from "@cephalon-forge/build-engine";
 import {
@@ -140,6 +141,8 @@ export function useBuildMaker() {
       keepMods: boolean;
       exclude: ReadonlySet<string>;
       include?: readonly string[];
+      shards?: ShardChoice;
+      arcanes?: boolean;
     },
   ): MadeBuild[] => {
     const { warframe, configuration } = store.getState();

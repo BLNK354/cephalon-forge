@@ -292,12 +292,24 @@ the browser with no AI, but only when the player presses "Make builds" (a few hu
   something the score can't see, like Power Donation ("You lose … Ability Strength"), are skipped.
 - **Then mods, greedily:** it adds the mod that adds the most points until none does, then tries swapping
   each chosen mod for a better one, and repeats until nothing changes.
+- **Spare slots:** slots the score has no use for get the mod that raises Max level most without
+  lowering the score, so builds don't come back with empty slots they could fill.
+- **Archon Shards (optional):** "Add shards" fills empty shard slots one at a time with the effect that
+  raises the score most, then Max level. Only Crimson (Strength, Duration) and Azure (Health, Shields,
+  Armor, Energy) effects change a score. Shards are also chosen before the mods and the mods made again
+  around them, since a strength shard can free a mod slot; the better of the two is kept. Tauforged
+  shards are only used when the player says they have them.
+- **Arcanes (on by default):** every arcane works only when something happens in a mission, which isn't
+  calculated, so `ARCANE_PICKS` holds two of this site's own picks per goal, each with a reason. They
+  fill empty arcane slots, are labelled "not in the score", and don't change it.
 - **Placement and Forma** (`arrangeMods`): mods go on slots of their polarity first, and each Forma goes
   where it saves the most capacity. Afterwards it uses the fewest Forma the same mods fit with.
 - **Up to three builds:** the best within the limit, with about half the Forma, and with none. Builds with
   the same mods, or that are worse in every way than another, are dropped.
 - Every build is checked by `calculateBuild`. Kept mods stay at their ranks, missing mods are left out,
-  and arcanes, shards and the Reactor stay as they are. "Use this build" can be undone.
+  arcanes and shards the player equipped stay, and so does the Reactor. "Use this build" can be undone.
+- **Not yet per Warframe:** the score doesn't know which stats each Warframe's abilities use, so the same
+  goal gives much the same mods on every Warframe, and augments aren't chosen.
 - **Greedy, not exhaustive:** it finds a very good build, not provably the best one.
 
 ## Typed requests (V0.4, part 2)
