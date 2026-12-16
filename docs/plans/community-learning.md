@@ -1,6 +1,6 @@
 # Plan: learning from players' builds
 
-Status: planned, not started (2026-12-16).
+Status: planned (2026-12-16). Step 1 was already in place.
 
 ## The idea
 
@@ -69,9 +69,9 @@ visit.
   as it does now, and the option says "Not enough player builds yet".
 - **One author can't flood it:** each author's builds count as one vote per item, however many they
   publish.
-- **Fake likes:** likes only count from accounts with a verified email. This needs a small rules
-  change, since today any signed-in account can like. Moderator-picked builds count double. Hidden
-  and reported builds don't count.
+- **Fake likes:** the rules already only let verified, unblocked accounts like a build, and never
+  their own (`countsOwnLike` in `firestore.rules`, tested in `community.rules.test.ts`).
+  Moderator-picked builds count double. Hidden and reported builds don't count.
 - **Game updates:** builds made with older game data count for less each update, so the counts follow
   the game.
 - **Privacy:** only builds players chose to publish publicly are counted, and only as totals. No names
@@ -90,7 +90,8 @@ visit.
 
 ## Steps
 
-1. **Rules and trust:** likes from verified accounts only, and a test for it.
+1. **Rules and trust:** done already. Likes need a verified, unblocked account that isn't the
+   author.
 2. **Counting:** the stats function in the build engine (pure, unit-tested with made-up builds), then
    the daily job and `communityStats` documents.
 3. **Serving:** the cached route, and a hook in the builder that loads the summary.
