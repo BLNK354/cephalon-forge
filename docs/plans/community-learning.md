@@ -1,6 +1,6 @@
 # Plan: learning from players' builds
 
-Status: steps 1 to 5 done (2026-12-17). The build maker uses the counts once a Warframe and goal
+Status: steps 1 to 6 done (2026-12-17). The build maker uses the counts once a Warframe and goal
 has enough liked builds.
 
 ## The idea
@@ -110,8 +110,13 @@ visit.
    "What players use" section (per goal: builds and players, top mods and arcanes by share,
    shards per build, average ability stats), marked as counts, not calculations. It's read
    after the question is allowed, so refused questions cost no database reads.
-6. **Test with fake data:** seed the emulator with a few hundred made-up builds, then check that
-   builds differ by Warframe and that thin data is ignored.
+6. **Test with fake data (done):** `pnpm test:players` runs
+   `apps/web/src/lib/communityStats/fakePlayers.test.ts` in the Firestore emulator. It writes
+   about 300 made-up builds (Saryn players push Range with Contagion Cloud, Mesa players drop
+   Range with Narrow Minded and Ballistic Bullseye, a thin Nidus group, a blocked player's flood
+   and some private builds), runs the real daily job, and checks the build maker: Saryn and
+   Mesa Nuke builds came out at 190% and 79% Range (both 228% without player counts), each with
+   its augment, and thin or untrusted data changed nothing.
 7. **Docs and privacy text.**
 
 Steps 1 to 3 can go live early. They change nothing for players until step 4 turns the counts on.
