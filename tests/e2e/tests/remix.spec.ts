@@ -45,6 +45,7 @@ test("a shared build is remixed, saved and credited", async ({ page, browser }) 
   // Changes stay through signing in, and saving makes the player's own build.
   await equipMod(other, "Mod 2", "Stretch");
   await other.getByRole("link", { name: "Sign in to save" }).click();
+  await expect(other).toHaveURL(/\/sign-in\?next=/);
   await signUp(other, undefined, `/builder/saryn-prime?remix=${id}`);
   await waitForEditor(other);
   await expect(slot(other, "Mod 2")).toHaveAccessibleName(/Stretch/);
