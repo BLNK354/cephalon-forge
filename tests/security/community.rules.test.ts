@@ -283,6 +283,22 @@ describe("publishing", () => {
     );
   });
 
+  it("says a shared build is a remix only if its saved copy is one", async () => {
+    await admin((store) =>
+      setDoc(doc(store, "builds/a-copy"), { ...saved("a-copy", "alice"), basedOn: "b9" }),
+    );
+    await assertFails(publish(db("alice"), "a-copy", "alice", { basedOn: "b9", remix: true }));
+    await admin((store) =>
+      setDoc(doc(store, "builds/a-remix"), {
+        ...saved("a-remix", "alice"),
+        basedOn: "b9",
+        remix: true,
+      }),
+    );
+    await assertFails(publish(db("alice"), "a-remix", "alice", { basedOn: "b9" }));
+    await assertSucceeds(publish(db("alice"), "a-remix", "alice", { basedOn: "b9", remix: true }));
+  });
+
   it("makes players wait between publishes", async () => {
     await assertFails(publish(db("alice"), "a1", "alice", {}, null));
     await assertFails(publish(db("alice"), "a1", "alice", {}, LONG_AGO));

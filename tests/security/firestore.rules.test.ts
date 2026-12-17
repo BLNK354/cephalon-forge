@@ -9,6 +9,7 @@ import {
 import {
   collection,
   deleteDoc,
+  deleteField,
   doc,
   getDoc,
   getDocs,
@@ -211,6 +212,20 @@ describe("updating builds", () => {
     await assertSucceeds(updateDoc(ref, edit));
     await assertFails(updateDoc(ref, { ...edit, basedOn: "shared-2" }));
     await assertFails(updateDoc(doc(db("alice"), "builds/alice-build"), { ...edit, basedOn: "x" }));
+  });
+
+  it("keeps whether a copy was remixed, only with its source", async () => {
+    const ref = doc(db("alice"), "builds/remix");
+    await assertFails(setDoc(ref, build("alice", "remix", { remix: true })));
+    await assertFails(setDoc(ref, build("alice", "remix", { basedOn: "shared-1", remix: false })));
+    await assertSucceeds(
+      setDoc(ref, build("alice", "remix", { basedOn: "shared-1", remix: true })),
+    );
+    await assertSucceeds(updateDoc(ref, edit));
+    await assertFails(updateDoc(ref, { ...edit, remix: deleteField() }));
+    const copy = doc(db("alice"), "builds/copy");
+    await assertSucceeds(setDoc(copy, build("alice", "copy", { basedOn: "shared-1" })));
+    await assertFails(updateDoc(copy, { ...edit, remix: true }));
   });
 
   it("requires a fresh server timestamp", async () => {

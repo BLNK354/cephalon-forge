@@ -13,6 +13,7 @@ import { FrameScene } from "@/components/game/FrameScene";
 import { AuthorLink } from "@/features/community/AuthorLink";
 import { Comments } from "@/features/community/Comments";
 import { formatDate } from "@/features/community/dates";
+import { compareHref } from "@/features/compare/compareLink";
 import { ModeratorTools } from "@/features/community/ModeratorTools";
 import { PickedBadge } from "@/features/community/PickedBadge";
 import { SharedBuildActions } from "@/features/community/SharedBuildActions";
@@ -132,7 +133,7 @@ async function SharedBuildView({ params }: { params: Promise<{ id: string }> }) 
           </div>
           {original && (
             <p className="mt-1 text-sm text-slate-400">
-              Based on{" "}
+              {build.remix ? "Remix of" : "Based on"}{" "}
               <Link
                 href={`/community/${original.build.id}`}
                 className="text-cyan-300 hover:underline"
@@ -140,6 +141,18 @@ async function SharedBuildView({ params }: { params: Promise<{ id: string }> }) 
                 {original.build.name}
               </Link>{" "}
               by <AuthorLink name={original.authorName} />
+              {build.remix && (
+                <>
+                  {" · "}
+                  <Link
+                    href={compareHref(original.build.id, build.id)}
+                    prefetch={false}
+                    className="text-cyan-300 hover:underline"
+                  >
+                    Compare with the original
+                  </Link>
+                </>
+              )}
             </p>
           )}
         </div>

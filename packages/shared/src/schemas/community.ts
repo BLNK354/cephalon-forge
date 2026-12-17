@@ -109,6 +109,7 @@ export const PublishedBuildSchema = SavedWarframeBuildSchema.pick({
   calculationVersion: true,
   configuration: true,
   basedOn: true,
+  remix: true,
   createdAt: true,
   updatedAt: true,
 }).extend({

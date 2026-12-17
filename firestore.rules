@@ -32,7 +32,8 @@ service cloud.firestore {
     // ── Saved builds ──────────────────────────────────────────────────────
     // Always private: owner-only reads and writes. Publishing makes a copy in /published.
 
-    // `basedOn` (the shared build it was copied from) is optional and never changes.
+    // `basedOn` (the shared build it was copied from) is optional and never changes, and so
+    // is `remix` (true when it was remixed rather than copied as it was; only with `basedOn`).
     function buildFields() {
       return ['id', 'ownerId', 'name', 'warframeId', 'gameDataVersion', 'schemaVersion',
               'calculationVersion', 'configuration', 'validation', 'visibility',
@@ -64,9 +65,10 @@ service cloud.firestore {
 
     // Shape and values every stored build must have after a write.
     function validBuild(d) {
-      return d.keys().hasOnly(buildFields().concat(['basedOn']))
+      return d.keys().hasOnly(buildFields().concat(['basedOn', 'remix']))
         && d.keys().hasAll(buildFields())
         && (!('basedOn' in d) || shortString(d.basedOn, 128))
+        && (!('remix' in d) || (d.remix == true && 'basedOn' in d))
         && d.ownerId == request.auth.uid
         && shortString(d.name, 80) && d.name.matches('.*[^ ].*')
         && shortString(d.warframeId, 128)
@@ -93,6 +95,7 @@ service cloud.firestore {
         && request.resource.data.id == resource.data.id
         && request.resource.data.warframeId == resource.data.warframeId
         && request.resource.data.get('basedOn', null) == resource.data.get('basedOn', null)
+        && request.resource.data.get('remix', null) == resource.data.get('remix', null)
         && request.resource.data.createdAt == resource.data.createdAt;
 
       allow delete: if signedIn() && resource.data.ownerId == request.auth.uid;
@@ -214,7 +217,7 @@ service cloud.firestore {
     }
 
     function validPublished(d, buildId) {
-      return d.keys().hasOnly(publishedFields().concat(['basedOn', 'terms', 'likeCount']))
+      return d.keys().hasOnly(publishedFields().concat(['basedOn', 'remix', 'terms', 'likeCount']))
         && d.keys().hasAll(publishedFields())
         && d.id == buildId
         && d.authorId == request.auth.uid
@@ -241,6 +244,7 @@ service cloud.firestore {
         && d.gameDataVersion == saved.gameDataVersion
         && d.schemaVersion == saved.schemaVersion
         && d.get('basedOn', null) == saved.get('basedOn', null)
+        && d.get('remix', null) == saved.get('remix', null)
         && d.calculationVersion == saved.calculationVersion;
     }
 

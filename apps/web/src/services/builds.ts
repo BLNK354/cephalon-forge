@@ -74,6 +74,8 @@ export async function createBuild(
   request: SaveBuildRequest,
   result: SaveCheck,
   basedOn?: string,
+  /** Made with the remix panel. Only kept with `basedOn`. */
+  remix = false,
 ): Promise<string> {
   const checked = checkBeforeSave(request, result);
   const ref = doc(collection(getFirebase().db, BUILDS));
@@ -83,6 +85,7 @@ export async function createBuild(
     ownerId: uid,
     warframeId: checked.warframeId,
     ...(basedOn && { basedOn }),
+    ...(basedOn && remix && { remix: true }),
     createdAt: serverTimestamp(),
   });
   return ref.id;

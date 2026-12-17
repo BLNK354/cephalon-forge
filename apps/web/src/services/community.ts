@@ -183,6 +183,7 @@ export async function publishBuild(
     configuration: saved.configuration,
     ...parsed.data,
     ...(saved.basedOn && { basedOn: saved.basedOn }),
+    ...(saved.remix && { remix: true }),
     formaCount: facts.formaCount,
     terms: searchTerms(saved.name, facts.warframeName),
     // Left out on purpose: `picked`. Moderators picked the version they saw.

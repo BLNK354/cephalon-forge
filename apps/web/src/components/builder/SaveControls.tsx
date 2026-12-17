@@ -31,6 +31,7 @@ export function SaveControls() {
   const saved = useEditor((s) => s.saved);
   // A remix credits the shared build it came from; so do its copies once saved.
   const basedOn = useEditor((s) => s.saved?.basedOn ?? s.remix?.basedOn);
+  const isRemix = useEditor((s) => (s.saved ? Boolean(s.saved.remix) : Boolean(s.remix?.basedOn)));
   const dirty = useEditor((s) => s.dirty);
   const warframeId = useEditor((s) => s.warframe.id);
   const warframeName = useEditor((s) => s.warframe.name);
@@ -60,7 +61,7 @@ export function SaveControls() {
         await updateBuild(saved.buildId, request, result);
         buildId = saved.buildId;
       } else {
-        buildId = await createBuild(user.uid, request, result, basedOn);
+        buildId = await createBuild(user.uid, request, result, basedOn, isRemix);
       }
       if (asCopy) store.getState().rename(request.name);
       store.getState().markSaved({
@@ -69,6 +70,7 @@ export function SaveControls() {
         gameDataVersion,
         calculationVersion: CALCULATION_VERSION,
         basedOn,
+        remix: Boolean(basedOn) && isRemix,
       });
       setStatus({
         kind: "done",

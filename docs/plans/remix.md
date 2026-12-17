@@ -1,7 +1,7 @@
 # Plan: remixing community builds (V0.5)
 
-Status: steps 1–3 done (2026-12-17): the engine, opening a shared build as a remix, and the remix
-panel.
+Status: steps 1–4 done (2026-12-17): the engine, opening a shared build as a remix, the remix
+panel, and comparing and credit.
 
 ## The idea
 
@@ -97,13 +97,13 @@ Built as `RemixPanel` with `useRemixer` (always remixes the original, not the ed
 Changes read like "Flow → Primed Flow: you don't have it. Primed Flow adds 10 points." Browser
 test: the second test in `remix.spec.ts`.
 
-### 4. Comparing
+### 4. Comparing (done)
 
 - Before saving, the result cards already show the main numbers side by side.
 - After saving, a "Compare with the original" link opens `/compare?a={original}&b=my.{saved id}`,
   which shows everything side by side. The compare page doesn't need changes.
 
-### 5. Credit and source
+### 5. Credit and source (done, with step 4)
 
 - Saved and published remixes keep `basedOn`, so their shared pages credit the original while it's
   public. The label becomes "Remix of …" when the build was made with the remix panel (a new
@@ -112,6 +112,13 @@ test: the second test in `remix.spec.ts`.
   spread.
 - Optional extra: "Remixed N times" on shared pages. It needs a counter the rules check, so it's
   left out unless wanted.
+
+Built: `remix: true` is saved only with `basedOn` and never changes (saved-build rules), and a
+shared copy may carry it only if its saved build does (published rules); rule tests cover both.
+Builds remixed before this change have no flag and keep "Based on". The shared page of a remix says
+"Remix of … · Compare with the original"; the builder banner links to the comparison after saving.
+The rules have to be deployed (`npx firebase deploy --only firestore`) before the site, or saving a
+remix is refused.
 
 ## Keeping it honest
 
@@ -129,11 +136,11 @@ test: the second test in `remix.spec.ts`.
 
 ## Steps
 
-1. **Engine:** `remixBuild` with change reasons, and unit tests.
-2. **Opening a remix:** the Remix button, `?remix=` loading, the banner and credit.
-3. **Remix panel:** settings, result cards with changes, use and undo, typed requests.
-4. **Comparing and credit:** the compare link after saving, `remix: true`, "Remix of …" labels, and
-   the rules change with its tests.
+1. **Engine (done):** `remixBuild` with change reasons, and unit tests.
+2. **Opening a remix (done):** the Remix button, `?remix=` loading, the banner and credit.
+3. **Remix panel (done):** settings, result cards with changes, use and undo.
+4. **Comparing and credit (done):** the compare link after saving, `remix: true`, "Remix of …"
+   labels, and the rules change with its tests.
 5. **Browser tests and docs.**
 
 ## What it won't do

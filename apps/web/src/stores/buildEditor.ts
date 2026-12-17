@@ -26,6 +26,8 @@ export interface SavedRef {
   calculationVersion: string;
   /** Shared build this one came from, if any. */
   basedOn?: string;
+  /** True when it was remixed from `basedOn`, not copied as it was. */
+  remix?: boolean;
 }
 
 /** The shared build a remix started from. */
@@ -163,6 +165,7 @@ export function createBuildEditorStore(warframe: Warframe) {
             gameDataVersion: build.gameDataVersion,
             calculationVersion: build.calculationVersion,
             basedOn: build.basedOn,
+            remix: build.remix,
           },
           dirty: false,
           ...idle,

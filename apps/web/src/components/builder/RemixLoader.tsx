@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { compareHref, myBuildRef } from "@/features/compare/compareLink";
 import { getDisplayName, getPublishedBuild } from "@/services/community";
 import { useEditor, useEditorStore } from "./EditorContext";
 
@@ -89,6 +90,18 @@ export function RemixLoader() {
           ? "Saved as your own build."
           : "Nothing is saved until you save it, and the original stays as it is."}
       </p>
+      {saved && (
+        <p className="mt-1">
+          <Link
+            href={compareHref(remix.buildId, myBuildRef(saved.buildId))}
+            prefetch={false}
+            className="underline"
+          >
+            Compare with the original
+          </Link>{" "}
+          <span className="text-violet-200/80">(shows your saved version)</span>
+        </p>
+      )}
       {!remix.basedOn && (
         <p className="mt-1 text-violet-200/80">
           The original is unlisted, so your build won&apos;t link to it.

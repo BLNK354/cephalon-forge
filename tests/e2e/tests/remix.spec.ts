@@ -54,15 +54,22 @@ test("a shared build is remixed, saved and credited", async ({ page, browser }) 
   await expect(other.getByRole("note").filter({ hasText: /^Remix of/ })).toContainText(
     `Remix of Spore storm by ${author}. Saved as your own build.`,
   );
+  // Compare with the original: the saved version, before it's shared.
+  await other.getByRole("link", { name: "Compare with the original" }).click();
+  await expect(other).toHaveURL(`/compare?a=${id}&b=my.${remixId}`);
+  await expect(other.getByRole("table")).toBeVisible();
+  await other.goBack();
+  await waitForEditor(other);
 
-  // Sharing it credits the original, which is unchanged.
+  // Sharing it says it's a remix of the original, which is unchanged.
   await other.getByRole("button", { name: "Share" }).click();
   await dialog(other).getByRole("button", { name: "Publish" }).click();
   await expect(dialog(other).getByText("Your build is shared.")).toBeVisible();
   await page.goto(`/community/${remixId}`);
-  await expect(page.getByRole("article").getByText(/^Based on/)).toContainText(
-    `Spore storm by ${author}`,
-  );
+  const credit = page.getByRole("article").getByText(/^Remix of/);
+  await expect(credit).toContainText(`Spore storm by ${author}`);
+  await credit.getByRole("link", { name: "Compare with the original" }).click();
+  await expect(page).toHaveURL(`/compare?a=${id}&b=${remixId}`);
   await page.goto(`/community/${id}`);
   const slots = page.getByRole("region", { name: "Mods and arcanes" });
   await expect(slots.getByText("Intensify", { exact: true })).toBeVisible();
