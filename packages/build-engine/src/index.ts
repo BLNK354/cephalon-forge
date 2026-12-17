@@ -68,6 +68,17 @@ export {
   type ShardChoice,
 } from "./generate";
 export {
+  remixBuild,
+  KEEP_POINTS,
+  REMIX_KINDS,
+  type RemixChange,
+  type RemixedBuild,
+  type RemixKind,
+  type RemixNumbers,
+  type RemixOptions,
+  type RemovedReason,
+} from "./remix";
+export {
   countPlayerBuilds,
   buildWeight,
   COMMUNITY_RULES,

@@ -113,12 +113,12 @@ export interface MakeBuildsOptions {
 }
 
 /** Ranks a build while choosing. Without player counts it's just the goal score. */
-type Judge = (result: BuildCalculationResult, configuration: BuildConfiguration) => number;
+export type Judge = (result: BuildCalculationResult, configuration: BuildConfiguration) => number;
 
 /** Arcanes players use this often take the place of this site's picks. */
 const PLAYER_ARCANE_SHARE = 0.25;
 
-interface Pick {
+export interface Pick {
   mod: Mod;
   rank: number;
   kind: SlotKind;
@@ -230,6 +230,17 @@ function makeOne(
     b.value - a.value || b.result.capacity.remaining - a.result.capacity.remaining;
 
   let picks = [...kept];
+  // A remix can start over capacity or over the Forma limit: take out the mod whose loss
+  // costs least, until it fits. Locked mods stay; the build maker's are all locked.
+  while (!build(picks).ok) {
+    const fewer = picks
+      .map((p, i) => (p.locked ? null : build(picks.filter((_, j) => j !== i))))
+      .map((b, i) => (b ? { b, i } : null))
+      .filter((x) => x !== null)
+      .sort((x, y) => Number(y.b.ok) - Number(x.b.ok) || y.b.value - x.b.value || x.i - y.i)[0];
+    if (!fewer) break;
+    picks = picks.filter((_, j) => j !== fewer.i);
+  }
   // Auras rarely add to a score, but their capacity pays for everything else.
   if (!picks.some((p) => p.kind === "aura")) {
     const base = build(picks).value;
@@ -334,16 +345,62 @@ export function makeBuilds(
   const warframe = catalog.warframes.get(input.warframeId);
   if (!warframe) return [];
   const maxForma = Math.max(0, Math.floor(options.maxForma));
+  const start = options.keepMods ? buildPicks(input.configuration, catalog, warframe, true) : [];
+  const search = searchFor(warframe, catalog, goal, options, start);
 
-  const kept: Pick[] = [];
-  if (options.keepMods) {
-    const kinds = new Map(slotLayout(warframe).map((s) => [s.slotId, s.kind]));
-    for (const s of input.configuration.slots) {
-      const mod = s.modId ? catalog.mods.get(s.modId) : undefined;
-      const kind = kinds.get(s.slotId);
-      if (mod && kind) kept.push({ mod, rank: s.rank, kind, kept: true, locked: true });
-    }
+  const budgets = [...new Set([maxForma, Math.floor(maxForma / 2), 0])];
+  const made: MadeBuild[] = [];
+  const seen = new Set<string>();
+  for (const budget of budgets) {
+    const one = makeAt(input, catalog, warframe, goal, options, search, budget, search.judge);
+    if (!one || seen.has(one.key)) continue;
+    seen.add(one.key);
+    made.push(one.made);
   }
+  // A build with less Forma is only worth showing if it gives something up for it.
+  // A build with empty mod slots never beats a fuller one.
+  const filled = (m: MadeBuild) => m.configuration.slots.filter((s) => s.modId).length;
+  const worse = (a: MadeBuild, b: MadeBuild) =>
+    filled(b) >= filled(a) &&
+    b.score >= a.score &&
+    b.forma <= a.forma &&
+    (b.score > a.score || b.forma < a.forma || b.capacityLeft > a.capacityLeft);
+  return made
+    .filter((a) => !made.some((b) => b !== a && worse(a, b)))
+    .sort((a, b) => b.score - a.score || filled(b) - filled(a) || a.forma - b.forma);
+}
+
+/** A build's mods as picks. Locked ones are never swapped out. */
+export function buildPicks(
+  configuration: BuildConfiguration,
+  catalog: EngineCatalog,
+  warframe: Warframe,
+  locked: boolean,
+): Pick[] {
+  const kinds = new Map(slotLayout(warframe).map((s) => [s.slotId, s.kind]));
+  const picks: Pick[] = [];
+  for (const s of configuration.slots) {
+    const mod = s.modId ? catalog.mods.get(s.modId) : undefined;
+    const kind = kinds.get(s.slotId);
+    if (mod && kind) picks.push({ mod, rank: s.rank, kind, kept: true, locked });
+  }
+  return picks;
+}
+
+export type Search = ReturnType<typeof searchFor>;
+
+/**
+ * What a search starts from: the given picks plus the mods asked for, the mods it may add,
+ * and how it judges builds (the goal score, and player counts when they're ready).
+ */
+export function searchFor(
+  warframe: Warframe,
+  catalog: EngineCatalog,
+  goal: BuildGoal,
+  options: MakeBuildsOptions,
+  start: Pick[],
+) {
+  const kept: Pick[] = [...start];
   for (const id of options.include ?? []) {
     const mod = catalog.mods.get(id);
     if (!mod || kept.some((p) => modFamily(p.mod) === modFamily(mod))) continue;
@@ -386,66 +443,65 @@ export function makeBuilds(
   }
   // Same order every time, so the same request makes the same builds.
   candidates.sort((a, b) => a.mod.id.localeCompare(b.mod.id) || a.kind.localeCompare(b.kind));
+  return { kept, candidates, judge, players, popularMods };
+}
 
-  const budgets = [...new Set([maxForma, Math.floor(maxForma / 2), 0])];
-  const made: MadeBuild[] = [];
-  const seen = new Set<string>();
+/**
+ * One build within `budget` Forma, with shards and arcanes if asked, or null if none fits.
+ * `key` is its mods, to spot the same build made twice.
+ */
+export function makeAt(
+  input: BuildEngineInput,
+  catalog: EngineCatalog,
+  warframe: Warframe,
+  goal: BuildGoal,
+  options: MakeBuildsOptions,
+  search: Search,
+  budget: number,
+  judge: Judge,
+): { made: MadeBuild; key: string } | null {
+  const { kept, candidates, players, popularMods } = search;
   const own = input.configuration.shards;
   const withShards = (c: BuildConfiguration, shards: BuildConfiguration["shards"]) => ({
     ...c,
     shards,
   });
-  for (const budget of budgets) {
-    let b = makeOne(input, catalog, warframe, goal, kept, candidates, budget, judge);
-    if (!b.ok) continue;
-    const extrasFor = (start: BuildConfiguration, arcanes = options.arcanes) =>
-      addExtras(input, catalog, warframe, goal, start, { ...options, arcanes }, judge, players);
-    let extras = extrasFor(b.configuration);
-    // Shards can do what mods do, which frees mod slots for something else: choose shards
-    // for the build before its mods, make the mods around them, then choose the shards
-    // again for those mods. Keep whichever scores more.
-    if (extras?.added.addedShards.length) {
-      const first = extrasFor(input.configuration, false);
-      const around = {
-        ...input,
-        configuration: withShards(input.configuration, first?.configuration.shards ?? own),
-      };
-      const again = makeOne(around, catalog, warframe, goal, kept, candidates, budget, judge);
-      const redo = again.ok && extrasFor(withShards(again.configuration, own));
-      if (redo && redo.value > extras.value) {
-        b = again;
-        extras = redo;
-      }
+  let b = makeOne(input, catalog, warframe, goal, kept, candidates, budget, judge);
+  if (!b.ok) return null;
+  const extrasFor = (start: BuildConfiguration, arcanes = options.arcanes) =>
+    addExtras(input, catalog, warframe, goal, start, { ...options, arcanes }, judge, players);
+  let extras = extrasFor(b.configuration);
+  // Shards can do what mods do, which frees mod slots for something else: choose shards
+  // for the build before its mods, make the mods around them, then choose the shards
+  // again for those mods. Keep whichever scores more.
+  if (extras?.added.addedShards.length) {
+    const first = extrasFor(input.configuration, false);
+    const around = {
+      ...input,
+      configuration: withShards(input.configuration, first?.configuration.shards ?? own),
+    };
+    const again = makeOne(around, catalog, warframe, goal, kept, candidates, budget, judge);
+    const redo = again.ok && extrasFor(withShards(again.configuration, own));
+    if (redo && redo.value > extras.value) {
+      b = again;
+      extras = redo;
     }
-    const key = b.picks
-      .map((p) => `${p.mod.id}:${p.rank}`)
-      .sort()
-      .join(",");
-    if (seen.has(key)) continue;
-    seen.add(key);
-    const one = extras
-      ? { ...toMade(extras.configuration, extras.result, extras.score, b.picks), ...extras.added }
-      : toMade(b.configuration, b.result, b.score, b.picks);
-    if (players) {
-      one.learned = true;
-      for (const id of one.added) {
-        const share = popularMods.get(id);
-        if (share) one.popular[id] = share;
-      }
-    }
-    made.push(one);
   }
-  // A build with less Forma is only worth showing if it gives something up for it.
-  // A build with empty mod slots never beats a fuller one.
-  const filled = (m: MadeBuild) => m.configuration.slots.filter((s) => s.modId).length;
-  const worse = (a: MadeBuild, b: MadeBuild) =>
-    filled(b) >= filled(a) &&
-    b.score >= a.score &&
-    b.forma <= a.forma &&
-    (b.score > a.score || b.forma < a.forma || b.capacityLeft > a.capacityLeft);
-  return made
-    .filter((a) => !made.some((b) => b !== a && worse(a, b)))
-    .sort((a, b) => b.score - a.score || filled(b) - filled(a) || a.forma - b.forma);
+  const key = b.picks
+    .map((p) => `${p.mod.id}:${p.rank}`)
+    .sort()
+    .join(",");
+  const made = extras
+    ? { ...toMade(extras.configuration, extras.result, extras.score, b.picks), ...extras.added }
+    : toMade(b.configuration, b.result, b.score, b.picks);
+  if (players) {
+    made.learned = true;
+    for (const id of made.added) {
+      const share = popularMods.get(id);
+      if (share) made.popular[id] = share;
+    }
+  }
+  return { made, key };
 }
 
 /**
