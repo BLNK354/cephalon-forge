@@ -1,6 +1,6 @@
 # Plan: learning from players' builds
 
-Status: steps 1 to 4 done (2026-12-17). The build maker uses the counts once a Warframe and goal
+Status: steps 1 to 5 done (2026-12-17). The build maker uses the counts once a Warframe and goal
 has enough liked builds.
 
 ## The idea
@@ -106,7 +106,10 @@ visit.
    get picked), and arcanes players use in 25%+ of builds and their shards go in first. These
    only steer the choice: the shown score is still `GOAL_RULES`. A "Use what players use"
    checkbox appears when the goal is ready, and cards label what came from players.
-5. **Questions:** the facts-sheet section.
+5. **Questions (done):** `playerFacts` in `apps/web/src/lib/buildQuestion/facts.ts` adds a
+   "What players use" section (per goal: builds and players, top mods and arcanes by share,
+   shards per build, average ability stats), marked as counts, not calculations. It's read
+   after the question is allowed, so refused questions cost no database reads.
 6. **Test with fake data:** seed the emulator with a few hundred made-up builds, then check that
    builds differ by Warframe and that thin data is ignored.
 7. **Docs and privacy text.**

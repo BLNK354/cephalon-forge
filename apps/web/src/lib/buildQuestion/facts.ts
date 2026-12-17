@@ -3,8 +3,10 @@ import {
   explainItem,
   scoreGoals,
   survivableLevel,
+  COMMUNITY_RULES,
   type BuildEngineInput,
   type StatLine,
+  type WarframeStats,
 } from "@cephalon-forge/build-engine";
 import { getAbility } from "@cephalon-forge/game-data";
 import { BUILD_GOALS, type BuildGoal } from "@cephalon-forge/shared";
@@ -43,8 +45,75 @@ const POLARITY_RELATION: Record<string, string> = {
   neutral: "no polarity on the slot",
 };
 
-/** The facts sheet, or null if the Warframe isn't known. */
-export function buildFacts(input: BuildEngineInput): string | null {
+/** Most items listed per kind in the players section, to keep the sheet short. */
+const PLAYER_ITEMS = 8;
+
+/**
+ * What liked player builds for this Warframe use, per goal, from the daily count. Counts,
+ * not calculations: the sheet says so, so answers can say "players" and not "this build".
+ */
+export function playerFacts(warframeName: string, goals: WarframeStats["goals"]): string[] {
+  const catalog = engineCatalog;
+  const counted = (Object.keys(BUILD_GOALS) as BuildGoal[]).filter((g) => goals[g]);
+  const lines = [
+    "",
+    `What players use. Counted once a day from public ${warframeName} builds with at least ${COMMUNITY_RULES.minLikes} likes, one build per player for each goal. These are counts of players' choices, not the site's calculation:`,
+  ];
+  if (counted.length === 0) {
+    lines.push(`- No ${warframeName} builds have enough likes to count yet.`);
+    return lines;
+  }
+  const name = (id: string, map: ReadonlyMap<string, { name: string }>) => map.get(id)?.name ?? id;
+  for (const goal of counted) {
+    const g = goals[goal]!;
+    lines.push(
+      `- ${BUILD_GOALS[goal]}: ${g.builds} liked builds from ${g.authors} players.` +
+        (g.ready
+          ? ""
+          : ` That's fewer than the ${COMMUNITY_RULES.minBuilds} builds from ${COMMUNITY_RULES.minAuthors} players the build maker waits for, so treat it as a small sample.`),
+    );
+    const mods = (g.mods ?? []).slice(0, PLAYER_ITEMS);
+    if (mods.length > 0) {
+      lines.push(
+        `  Mods, by share of those builds: ${mods.map((m) => `${name(m.id, catalog.mods)} ${pct(m.share)}`).join(", ")}.`,
+      );
+    }
+    const arcanes = (g.arcanes ?? []).slice(0, PLAYER_ITEMS);
+    if (arcanes.length > 0) {
+      lines.push(
+        `  Arcanes, by share: ${arcanes.map((a) => `${name(a.id, catalog.arcanes)} ${pct(a.share)}`).join(", ")}.`,
+      );
+    }
+    const shards = (g.shards ?? []).slice(0, PLAYER_ITEMS);
+    if (shards.length > 0) {
+      lines.push(
+        `  Archon Shards, average number per build: ${shards
+          .map((s) => {
+            const shard = catalog.shards.get(s.shardId);
+            const effect = shard?.effects.find((e) => e.id === s.effectId);
+            return `${shard?.name ?? s.shardId}${effect ? ` (${effect.text})` : ""} ${num(s.perBuild)}`;
+          })
+          .join(", ")}.`,
+      );
+    }
+    const a = g.abilityStats;
+    if (a) {
+      lines.push(
+        `  Their average ability stats: Strength ${pct(a.abilityStrength)}, Duration ${pct(a.abilityDuration)}, Efficiency ${pct(a.abilityEfficiency)}, Range ${pct(a.abilityRange)}.`,
+      );
+    }
+  }
+  return lines;
+}
+
+/**
+ * The facts sheet, or null if the Warframe isn't known. With `players` (the daily count
+ * for this Warframe), it ends with what players use.
+ */
+export function buildFacts(
+  input: BuildEngineInput,
+  players?: WarframeStats["goals"] | null,
+): string | null {
   const catalog = engineCatalog;
   const warframe = catalog.warframes.get(input.warframeId);
   if (!warframe) return null;
@@ -89,7 +158,9 @@ export function buildFacts(input: BuildEngineInput): string | null {
   );
 
   add("");
-  add("Equipped items, and what each one changes (the change, then the value with it and without it):");
+  add(
+    "Equipped items, and what each one changes (the change, then the value with it and without it):",
+  );
   const filled = [
     ...result.slots.filter((s) => s.modId),
     ...result.arcanes.filter((s) => s.arcaneId),
@@ -118,11 +189,15 @@ export function buildFacts(input: BuildEngineInput): string | null {
     for (const s of why.stats) {
       if (!s.a && !s.b) continue;
       const change = s.change
-        ? [s.change.percent !== 0 && signedPct(s.change.percent), s.change.flat !== 0 && `${s.change.flat > 0 ? "+" : ""}${num(s.change.flat)}`]
+        ? [
+            s.change.percent !== 0 && signedPct(s.change.percent),
+            s.change.flat !== 0 && `${s.change.flat > 0 ? "+" : ""}${num(s.change.flat)}`,
+          ]
             .filter(Boolean)
             .join(", ")
         : "";
-      const direction = s.change && (s.change.percent < 0 || s.change.flat < 0) ? "lowers" : "raises";
+      const direction =
+        s.change && (s.change.percent < 0 || s.change.flat < 0) ? "lowers" : "raises";
       add(
         `  ${direction} ${s.label}${change ? ` by ${change}` : ""}: ${s.b ? statText(s.b) : "none"} with it, ${s.a ? statText(s.a) : "none"} without it`,
       );
@@ -140,7 +215,9 @@ export function buildFacts(input: BuildEngineInput): string | null {
       add(`  Without it the build would be ${why.overCapacityWithout} over capacity.`);
     }
     if (why.efficiencyWasted) {
-      add("  Its Ability Efficiency is wasted: energy costs are already at the minimum without it.");
+      add(
+        "  Its Ability Efficiency is wasted: energy costs are already at the minimum without it.",
+      );
     }
     for (const t of why.notCalculated) add(`  Not calculated by the site: "${t}"`);
     if (why.setBonus) add("  It belongs to a mod set; the set bonus isn't calculated.");
@@ -157,7 +234,10 @@ export function buildFacts(input: BuildEngineInput): string | null {
           `${p.label} ${p.points}/${p.maxPoints} (${p.kind === "total" ? pct(p.amount) : signedPct(p.amount)}, full points at ${p.kind === "total" ? pct(p.target) : signedPct(p.target)})`,
       )
       .join("; ");
-    add(`- ${BUILD_GOALS[g.goal as BuildGoal]}: ${g.score}. ${parts}. Not in this score: ${g.notSeen}.`);
+    add(
+      `- ${BUILD_GOALS[g.goal as BuildGoal]}: ${g.score}. ${parts}. Not in this score: ${g.notSeen}.`,
+    );
   }
+  if (players) lines.push(...playerFacts(warframe.name, players));
   return lines.join("\n");
 }

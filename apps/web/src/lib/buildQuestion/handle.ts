@@ -1,8 +1,12 @@
+import { getFirestore } from "firebase-admin/firestore";
 import { manifest } from "@cephalon-forge/game-data";
 import { BuildConfigurationSchema } from "@cephalon-forge/shared";
 import { spendAi } from "../aiLimits";
 import { answerQuestion, UncheckedAnswer } from "./answer";
 import { buildFacts } from "./facts";
+import { getAdminApp } from "../firebase/admin";
+import { readPlayerStats } from "../communityStats/read";
+import { engineCatalog } from "../engineCatalog";
 
 /*
  * POST /api/build-question: a question about the build being edited. The server
@@ -12,9 +16,19 @@ import { buildFacts } from "./facts";
 
 export const MAX_QUESTION = 300;
 
+/** What players use on this Warframe, or null if it can't be read. Questions work without it. */
+async function playersFor(warframeId: string) {
+  try {
+    const app = getAdminApp();
+    return app ? (await readPlayerStats(getFirestore(app), warframeId)).goals : null;
+  } catch (err) {
+    console.error("player stats for a question failed", err);
+    return null;
+  }
+}
+
 export type BuildQuestionReply =
-  | { answer: string; answerable: boolean; left: number }
-  | { error: string; wait?: number };
+  { answer: string; answerable: boolean; left: number } | { error: string; wait?: number };
 
 export async function handleBuildQuestion(request: Request): Promise<Response> {
   const reply = (status: number, body: BuildQuestionReply) => Response.json(body, { status });
@@ -30,20 +44,21 @@ export async function handleBuildQuestion(request: Request): Promise<Response> {
       return reply(400, { error: `Keep it under ${MAX_QUESTION} characters.` });
     }
     const configuration = BuildConfigurationSchema.safeParse(body?.configuration);
-    const facts =
-      configuration.success && typeof body?.warframeId === "string"
-        ? buildFacts({
-            warframeId: body.warframeId,
-            gameDataVersion: manifest.version,
-            configuration: configuration.data,
-          })
+    const warframeId = typeof body?.warframeId === "string" ? body.warframeId : null;
+    const input =
+      warframeId !== null && configuration.success
+        ? { warframeId, gameDataVersion: manifest.version, configuration: configuration.data }
         : null;
-    if (!facts) return reply(400, { error: "This build couldn't be read. Reload the page." });
+    if (!input || !engineCatalog.warframes.has(input.warframeId)) {
+      return reply(400, { error: "This build couldn't be read. Reload the page." });
+    }
 
     const spend = await spendAi(request, "question");
     if ("error" in spend) return reply(spend.status, { error: spend.error, wait: spend.wait });
 
     try {
+      // Player counts are read only for questions that are allowed, to save database reads.
+      const facts = buildFacts(input, await playersFor(input.warframeId))!;
       const answer = await answerQuestion(facts, question);
       return reply(200, { ...answer, left: spend.left });
     } catch (err) {

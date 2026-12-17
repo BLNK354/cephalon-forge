@@ -31,6 +31,7 @@ Use only the FACTS below, which the site calculated. Never use outside knowledge
 - First set answerable, then write answer: one or more full sentences for the player.
 - Plain, friendly words. At most 120 words. Answer in the language of the question.
 - Name the mods, arcanes or shards that cause what you describe, as the FACTS show.
+- "What players use" in the FACTS counts other players' liked builds; it isn't a calculation. Use it for questions about what players run, and say it comes from players' builds on this site.
 
 FACTS
 ${facts}`;
