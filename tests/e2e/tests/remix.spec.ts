@@ -125,3 +125,32 @@ test("the remix panel replaces a missing mod and explains it", async ({ page, br
   await panel.getByRole("button", { name: "Undo" }).click();
   await expect(slot(other, "Mod 3")).toHaveAccessibleName(/: Flow rank/);
 });
+
+// The server reads requests with a word-matching stand-in here (AI_FAKE), not the real AI.
+test("a typed request steers the remix", async ({ page, browser }) => {
+  test.setTimeout(90_000);
+  const id = await shareNewBuild(page, uniqueName("Saryn"));
+
+  const other = await (await browser.newContext()).newPage();
+  await signUp(other);
+  await other.goto(`/builder/saryn-prime?remix=${id}`);
+  const panel = other.getByRole("region", { name: "Remix Spore storm" });
+  await expect(panel).toBeVisible();
+  // One request box on the page: the remix panel's.
+  const maker = other.getByRole("region", { name: "Make a whole build" });
+  await expect(maker).toContainText("While remixing, describe what you want");
+  await expect(other.getByLabel("Describe the build you want")).toHaveCount(1);
+
+  await panel
+    .getByLabel("Describe the build you want")
+    .fill("Saryn Prime tank build, 1 forma, with vitality, no intensify");
+  await panel.getByRole("button", { name: "Read my request" }).click();
+  await panel.getByRole("button", { name: "Remix with these" }).click();
+
+  await expect(panel).toContainText("Remixed from your typed request.");
+  await expect(other.getByLabel("Goal", { exact: true })).toHaveValue("tank");
+  await expect(panel.getByLabel("Most Forma")).toHaveValue("1");
+  const closest = panel.getByRole("list", { name: "Changes: Closest to the original" });
+  await expect(closest).toContainText(/Intensify.*: you asked to leave it out\./);
+  await expect(closest).toContainText("Vitality");
+});

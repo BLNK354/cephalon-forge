@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useId, useState } from "react";
-import { BUILD_GOALS } from "@cephalon-forge/shared";
+import { BUILD_GOALS, type BuildGoal } from "@cephalon-forge/shared";
 import { useAuth } from "@/features/authentication/AuthProvider";
 import { fieldClass } from "@/features/community/styles";
 import {
@@ -39,7 +39,12 @@ function Row(props: { label: string; children: React.ReactNode }) {
 }
 
 /** What the AI read, for the player to check before anything is made. */
-function ReadBack(props: { request: ReadRequest; warframeId?: string; maxForma: number }) {
+function ReadBack(props: {
+  request: ReadRequest;
+  warframeId?: string;
+  maxForma: number;
+  goal: BuildGoal;
+}) {
   const { request } = props;
   const names = (list: { name: string }[]) => list.map((m) => m.name).join(", ");
   return (
@@ -53,7 +58,7 @@ function ReadBack(props: { request: ReadRequest; warframeId?: string; maxForma: 
               : "Not named")}
       </Row>
       <Row label="Goal">
-        {request.goal ? BUILD_GOALS[request.goal] : `Not said, so ${BUILD_GOALS.general}`}
+        {request.goal ? BUILD_GOALS[request.goal] : `Not said, so ${BUILD_GOALS[props.goal]}`}
       </Row>
       <Row label="Most Forma">{request.maxForma ?? `Not said, so ${props.maxForma}`}</Row>
       {request.include.length > 0 && <Row label="Must have">{names(request.include)}</Row>}
@@ -77,7 +82,11 @@ export function BuildRequest(props: {
   warframeId?: string;
   /** The Most Forma setting used when the request doesn't say. */
   maxForma?: number;
+  /** The goal used when the request doesn't say. */
+  goal?: BuildGoal;
   onUse?: (request: ReadRequest) => void;
+  /** Text of the button that hands the request to `onUse`. */
+  useLabel?: string;
 }) {
   const { user, ready } = useAuth();
   const router = useRouter();
@@ -191,6 +200,7 @@ export function BuildRequest(props: {
             request={request}
             warframeId={props.warframeId}
             maxForma={props.maxForma ?? 4}
+            goal={props.goal ?? "general"}
           />
           {canUse && (
             <button
@@ -200,7 +210,7 @@ export function BuildRequest(props: {
             >
               {otherFrame
                 ? `Open ${request.warframe!.name} in the builder`
-                : "Make builds with these"}
+                : (props.useLabel ?? "Make builds with these")}
             </button>
           )}
           {!canUse && (

@@ -17,6 +17,8 @@ import {
   useRemixOriginalForma,
 } from "./EditorContext";
 import { markMissing, unmarkMissing, useMissingMods } from "./missingMods";
+import type { ReadRequest } from "@/services/buildRequest";
+import { BuildRequest } from "./BuildRequest";
 
 const buttonClass =
   "min-h-10 rounded-md border px-3 text-sm focus-visible:outline-2 focus-visible:outline-cyan-300";
@@ -32,14 +34,23 @@ const REASONS: Record<RemovedReason, (goal: string) => string> = {
 const points = (n: number) => (n > 0 ? `adds ${n} point${n === 1 ? "" : "s"}` : null);
 
 /** One line per change: "Primed Flow → Flow: you don't have it. Flow adds 10 points." */
-function changeLines(changes: RemixChange[], goal: string, name: (id: string) => string): string[] {
+function changeLines(
+  changes: RemixChange[],
+  goal: string,
+  name: (id: string) => string,
+  /** Left out by a typed request rather than marked as missing. */
+  askedOut: ReadonlySet<string>,
+): string[] {
   const added = new Map(
     changes.flatMap((c) => (c.kind === "added" ? [[c.modId, c] as const] : [])),
   );
   const lines: string[] = [];
   for (const c of changes) {
     if (c.kind === "removed") {
-      const reason = REASONS[c.reason](goal);
+      const reason =
+        c.reason === "missing" && askedOut.has(c.modId)
+          ? "you asked to leave it out"
+          : REASONS[c.reason](goal);
       const by = c.by ? added.get(c.by) : undefined;
       const gain = by && points(by.points);
       lines.push(
@@ -75,12 +86,17 @@ function Numbers({ remix }: { remix: RemixedBuild }) {
   );
 }
 
-function RemixCard(props: { remix: RemixedBuild; goal: BuildGoal; onUse: () => void }) {
+function RemixCard(props: {
+  remix: RemixedBuild;
+  goal: BuildGoal;
+  askedOut: ReadonlySet<string>;
+  onUse: () => void;
+}) {
   const { remix } = props;
   const { modById } = useEditorCatalog();
   const name = (id: string) => modById.get(id)?.name ?? id;
   const title = REMIX_KINDS[remix.remixKind];
-  const lines = changeLines(remix.changes, BUILD_GOALS[props.goal], name);
+  const lines = changeLines(remix.changes, BUILD_GOALS[props.goal], name, props.askedOut);
   return (
     <li className="py-3 text-sm">
       <p className="font-medium text-slate-100">{title}</p>
@@ -129,6 +145,11 @@ export function RemixPanel({
     key: string;
     goal: BuildGoal;
     remixes: RemixedBuild[];
+    /** Mods a typed request asked for that no remix could use. */
+    notUsed: string[];
+    fromRequest: boolean;
+    /** Mods the typed request left out that aren't on the missing list. */
+    askedOut: ReadonlySet<string>;
   } | null>(null);
   const [working, setWorking] = useState(false);
   const [undo, setUndo] = useState<{
@@ -149,21 +170,54 @@ export function RemixPanel({
   if (!remix) return null;
   const forma = (maxForma?.remixId === remix.buildId ? maxForma.value : null) ?? originalForma ?? 0;
   const undone = undo?.remixId === remix.buildId ? undo : null;
-  const formaChoices = [...new Set([...FORMA_CHOICES, originalForma ?? 0])].sort((a, b) => a - b);
+  const formaChoices = [...new Set([...FORMA_CHOICES, originalForma ?? 0, forma])].sort(
+    (a, b) => a - b,
+  );
   const originalMods = [
     ...new Set(remix.configuration.slots.flatMap((s) => (s.modId ? [s.modId] : []))),
   ];
-  const key = `${remix.buildId}|${goal}|${forma}|${[...missing].sort().join(",")}`;
-  const current = made?.key === key ? made : null;
+  const keyFor = (g: BuildGoal, f: number) =>
+    `${remix.buildId}|${g}|${f}|${[...missing].sort().join(",")}`;
+  const current = made?.key === keyFor(goal, forma) ? made : null;
 
-  function make() {
+  function make(
+    forGoal = goal,
+    forForma = forma,
+    request?: { include: { id: string; name: string }[]; exclude: string[] },
+  ) {
     setWorking(true);
     setUndo(null);
     // Let "Remixing…" show before the work blocks the page for a moment.
     setTimeout(() => {
-      setMade({ key, goal, remixes: run(goal, { maxForma: forma, exclude: missing }) });
+      const include = request?.include ?? [];
+      const remixes = run(forGoal, {
+        maxForma: forForma,
+        exclude: new Set([...missing, ...(request?.exclude ?? [])]),
+        include: include.map((m) => m.id),
+      });
+      const used = new Set(remixes.flatMap((r) => r.configuration.slots.map((s) => s.modId)));
+      setMade({
+        key: keyFor(forGoal, forForma),
+        goal: forGoal,
+        remixes,
+        notUsed: include.filter((m) => !used.has(m.id)).map((m) => m.name),
+        fromRequest: Boolean(request),
+        askedOut: new Set((request?.exclude ?? []).filter((id) => !missing.has(id))),
+      });
       setWorking(false);
     }, 0);
+  }
+
+  // The typed request's goal and Forma become the panel's; its mods apply to this remix only.
+  function applyRequest(request: ReadRequest) {
+    const forGoal = request.goal ?? goal;
+    const forForma = request.maxForma ?? forma;
+    setGoal(forGoal);
+    setMaxForma({ remixId: remix!.buildId, value: forForma });
+    make(forGoal, forForma, {
+      include: request.include,
+      exclude: request.exclude.map((m) => m.id),
+    });
   }
 
   function use(r: RemixedBuild) {
@@ -193,6 +247,13 @@ export function RemixPanel({
         Keeps as much of the original as it can, and changes only what your limits need or what
         clearly helps the goal. Its arcanes, shards and Reactor stay as they are.
       </p>
+      <BuildRequest
+        warframeId={store.getState().warframe.id}
+        maxForma={forma}
+        goal={goal}
+        onUse={applyRequest}
+        useLabel="Remix with these"
+      />
       <div className="mt-2 flex flex-wrap items-end gap-3">
         <div>
           <label htmlFor={formaId} className="block text-xs text-slate-400">
@@ -233,7 +294,7 @@ export function RemixPanel({
       )}
       <button
         type="button"
-        onClick={make}
+        onClick={() => make()}
         disabled={working}
         className={`${buttonClass} mt-2 border-violet-400/60 text-violet-100 hover:border-violet-300 disabled:opacity-60`}
       >
@@ -255,6 +316,15 @@ export function RemixPanel({
             </button>
           </p>
         )}
+        {current?.fromRequest && remixes && remixes.length > 0 && (
+          <p>Remixed from your typed request.</p>
+        )}
+        {current && current.notUsed.length > 0 && (
+          <p>
+            Left out, because {current.notUsed.length === 1 ? "it doesn't" : "they don't"} fit:{" "}
+            {current.notUsed.join(", ")}.
+          </p>
+        )}
         {remixes?.length === 0 && <p>No remix fits. Try allowing more Forma.</p>}
         {unchanged && <p>This build already fits your limits. Nothing needs to change.</p>}
       </div>
@@ -262,7 +332,13 @@ export function RemixPanel({
         <>
           <ul className="divide-y divide-slate-800">
             {remixes.map((r) => (
-              <RemixCard key={r.remixKind} remix={r} goal={current!.goal} onUse={() => use(r)} />
+              <RemixCard
+                key={r.remixKind}
+                remix={r}
+                goal={current!.goal}
+                askedOut={current!.askedOut}
+                onUse={() => use(r)}
+              />
             ))}
           </ul>
           <p className="text-xs text-slate-400">

@@ -158,6 +158,8 @@ export function BuildMaker({
     fromRequest: boolean;
   } | null>(null);
   const warframeId = useEditor((s) => s.warframe.id);
+  // While remixing, typed requests go to the remix panel, so there's one box on the page.
+  const remixing = useEditor((s) => Boolean(s.remix));
   const warframeName = useEditor((s) => s.warframe.name);
   const playerStats = usePlayerStats(warframeId);
   const goalStats = playerStats?.goals[goal];
@@ -238,7 +240,13 @@ export function BuildMaker({
           Player builds: {playerStatsText(goal, goalStats)}
         </p>
       )}
-      <BuildRequest warframeId={warframeId} maxForma={maxForma} onUse={applyRequest} />
+      {remixing ? (
+        <p className="mt-2 text-xs text-slate-400">
+          While remixing, describe what you want in the remix panel above.
+        </p>
+      ) : (
+        <BuildRequest warframeId={warframeId} maxForma={maxForma} onUse={applyRequest} />
+      )}
       <div className="mt-2 flex flex-wrap items-end gap-3">
         <div>
           <label htmlFor={formaId} className="block text-xs text-slate-400">

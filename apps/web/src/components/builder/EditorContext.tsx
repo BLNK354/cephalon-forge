@@ -154,7 +154,7 @@ export function useRemixer() {
   const { catalog, gameDataVersion, store } = useEditorContext();
   return (
     goal: BuildGoal,
-    options: { maxForma: number; exclude: ReadonlySet<string> },
+    options: { maxForma: number; exclude: ReadonlySet<string>; include?: readonly string[] },
   ): RemixedBuild[] => {
     const { warframe, remix } = store.getState();
     if (!remix) return [];

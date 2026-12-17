@@ -231,6 +231,19 @@ answers "The daily count isn't set up yet." and the build maker works as if no o
 - [x] **4. Learning from players:** a daily count of what liked public builds use, steering the build
       maker and answering "what do players run?" ([plan](docs/plans/community-learning.md))
 
+## V0.5 milestones
+
+Remixing shared builds ([plan](docs/plans/remix.md)):
+
+- [x] **1. Remix engine:** keeps as much of a build as fits your Forma limit, missing mods and goal,
+      and explains every change
+- [x] **2. Opening a remix:** a Remix button on shared pages opens the build, unsaved, crediting its
+      author
+- [x] **3. Remix panel:** closest, best for the goal and fewer Forma, with typed requests, use and
+      undo
+- [x] **4. Comparing and credit:** "Remix of …" on shared pages, and a link to compare with the
+      original
+
 How to become a moderator and handle reports: [docs/MODERATION.md](docs/MODERATION.md).
 
 When `firestore.rules` or `firestore.indexes.json` changes, deploy them **before** the website. An

@@ -355,6 +355,27 @@ goal scores. The AI answers from that sheet alone.
 - **Labelled:** answers say "Answered by AI", and warn when the build has changed since.
 - **Limits:** 10 questions per player per day, separate from typed requests.
 
+## Remixes (V0.5)
+
+A remix is someone's shared build changed to fit a player's limits, keeping as much of it as
+makes sense. Plan and details: `docs/plans/remix.md`.
+
+- **Engine:** `remixBuild` (`packages/build-engine/src/remix.ts`) reuses the build maker's search
+  (`searchFor` and `makeAt` in `generate.ts`), starting from the original's mods. Each original mod
+  kept is worth `KEEP_POINTS` while choosing, never in the shown score. It returns up to three
+  remixes ("Closest to the original", "Best for the goal", "Fewer Forma"), each with `changes`
+  (removed with a reason, added with the goal points it adds) and numbers before and after.
+- **Opening:** the Remix button on a shared page opens `/builder/{warframe}?remix={id}`.
+  `RemixLoader` reads the published copy in the browser and starts an unsaved build from it
+  (`remix` in the editor store). Arcanes, shards and the Reactor stay as the original has them.
+- **Panel:** `RemixPanel`, above the build maker while remixing: goal, Forma limit, the original's
+  mods to mark as missing (the shared missing-mods list), and the typed request box, which moves
+  here from the build maker while remixing. Always remixes the original, not the edited copy.
+  Runs in the browser; nothing is saved until the player saves.
+- **Credit:** saving keeps `basedOn` (public originals only) and `remix: true`. Rules allow `remix`
+  only with `basedOn`, never let it change, and let a shared copy carry it only if its saved build
+  does. Shared remixes say "Remix of …" with a link to `/compare`.
+
 ## Max level
 
 `survivableLevel` in the build engine (`level.ts`) gives one exact number: the highest enemy level at

@@ -33,7 +33,7 @@ export function SiteHeader() {
           </Link>
           <AccountMenu />
           <span className="hidden rounded border border-slate-700 px-2 py-0.5 font-mono text-xs text-slate-400 lg:inline">
-            V0.3 · in development
+            V0.5 · in development
           </span>
         </nav>
       </div>

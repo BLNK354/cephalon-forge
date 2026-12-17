@@ -1,7 +1,6 @@
 # Plan: remixing community builds (V0.5)
 
-Status: steps 1–4 done (2026-12-17): the engine, opening a shared build as a remix, the remix
-panel, and comparing and credit.
+Status: done (2026-12-17). All five steps are live.
 
 ## The idea
 
@@ -86,8 +85,8 @@ In the builder, above "Make a whole build", only while remixing:
 
 - Settings: goal (the score panel's, set to the original's when the remix opens), most Forma
   (defaults to the original's), and a "Mods you don't have" checkbox for each of the original's
-  mods, which is the same missing-mods list the suggestions use. The typed request box stays in
-  "Make a whole build" only: two boxes on one screen would be confusing.
+  mods, which is the same missing-mods list the suggestions use. While remixing, the typed
+  request box is here instead of in "Make a whole build" (added in step 5), so there's one box.
 - Result cards: score, Forma, Max level and capacity as "original → remix", then the list of
   changes with reasons. "Use this remix" applies it to the editor; it can be undone, as in the build
   maker.
@@ -141,7 +140,10 @@ remix is refused.
 3. **Remix panel (done):** settings, result cards with changes, use and undo.
 4. **Comparing and credit (done):** the compare link after saving, `remix: true`, "Remix of …"
    labels, and the rules change with its tests.
-5. **Browser tests and docs.**
+5. **Browser tests and docs (done):** `remix.spec.ts` (three tests), README and
+   `docs/ARCHITECTURE.md`. Typed requests were added to the remix panel here after all: while
+   remixing, the request box moves from the build maker to the remix panel, so there's still only
+   one. A mod a request leaves out is explained as "you asked to leave it out".
 
 ## What it won't do
 
