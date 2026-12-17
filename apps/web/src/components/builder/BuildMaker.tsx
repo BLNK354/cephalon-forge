@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState } from "react";
 import { ARCANE_PICKS, type MadeBuild, type ShardChoice } from "@cephalon-forge/build-engine";
-import type { BuildConfiguration, BuildGoal } from "@cephalon-forge/shared";
+import { BUILD_GOALS, type BuildConfiguration, type BuildGoal } from "@cephalon-forge/shared";
 import { fieldClass } from "@/features/community/styles";
 import { useBuildMaker, useEditor, useEditorCatalog, useEditorStore } from "./EditorContext";
 import type { ReadRequest } from "@/services/buildRequest";
@@ -20,20 +20,29 @@ const SHARD_CHOICES: { value: ShardChoice; label: string }[] = [
   { value: "tauforged", label: "Tauforged too" },
 ];
 
+const percent = (share: number) => `${Math.round(share * 100)}%`;
+
 function MadeBuildCard(props: {
   build: MadeBuild;
   number: number;
   goal: BuildGoal;
+  warframeName: string;
   onUse: () => void;
 }) {
   const { build, number } = props;
   const { modById, arcaneById, shardById } = useEditorCatalog();
+  const popular = build.popular;
+  const popularMods = build.added.filter((id) => popular[id]);
+  const playerShards = new Set(Object.keys(popular).filter((k) => k.includes("|")));
   // Same shard and effect together: "Crimson Archon Shard: +10% Ability Strength ×3".
   const shardCounts = new Map<string, number>();
   for (const s of build.addedShards) {
     const shard = shardById.get(s.shardId);
     const effect = shard?.effects.find((e) => e.id === s.effectId);
-    const text = `${shard?.name ?? s.shardId}: ${effect?.text ?? s.effectId}`;
+    const key = `${s.shardId}|${s.effectId}`;
+    const text =
+      `${shard?.name ?? s.shardId}: ${effect?.text ?? s.effectId}` +
+      (playerShards.has(key) ? ` (players use ${popular[key]!.toFixed(1)} per build)` : "");
     shardCounts.set(text, (shardCounts.get(text) ?? 0) + 1);
   }
   const why = new Map(ARCANE_PICKS[props.goal].map((p) => [p.id, p.why]));
@@ -61,6 +70,23 @@ function MadeBuildCard(props: {
             <li key={s.slotId}>{modById.get(s.modId!)?.name ?? s.modId}</li>
           ))}
       </ul>
+      {build.learned && (
+        <p className="mt-1 text-xs text-slate-400">
+          Steered by liked player builds for {props.warframeName}. The score is still this
+          site&apos;s, so it can be lower than a build made without them.
+        </p>
+      )}
+      {popularMods.length > 0 && (
+        <p className="mt-1 text-xs text-slate-300">
+          <span className="text-slate-400">Popular with players: </span>
+          {popularMods
+            .map(
+              (id) =>
+                `${modById.get(id)?.name ?? id} (in ${percent(popular[id]!)} of liked ${BUILD_GOALS[props.goal]} builds)`,
+            )
+            .join(", ")}
+        </p>
+      )}
       {shardCounts.size > 0 && (
         <ul aria-label="Archon Shards added" className="mt-1 text-xs text-slate-300">
           {[...shardCounts].map(([text, count]) => (
@@ -73,12 +99,23 @@ function MadeBuildCard(props: {
       )}
       {build.addedArcanes.length > 0 && (
         <div className="mt-1 text-xs">
-          <p className="text-slate-400">Arcanes, chosen by this site (not in the score):</p>
+          <p className="text-slate-400">
+            {build.addedArcanes.some((id) => popular[id])
+              ? "Arcanes (not in the score):"
+              : "Arcanes, chosen by this site (not in the score):"}
+          </p>
           <ul className="text-slate-300">
             {build.addedArcanes.map((id) => (
               <li key={id}>
                 {arcaneById.get(id)?.name ?? id}
-                {why.get(id) && <span className="text-slate-400"> · {why.get(id)}</span>}
+                {popular[id] ? (
+                  <span className="text-slate-400">
+                    {" "}
+                    · in {percent(popular[id])} of liked {BUILD_GOALS[props.goal]} builds
+                  </span>
+                ) : (
+                  why.get(id) && <span className="text-slate-400"> · {why.get(id)}</span>
+                )}
               </li>
             ))}
           </ul>
@@ -112,6 +149,7 @@ export function BuildMaker({
   const [keepMods, setKeepMods] = useState(true);
   const [shards, setShards] = useState<ShardChoice>("none");
   const [arcanes, setArcanes] = useState(true);
+  const [usePlayers, setUsePlayers] = useState(true);
   const [made, setMade] = useState<{
     goal: BuildGoal;
     builds: MadeBuild[];
@@ -120,7 +158,9 @@ export function BuildMaker({
     fromRequest: boolean;
   } | null>(null);
   const warframeId = useEditor((s) => s.warframe.id);
+  const warframeName = useEditor((s) => s.warframe.name);
   const playerStats = usePlayerStats(warframeId);
+  const goalStats = playerStats?.goals[goal];
   const [working, setWorking] = useState(false);
   const [undo, setUndo] = useState<{ number: number; before: BuildConfiguration } | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -147,6 +187,8 @@ export function BuildMaker({
         include: includeIds,
         shards,
         arcanes,
+        // Only counts that are ready are used; the engine checks too.
+        players: usePlayers ? playerStats?.goals[forGoal] : undefined,
       });
       const used = new Set(builds.flatMap((b) => b.configuration.slots.map((s) => s.modId)));
       setMade({
@@ -193,7 +235,7 @@ export function BuildMaker({
       </p>
       {playerStats && (
         <p data-testid="player-stats" className="mt-1 text-xs text-slate-500">
-          Player builds: {playerStatsText(goal, playerStats.goals[goal])}
+          Player builds: {playerStatsText(goal, goalStats)}
         </p>
       )}
       <BuildRequest warframeId={warframeId} maxForma={maxForma} onUse={applyRequest} />
@@ -241,6 +283,17 @@ export function BuildMaker({
           />
           Add arcanes
         </label>
+        {goalStats?.ready && (
+          <label className="flex min-h-10 items-center gap-2 text-sm text-slate-300">
+            <input
+              type="checkbox"
+              checked={usePlayers}
+              onChange={(e) => setUsePlayers(e.target.checked)}
+              className="size-4 accent-cyan-400"
+            />
+            Use what players use
+          </label>
+        )}
         {hasMods && (
           <label className="flex min-h-10 items-center gap-2 text-sm text-slate-300">
             <input
@@ -299,6 +352,7 @@ export function BuildMaker({
                 build={b}
                 number={i + 1}
                 goal={current!.goal}
+                warframeName={warframeName}
                 onUse={() => use(b, i + 1)}
               />
             ))}

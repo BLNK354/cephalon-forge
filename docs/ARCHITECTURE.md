@@ -308,8 +308,11 @@ the browser with no AI, but only when the player presses "Make builds" (a few hu
   the same mods, or that are worse in every way than another, are dropped.
 - Every build is checked by `calculateBuild`. Kept mods stay at their ranks, missing mods are left out,
   arcanes and shards the player equipped stay, and so does the Reactor. "Use this build" can be undone.
-- **Not yet per Warframe:** the score doesn't know which stats each Warframe's abilities use, so the same
-  goal gives much the same mods on every Warframe, and augments aren't chosen.
+- **Per Warframe through players:** the score doesn't know which stats each Warframe's abilities use.
+  Once a Warframe and goal has enough liked player builds (`communityStats`, counted daily), the
+  maker follows what those builds reach and favours the mods they use, augments included, and
+  their arcanes and shards. The shown score stays this site's. Until then, the same goal gives
+  much the same mods on every Warframe. See `docs/plans/community-learning.md`.
 - **Greedy, not exhaustive:** it finds a very good build, not provably the best one.
 
 ## Typed requests (V0.4, part 2)

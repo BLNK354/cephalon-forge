@@ -8,6 +8,7 @@ import { setArcane, setShard } from "./configuration";
 import { ARCANE_SLOTS, SHARD_SLOTS } from "./extras";
 import { EXILUS_UNCONFIRMED } from "./rules/registry";
 import { survivableLevel } from "./level";
+import { PLAYER_BONUS, playerRule, type GoalStats } from "./community";
 import { scoreBuild } from "./score";
 import { slotLayout, type SlotDefinition, type SlotKind } from "./slots";
 import type { BuildCalculationResult, BuildEngineInput, EngineCatalog } from "./types";
@@ -33,6 +34,13 @@ export interface MadeBuild {
   addedShards: { shardId: string; effectId: string }[];
   /** Arcanes it put in empty arcane slots. These don't count in the score. */
   addedArcanes: string[];
+  /** True when what players use steered the choices. The score is still this site's. */
+  learned: boolean;
+  /**
+   * Chosen items that liked player builds use: mod and arcane ids, and "shardId|effectId",
+   * with the share of counted builds using them (shards: how many per build, on average).
+   */
+  popular: Record<string, number>;
 }
 
 /** Which Archon Shards a build may use: none, the usual ones, or Tauforged ones too. */
@@ -95,7 +103,20 @@ export interface MakeBuildsOptions {
   shards?: ShardChoice;
   /** Fill empty arcane slots with this site's picks for the goal. */
   arcanes?: boolean;
+  /**
+   * What liked player builds for this Warframe and goal use. Only used when it's ready:
+   * targets follow what players reach, popular mods (augments too) get bonus points, and
+   * arcanes and shards come from players first. Missing lists count as empty, since this
+   * comes from the server.
+   */
+  players?: GoalStats;
 }
+
+/** Ranks a build while choosing. Without player counts it's just the goal score. */
+type Judge = (result: BuildCalculationResult, configuration: BuildConfiguration) => number;
+
+/** Arcanes players use this often take the place of this site's picks. */
+const PLAYER_ARCANE_SHARE = 0.25;
 
 interface Pick {
   mod: Mod;
@@ -193,6 +214,7 @@ function makeOne(
   kept: Pick[],
   candidates: Pick[],
   budget: number,
+  judge: Judge,
 ) {
   const layout = slotLayout(warframe);
   const room = (kind: SlotKind) => ROOM[kind](warframe);
@@ -200,24 +222,26 @@ function makeOne(
     const configuration = { ...input.configuration, slots: arrangeMods(layout, picks, forma) };
     const result = calculateBuild({ ...input, configuration }, catalog);
     const ok = result.valid && result.forma.total <= forma;
-    return { configuration, result, ok, score: scoreBuild(result, goal).score };
+    // `value` chooses, `score` is shown. They're the same without player counts.
+    const value = judge(result, configuration);
+    return { configuration, result, ok, value, score: scoreBuild(result, goal).score };
   };
   const better = (a: ReturnType<typeof build>, b: ReturnType<typeof build>) =>
-    b.score - a.score || b.result.capacity.remaining - a.result.capacity.remaining;
+    b.value - a.value || b.result.capacity.remaining - a.result.capacity.remaining;
 
   let picks = [...kept];
   // Auras rarely add to a score, but their capacity pays for everything else.
   if (!picks.some((p) => p.kind === "aura")) {
-    const base = build(picks).score;
+    const base = build(picks).value;
     const slot = layout.find((s) => s.kind === "aura")?.defaultPolarity ?? null;
     // Most points, then most capacity without Forma, then with it.
     const aura = candidates
       .filter((c) => c.kind === "aura")
       .map((c) => ({ c, b: build([...picks, c]) }))
-      .filter((x) => x.b.ok && x.b.score >= base)
+      .filter((x) => x.b.ok && x.b.value >= base)
       .sort(
         (x, y) =>
-          y.b.score - x.b.score ||
+          y.b.value - x.b.value ||
           drainIn(x.c, slot) - drainIn(y.c, slot) ||
           better(x.b, y.b) ||
           x.c.mod.id.localeCompare(y.c.mod.id),
@@ -239,7 +263,7 @@ function makeOne(
         if (c.kind === "aura" || taken.has(modFamily(c.mod)) || !open(c.kind)) continue;
         const next = [...picks, c];
         const b = build(next);
-        if (!b.ok || b.score <= current.score) continue;
+        if (!b.ok || b.value <= current.value) continue;
         if (!best || better(best.b, b) > 0) best = { picks: next, b };
       }
       if (!best) break;
@@ -257,7 +281,7 @@ function makeOne(
         if (c.kind !== old.kind || taken.has(modFamily(c.mod)) || c.mod.id === old.mod.id) continue;
         const next = [...others, c];
         const b = build(next);
-        if (!b.ok || b.score <= current.score) continue;
+        if (!b.ok || b.value <= current.value) continue;
         if (!best || better(best.b, b) > 0) best = { picks: next, b };
       }
     }
@@ -278,7 +302,7 @@ function makeOne(
       if (c.kind === "aura" || taken.has(modFamily(c.mod)) || !open(c.kind)) continue;
       const next = [...picks, c];
       const b = build(next);
-      if (!b.ok || b.score < current.score) continue;
+      if (!b.ok || b.value < current.value) continue;
       const level = survivableLevel(warframe, b.result).level;
       if (!best || level > best.level || (level === best.level && better(best.b, b) > 0))
         best = { picks: next, b, level };
@@ -331,6 +355,16 @@ export function makeBuilds(
   }
   const keptFamilies = new Set(kept.map((p) => modFamily(p.mod)));
 
+  const players = options.players?.ready ? options.players : undefined;
+  const popularMods = new Map((players?.mods ?? []).map((m) => [m.id, m.share]));
+  const rule = players ? playerRule(goal, players) : undefined;
+  const judge: Judge = (result, configuration) =>
+    scoreBuild(result, goal, rule).score +
+    configuration.slots.reduce(
+      (sum, s) => sum + (s.modId ? (popularMods.get(s.modId) ?? 0) * PLAYER_BONUS : 0),
+      0,
+    );
+
   const candidates: Pick[] = [];
   for (const mod of catalog.mods.values()) {
     if (options.exclude?.has(mod.id) || mod.sourceVariant === "beginner") continue;
@@ -340,7 +374,13 @@ export function makeBuilds(
       // Auras are chosen for capacity too, unless they cost you something the score can't
       // see, like Power Donation. Other mods only help if the score can see them.
       if (kind === "aura" && hurtsYou(mod)) continue;
-      if (kind !== "aura" && rankEffects(mod, mod.maxRank).effects.length === 0) continue;
+      // Popular ones are the exception: that's how augments get chosen.
+      if (
+        kind !== "aura" &&
+        rankEffects(mod, mod.maxRank).effects.length === 0 &&
+        !popularMods.has(mod.id)
+      )
+        continue;
       candidates.push({ mod, rank: mod.maxRank, kind, kept: false, locked: false });
     }
   }
@@ -356,26 +396,23 @@ export function makeBuilds(
     shards,
   });
   for (const budget of budgets) {
-    let b = makeOne(input, catalog, warframe, goal, kept, candidates, budget);
+    let b = makeOne(input, catalog, warframe, goal, kept, candidates, budget, judge);
     if (!b.ok) continue;
-    let extras = addExtras(input, catalog, warframe, goal, b.configuration, options);
+    const extrasFor = (start: BuildConfiguration, arcanes = options.arcanes) =>
+      addExtras(input, catalog, warframe, goal, start, { ...options, arcanes }, judge, players);
+    let extras = extrasFor(b.configuration);
     // Shards can do what mods do, which frees mod slots for something else: choose shards
     // for the build before its mods, make the mods around them, then choose the shards
     // again for those mods. Keep whichever scores more.
     if (extras?.added.addedShards.length) {
-      const first = addExtras(input, catalog, warframe, goal, input.configuration, {
-        ...options,
-        arcanes: false,
-      });
+      const first = extrasFor(input.configuration, false);
       const around = {
         ...input,
         configuration: withShards(input.configuration, first?.configuration.shards ?? own),
       };
-      const again = makeOne(around, catalog, warframe, goal, kept, candidates, budget);
-      const redo =
-        again.ok &&
-        addExtras(input, catalog, warframe, goal, withShards(again.configuration, own), options);
-      if (redo && redo.score > extras.score) {
+      const again = makeOne(around, catalog, warframe, goal, kept, candidates, budget, judge);
+      const redo = again.ok && extrasFor(withShards(again.configuration, own));
+      if (redo && redo.value > extras.value) {
         b = again;
         extras = redo;
       }
@@ -386,11 +423,17 @@ export function makeBuilds(
       .join(",");
     if (seen.has(key)) continue;
     seen.add(key);
-    made.push(
-      extras
-        ? { ...toMade(extras.configuration, extras.result, extras.score, b.picks), ...extras.added }
-        : toMade(b.configuration, b.result, b.score, b.picks),
-    );
+    const one = extras
+      ? { ...toMade(extras.configuration, extras.result, extras.score, b.picks), ...extras.added }
+      : toMade(b.configuration, b.result, b.score, b.picks);
+    if (players) {
+      one.learned = true;
+      for (const id of one.added) {
+        const share = popularMods.get(id);
+        if (share) one.popular[id] = share;
+      }
+    }
+    made.push(one);
   }
   // A build with less Forma is only worth showing if it gives something up for it.
   // A build with empty mod slots never beats a fuller one.
@@ -417,11 +460,37 @@ function addExtras(
   goal: BuildGoal,
   start: BuildConfiguration,
   options: MakeBuildsOptions,
+  judge: Judge,
+  players: GoalStats | undefined,
 ) {
   const shardChoice = options.shards ?? "none";
   if (shardChoice === "none" && !options.arcanes) return null;
   let configuration = start;
-  const added: Extras = { addedShards: [], addedArcanes: [] };
+  const added: Extras = { addedShards: [], addedArcanes: [], popular: {} };
+  const emptyShardSlot = () =>
+    SHARD_SLOTS.find(
+      (slotId) => !configuration.shards.some((x) => x.slotId === slotId && x.shardId),
+    );
+
+  // Shards players use, about as many as they use, before any chosen by score.
+  if (shardChoice !== "none" && players) {
+    for (const s of players.shards ?? []) {
+      // Tauforged and usual shards have the same effects; use the kind the player allowed.
+      const plain = s.shardId.replace(/^tauforged-/, "");
+      const shardId =
+        shardChoice === "tauforged" && catalog.shards.has(`tauforged-${plain}`)
+          ? `tauforged-${plain}`
+          : plain;
+      if (!catalog.shards.get(shardId)?.effects.some((e) => e.id === s.effectId)) continue;
+      for (let n = 0; n < Math.round(s.perBuild); n++) {
+        const slotId = emptyShardSlot();
+        if (!slotId) break;
+        configuration = setShard(configuration, slotId, { shardId, effectId: s.effectId });
+        added.addedShards.push({ shardId, effectId: s.effectId });
+        added.popular[`${shardId}|${s.effectId}`] = s.perBuild;
+      }
+    }
+  }
 
   if (shardChoice !== "none") {
     const pool = [...catalog.shards.values()]
@@ -441,7 +510,7 @@ function addExtras(
         const c = setShard(configuration, slotId, p);
         const result = calculateBuild({ ...input, configuration: c }, catalog);
         if (!result.valid) continue;
-        const score = scoreBuild(result, goal).score;
+        const score = judge(result, c);
         const level = survivableLevel(warframe, result).level;
         if (!best || score > best.score || (score === best.score && level > best.level))
           best = { c, score, level, p };
@@ -453,7 +522,8 @@ function addExtras(
   }
 
   if (options.arcanes) {
-    for (const pick of ARCANE_PICKS[goal]) {
+    const fromPlayers = (players?.arcanes ?? []).filter((a) => a.share >= PLAYER_ARCANE_SHARE);
+    for (const pick of [...fromPlayers, ...ARCANE_PICKS[goal]]) {
       const arcane = catalog.arcanes.get(pick.id);
       if (!arcane || configuration.arcanes.some((a) => a.arcaneId === arcane.id)) continue;
       const free = ARCANE_SLOTS.find(
@@ -462,15 +532,27 @@ function addExtras(
       if (!free) break;
       configuration = setArcane(configuration, free, arcane.id, arcane.maxRank);
       added.addedArcanes.push(arcane.id);
+      if ("share" in pick) added.popular[arcane.id] = pick.share;
     }
   }
 
   const result = calculateBuild({ ...input, configuration }, catalog);
   if (!result.valid) return null;
-  return { configuration, result, score: scoreBuild(result, goal).score, added };
+  return {
+    configuration,
+    result,
+    score: scoreBuild(result, goal).score,
+    value: judge(result, configuration),
+    added,
+  };
 }
 
-type Extras = { addedShards: MadeBuild["addedShards"]; addedArcanes: string[] };
+// Not Pick<>: this file has its own Pick.
+type Extras = {
+  addedShards: MadeBuild["addedShards"];
+  addedArcanes: string[];
+  popular: MadeBuild["popular"];
+};
 
 function toMade(
   configuration: BuildConfiguration,
@@ -486,5 +568,7 @@ function toMade(
     added: picks.filter((p) => !p.kept).map((p) => p.mod.id),
     addedShards: [],
     addedArcanes: [],
+    learned: false,
+    popular: {},
   };
 }

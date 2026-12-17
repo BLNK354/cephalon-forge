@@ -1,6 +1,7 @@
 import type { BuildConfiguration, BuildGoal } from "@cephalon-forge/shared";
 import { calculateBuild } from "./calculate";
 import type { StatId } from "./effects";
+import { GOAL_RULES, type GoalRule } from "./score";
 import type { EngineCatalog } from "./types";
 
 /*
@@ -188,4 +189,40 @@ export function countPlayerBuilds(
     if (Object.keys(goals).length > 0) out.push({ warframeId, goals });
   }
   return out;
+}
+
+/**
+ * Points the build maker adds for a mod in every counted build (a mod in 40% of them gets
+ * 40% of this). Only used to choose mods: it's never part of a shown score.
+ */
+export const PLAYER_BONUS = 12;
+
+const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
+
+/**
+ * The goal's weights and targets, bent towards what liked builds for one Warframe reach.
+ * Ability stats players push past this site's target get more points and a higher target;
+ * ones they leave alone or give up get fewer points and a target near what they reach.
+ * The ability stats' points add up to the same total as before, and the rest stays as is,
+ * so builds still answer the goal. Only used to choose mods: shown scores use GOAL_RULES.
+ */
+export function playerRule(goal: BuildGoal, stats: GoalStats): GoalRule {
+  const base = GOAL_RULES[goal];
+  const measures: GoalRule["measures"] = { ...base.measures };
+  const ability = ABILITY_STATS.filter((s) => base.measures[s]);
+  const before = ability.reduce((sum, s) => sum + base.measures[s]!.points, 0);
+  const weights = ability.map((s) => {
+    const { points, target } = base.measures[s]!;
+    const reach = stats.abilityStats?.[s] ?? 1;
+    // 0.4 is where ability stats start earning points (see score.ts).
+    return { s, points: points * clamp((reach - 0.4) / (target - 0.4), 0.2, 1.5), reach };
+  });
+  const after = weights.reduce((sum, w) => sum + w.points, 0);
+  for (const w of weights) {
+    measures[w.s] = {
+      points: after > 0 ? (w.points * before) / after : base.measures[w.s]!.points,
+      target: round(clamp(w.reach, 0.7, 3), 2),
+    };
+  }
+  return { measures, notSeen: base.notSeen };
 }

@@ -1,6 +1,7 @@
 # Plan: learning from players' builds
 
-Status: steps 1 to 3 done (2026-12-16). The daily count runs live; nothing uses the counts yet.
+Status: steps 1 to 4 done (2026-12-17). The build maker uses the counts once a Warframe and goal
+has enough liked builds.
 
 ## The idea
 
@@ -99,8 +100,12 @@ visit.
 3. **Serving (done):** `GET /api/player-stats/{warframeId}` (6-hour CDN cache), `usePlayerStats` in
    `apps/web/src/services/playerStats.ts`, and a "Player builds: …" line in "Make a whole build"
    showing how close the goal is to being learned from. Originally: the cached route, and a hook in the builder that loads the summary.
-4. **Build maker:** per-Warframe targets, the popularity bonus, player arcane and shard picks, augments,
-   and card labels.
+4. **Build maker (done):** `playerRule` and `PLAYER_BONUS` in `community.ts`, and the `players`
+   option of `makeBuilds`. The goal's ability-stat targets follow what liked builds reach (same
+   points in all), mods get up to 12 bonus points by how many liked builds use them (so augments
+   get picked), and arcanes players use in 25%+ of builds and their shards go in first. These
+   only steer the choice: the shown score is still `GOAL_RULES`. A "Use what players use"
+   checkbox appears when the goal is ready, and cards label what came from players.
 5. **Questions:** the facts-sheet section.
 6. **Test with fake data:** seed the emulator with a few hundred made-up builds, then check that
    builds differ by Warframe and that thin data is ignored.

@@ -39,7 +39,7 @@ const ABILITY_FLOOR = 0.4;
  */
 const TYPICAL_BASE = { health: 300, shields: 300, armor: 300, energy: 200 };
 
-interface GoalRule {
+export interface GoalRule {
   /** Points for each measure (100 in all), and the amount that earns every one of them. */
   measures: Partial<Record<ScoreMeasure, { points: number; target: number }>>;
   /** What matters for this goal but isn't calculated. */
@@ -179,8 +179,13 @@ function pointsFor(id: ScoreMeasure, amount: number, points: number, target: num
 }
 
 /** Scores what the build adds. The Warframe's own base values don't count. */
-export function scoreBuild(result: BuildCalculationResult, goal: BuildGoal): GoalScore {
-  const { measures, notSeen } = GOAL_RULES[goal];
+export function scoreBuild(
+  result: BuildCalculationResult,
+  goal: BuildGoal,
+  /** Other weights and targets, like ones learned from players. Defaults to this site's. */
+  rule: GoalRule = GOAL_RULES[goal],
+): GoalScore {
+  const { measures, notSeen } = rule;
   let emptyScore = 0;
   const parts = (Object.keys(measures) as ScoreMeasure[]).map((id): ScorePart => {
     const { points: maxPoints, target } = measures[id]!;

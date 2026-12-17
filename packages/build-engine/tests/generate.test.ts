@@ -13,6 +13,7 @@ import {
   setShard,
   slotLayout,
   type EngineCatalog,
+  type GoalStats,
 } from "../src";
 
 // One entry per in-game mod, like the builder.
@@ -193,5 +194,92 @@ describe("arranging mods", () => {
     };
     expect(one.filter((s) => s.polarityOverride)).toHaveLength(1);
     expect(cost(one)).toBeLessThan(cost(none));
+  });
+});
+
+describe("build maker with player counts", () => {
+  const stats = (o: Partial<GoalStats>): GoalStats => ({
+    builds: 25,
+    authors: 12,
+    likes: 200,
+    ready: true,
+    mods: [],
+    arcanes: [],
+    shards: [],
+    abilityStats: { abilityStrength: 1, abilityDuration: 1, abilityEfficiency: 1, abilityRange: 1 },
+    ...o,
+  });
+  const value = (b: { configuration: BuildConfiguration }, warframeId: string, stat: string) =>
+    calculateBuild(input(warframeId, b.configuration), catalog).statLines.find(
+      (l) => l.statId === stat,
+    )?.value ?? 1;
+  // Made up: Saryn players push Range, Mesa players give it up for Strength.
+  const saryn = stats({
+    abilityStats: {
+      abilityStrength: 2.2,
+      abilityDuration: 1,
+      abilityEfficiency: 1.3,
+      abilityRange: 2.4,
+    },
+    mods: [{ id: "contagion-cloud", share: 0.8 }],
+    arcanes: [
+      { id: "arcane-energize", share: 0.7 },
+      { id: "molt-vigor", share: 0.4 },
+    ],
+    shards: [
+      { shardId: "crimson-archon-shard", effectId: "ability-strength", perBuild: 2.4 },
+      { shardId: "amber-archon-shard", effectId: "casting-speed", perBuild: 1.2 },
+    ],
+  });
+  const mesa = stats({
+    abilityStats: {
+      abilityStrength: 2.4,
+      abilityDuration: 1.1,
+      abilityEfficiency: 1.6,
+      abilityRange: 0.9,
+    },
+    mods: [{ id: "ballistic-bullseye", share: 0.7 }],
+  });
+  const make = (warframeId: string, players?: GoalStats) =>
+    makeBuilds(input(warframeId), catalog, "nuke", {
+      maxForma: 4,
+      shards: "standard",
+      arcanes: true,
+      players,
+    })[0]!;
+
+  it("makes builds that differ by Warframe, as players' builds do", () => {
+    const s = make("saryn-prime", saryn);
+    const m = make("mesa-prime", mesa);
+    expect(s.learned).toBe(true);
+    expect(value(s, "saryn-prime", "abilityRange")).toBeGreaterThan(
+      value(m, "mesa-prime", "abilityRange") + 0.5,
+    );
+    expect(value(m, "mesa-prime", "abilityStrength")).toBeGreaterThan(
+      value(make("mesa-prime"), "mesa-prime", "abilityStrength"),
+    );
+    // Augments are chosen because players use them, and say so.
+    expect(s.added).toContain("contagion-cloud");
+    expect(s.popular["contagion-cloud"]).toBe(0.8);
+    expect(m.added).toContain("ballistic-bullseye");
+  });
+
+  it("uses players' arcanes and shards first, and still shows this site's score", () => {
+    const s = make("saryn-prime", saryn);
+    expect(s.addedArcanes).toEqual(["arcane-energize", "molt-vigor"]);
+    const effects = s.addedShards.map((x) => x.effectId);
+    expect(effects.filter((e) => e === "ability-strength").length).toBeGreaterThanOrEqual(2);
+    expect(effects).toContain("casting-speed");
+    expect(s.popular["amber-archon-shard|casting-speed"]).toBe(1.2);
+    const result = calculateBuild(input("saryn-prime", s.configuration), catalog);
+    expect(s.score).toBe(scoreBuild(result, "nuke").score);
+  });
+
+  it("ignores counts that aren't ready", () => {
+    const without = make("saryn-prime");
+    const thin = make("saryn-prime", { ...saryn, ready: false });
+    expect(thin.learned).toBe(false);
+    expect(thin.configuration).toEqual(without.configuration);
+    expect(thin.popular).toEqual({});
   });
 });

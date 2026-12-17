@@ -5,6 +5,8 @@ import {
   buildWeight,
   COMMUNITY_RULES,
   countPlayerBuilds,
+  GOAL_RULES,
+  playerRule,
   createConfiguration,
   setArcane,
   setMod,
@@ -116,5 +118,40 @@ describe("counting player builds", () => {
     expect(countPlayerBuilds(broken, catalog, "v2")).toEqual([]);
     const unknown = many(20).map((b) => ({ ...b, warframeId: "nobody" }));
     expect(countPlayerBuilds(unknown, catalog, "v2")).toEqual([]);
+  });
+});
+
+describe("player targets", () => {
+  const stats = (abilityRange: number) => ({
+    builds: 25,
+    authors: 12,
+    likes: 100,
+    ready: true,
+    mods: [],
+    arcanes: [],
+    shards: [],
+    abilityStats: {
+      abilityStrength: 2,
+      abilityDuration: 1.3,
+      abilityEfficiency: 1.5,
+      abilityRange,
+    },
+  });
+  const abilityPoints = (r: ReturnType<typeof playerRule>) =>
+    (["abilityStrength", "abilityDuration", "abilityEfficiency", "abilityRange"] as const).reduce(
+      (sum, s) => sum + (r.measures[s]?.points ?? 0),
+      0,
+    );
+
+  it("follows what players reach, keeping the same points in all", () => {
+    const high = playerRule("nuke", stats(2.6));
+    const low = playerRule("nuke", stats(0.8));
+    expect(high.measures.abilityRange!.target).toBe(2.6);
+    expect(low.measures.abilityRange!.target).toBe(0.8);
+    expect(high.measures.abilityRange!.points).toBeGreaterThan(low.measures.abilityRange!.points);
+    expect(abilityPoints(high)).toBeCloseTo(abilityPoints({ ...GOAL_RULES.nuke }), 6);
+    expect(abilityPoints(low)).toBeCloseTo(abilityPoints({ ...GOAL_RULES.nuke }), 6);
+    // Energy isn't an ability stat, so it stays this site's.
+    expect(low.measures.energy).toEqual(GOAL_RULES.nuke.measures.energy);
   });
 });
