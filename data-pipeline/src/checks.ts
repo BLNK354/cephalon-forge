@@ -5,11 +5,19 @@ import {
   ModListSchema,
   ShardListSchema,
   WarframeListSchema,
+  WeaponArcaneListSchema,
+  WeaponListSchema,
+  WeaponModListSchema,
+  weaponArcaneFits,
+  weaponModFits,
   type Ability,
   type Arcane,
   type Mod,
   type Shard,
   type Warframe,
+  type Weapon,
+  type WeaponArcane,
+  type WeaponMod,
 } from "@cephalon-forge/shared";
 import type { IssueLog } from "./issues";
 
@@ -19,6 +27,9 @@ export interface Catalog {
   mods: Mod[];
   arcanes: Arcane[];
   shards: Shard[];
+  weapons: Weapon[];
+  weaponMods: WeaponMod[];
+  weaponArcanes: WeaponArcane[];
 }
 
 /** Schema, duplicate, reference and vocabulary checks on a normalized catalog. */
@@ -29,6 +40,9 @@ export function checkCatalog(catalog: Catalog, log: IssueLog): void {
     ["mods", ModListSchema.safeParse(catalog.mods)],
     ["arcanes", ArcaneListSchema.safeParse(catalog.arcanes)],
     ["shards", ShardListSchema.safeParse(catalog.shards)],
+    ["weapons", WeaponListSchema.safeParse(catalog.weapons)],
+    ["weaponMods", WeaponModListSchema.safeParse(catalog.weaponMods)],
+    ["weaponArcanes", WeaponArcaneListSchema.safeParse(catalog.weaponArcanes)],
   ] as const;
   for (const [name, result] of schemaChecks) {
     if (!result.success) {
@@ -79,6 +93,8 @@ export function checkCatalog(catalog: Catalog, log: IssueLog): void {
     }
   }
 
+  checkWeapons(catalog, log);
+
   for (const s of catalog.shards) {
     if (new Set(s.effects.map((e) => e.id)).size !== s.effects.length) {
       log.error("DUPLICATE_ID", `${s.name}: duplicate effect id`);
@@ -93,6 +109,12 @@ export function checkCatalog(catalog: Catalog, log: IssueLog): void {
     if (w.polarities.exilus) note(w.polarities.exilus);
   }
   catalog.mods.forEach((m) => note(m.polarity));
+  for (const w of catalog.weapons) {
+    w.polarities.normal.forEach(note);
+    if (w.polarities.exilus) note(w.polarities.exilus);
+    if (w.polarities.stance) note(w.polarities.stance);
+  }
+  catalog.weaponMods.forEach((m) => note(m.polarity));
   for (const [p, count] of seenPolarities) {
     if (!known.has(p))
       log.warn("UNKNOWN_POLARITY", `Polarity "${p}" used ${count}× is not recognised`);
@@ -103,6 +125,42 @@ export function checkCatalog(catalog: Catalog, log: IssueLog): void {
         "UNVERIFIED_POLARITY",
         `Source polarity "${p}" used ${seenPolarities.get(p)}×; its in-game meaning must be verified before capacity rules use it`,
       );
+    }
+  }
+}
+
+/** References and coverage for weapons: every mod and arcane fits something, every weapon gets mods. */
+function checkWeapons(catalog: Catalog, log: IssueLog): void {
+  const weaponIds = new Set(catalog.weapons.map((w) => w.id));
+  for (const m of catalog.weaponMods) {
+    const c = m.compatibility;
+    if (c.kind !== "rule") continue;
+    for (const id of c.weaponIds ?? []) {
+      if (!weaponIds.has(id)) {
+        log.error("MISSING_REFERENCE", `Weapon mod ${m.name}: weapon "${id}" not in catalog`);
+      }
+    }
+    if (m.sourceVariant !== "pvp" && !catalog.weapons.some((w) => weaponModFits(m, w))) {
+      log.warn("MOD_FITS_NOTHING", `Weapon mod ${m.name} (${m.id}) fits no weapon in the catalog`);
+    }
+  }
+  for (const a of catalog.weaponArcanes) {
+    if (!catalog.weapons.some((w) => weaponArcaneFits(a, w))) {
+      log.warn("ARCANE_FITS_NOTHING", `Weapon arcane ${a.name} fits no weapon in the catalog`);
+    }
+  }
+
+  const usable = catalog.weaponMods.filter((m) => m.sourceVariant === "standard");
+  for (const w of catalog.weapons) {
+    const fits = usable.filter((m) => weaponModFits(m, w));
+    if (fits.filter((m) => m.category !== "stance").length < 10) {
+      log.warn("FEW_MODS", `${w.name} fits only ${fits.length} mods; check its type and tags`);
+    }
+    if (w.slot === "melee" && !fits.some((m) => m.category === "stance")) {
+      log.info("NO_STANCE", `${w.name} (${w.className}) has no stance`);
+    }
+    if (w.slot !== "melee" && !w.attacks.length) {
+      log.warn("NO_ATTACKS", `${w.name} lists no attacks`);
     }
   }
 }

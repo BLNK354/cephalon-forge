@@ -6,7 +6,7 @@
  */
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { WFCD_SOURCE, rawDirFor } from "../config";
+import { WFCD_SOURCE, WIKI_SOURCE, rawDirFor } from "../config";
 import { sha256, writeJson } from "../release-io";
 import { readArgs } from "./args";
 
@@ -38,6 +38,16 @@ for (const file of WFCD_SOURCE.files) {
   writeFileSync(join(dir, file), body, "utf8");
   files.push({ file, url, sha256: sha256(body), bytes: Buffer.byteLength(body) });
   console.log(`✓ ${file} (${(Buffer.byteLength(body) / 1024).toFixed(0)} KiB)`);
+}
+
+for (const { file, title, revision } of WIKI_SOURCE.modules) {
+  const url = WIKI_SOURCE.fileUrl(title, revision);
+  const body = await download(url);
+  if (!/\breturn\b/.test(body))
+    throw new Error(`${title} @${revision} doesn't look like a Lua table`);
+  writeFileSync(join(dir, file), body, "utf8");
+  files.push({ file, url, sha256: sha256(body), bytes: Buffer.byteLength(body) });
+  console.log(`✓ ${file} (${title} @${revision})`);
 }
 
 // The source's README badge carries the game update it was built from.

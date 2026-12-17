@@ -1,10 +1,15 @@
-import type {
-  Ability,
-  Arcane,
-  GameDataManifest,
-  Mod,
-  Shard,
-  Warframe,
+import {
+  weaponArcaneFits,
+  weaponModFits,
+  type Ability,
+  type Arcane,
+  type GameDataManifest,
+  type Mod,
+  type Shard,
+  type Warframe,
+  type Weapon,
+  type WeaponArcane,
+  type WeaponMod,
 } from "@cephalon-forge/shared";
 import { currentRelease } from "./current.generated";
 
@@ -19,9 +24,13 @@ export const abilities = currentRelease.abilities as unknown as Ability[];
 export const mods = currentRelease.mods as unknown as Mod[];
 export const arcanes = currentRelease.arcanes as unknown as Arcane[];
 export const shards = currentRelease.shards as unknown as Shard[];
+export const weapons = currentRelease.weapons as unknown as Weapon[];
+export const weaponMods = currentRelease.weaponMods as unknown as WeaponMod[];
+export const weaponArcanes = currentRelease.weaponArcanes as unknown as WeaponArcane[];
 
 const warframeById = new Map(warframes.map((w) => [w.id, w]));
 const abilityById = new Map(abilities.map((a) => [a.id, a]));
+const weaponById = new Map(weapons.map((w) => [w.id, w]));
 
 export function getWarframe(id: string): Warframe | undefined {
   return warframeById.get(id);
@@ -43,4 +52,32 @@ export function getSpecificMods(warframe: Warframe): Mod[] {
       m.compatibility.kind === "warframe-specific" &&
       m.compatibility.warframeIds.includes(warframe.id),
   );
+}
+
+export function getWeapon(id: string): Weapon | undefined {
+  return weaponById.get(id);
+}
+
+/** Other weapons of the same family, e.g. Soma ↔ Soma Prime. */
+export function getWeaponVariants(weapon: Weapon): Weapon[] {
+  return weapons.filter((w) => w.familyName === weapon.familyName && w.id !== weapon.id);
+}
+
+/** Every mod that fits this weapon, stances included. */
+export function getModsForWeapon(weapon: Weapon): WeaponMod[] {
+  return weaponMods.filter((m) => weaponModFits(m, weapon));
+}
+
+/** Mods that only fit this weapon's family or a few named weapons, e.g. syndicate augments. */
+export function getSpecificWeaponMods(weapon: Weapon): WeaponMod[] {
+  return getModsForWeapon(weapon).filter(
+    (m) =>
+      m.compatibility.kind === "rule" &&
+      m.compatibility.weaponIds !== null &&
+      m.category !== "stance",
+  );
+}
+
+export function getArcanesForWeapon(weapon: Weapon): WeaponArcane[] {
+  return weaponArcanes.filter((a) => weaponArcaneFits(a, weapon));
 }

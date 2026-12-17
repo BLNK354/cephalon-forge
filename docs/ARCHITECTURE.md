@@ -114,6 +114,18 @@ errors, warnings, and the list of game rules it relied on.
   (`flat` and `bonus` on each stat line) because they're added after them.
 - A shard that gives Shields or Energy to a Warframe without that stat adds nothing and warns.
 
+## Weapons (V0.6, step 1)
+
+- Data release v3 adds `weapons.json`, `weapon-mods.json` and `weapon-arcanes.json`. The Warframe
+  files are byte-identical to v2.
+- A weapon mod's `compatibility` is `{kind: "rule", slot, weaponTypes, weaponIds, anyOfTags,
+excludedTags}` or `{kind: "unresolved"}`. `weaponModFits` and `weaponArcaneFits` in shared decide
+  what fits; the pipeline's checks fail a release if a mod (other than Conclave) fits nothing or a
+  weapon fits fewer than ten standard mods.
+- Weapon class and tags come from the Warframe Wiki's data tables, read by a small Lua table parser
+  (`data-pipeline/src/lua-table.ts`) that never runs the code.
+- `/weapons` and `/weapons/[id]` show the unmodded weapon. The builder comes in step 3.
+
 ## Engine coverage
 
 Effect coverage is reported on two axes instead of one: `implementation`

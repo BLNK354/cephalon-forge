@@ -42,6 +42,20 @@ const imageByUniqueName = (file: string) =>
 const frames = imageByUniqueName("Warframes.json");
 const mods = imageByUniqueName("Mods.json");
 const arcanes = imageByUniqueName("Arcanes.json");
+const weaponImages = new Map([
+  ...imageByUniqueName("Primary.json"),
+  ...imageByUniqueName("Secondary.json"),
+  ...imageByUniqueName("Melee.json"),
+]);
+
+// Like the builder: a variant copy (Flawed, Conclave…) only shows when no standard mod
+// has its name, so only those need art.
+const standardWeaponModNames = new Set(
+  catalog.weaponMods.filter((m) => m.sourceVariant === "standard").map((m) => m.name),
+);
+const shownWeaponMods = catalog.weaponMods.filter(
+  (m) => m.sourceVariant === "standard" || !standardWeaponModNames.has(m.name),
+);
 
 // Forma, Reactor and shard icons live in a file the catalog doesn't need.
 const misc = (await (await get(WFCD_SOURCE.fileUrl(tag, "Misc.json"))).json()) as RawItem[];
@@ -62,6 +76,24 @@ const jobs: Job[] = [
   })),
   ...catalog.arcanes.map((a) => ({
     folder: "arcanes",
+    id: a.id,
+    imageName: arcanes.get(a.source.uniqueName),
+    size: 160,
+  })),
+  ...catalog.weapons.map((w) => ({
+    folder: "weapons",
+    id: w.id,
+    imageName: weaponImages.get(w.source.uniqueName),
+    size: 320,
+  })),
+  ...shownWeaponMods.map((m) => ({
+    folder: "weapon-mods",
+    id: m.id,
+    imageName: mods.get(m.source.uniqueName),
+    size: 192,
+  })),
+  ...catalog.weaponArcanes.map((a) => ({
+    folder: "weapon-arcanes",
     id: a.id,
     imageName: arcanes.get(a.source.uniqueName),
     size: 160,

@@ -46,7 +46,9 @@ ${Object.entries(CATALOG_FILES)
   .map(([key, file]) => `import ${key} from "../releases/${release}/${file}";`)
   .join("\n")}
 
-export const currentRelease = { manifest, ${Object.keys(CATALOG_FILES).join(", ")} };
+export const currentRelease = {
+${["manifest", ...Object.keys(CATALOG_FILES)].map((key) => `  ${key},`).join("\n")}
+};
 `,
   "utf8",
 );

@@ -22,7 +22,14 @@ export const WFCD_SOURCE = {
   license: "MIT (WFCD/warframe-items). Game data © Digital Extremes Ltd.",
   attribution:
     "Catalog data from WFCD/warframe-items (https://github.com/WFCD/warframe-items), MIT licence, compiled from Digital Extremes' public data exports.",
-  files: ["Warframes.json", "Mods.json", "Arcanes.json"] as const,
+  files: [
+    "Warframes.json",
+    "Mods.json",
+    "Arcanes.json",
+    "Primary.json",
+    "Secondary.json",
+    "Melee.json",
+  ] as const,
   fileUrl: (version: string, file: string) =>
     `https://raw.githubusercontent.com/WFCD/warframe-items/${version}/data/json/${file}`,
   readmeUrl: (version: string) =>
@@ -35,6 +42,31 @@ export const WFCD_SOURCE = {
  */
 export const SHARD_ATTRIBUTION =
   "Archon Shard values authored from the Warframe Wiki (https://wiki.warframe.com/w/Archon_Shard), cross-checked with WFCD/warframe-worldstate-data v3.21.2 (MIT).";
+
+/**
+ * The Warframe Wiki's weapon and mod data tables (Lua modules), pinned to a
+ * revision so a release can be rebuilt exactly. We take only facts from them:
+ * each weapon's class and compatibility tags, and each mod's compatibility
+ * tags, matched by DE's internal name. Read 2026-12-17.
+ */
+export const WIKI_SOURCE = {
+  dataset: "warframe-wiki",
+  license: "CC BY-NC-SA 3.0 (Warframe Wiki). Game data © Digital Extremes Ltd.",
+  attribution:
+    "Weapon classes and compatibility tags from the Warframe Wiki (https://wiki.warframe.com), CC BY-NC-SA 3.0.",
+  modules: [
+    { file: "wiki-weapons-primary.lua", title: "Module:Weapons/data/primary", revision: 2830076 },
+    {
+      file: "wiki-weapons-secondary.lua",
+      title: "Module:Weapons/data/secondary",
+      revision: 2830876,
+    },
+    { file: "wiki-weapons-melee.lua", title: "Module:Weapons/data/melee", revision: 2832340 },
+    { file: "wiki-mods.lua", title: "Module:Mods/data", revision: 2830235 },
+  ] as const,
+  fileUrl: (title: string, revision: number) =>
+    `https://wiki.warframe.com/index.php?title=${encodeURIComponent(title)}&oldid=${revision}&action=raw`,
+};
 
 export type SourceFile = (typeof WFCD_SOURCE.files)[number];
 

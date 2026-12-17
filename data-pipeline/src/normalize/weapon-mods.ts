@@ -1,0 +1,222 @@
+import type {
+  ModSourceVariantSchema,
+  Weapon,
+  WeaponMod,
+  WeaponModCompatibility,
+  WeaponSlot,
+} from "@cephalon-forge/shared";
+import type { z } from "zod";
+import {
+  WEAPON_MOD_GROUPS,
+  WEAPON_MOD_TARGET_ALIASES,
+  normalizeTag,
+} from "../authored/weapon-mod-groups";
+import type { IssueLog } from "../issues";
+import type { RawMod, WikiMod } from "../raw-schemas";
+import { slugify, stripGameMarkup, uniqueNameTail } from "../text";
+import type { WikiData } from "./wiki";
+
+type Category = WeaponMod["category"];
+type SourceVariant = z.infer<typeof ModSourceVariantSchema>;
+
+const CATEGORY_BY_TYPE: Record<string, Category> = {
+  "Primary Mod": "primary",
+  "Shotgun Mod": "primary",
+  "Secondary Mod": "secondary",
+  "Melee Mod": "melee",
+  "Stance Mod": "stance",
+};
+
+const slotOf = (category: Category): WeaponSlot => (category === "stance" ? "melee" : category);
+
+/** Like the Warframe mods' variant, from the source path. Anything unrecognised is "other". */
+export function weaponSourceVariantOf(uniqueName: string): SourceVariant {
+  if (/\/PvPMods\/|PvPAugment/.test(uniqueName)) return "pvp";
+  if (/\/Beginner\//.test(uniqueName)) return "beginner";
+  if (/\/Intermediate\//.test(uniqueName)) return "intermediate";
+  if (/\/Expert\//.test(uniqueName)) return "expert";
+  if (
+    /^\/Lotus\/Upgrades\/Mods\//.test(uniqueName) ||
+    /^\/Lotus\/Weapons\/Tenno\/Melee\/MeleeTrees\//.test(uniqueName) ||
+    /^\/Lotus\/Upgrades\/Grimoire\//.test(uniqueName) ||
+    // Tennokai mods and weapon augments that live with their weapon.
+    /^\/Lotus\/Upgrades\/EmpoweredHeavyMelee\//.test(uniqueName) ||
+    /^\/Lotus\/Weapons\/Tenno\/.+Augment$/.test(uniqueName)
+  ) {
+    return "standard";
+  }
+  return "other";
+}
+
+/**
+ * Weapons a target names: a whole family ("Burston" → Burston, Burston Prime) or one weapon.
+ * Looks in the mod's own slot first, then the others: Detron and Embolist are secondaries
+ * that take shotgun and rifle augments.
+ */
+function weaponsNamed(target: string, slot: WeaponSlot, weapons: Weapon[]): Weapon[] {
+  const name = WEAPON_MOD_TARGET_ALIASES[target] ?? target;
+  const match = (list: Weapon[]) => {
+    const family = list.filter((w) => w.familyName === name);
+    return family.length ? family : list.filter((w) => w.name === name);
+  };
+  const own = match(weapons.filter((w) => w.slot === slot));
+  if (own.length) return own;
+  const elsewhere = match(weapons);
+  // Only when every match is in one slot, so the rule stays one slot.
+  return new Set(elsewhere.map((w) => w.slot)).size === 1 ? elsewhere : [];
+}
+
+/** "Dual Daggers" ~ "Dual Daggers", "Swords" ~ "Sword", "Staves" ~ "Staff". */
+function sameClass(target: string, className: string): boolean {
+  const key = (v: string) =>
+    v
+      .toLowerCase()
+      .replace(/staves|staff/g, "staff")
+      .split(/\s+/)
+      .map((word) => word.replace(/s$/, ""))
+      .join(" ");
+  return key(target) === key(className);
+}
+
+export function normalizeWeaponMods(
+  raws: RawMod[],
+  weapons: Weapon[],
+  wiki: WikiData,
+  dataset: string,
+  log: IssueLog,
+): WeaponMod[] {
+  const weaponMods = raws.filter((m) => CATEGORY_BY_TYPE[m.type] !== undefined);
+
+  // Flawed and other copies share a name but not an internal name; they take the
+  // wiki entry of the same name when theirs is missing.
+  const wikiByName = new Map<string, WikiMod | null>();
+  for (const entry of wiki.mods.values()) {
+    wikiByName.set(entry.Name, wikiByName.has(entry.Name) ? null : entry);
+  }
+  const wikiFor = (raw: RawMod) =>
+    wiki.mods.get(raw.uniqueName) ?? wikiByName.get(raw.name) ?? undefined;
+
+  // Melee class names ("Polearms", "Dual Daggers") → the stance tag weapons of that class
+  // carry ("POLEARMS_STANCE"), learnt from the stances themselves.
+  const stanceTagByTarget = new Map<string, string>();
+  for (const raw of weaponMods) {
+    if (CATEGORY_BY_TYPE[raw.type] !== "stance" || !raw.compatName) continue;
+    const tags = (wikiFor(raw)?.CompatibilityTags ?? []).map(normalizeTag);
+    if (tags.length === 1) stanceTagByTarget.set(raw.compatName, tags[0]!);
+  }
+
+  // Same id rules as Warframe mods: the name, a variant suffix only when names clash,
+  // and the uniqueName tail for anything still clashing.
+  const countBy = (ids: string[]) => {
+    const m = new Map<string, number>();
+    for (const id of ids) m.set(id, (m.get(id) ?? 0) + 1);
+    return m;
+  };
+  const nameCounts = countBy(weaponMods.map((m) => slugify(m.name)));
+  const baseIds = weaponMods.map((m) => {
+    const slug = slugify(m.name);
+    const variant = weaponSourceVariantOf(m.uniqueName);
+    return nameCounts.get(slug)! > 1 && variant !== "standard" ? `${slug}-${variant}` : slug;
+  });
+  const counts = countBy(baseIds);
+
+  return weaponMods.map((raw, index) => {
+    const base = baseIds[index]!;
+    const id = counts.get(base)! > 1 ? `${base}-${uniqueNameTail(raw.uniqueName)}` : base;
+    const category = CATEGORY_BY_TYPE[raw.type]!;
+    const slot = slotOf(category);
+
+    for (const field of ["polarity", "rarity", "baseDrain", "fusionLimit"] as const) {
+      if (raw[field] === undefined) log.error("MISSING_FIELD", `Mod ${raw.name}: ${field} missing`);
+    }
+
+    const wikiMod = wikiFor(raw);
+    const wikiAnyOf = (wikiMod?.CompatibilityTags ?? []).map(normalizeTag).filter(Boolean);
+    const wikiExcluded = (wikiMod?.IncompatibilityTags ?? []).map(normalizeTag).filter(Boolean);
+    const target = raw.compatName ?? "";
+
+    let compatibility: WeaponModCompatibility = { kind: "unresolved", sourceTarget: target };
+    const rule = (
+      fields: Partial<Extract<WeaponModCompatibility, { kind: "rule" }>>,
+      useWikiTags = true,
+    ): WeaponModCompatibility => ({
+      kind: "rule",
+      slot: fields.slot ?? slot,
+      weaponTypes: fields.weaponTypes ?? null,
+      weaponIds: fields.weaponIds ? [...fields.weaponIds].sort() : null,
+      anyOfTags: [
+        ...new Set([...(fields.anyOfTags ?? []), ...(useWikiTags ? wikiAnyOf : [])]),
+      ].sort(),
+      excludedTags: [...new Set([...(fields.excludedTags ?? []), ...wikiExcluded])].sort(),
+    });
+
+    const group = WEAPON_MOD_GROUPS[target];
+    if (category === "stance") {
+      // The stance tag, or the class by name where the wiki's tags miss a weapon
+      // (typos such as Galariak Prime's SCYTHE_STANCE, or a stance with no tag).
+      const ids = weapons
+        .filter((w) => w.slot === "melee")
+        .filter(
+          (w) =>
+            wikiAnyOf.some((t) => w.compatibilityTags.includes(t)) ||
+            sameClass(target, w.className),
+        )
+        .map((w) => w.id);
+      if (ids.length) compatibility = rule({ weaponIds: ids }, false);
+    } else if (group && group.slot === slot) {
+      compatibility = rule({
+        weaponTypes: group.weaponTypes,
+        anyOfTags: group.anyOfTags,
+        excludedTags: group.excludedTags,
+      });
+    } else if (slot === "melee" && stanceTagByTarget.has(target)) {
+      compatibility = rule({ anyOfTags: [stanceTagByTarget.get(target)!] });
+    } else {
+      const named = weaponsNamed(target, slot, weapons);
+      if (named.length) {
+        compatibility = rule({ slot: named[0]!.slot, weaponIds: named.map((w) => w.id) });
+      }
+    }
+
+    if (compatibility.kind === "unresolved") {
+      log.warn(
+        "UNRESOLVED_MOD_TARGET",
+        `Weapon mod ${raw.name} (${id}): target "${target}" isn't a known group or weapon`,
+      );
+    }
+    if (!wikiMod && weaponSourceVariantOf(raw.uniqueName) !== "pvp") {
+      log.info("MOD_NOT_ON_WIKI", `Weapon mod ${raw.name} (${raw.uniqueName}) has no wiki tags`);
+    }
+
+    const rankDescriptions = raw.levelStats?.map((l) => l.stats.map(stripGameMarkup)) ?? null;
+    if (rankDescriptions && raw.fusionLimit !== undefined) {
+      if (rankDescriptions.length !== raw.fusionLimit + 1) {
+        log.warn(
+          "RANK_TEXT_MISMATCH",
+          `Mod ${raw.name}: ${rankDescriptions.length} rank descriptions for max rank ${raw.fusionLimit}`,
+        );
+      }
+    }
+
+    return {
+      id,
+      name: raw.name,
+      category,
+      polarity: raw.polarity ?? "unknown",
+      rarity: raw.rarity ?? "unknown",
+      baseDrain: raw.baseDrain ?? 0,
+      maxRank: raw.fusionLimit ?? 0,
+      compatibility,
+      sourceVariant: weaponSourceVariantOf(raw.uniqueName),
+      rankDescriptions,
+      sourceFlags: {
+        isExilus: raw.isExilus ?? false,
+        isUtility: raw.isUtility ?? false,
+        isAugment: raw.isAugment ?? false,
+        excludeFromCodex: raw.excludeFromCodex ?? false,
+      },
+      wikiUrl: raw.wikiaUrl ?? null,
+      source: { dataset, uniqueName: raw.uniqueName },
+    };
+  });
+}

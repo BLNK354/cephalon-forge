@@ -1,6 +1,14 @@
 import { MISSING_ART } from "./gameArt.generated";
 
-export type ArtFolder = "warframes" | "mods" | "arcanes" | "shards" | "items";
+export type ArtFolder =
+  | "warframes"
+  | "mods"
+  | "arcanes"
+  | "shards"
+  | "items"
+  | "weapons"
+  | "weapon-mods"
+  | "weapon-arcanes";
 
 /**
  * Set NEXT_PUBLIC_GAME_ART=off to run the site without any of Digital Extremes' art.

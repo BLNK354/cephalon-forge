@@ -9,7 +9,14 @@ import { join } from "node:path";
 import { z } from "zod";
 import { SCHEMA_VERSION } from "@cephalon-forge/shared";
 import { buildCatalog } from "../build-catalog";
-import { RELEASES_DIR, STAGING_DIR, WFCD_SOURCE, SHARD_ATTRIBUTION, rawDirFor } from "../config";
+import {
+  RELEASES_DIR,
+  SHARD_ATTRIBUTION,
+  STAGING_DIR,
+  WFCD_SOURCE,
+  WIKI_SOURCE,
+  rawDirFor,
+} from "../config";
 import { diffCatalogs } from "../diff";
 import { IssueLog } from "../issues";
 import {
@@ -52,7 +59,8 @@ for (const f of snapshot.files) {
     console.error(`${f.file} no longer matches its snapshot hash. Re-fetch the snapshot.`);
     process.exit(1);
   }
-  rawFiles[f.file] = JSON.parse(body.toString("utf8"));
+  const text = body.toString("utf8");
+  rawFiles[f.file] = f.file.endsWith(".lua") ? text : JSON.parse(text);
 }
 
 const log = new IssueLog();
@@ -61,6 +69,18 @@ const { catalog, excluded } = buildCatalog(
     warframes: rawFiles["Warframes.json"],
     mods: rawFiles["Mods.json"],
     arcanes: rawFiles["Arcanes.json"],
+    weapons: [
+      ...((rawFiles["Primary.json"] as unknown[] | undefined) ?? []),
+      ...((rawFiles["Secondary.json"] as unknown[] | undefined) ?? []),
+      ...((rawFiles["Melee.json"] as unknown[] | undefined) ?? []),
+    ],
+    wiki: {
+      weapons: WIKI_SOURCE.modules
+        .filter((m) => m.file.startsWith("wiki-weapons-"))
+        .map((m) => rawFiles[m.file])
+        .filter((text): text is string => typeof text === "string"),
+      mods: (rawFiles["wiki-mods.lua"] as string | undefined) ?? null,
+    },
   },
   WFCD_SOURCE.dataset,
   log,
@@ -88,8 +108,8 @@ const manifest = {
   source: {
     dataset: WFCD_SOURCE.dataset,
     sourceVersion,
-    license: WFCD_SOURCE.license,
-    attribution: `${WFCD_SOURCE.attribution} ${SHARD_ATTRIBUTION}`,
+    license: `${WFCD_SOURCE.license} Weapon classes and tags: ${WIKI_SOURCE.license}`,
+    attribution: `${WFCD_SOURCE.attribution} ${SHARD_ATTRIBUTION} ${WIKI_SOURCE.attribution}`,
   },
   files: { ...CATALOG_FILES },
   counts: Object.fromEntries(Object.entries(catalog).map(([k, v]) => [k, v.length])),

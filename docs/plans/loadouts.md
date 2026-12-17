@@ -1,0 +1,273 @@
+# Plan: all equipment and loadouts (V0.6)
+
+Status: planned (2026-12-17). Not started.
+
+## The idea
+
+Today the site only builds Warframes. V0.6 adds the rest of a player's equipment, one kind at a
+time, each with its own builder, saving and sharing. Where it makes sense, it also gets the build
+maker, typed requests and remixes. Then V0.6 lets a player put the pieces together as a loadout.
+
+The master plan's V0.6 names primary, secondary and melee weapons, companions and their weapons,
+Operator and Drifter "where feasible", loadouts, and how equipment works together. The master plan
+also leaves room for "other supported equipment". This plan adds Archwing, arch-guns, arch-melee,
+Necramechs, K-Drives, Railjack, Rivens, Kitguns, Zaws, Hounds and MOAs, and a build maker for
+weapons and the other kinds where it can be done well.
+
+The master plan's rule still applies: add each kind only once its data, mechanics, checks and
+tests are ready. So the work is split into phases, and every step can go live on its own. The
+Warframe builder keeps working the same way throughout.
+
+V0.6 is now several times bigger than V0.5. The phases are in order of how much players use each
+kind, so the most useful parts arrive first.
+
+## What already exists
+
+- **Source data** (WFCD warframe-items, pinned at `v1.1276.58`):
+  - `Mods.json` has every mod kind, not just Warframe mods. That includes primary, shotgun,
+    secondary, melee, stance, companion, Archwing, arch-gun, arch-melee, Necramech, K-Drive and
+    Plexus (Railjack) mods.
+  - Weapons with fixed stats are in their own files: primary (199), secondary (149), melee (216),
+    sentinel weapons (24), arch-guns (20) and arch-melee (8).
+  - So are companions: sentinels (17) and fixed-stat beasts such as Kavats, Kubrows, Vulpaphylas
+    and Predasites. Archwings (5) are in their own file too.
+  - Necramechs (Bonewidow and Voidrig) sit in `Warframes.json`; we drop them today.
+  - Railjack armaments are in `Railjack.json`.
+  - Weapon, melee and companion arcanes are in `Arcanes.json`; we drop them today.
+- **Gaps in the source:**
+  - Kitguns, Zaws, Hounds, MOAs, amps and K-Drives are listed only as parts, with no stats.
+  - Railjack components (reactors, shields, engines) have random stats, like Rivens.
+  - Melee classes (sword, nikana…), which stances need, aren't in the source.
+  - The plan says, for each gap, what we write by hand from the wiki (with credit, as we did for
+    Archon Shards) or ask the player to type in.
+- **The engine:** slots, polarities, capacity, Forma, the stat sheet, effect parsing from mod text,
+  conflicts, scoring, the build maker, remixes, typed requests and comparing. All of it assumes a
+  Warframe today.
+- **Saving and sharing:** saved builds, shared builds, the community pages, copying with credit,
+  compare links, moderation and the Firestore rules for all of them.
+
+## How each phase works
+
+### Phase A: weapons (primary, secondary, melee)
+
+**1. Weapon data (data release v3)** (done)
+
+- The pipeline fetches `Primary.json`, `Secondary.json` and `Melee.json` at the pinned tag, with
+  their SHA-256 in the manifest.
+- `weapons.json` stores each weapon with DE's type (rifle, shotgun, bow, sniper, launcher, pistol,
+  dual pistols, thrown, melee) and its in-game class.
+- Weapon mods and arcanes went into their own files, `weapon-mods.json` and
+  `weapon-arcanes.json`, so the Warframe files stay exactly as they were in v2.
+- Compatibility is a rule: a slot, weapon types, named weapons, and tags. Groups such as "Rifle"
+  (also bows, snipers and launchers) are written by hand; tags and classes come from pinned
+  revisions of the Warframe Wiki's data tables (see `docs/DATA_SOURCES.md`).
+- **Melee classes** come from the wiki's table rather than a hand-written list; every melee
+  weapon has one and at least one stance (tested).
+- Primary, secondary and melee arcanes join the catalog, and so do weapon pictures.
+- New pages: `/weapons` and `/weapons/[id]`.
+- The catalog grows a lot, but it's only read on the server; the browser gets only what each page
+  sends it.
+
+**2. The engine learns about equipment kinds and weapon stats**
+
+- An **equipment kind** describes what the engine took for granted until now:
+  - the slots (a weapon's 8 plus Exilus and arcane; melee's stance slot);
+  - max rank and capacity (Catalyst, rank-40 weapons, a stance's capacity like an aura's);
+  - which mods fit;
+  - which stats it has.
+
+  Warframes become one kind, and their tests must pass unchanged.
+
+- **Arsenal stats:**
+  - damage by type and total damage;
+  - critical chance and multiplier, and status chance;
+  - fire rate (attack speed for melee), multishot, magazine and reload;
+  - melee range.
+
+  The rules are checked on the wiki and pinned in tests with real numbers. They include which mods
+  add base damage, elemental mods adding a share of the modded damage, and two elements combining
+  by their order in the slots (the weapon's own element combines last).
+
+- **Damage numbers without enemies:**
+  - average damage per shot, with critical hits averaged in;
+  - burst damage per second;
+  - sustained damage per second, counting reloads;
+  - status hits per second.
+
+  These are labelled "no enemies, armour or conditions". V0.7 adds enemies.
+
+- Effects the arsenal doesn't count (on kill, on headshot, Galvanized stacks, combo multiplier) are
+  listed as "not counted", with the reason.
+
+**3. Primary and secondary builder**
+
+- `/builder/weapon/[id]`, the same editor as for Warframes, without the Warframe-only parts.
+- **Saved builds** get a `kind` field. A missing `kind` means a Warframe build, so existing builds
+  keep working. Other kinds store `itemId`. The Firestore rules check each kind's shape and deploy
+  before the website.
+- "My builds" shows every kind, with a filter.
+
+**4. Melee**
+
+Stance slot, melee arcanes, attack speed, range, follow-through, and heavy-attack and slam damage
+where the source gives them.
+
+**5. Riven mods**
+
+- The player types in their Riven: which weapon it's for, its stats and their values.
+- The engine checks the stats against the Riven rules on the wiki (how many positive and negative
+  stats, and which stats are allowed). Values outside the weapon's usual range get a warning.
+- A Riven is stored with the build, never shared separately.
+
+**6. Weapon build maker, typed requests and remixes**
+
+- **Goals:** sustained damage, burst damage, critical-focused, status-focused, and comfort
+  (magazine, reload, ammo). Each has a score that adds up its parts, shown like Warframe scores.
+- The same limits as for Warframes apply: Forma, mods you don't have, mods to include or leave
+  out, and arcanes.
+- **Typed requests** learn weapon words: "Soma Prime crit build, 2 forma, no Primed mods". The AI
+  still only reads the request.
+- Remixes of shared weapon builds work as they do for Warframes.
+- "Learn from players' builds" also counts public weapon builds.
+- In V0.7, the scores take enemies into account; the goals stay the same.
+
+**7. Sharing and comparing weapon builds**
+
+Publishing, the community pages (filter by kind), copying with credit, reporting and moderation,
+and comparing two builds of the same kind of equipment.
+
+### Phase B: companions
+
+**8. Sentinels, fixed-stat beasts and companion weapons**
+
+- Data:
+  - `Sentinels.json`, `Pets.json` and `SentinelWeapons.json`;
+  - companion mods with kinds (any companion, robotic, beast, Kavat, Kubrow, sentinel…);
+  - companion pictures.
+- Stats: health, shield and armour after mods, and precept slots.
+- Companion weapons are built like primary weapons.
+
+**9. Hounds and MOAs**
+
+They're built from parts. We write the part stats by hand from the wiki, with credit, and check
+that every part has stats.
+
+**10. Companion build maker**
+
+- Goals: survival, and support (precepts and auras such as Vacuum).
+- Companion weapons use the weapon goals.
+
+### Phase C: loadouts
+
+**11. Loadouts**
+
+- A loadout has a name and points at the player's saved builds: Warframe, primary, secondary,
+  melee, companion and companion weapon. Later phases add Archwing, arch-gun, arch-melee,
+  Necramech, K-Drive and Operator.
+- Changing a build changes every loadout that uses it. A deleted build is marked as missing.
+- **Sharing** a loadout publishes a copy of each build inside it, so the shared loadout stays as it
+  was shared.
+- Pages: `/loadouts`, `/loadouts/[id]` and `/community/loadouts/[id]`.
+- New Firestore collections `loadouts` and `publishedLoadouts`, with rules and rules tests.
+
+**12. How the pieces work together, and comparing loadouts**
+
+- **Auras on weapons:** Rifle Amp, Pistol Amp, Steel Charge and the like raise the loadout's weapon
+  stats, marked "from your Warframe's aura".
+- **Notes**, each with its reason:
+  - damage types the loadout lacks;
+  - whether each weapon leans on critical hits or status;
+  - companion mods that need something the loadout doesn't have.
+
+  They're labelled as notes, not scores.
+
+- **Making a whole loadout:** the build maker makes each piece for one shared goal ("Steel Path
+  survival loadout"). It's one typed request, with an explanation per piece.
+- **Comparing two loadouts** slot by slot.
+
+### Phase D: Archwing and Necramechs
+
+**13. Archwing, arch-guns and arch-melee**
+
+- The data is in the source with fixed stats.
+- Archwing is built like a Warframe (abilities, survival, speed). Arch-guns and arch-melee are
+  built like weapons.
+- Arch-guns are also the heavy weapon used in normal missions, so they appear in both kinds of
+  loadout.
+- The build maker covers all three.
+
+**14. Necramechs**
+
+- Bonewidow and Voidrig come back into the catalog as their own kind, with Necramech mods.
+  Necramechs carry arch-guns, so those builds are shared with Phase D's arch-gun builds.
+- The build maker covers Necramechs.
+
+### Phase E: modular weapons
+
+**15. Kitguns and Zaws**
+
+- These are built from parts (chamber, grip and loader; strike, grip and link). We write the part
+  stats by hand from the wiki, with credit.
+- The builder picks the parts first, then the mods. Kitgun and Zaw arcanes come in.
+- The weapon build maker covers them once the part stats are verified.
+
+### Phase F: other systems (where feasible)
+
+**16. K-Drives**
+
+- Parts and K-Drive mods. Stats are shown only where the wiki gives them.
+- No build maker: K-Drive builds are about tricks and feel, which a score can't judge well.
+
+**17. Operator and Drifter**
+
+- Amps (prism, scaffold and brace; part stats written by hand from the wiki), Focus school, and
+  Operator and Amp arcanes.
+- The build maker covers amps, on damage numbers like weapons.
+
+**18. Railjack**
+
+- Plexus mods (integrated, battle and tactical), armaments from the source, and components whose
+  random stats the player types in, like Rivens.
+- Decide in this step whether a build maker is worth it. Railjack's mechanics are the least covered
+  by the source.
+
+### At the end of every phase
+
+Update the README milestones, `ARCHITECTURE.md`, `DATA_SOURCES.md` (new files and anything written
+by hand) and this plan's status, then run the full browser test run. After Phase A, the header
+changes to V0.6.
+
+## Which kinds get the build maker
+
+| Kind                                    | Builder | Build maker, typed requests, remixes |
+| --------------------------------------- | ------- | ------------------------------------ |
+| Primary, secondary, melee (with Rivens) | yes     | yes (Phase A)                        |
+| Sentinels, beasts, Hounds, MOAs         | yes     | yes (Phase B)                        |
+| Companion weapons                       | yes     | yes (Phase B)                        |
+| Whole loadouts                          | yes     | yes (Phase C)                        |
+| Archwing, arch-guns, arch-melee         | yes     | yes (Phase D)                        |
+| Necramechs                              | yes     | yes (Phase D)                        |
+| Kitguns, Zaws                           | yes     | yes, once part stats are verified    |
+| Operator amps                           | yes     | yes (Phase F)                        |
+| K-Drives                                | yes     | no: no fair score for tricks         |
+| Railjack                                | yes     | decided in step 18                   |
+
+## Still not planned
+
+Exalted weapons (Exalted Blade and similar, modded through their Warframe), Parazon mods and
+Tektolyst artifacts. Say if you want any of them.
+
+## Risks
+
+- **Weapon maths is easy to get subtly wrong** (elemental order, which mods are base damage). Every
+  rule gets a wiki link and a test with real numbers before the UI shows it.
+- **Hand-written data** (melee classes, Kitgun, Zaw, Hound, MOA and amp parts) can go stale after a
+  game update, and the importer can't detect it. `DATA_SOURCES.md` lists each file to recheck, as
+  it does for Archon Shards.
+- **Size:** about 1,000 more items, plus their pictures. Watch page load size and repository size,
+  and load each kind only where it's needed.
+- **Free tiers:** more collections and pages mean more Firestore reads, and a loadout page reads up
+  to six builds or more. Shared loadouts are single documents (copies), so a shared page is one
+  read. The AI still only reads requests, so its free allowance is used the same way as today.
+- **Length:** this is the biggest release so far. Each step is shippable, so it can be paused after
+  any phase without leaving anything half-done.

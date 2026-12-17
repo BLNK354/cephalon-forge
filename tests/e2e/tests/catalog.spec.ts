@@ -27,3 +27,32 @@ test("an unknown Warframe shows a helpful page", async ({ page }) => {
   await page.goto("/builder/not-a-warframe");
   await expect(page.getByRole("heading", { name: "Warframe not found" })).toBeVisible();
 });
+
+test("filtering weapons by slot and class leads to a weapon's page", async ({ page }) => {
+  await page.goto("/weapons");
+  const results = page.getByText(/^\d+ of \d+ weapons$/);
+  await expect(results).toBeVisible();
+
+  // Clicking before React has hydrated is lost, so retry until the list reacts.
+  await expect(async () => {
+    await page.getByRole("button", { name: "Melee", exact: true }).click();
+    await expect(page.getByRole("button", { name: "Melee", exact: true })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+      { timeout: 500 },
+    );
+  }).toPass();
+  await page.getByLabel("Class").selectOption("Nikana");
+  await expect(results).toHaveText(/^6 of /);
+
+  await page.getByRole("link", { name: /Nikana Prime/ }).click();
+  await expect(page).toHaveURL("/weapons/nikana-prime");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Nikana Prime/);
+  await expect(page.getByRole("heading", { name: "Stances for Nikana" })).toBeVisible();
+  await expect(page.getByText("Blind Justice")).toBeVisible();
+});
+
+test("an unknown weapon shows a not-found page", async ({ page }) => {
+  await page.goto("/weapons/not-a-weapon");
+  await expect(page.getByRole("heading", { name: "Weapon not found" })).toBeVisible();
+});

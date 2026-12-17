@@ -6,9 +6,9 @@
 | ---------------- | -------------------------------------------------------------------------- |
 | Repository       | https://github.com/WFCD/warframe-items                                     |
 | Licence          | MIT (the collection and code). Game data itself © Digital Extremes Ltd.    |
-| Reviewed         | 2026-12-13                                                                 |
-| Version in use   | `v1.1276.58` (data release `v2`), game update 45.0.2 as reported by source |
-| Files used       | `Warframes.json`, `Mods.json`, `Arcanes.json` in `data/json/`              |
+| Reviewed         | 2026-12-17                                                                 |
+| Version in use   | `v1.1276.58` (data release `v3`), game update 45.0.2 as reported by source |
+| Files used       | `Warframes`, `Mods`, `Arcanes`, `Primary`, `Secondary`, `Melee` (`.json`)  |
 | How it's fetched | Raw files at the pinned git tag; SHA-256 recorded in each release manifest |
 | Attribution      | Shown on every catalog page and stored in each manifest                    |
 
@@ -37,6 +37,47 @@ Extremes' own public export data, MIT licensed, and widely used by Warframe comm
 - Seven arcanes (e.g. Arcane Liquid) have no equipment type and aren't on the wiki. They're treated
   as unreleased and excluded, as are four hidden Arcane Steadfast helper records.
 - Some texts contain a literal `\n`; the pipeline turns it into a line break.
+- Shotgun Chipflip is typed "Primary Arcane" but only fits shotguns in game. Arcanes named
+  "Shotgun …" or "Bow …" fit only that weapon type, whatever the type says (`ARCANE_TYPE_FROM_NAME`).
+- A weapon's `type` is DE's, not the in-game class: crossbows like Zhuge are "Rifle", so they take
+  rifle mods, which is right. Classes come from the wiki (below).
+- Weapons missing from the wiki are treated as unreleased or not player-usable and excluded:
+  Enkaus, the Doppelganger Grimoire and Dark Split-Sword. So are Sirocco (an Operator amp listed
+  as a pistol), Zaw parts and the wiki class "Exalted Weapon" (Exalted Blade and the like).
+
+## Warframe Wiki (weapon classes and mod tags)
+
+|                  |                                                                                 |
+| ---------------- | ------------------------------------------------------------------------------- |
+| Site             | https://wiki.warframe.com                                                       |
+| Licence          | CC BY-NC-SA 3.0 (non-commercial, attribution, share-alike)                      |
+| Reviewed         | 2026-12-17                                                                      |
+| Pages used       | `Module:Weapons/data/primary` rev 2830076, `…/secondary` rev 2830876,           |
+|                  | `…/melee` rev 2832340, `Module:Mods/data` rev 2830235                           |
+| How it's fetched | `action=raw` of each pinned revision; SHA-256 recorded in each release manifest |
+| Attribution      | Shown on every catalog page and stored in each manifest                         |
+
+**Why:** the WFCD files say which weapon a mod's text mentions, but not which weapons a mod
+actually fits. The wiki's Lua tables list each weapon's class (Nikana, Glaive…) and compatibility
+tags, and each mod's required and forbidden tags. We take only these facts, not any text, and only
+for this non-commercial site. `data-pipeline/src/lua-table.ts` reads the tables without running
+them.
+
+**How a weapon mod is matched** (`data-pipeline/src/normalize/weapon-mods.ts`):
+
+- The mod's group ("Rifle", "Shotgun", "Melee"…) maps to DE weapon types in the hand-written
+  `data-pipeline/src/authored/weapon-mod-groups.ts`.
+- The wiki's compatibility tags are **any of**; its incompatibility tags rule a weapon out.
+- Two tags the wiki leaves off some weapons are added from other data: `SEMI_AUTO` from the
+  trigger, `THROWN` from the Glaive class. Tags are compared without spaces, in capitals.
+- Stances match by tag or by class name. A mod naming a weapon fits its family ("Soma" covers
+  Soma Prime) unless it names an exact variant.
+- Flawed and Conclave copies take the wiki entry of the mod with the same name.
+- One mod is left unresolved on purpose: Harrowing Spire (a Bayonet stance for Vinquibus, whose
+  tag the wiki spells differently). It fits no weapon until the wiki agrees with itself.
+
+Recheck the revisions when a game update adds weapons or classes: update them in
+`data-pipeline/src/config.ts`, fetch again and read the build report.
 
 ## Archon Shards (authored)
 
@@ -53,7 +94,7 @@ Recheck this file by hand when a game update changes shards; the importer can't 
 
 ## Images
 
-Frame portraits, mod art, arcane, shard, Forma and Reactor icons come from the `data/img` folder of
+Frame portraits, weapon pictures, mod art, arcane, shard, Forma and Reactor icons come from the `data/img` folder of
 the same pinned warframe-items tag. `pnpm data:images` downloads, shrinks and saves them in
 `apps/web/public/game`, named by our own ids. Run it again after publishing a data release.
 

@@ -40,6 +40,20 @@ export function renderReport(input: {
     "",
   );
 
+  const weaponVariants = catalog.weaponMods.reduce<Record<string, number>>((acc, m) => {
+    acc[m.sourceVariant] = (acc[m.sourceVariant] ?? 0) + 1;
+    return acc;
+  }, {});
+  if (catalog.weaponMods.length) {
+    lines.push(
+      "Weapon mods by source variant: " +
+        Object.entries(weaponVariants)
+          .map(([k, v]) => `${k} ${v}`)
+          .join(", "),
+      "",
+    );
+  }
+
   lines.push("## Excluded source records", "");
   if (!excluded.length) lines.push("None.");
   for (const e of excluded) lines.push(`- **${e.name}**: ${e.reason}`);
@@ -75,7 +89,7 @@ export function renderReport(input: {
     "## Not in this release",
     "",
     "- Machine-readable mod effects and drain-per-rank rules (authored and verified in Milestones C/D).",
-    "- Weapon, Operator and Amp arcanes (the builder only covers Warframes).",
+    "- Rivens, Kitguns, Zaws, companions, Archwing, Necramechs, K-Drives, Railjack, and Kitgun, Zaw, Operator and Amp arcanes (later V0.6 steps).",
     "- Images (Digital Extremes artwork; licensing not cleared).",
     "",
   );

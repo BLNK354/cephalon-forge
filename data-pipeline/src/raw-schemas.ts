@@ -65,6 +65,82 @@ export const RawArcaneSchema = z.looseObject({
   wikiaUrl: z.string().optional(),
 });
 
+const RawDamageSchema = z.record(z.string(), z.number());
+
+export const RawAttackSchema = z.looseObject({
+  name: z.string().min(1),
+  speed: z.number().optional(),
+  /** Percent, unlike the weapon's top-level fractions. */
+  crit_chance: z.number().optional(),
+  crit_mult: z.number().optional(),
+  status_chance: z.number().optional(),
+  shot_type: z.string().optional(),
+  charge_time: z.number().optional(),
+  damage: RawDamageSchema,
+});
+
+/** A record from Primary.json, Secondary.json or Melee.json. */
+export const RawWeaponSchema = z.looseObject({
+  uniqueName: z.string().min(1),
+  name: z.string().min(1),
+  type: z.string(),
+  productCategory: z.string().optional(),
+  description: z.string().optional(),
+  masteryReq: z.number().optional(),
+  maxLevelCap: z.number().optional(),
+  polarities: z.array(z.string()).optional(),
+  exilusPolarity: z.string().optional(),
+  stancePolarity: z.string().optional(),
+  trigger: z.string().optional(),
+  criticalChance: z.number().optional(),
+  criticalMultiplier: z.number().optional(),
+  procChance: z.number().optional(),
+  fireRate: z.number().optional(),
+  multishot: z.number().optional(),
+  magazineSize: z.number().optional(),
+  reloadTime: z.number().optional(),
+  totalDamage: z.number().optional(),
+  damage: RawDamageSchema.optional(),
+  range: z.number().optional(),
+  followThrough: z.number().optional(),
+  blockingAngle: z.number().optional(),
+  comboDuration: z.number().optional(),
+  heavyAttackDamage: z.number().optional(),
+  windUp: z.number().optional(),
+  slamAttack: z.number().optional(),
+  heavySlamAttack: z.number().optional(),
+  slideAttack: z.number().optional(),
+  attacks: z.array(RawAttackSchema).optional(),
+  disposition: z.number().optional(),
+  isPrime: z.boolean().optional(),
+  vaulted: z.boolean().optional(),
+  releaseDate: z.string().optional(),
+  introduced: z.looseObject({ name: z.string() }).optional(),
+  wikiaUrl: z.string().optional(),
+  excludeFromCodex: z.boolean().optional(),
+});
+
+/** The fields we read from the wiki's weapon tables. */
+export const WikiWeaponSchema = z.looseObject({
+  Name: z.string().min(1),
+  InternalName: z.string().min(1),
+  Class: z.string().min(1),
+  Family: z.string().optional(),
+  CompatibilityTags: z.array(z.string()).optional(),
+});
+
+/** The fields we read from the wiki's mod table. */
+export const WikiModSchema = z.looseObject({
+  Name: z.string().min(1),
+  InternalName: z.string().min(1),
+  CompatibilityTags: z.array(z.string()).optional(),
+  IncompatibilityTags: z.array(z.string()).optional(),
+});
+
+export type RawAttack = z.infer<typeof RawAttackSchema>;
+export type RawWeapon = z.infer<typeof RawWeaponSchema>;
+export type WikiWeapon = z.infer<typeof WikiWeaponSchema>;
+export type WikiMod = z.infer<typeof WikiModSchema>;
 export type RawArcane = z.infer<typeof RawArcaneSchema>;
 export type RawWarframe = z.infer<typeof RawWarframeSchema>;
 export type RawAbility = z.infer<typeof RawAbilitySchema>;

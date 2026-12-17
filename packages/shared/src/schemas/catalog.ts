@@ -169,6 +169,160 @@ export const ShardSchema = z.object({
   source: SourceRefSchema,
 });
 
+/** The three weapon slots of a loadout. */
+export const WEAPON_SLOTS = ["primary", "secondary", "melee"] as const;
+
+/**
+ * The game's own weapon types, as DE's data reports them (via the source's `type`).
+ * Generic mods ("Rifle", "Bow", "Shotgun") fit by these, so crossbows such as Zhuge,
+ * which the game types as rifles, take rifle mods.
+ */
+export const WEAPON_TYPES = [
+  "rifle",
+  "shotgun",
+  "bow",
+  "sniper",
+  "launcher",
+  "pistol",
+  "dual-pistols",
+  "throwing",
+  "melee",
+] as const;
+
+export const DAMAGE_TYPES = [
+  "impact",
+  "puncture",
+  "slash",
+  "heat",
+  "cold",
+  "electricity",
+  "toxin",
+  "blast",
+  "radiation",
+  "gas",
+  "magnetic",
+  "viral",
+  "corrosive",
+  "void",
+  "tau",
+] as const;
+
+/** Damage per type. Types the attack doesn't deal are left out. */
+export const DamageSchema = z.partialRecord(z.enum(DAMAGE_TYPES), z.number().positive());
+
+/** One of a weapon's attacks (normal fire, alt fire, explosion, Incarnon form…). */
+export const WeaponAttackSchema = z.object({
+  name: z.string().min(1),
+  damage: DamageSchema,
+  criticalChance: z.number().nonnegative(),
+  criticalMultiplier: z.number().nonnegative(),
+  statusChance: z.number().nonnegative(),
+  /** Shots (or swings) per second. */
+  fireRate: z.number().nonnegative(),
+  shotType: z.string().nullable(),
+  chargeTime: z.number().nonnegative().nullable(),
+});
+
+export const WeaponSchema = z.object({
+  id: Id,
+  name: z.string().min(1),
+  slot: z.enum(WEAPON_SLOTS),
+  type: z.enum(WEAPON_TYPES),
+  /** The wiki's class ("Sniper Rifle", "Nikana"…), for display and melee mod groups. */
+  classId: Id,
+  className: z.string().min(1),
+  /** Groups variants: "Soma", "Soma Prime" → "Soma". */
+  familyName: z.string().min(1),
+  description: z.string(),
+  masteryRequirement: z.number().int().nonnegative(),
+  /** 30, or 40 for Kuva, Tenet, Coda and similar weapons. */
+  maxRank: z.number().int().positive(),
+  polarities: z.object({
+    normal: z.array(PolaritySchema),
+    exilus: PolaritySchema.nullable(),
+    stance: PolaritySchema.nullable(),
+  }),
+  /**
+   * DE's compatibility tags as the wiki records them ("AOE", "PROJECTILE", "NIKANAS_STANCE"…),
+   * plus a few the wiki leaves out, derived from the source (see weapon-tags.ts).
+   */
+  compatibilityTags: z.array(z.string().min(1)),
+  trigger: z.string().nullable(),
+  /** The main attack, as the arsenal shows it at rank 0 with no mods. */
+  stats: z.object({
+    damage: DamageSchema,
+    totalDamage: z.number().nonnegative(),
+    criticalChance: z.number().nonnegative(),
+    criticalMultiplier: z.number().nonnegative(),
+    statusChance: z.number().nonnegative(),
+    /** Attack speed for melee. */
+    fireRate: z.number().nonnegative(),
+    multishot: z.number().positive().nullable(),
+    magazineSize: z.number().int().nonnegative().nullable(),
+    reloadTime: z.number().nonnegative().nullable(),
+  }),
+  melee: z
+    .object({
+      range: z.number().nonnegative(),
+      followThrough: z.number().nonnegative().nullable(),
+      blockingAngle: z.number().nonnegative().nullable(),
+      comboDuration: z.number().nonnegative().nullable(),
+      heavyAttackDamage: z.number().nonnegative().nullable(),
+      windUp: z.number().nonnegative().nullable(),
+      slamAttack: z.number().nonnegative().nullable(),
+      heavySlamAttack: z.number().nonnegative().nullable(),
+      slideAttack: z.number().nonnegative().nullable(),
+    })
+    .nullable(),
+  attacks: z.array(WeaponAttackSchema),
+  /** Riven disposition, 1 to 5. */
+  disposition: z.number().int().min(1).max(5).nullable(),
+  isPrime: z.boolean(),
+  vaulted: z.boolean().nullable(),
+  releaseDate: z.string().nullable(),
+  introducedIn: z.string().nullable(),
+  wikiUrl: z.url().nullable(),
+  source: SourceRefSchema,
+});
+
+/**
+ * Which weapons a weapon mod fits. A weapon fits a rule when it's in the slot, has one
+ * of the types and ids (when listed), has at least one of `anyOfTags` (when listed) and
+ * none of `excludedTags`. These follow DE's compatibility tags, as the wiki records them.
+ */
+export const WeaponModCompatibilitySchema = z.discriminatedUnion("kind", [
+  z.object({
+    kind: z.literal("rule"),
+    slot: z.enum(WEAPON_SLOTS),
+    weaponTypes: z.array(z.enum(WEAPON_TYPES)).nullable(),
+    weaponIds: z.array(Id).nullable(),
+    anyOfTags: z.array(z.string().min(1)),
+    excludedTags: z.array(z.string().min(1)),
+  }),
+  /** Source target we couldn't map to weapons. Kept, flagged, not usable yet. */
+  z.object({ kind: z.literal("unresolved"), sourceTarget: z.string() }),
+]);
+
+export const WeaponModSchema = ModSchema.omit({ compatibility: true }).extend({
+  /** Stances go in the melee stance slot; the rest in normal or Exilus slots. */
+  category: z.enum(["primary", "secondary", "melee", "stance"]),
+  compatibility: WeaponModCompatibilitySchema,
+});
+
+/** A primary, secondary or melee arcane. */
+export const WeaponArcaneSchema = z.object({
+  id: Id,
+  name: z.string().min(1),
+  slot: z.enum(WEAPON_SLOTS),
+  /** Null: any weapon in the slot. Otherwise only these types (bow or shotgun arcanes). */
+  weaponTypes: z.array(z.enum(WEAPON_TYPES)).nullable(),
+  rarity: z.string().min(1),
+  maxRank: z.number().int().nonnegative(),
+  rankDescriptions: z.array(z.array(z.string()).min(1)).min(1),
+  wikiUrl: z.url().nullable(),
+  source: SourceRefSchema,
+});
+
 export type Polarity = z.infer<typeof PolaritySchema>;
 export type WarframeVariant = z.infer<typeof WarframeVariantSchema>;
 export type Warframe = z.infer<typeof WarframeSchema>;
@@ -180,8 +334,39 @@ export type ShardColor = (typeof SHARD_COLORS)[number];
 export type ShardEffect = z.infer<typeof ShardEffectSchema>;
 export type Shard = z.infer<typeof ShardSchema>;
 
+export type WeaponSlot = (typeof WEAPON_SLOTS)[number];
+export type WeaponType = (typeof WEAPON_TYPES)[number];
+export type DamageType = (typeof DAMAGE_TYPES)[number];
+export type Damage = z.infer<typeof DamageSchema>;
+export type WeaponAttack = z.infer<typeof WeaponAttackSchema>;
+export type Weapon = z.infer<typeof WeaponSchema>;
+export type WeaponModCompatibility = z.infer<typeof WeaponModCompatibilitySchema>;
+export type WeaponMod = z.infer<typeof WeaponModSchema>;
+export type WeaponArcane = z.infer<typeof WeaponArcaneSchema>;
+
+/** Whether a weapon mod fits a weapon. Shared by the pipeline's checks, the catalog and the engine. */
+export function weaponModFits(mod: Pick<WeaponMod, "compatibility">, weapon: Weapon): boolean {
+  const c = mod.compatibility;
+  if (c.kind !== "rule" || c.slot !== weapon.slot) return false;
+  if (c.weaponTypes && !c.weaponTypes.includes(weapon.type)) return false;
+  if (c.weaponIds && !c.weaponIds.includes(weapon.id)) return false;
+  const tags = new Set(weapon.compatibilityTags);
+  if (c.anyOfTags.length && !c.anyOfTags.some((t) => tags.has(t))) return false;
+  return !c.excludedTags.some((t) => tags.has(t));
+}
+
+/** Whether a weapon arcane fits a weapon. */
+export function weaponArcaneFits(arcane: WeaponArcane, weapon: Weapon): boolean {
+  return (
+    arcane.slot === weapon.slot && (!arcane.weaponTypes || arcane.weaponTypes.includes(weapon.type))
+  );
+}
+
 export const WarframeListSchema = z.array(WarframeSchema);
 export const AbilityListSchema = z.array(AbilitySchema);
 export const ModListSchema = z.array(ModSchema);
 export const ArcaneListSchema = z.array(ArcaneSchema);
 export const ShardListSchema = z.array(ShardSchema);
+export const WeaponListSchema = z.array(WeaponSchema);
+export const WeaponModListSchema = z.array(WeaponModSchema);
+export const WeaponArcaneListSchema = z.array(WeaponArcaneSchema);
