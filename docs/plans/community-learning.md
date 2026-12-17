@@ -1,6 +1,6 @@
 # Plan: learning from players' builds
 
-Status: steps 1 to 6 done (2026-12-17). The build maker uses the counts once a Warframe and goal
+Status: done (2026-12-17). The build maker uses the counts once a Warframe and goal
 has enough liked builds.
 
 ## The idea
@@ -27,7 +27,7 @@ So no new data has to be collected. The work is counting it, serving the counts,
 
 ### 1. Count once a day
 
-A Vercel daily job (free on Hobby) calls `POST /api/cron/community-stats`, protected by a
+A Vercel daily job (free on Hobby) calls `GET /api/cron/community-stats`, protected by a
 `CRON_SECRET`. It reads the public published builds with the Admin SDK and, for each Warframe and
 goal, works out:
 
@@ -43,8 +43,8 @@ It writes one small summary per Warframe to `communityStats/{warframeId}` (serve
 
 ### 2. Serve the summaries cheaply
 
-`GET /api/community-stats/{warframeId}` returns the summary with a one-day cache, so Vercel's cache
-answers almost every request and Firestore is read about once per Warframe per day, not once per
+`GET /api/player-stats/{warframeId}` returns the summary with a six-hour cache, so Vercel's cache
+answers almost every request and Firestore is read a few times per Warframe per day, not once per
 visit.
 
 ### 3. Use them
@@ -76,15 +76,15 @@ visit.
 - **Game updates:** builds made with older game data count for less each update, so the counts follow
   the game.
 - **Privacy:** only builds players chose to publish publicly are counted, and only as totals. No names
-  or ids go into the summaries. The publish screen and privacy text will say published builds help
-  the build maker.
+  or ids go into the summaries. The publish screen says so under "Public", and that unlisted builds
+  aren't counted. The site has no privacy page yet; when it gets one, it should say the same.
 
 ## Free-tier check
 
 - **Firestore reads (50,000 a day free):** the daily count reads each public build once: about 10,000
-  reads with 10,000 builds. Serving is cached, so it adds only about 120 reads a day (one per
-  Warframe). Past about 30,000 builds, the job switches to reading only builds changed since the last
-  run.
+  reads with 10,000 builds. Serving is cached, so it adds at most about 1,000 reads a day (two
+  documents per Warframe every six hours), plus two per question asked. Past about 30,000 builds, the
+  job will need to read only builds changed since the last run; it doesn't yet.
 - **Firestore writes:** about 120 summary writes a day.
 - **Vercel:** one daily job, and the work fits inside a 60-second function.
 - **Cloudflare AI:** unchanged. The AI only reads the summaries through the facts sheet.
@@ -117,9 +117,8 @@ visit.
    and some private builds), runs the real daily job, and checks the build maker: Saryn and
    Mesa Nuke builds came out at 190% and 79% Range (both 228% without player counts), each with
    its augment, and thin or untrusted data changed nothing.
-7. **Docs and privacy text.**
-
-Steps 1 to 3 can go live early. They change nothing for players until step 4 turns the counts on.
+7. **Docs and privacy text (done):** the publish screen's "Public" and "Unlisted" hints, the README's
+   setup section for `CRON_SECRET` and the `pnpm test:players` script.
 
 ## What it won't do
 

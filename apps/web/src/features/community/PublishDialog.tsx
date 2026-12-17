@@ -1,6 +1,7 @@
 "use client";
 
 import type { User } from "firebase/auth";
+import { COMMUNITY_RULES } from "@cephalon-forge/build-engine";
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import {
@@ -28,9 +29,12 @@ import { VerifyEmail } from "./VerifyEmail";
 const VISIBILITY: Record<PublishVisibility, { label: string; hint: string }> = {
   public: {
     label: "Public",
-    hint: "Anyone can open it. It's listed on the Community page.",
+    hint: `Anyone can open it. It's listed on the Community page. Once it has ${COMMUNITY_RULES.minLikes} likes, it also helps the build maker learn what players use: its mods, arcanes and shards are counted with other liked builds, as totals, without your name.`,
   },
-  unlisted: { label: "Unlisted", hint: "Only people you give the link to can open it." },
+  unlisted: {
+    label: "Unlisted",
+    hint: "Only people you give the link to can open it. It isn't counted for the build maker.",
+  },
 };
 
 const NEW_DETAILS: PublishDetails = {

@@ -68,18 +68,19 @@ first so `java` resolves to 21.
 
 ## Scripts
 
-| Command           | What it does                                                     |
-| ----------------- | ---------------------------------------------------------------- |
-| `pnpm dev`        | Start the Next.js dev server                                     |
-| `pnpm emulators`  | Start the Auth and Firestore emulators                           |
-| `pnpm test`       | Unit tests (Vitest) in every package                             |
-| `pnpm test:rules` | Firestore rules tests inside a temporary emulator                |
-| `pnpm test:e2e`   | Browser tests against a production build and temporary emulators |
-| `pnpm lint`       | ESLint in every package                                          |
-| `pnpm typecheck`  | TypeScript in every package                                      |
-| `pnpm format`     | Prettier write                                                   |
-| `pnpm check`      | format check + lint + typecheck + unit tests                     |
-| `pnpm build`      | Build every package that has a build step                        |
+| Command             | What it does                                                              |
+| ------------------- | ------------------------------------------------------------------------- |
+| `pnpm dev`          | Start the Next.js dev server                                              |
+| `pnpm emulators`    | Start the Auth and Firestore emulators                                    |
+| `pnpm test`         | Unit tests (Vitest) in every package                                      |
+| `pnpm test:rules`   | Firestore rules tests inside a temporary emulator                         |
+| `pnpm test:players` | Made-up player builds counted and used by the build maker, in an emulator |
+| `pnpm test:e2e`     | Browser tests against a production build and temporary emulators          |
+| `pnpm lint`         | ESLint in every package                                                   |
+| `pnpm typecheck`    | TypeScript in every package                                               |
+| `pnpm format`       | Prettier write                                                            |
+| `pnpm check`        | format check + lint + typecheck + unit tests                              |
+| `pnpm build`        | Build every package that has a build step                                 |
 
 `pnpm test:e2e` uses the Microsoft Edge installed on Windows (set `E2E_CHANNEL=chrome` for Chrome), so
 there's no browser to download. Stop `pnpm emulators` first; both need the same ports. It always
@@ -186,6 +187,19 @@ Locally no email is sent: the code is printed in the `pnpm dev` log.
 The Firebase web config identifies the project; it isn't a secret. Never put real secrets in any
 `NEXT_PUBLIC_*` variable.
 
+### 4. Daily count of player builds
+
+Once a day (04:17 UTC, set in `apps/web/vercel.json`) Vercel calls `/api/cron/community-stats`, which
+counts what liked public builds use so the build maker can learn from them. It needs the Firebase key
+from step 3 and one more secret:
+
+1. Make up a long random string (for example a password manager's 40-character password).
+2. **Vercel → Settings → Environment Variables**, Production, Sensitive: `CRON_SECRET` set to it.
+3. Redeploy. Vercel sends it with each daily call; anyone else gets "Not allowed."
+
+**Settings → Cron Jobs** in Vercel shows the job and can run it now. Without the secret the route
+answers "The daily count isn't set up yet." and the build maker works as if no one had published.
+
 ## V0.1 milestones
 
 - [x] **A. Working foundation:** monorepo, Next.js, Firebase emulators, shared schemas, tests
@@ -214,6 +228,8 @@ The Firebase web config identifies the project; it isn't a secret. Never put rea
 - [x] **1. Build maker:** whole builds for a goal within a Forma limit, without AI
 - [x] **2. Typed requests:** "Saryn nuke for Steel Path, max 4 Forma" turned into build maker settings by AI
 - [x] **3. Questions:** answers about a build, from its calculated numbers
+- [x] **4. Learning from players:** a daily count of what liked public builds use, steering the build
+      maker and answering "what do players run?" ([plan](docs/plans/community-learning.md))
 
 How to become a moderator and handle reports: [docs/MODERATION.md](docs/MODERATION.md).
 
