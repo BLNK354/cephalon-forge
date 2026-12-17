@@ -43,4 +43,6 @@ export function useMissingMods(): ReadonlySet<string> {
 }
 
 export const markMissing = (modId: string) => write(new Set([...read(), modId]));
+export const unmarkMissing = (modId: string) =>
+  write(new Set([...read()].filter((id) => id !== modId)));
 export const clearMissing = () => write(NONE);

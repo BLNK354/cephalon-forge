@@ -14,6 +14,7 @@ import { LevelCounter } from "./LevelCounter";
 import { ArrangeButton, PanelArranger, PanelColumn } from "./PanelColumn";
 import type { PanelId } from "./panelLayout";
 import { SaveControls } from "./SaveControls";
+import { RemixLoader } from "./RemixLoader";
 import { SavedBuildLoader } from "./SavedBuildLoader";
 import { BuildQuestion } from "./BuildQuestion";
 import { EditorScorePanel } from "./ScorePanel";
@@ -77,6 +78,7 @@ function EditorHeader() {
       </div>
       <Suspense fallback={null}>
         <SavedBuildLoader />
+        <RemixLoader />
       </Suspense>
     </header>
   );

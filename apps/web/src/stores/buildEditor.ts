@@ -1,5 +1,10 @@
 import { createStore } from "zustand/vanilla";
-import type { BuildConfiguration, SavedWarframeBuild, Warframe } from "@cephalon-forge/shared";
+import type {
+  BuildConfiguration,
+  BuildGoal,
+  SavedWarframeBuild,
+  Warframe,
+} from "@cephalon-forge/shared";
 import {
   createConfiguration,
   moveArcane,
@@ -23,6 +28,19 @@ export interface SavedRef {
   basedOn?: string;
 }
 
+/** The shared build a remix started from. */
+export interface RemixOf {
+  buildId: string;
+  name: string;
+  /** Null if the author has no display name any more. */
+  authorName: string | null;
+  goal: BuildGoal;
+  /** Set only for public builds: saving credits them. Unlisted links aren't spread. */
+  basedOn?: string;
+  /** The original's mods, arcanes and shards, to compare against. */
+  configuration: BuildConfiguration;
+}
+
 /** A Forma the player picked up: the next slot they choose receives it. */
 export type FormaToken = "forma" | "umbra-forma" | "omni-forma";
 
@@ -35,6 +53,8 @@ export interface BuildEditorState {
   configuration: BuildConfiguration;
   name: string;
   saved: SavedRef | null;
+  /** Set while this build is a remix of a shared one, before and after saving. */
+  remix: RemixOf | null;
   selectedSlotId: string;
   dirty: boolean;
   /** Forma in hand, after clicking one instead of dragging it. */
@@ -64,6 +84,8 @@ export interface BuildEditorState {
   reset: () => void;
   /** Back to a new, unsaved build, as if the page had just been opened. */
   startNew: () => void;
+  /** Starts a new, unsaved build from a shared one. */
+  startRemix: (original: RemixOf) => void;
   /** Replaces the editor contents with a saved build. */
   load: (build: SavedWarframeBuild) => void;
   /** Records a successful save. */
@@ -82,6 +104,7 @@ export function createBuildEditorStore(warframe: Warframe) {
       configuration: createConfiguration(warframe),
       name: `${warframe.name} build`,
       saved: null,
+      remix: null,
       selectedSlotId: "aura-1",
       dirty: false,
       ...idle,
@@ -121,8 +144,17 @@ export function createBuildEditorStore(warframe: Warframe) {
       applyConfiguration: (configuration) => set({ configuration, dirty: true, ...idle }),
       reset: () => set({ configuration: createConfiguration(warframe), dirty: true, ...idle }),
       startNew: () => set(fresh()),
+      startRemix: (original) =>
+        set({
+          ...fresh(),
+          configuration: original.configuration,
+          name: `${original.name} (remix)`.slice(0, 80),
+          remix: original,
+          dirty: true,
+        }),
       load: (build) =>
         set({
+          remix: null,
           configuration: build.configuration,
           name: build.name,
           saved: {

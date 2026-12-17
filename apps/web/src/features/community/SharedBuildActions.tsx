@@ -36,6 +36,13 @@ export function SharedBuildActions(props: {
           Sign in to copy or report
         </Link>
       )}
+      <Link
+        href={`/builder/${props.warframeId}?remix=${props.buildId}`}
+        prefetch={false}
+        className={plainButton}
+      >
+        Remix
+      </Link>
       <Link href={compareHref(props.buildId, null)} prefetch={false} className={plainButton}>
         Compare
       </Link>

@@ -10,6 +10,7 @@ import {
 import { BUILD_GOALS, type BuildGoal } from "@cephalon-forge/shared";
 import { fieldClass } from "@/features/community/styles";
 import { BuildMaker } from "./BuildMaker";
+import { RemixPanel } from "./RemixPanel";
 import { Suggestions } from "./Suggestions";
 import { pct, signedPct } from "./statText";
 
@@ -120,6 +121,7 @@ export function EditorScorePanel({ result }: { result: BuildCalculationResult })
       {...scores}
       renderForGoal={(goal, setGoal) => (
         <>
+          <RemixPanel goal={goal} setGoal={setGoal} />
           <Suggestions goal={goal} />
           <BuildMaker goal={goal} setGoal={setGoal} />
         </>

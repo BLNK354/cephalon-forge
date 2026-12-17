@@ -7,11 +7,13 @@ import {
   calculateBuild,
   explainItem,
   makeBuilds,
+  remixBuild,
   suggestMods,
   type BuildCalculationResult,
   type EngineCatalog,
   type ItemExplanation,
   type MadeBuild,
+  type RemixedBuild,
   type GoalStats,
   type ShardChoice,
   type ModSuggestions,
@@ -130,6 +132,39 @@ export function useSuggestions(goal: BuildGoal, exclude: ReadonlySet<string>): M
       }),
     [catalog, configuration, exclude, gameDataVersion, goal, warframe.id],
   );
+}
+
+/** Forma the remix's original uses, or null when not remixing. */
+export function useRemixOriginalForma(): number | null {
+  const { catalog, gameDataVersion } = useEditorContext();
+  const warframeId = useEditor((s) => s.warframe.id);
+  const original = useEditor((s) => s.remix?.configuration);
+  return useMemo(
+    () =>
+      original
+        ? calculateBuild({ warframeId, gameDataVersion, configuration: original }, catalog).forma
+            .total
+        : null,
+    [catalog, gameDataVersion, original, warframeId],
+  );
+}
+
+/** Remixes the shared build this one started from (never the edited copy). Runs on request. */
+export function useRemixer() {
+  const { catalog, gameDataVersion, store } = useEditorContext();
+  return (
+    goal: BuildGoal,
+    options: { maxForma: number; exclude: ReadonlySet<string> },
+  ): RemixedBuild[] => {
+    const { warframe, remix } = store.getState();
+    if (!remix) return [];
+    return remixBuild(
+      { warframeId: warframe.id, gameDataVersion, configuration: remix.configuration },
+      catalog,
+      goal,
+      options,
+    );
+  };
 }
 
 /** Makes whole builds for a goal from the current one. Slow enough to run only on request. */

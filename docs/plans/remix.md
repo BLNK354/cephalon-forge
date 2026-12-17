@@ -1,6 +1,7 @@
 # Plan: remixing community builds (V0.5)
 
-Status: step 1 done (2026-12-17): the engine. Nothing on the site uses it yet.
+Status: steps 1–3 done (2026-12-17): the engine, opening a shared build as a remix, and the remix
+panel.
 
 ## The idea
 
@@ -65,7 +66,7 @@ changes when it already fits; a missing mod is replaced and explained, with noth
 at 1 Forma it keeps at least 7 of its 10 mods; for another goal, "closest" changes less and "best
 for the goal" scores more; every remix is valid, within the limit, and lists every change.
 
-### 2. Opening a remix
+### 2. Opening a remix (done)
 
 - A **Remix** button on shared pages (next to "Copy to my builds"), for everyone, signed in or not.
 - It opens `/builder/{warframe}?remix={buildId}`. The builder loads the shared build (the browser
@@ -74,16 +75,27 @@ for the goal" scores more; every remix is valid, within the limit, and lists eve
 - A banner says "Remixing _{name}_ by _{author}_", with a link back.
 - Nothing is saved: signing in and saving work as for any new build. Saving keeps the credit.
 
-### 3. The remix panel
+Built as `RemixLoader` in the builder and `remix` in the editor store (the original's name,
+author, goal, configuration and, for public builds only, `basedOn`). Edits survive signing in.
+A link for the wrong Warframe goes to the right one; a build no longer shared says so. After
+saving, the banner says "Remix of …". Browser test: `tests/e2e/tests/remix.spec.ts`.
+
+### 3. The remix panel (done)
 
 In the builder, above "Make a whole build", only while remixing:
 
-- Settings: goal, most Forma (defaults to the original's), and the missing-mods list. The typed
-  request box works here too.
+- Settings: goal (the score panel's, set to the original's when the remix opens), most Forma
+  (defaults to the original's), and a "Mods you don't have" checkbox for each of the original's
+  mods, which is the same missing-mods list the suggestions use. The typed request box stays in
+  "Make a whole build" only: two boxes on one screen would be confusing.
 - Result cards: score, Forma, Max level and capacity as "original → remix", then the list of
   changes with reasons. "Use this remix" applies it to the editor; it can be undone, as in the build
   maker.
 - If nothing needs to change, it says so ("This build already fits your limits").
+
+Built as `RemixPanel` with `useRemixer` (always remixes the original, not the edited copy).
+Changes read like "Flow → Primed Flow: you don't have it. Primed Flow adds 10 points." Browser
+test: the second test in `remix.spec.ts`.
 
 ### 4. Comparing
 
