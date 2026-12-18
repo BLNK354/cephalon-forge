@@ -42,6 +42,8 @@ export interface EffectCoverage {
   slotId?: string;
   /** The source effect text this entry is about. */
   text?: string;
+  /** Why an effect isn't counted, for effects the calculator leaves out on purpose. */
+  reason?: string;
 }
 
 /** One calculated stat, with enough detail to explain it. */

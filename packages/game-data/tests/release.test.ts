@@ -187,6 +187,16 @@ describe("weapon facts", () => {
     }
   });
 
+  it("knows which weapon mods can't be equipped together", () => {
+    const clashes = (id: string) => weaponMods.find((m) => m.id === id)!.incompatibleModIds;
+    expect(clashes("critical-delay")).toContain("point-strike");
+    expect(clashes("point-strike")).toContain("critical-delay");
+    expect(clashes("galvanized-chamber")).toContain("split-chamber");
+    expect(clashes("amalgam-serration")).toContain("serration");
+    expect(clashes("primed-bane-of-grineer")).toContain("bane-of-grineer");
+    expect(clashes("serration")).not.toContain("split-chamber");
+  });
+
   it("groups weapon variants by family", () => {
     expect(getWeaponVariants(getWeapon("soma")!).map((w) => w.id)).toContain("soma-prime");
   });

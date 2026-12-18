@@ -1,0 +1,84 @@
+{
+  "version": "v4",
+  "schemaVersion": 1,
+  "gameVersion": "45.0.2",
+  "publishedAt": "2026-12-18T01:40:31.531Z",
+  "source": {
+    "dataset": "wfcd-warframe-items",
+    "sourceVersion": "v1.1276.58",
+    "license": "MIT (WFCD/warframe-items). Game data © Digital Extremes Ltd. Weapon classes and tags: CC BY-NC-SA 3.0 (Warframe Wiki). Game data © Digital Extremes Ltd.",
+    "attribution": "Catalog data from WFCD/warframe-items (https://github.com/WFCD/warframe-items), MIT licence, compiled from Digital Extremes' public data exports. Archon Shard values authored from the Warframe Wiki (https://wiki.warframe.com/w/Archon_Shard), cross-checked with WFCD/warframe-worldstate-data v3.21.2 (MIT). Weapon classes and compatibility tags from the Warframe Wiki (https://wiki.warframe.com), CC BY-NC-SA 3.0."
+  },
+  "files": {
+    "warframes": "warframes.json",
+    "abilities": "abilities.json",
+    "mods": "mods.json",
+    "arcanes": "arcanes.json",
+    "shards": "shards.json",
+    "weapons": "weapons.json",
+    "weaponMods": "weapon-mods.json",
+    "weaponArcanes": "weapon-arcanes.json"
+  },
+  "counts": {
+    "warframes": 121,
+    "abilities": 272,
+    "mods": 465,
+    "arcanes": 71,
+    "shards": 12,
+    "weapons": 572,
+    "weaponMods": 779,
+    "weaponArcanes": 51
+  },
+  "rawSnapshot": [
+    {
+      "file": "Warframes.json",
+      "url": "https://raw.githubusercontent.com/WFCD/warframe-items/v1.1276.58/data/json/Warframes.json",
+      "sha256": "e44f51cc7e7959512fb3e2ff09e0950b8e45095deb21919d8bda26cf728d7030"
+    },
+    {
+      "file": "Mods.json",
+      "url": "https://raw.githubusercontent.com/WFCD/warframe-items/v1.1276.58/data/json/Mods.json",
+      "sha256": "e203cedf4838c349f97f45ef50e52d9513f2aa3c85fc9ddf0c618d5721689031"
+    },
+    {
+      "file": "Arcanes.json",
+      "url": "https://raw.githubusercontent.com/WFCD/warframe-items/v1.1276.58/data/json/Arcanes.json",
+      "sha256": "6c5ef1f072ac3caa3e52a30ce153ebe8a61e80b78f4a815335a157bfd565d373"
+    },
+    {
+      "file": "Primary.json",
+      "url": "https://raw.githubusercontent.com/WFCD/warframe-items/v1.1276.58/data/json/Primary.json",
+      "sha256": "0228307226fee23e23a891d44e9131460386016f521358b00b86d36449f55662"
+    },
+    {
+      "file": "Secondary.json",
+      "url": "https://raw.githubusercontent.com/WFCD/warframe-items/v1.1276.58/data/json/Secondary.json",
+      "sha256": "3f7bf6b2ee1b43293641571b81fbad775a137ddfa35bc9e94c6465dbdd7c2688"
+    },
+    {
+      "file": "Melee.json",
+      "url": "https://raw.githubusercontent.com/WFCD/warframe-items/v1.1276.58/data/json/Melee.json",
+      "sha256": "95013e4fd0c96bd00c75990a2416ba621be7644f2826528131a4f397dfd97ed7"
+    },
+    {
+      "file": "wiki-weapons-primary.lua",
+      "url": "https://wiki.warframe.com/index.php?title=Module%3AWeapons%2Fdata%2Fprimary&oldid=2830076&action=raw",
+      "sha256": "2aa40b20446444cc6ef74f9c0d76b4e6df4f8ef9d4f8fef81e29cd1fc74e879f"
+    },
+    {
+      "file": "wiki-weapons-secondary.lua",
+      "url": "https://wiki.warframe.com/index.php?title=Module%3AWeapons%2Fdata%2Fsecondary&oldid=2830876&action=raw",
+      "sha256": "397c538e7b35a3272ea14614e4b0ca191894719c25f48c846c8fa9c439e8dba2"
+    },
+    {
+      "file": "wiki-weapons-melee.lua",
+      "url": "https://wiki.warframe.com/index.php?title=Module%3AWeapons%2Fdata%2Fmelee&oldid=2832340&action=raw",
+      "sha256": "6c53c12920fb1d489aa378882c0d9de3c30741bea769bd32afe099a3f71b4941"
+    },
+    {
+      "file": "wiki-mods.lua",
+      "url": "https://wiki.warframe.com/index.php?title=Module%3AMods%2Fdata&oldid=2830235&action=raw",
+      "sha256": "c9d2ba60cca54f8dafd373bae372b1da348ddeb1f2495c1df8b2ed4e8d13b693"
+    }
+  ]
+}

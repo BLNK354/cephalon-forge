@@ -68,7 +68,7 @@ kind, so the most useful parts arrive first.
 - The catalog grows a lot, but it's only read on the server; the browser gets only what each page
   sends it.
 
-**2. The engine learns about equipment kinds and weapon stats**
+**2. The engine learns about equipment kinds and weapon stats** (done)
 
 - An **equipment kind** describes what the engine took for granted until now:
   - the slots (a weapon's 8 plus Exilus and arcane; melee's stance slot);
@@ -95,6 +95,11 @@ kind, so the most useful parts arrive first.
   - status hits per second.
 
   These are labelled "no enemies, armour or conditions". V0.7 adds enemies.
+
+  As built: elemental mods add a share of the weapon's **base** damage (the wiki's worked example
+  confirms it), each damage type is rounded to 1/32 of the base, and melee damage per second waits
+  for step 4 because it needs the stance's combos. Data release v4 adds each weapon mod's
+  `incompatibleModIds` (Critical Delay and Point Strike) from the wiki.
 
 - Effects the arsenal doesn't count (on kill, on headshot, Galvanized stacks, combo multiplier) are
   listed as "not counted", with the reason.

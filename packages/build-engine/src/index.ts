@@ -1,5 +1,36 @@
 export * from "./types";
-export { CALCULATION_VERSION } from "./version";
+export { CALCULATION_VERSION, WEAPON_CALCULATION_VERSION } from "./version";
+export {
+  EQUIPMENT_KINDS,
+  WEAPON_ARCANE_SLOTS,
+  equipmentKindOf,
+  type EquipmentKind,
+  type EquipmentKindInfo,
+} from "./equipment";
+export {
+  calculateWeaponBuild,
+  createWeaponConfiguration,
+  isWeaponModPickable,
+  weaponSlotLayout,
+  weaponSlotProblem,
+  DAMAGE_CONDITIONS,
+  type WeaponCatalog,
+  type WeaponEngineInput,
+  type WeaponCalculationResult,
+  type WeaponDamageNumbers,
+  type WeaponSlotDefinition,
+  type WeaponSlotKind,
+  type WeaponSlotResult,
+  type WeaponStatLine,
+  type WeaponStats,
+} from "./weapon";
+export { modDamage, combine, type DamageBonuses, type ModdedDamage } from "./weapon-damage";
+export {
+  parseWeaponEffectLine,
+  weaponRankEffects,
+  type WeaponEffect,
+  type WeaponStatId,
+} from "./weapon-effects";
 export { calculateBuild } from "./calculate";
 export { ARCANE_SLOTS, SHARD_SLOTS } from "./extras";
 export { slotLayout, NORMAL_SLOT_COUNT, type SlotDefinition, type SlotKind } from "./slots";

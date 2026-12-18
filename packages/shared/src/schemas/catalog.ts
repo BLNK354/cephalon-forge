@@ -307,6 +307,11 @@ export const WeaponModSchema = ModSchema.omit({ compatibility: true }).extend({
   /** Stances go in the melee stance slot; the rest in normal or Exilus slots. */
   category: z.enum(["primary", "secondary", "melee", "stance"]),
   compatibility: WeaponModCompatibilitySchema,
+  /**
+   * Mods that can't be equipped alongside this one, beyond the same name with a Primed or
+   * Amalgam prefix (Critical Delay and Point Strike; Galvanized Chamber and Split Chamber).
+   */
+  incompatibleModIds: z.array(Id),
 });
 
 /** A primary, secondary or melee arcane. */

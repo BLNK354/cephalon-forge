@@ -120,7 +120,8 @@ export function normalizeWeaponMods(
   });
   const counts = countBy(baseIds);
 
-  return weaponMods.map((raw, index) => {
+  const wikiEntries: (WikiMod | undefined)[] = [];
+  const mods = weaponMods.map((raw, index): WeaponMod => {
     const base = baseIds[index]!;
     const id = counts.get(base)! > 1 ? `${base}-${uniqueNameTail(raw.uniqueName)}` : base;
     const category = CATEGORY_BY_TYPE[raw.type]!;
@@ -131,6 +132,7 @@ export function normalizeWeaponMods(
     }
 
     const wikiMod = wikiFor(raw);
+    wikiEntries.push(wikiMod);
     const wikiAnyOf = (wikiMod?.CompatibilityTags ?? []).map(normalizeTag).filter(Boolean);
     const wikiExcluded = (wikiMod?.IncompatibilityTags ?? []).map(normalizeTag).filter(Boolean);
     const target = raw.compatName ?? "";
@@ -207,6 +209,7 @@ export function normalizeWeaponMods(
       baseDrain: raw.baseDrain ?? 0,
       maxRank: raw.fusionLimit ?? 0,
       compatibility,
+      incompatibleModIds: [],
       sourceVariant: weaponSourceVariantOf(raw.uniqueName),
       rankDescriptions,
       sourceFlags: {
@@ -219,4 +222,32 @@ export function normalizeWeaponMods(
       source: { dataset, uniqueName: raw.uniqueName },
     };
   });
+
+  // Mods that can't be equipped together (Critical Delay and Point Strike), by name from the
+  // wiki. Every copy with that name counts, in both directions.
+  const idsByName = new Map<string, string[]>();
+  const key = (name: string) => name.toLowerCase();
+  for (const m of mods) idsByName.set(key(m.name), [...(idsByName.get(key(m.name)) ?? []), m.id]);
+  const clashes = new Map<string, Set<string>>(mods.map((m) => [m.id, new Set<string>()]));
+  mods.forEach((m, i) => {
+    for (const listed of wikiEntries[i]?.Incompatible ?? []) {
+      // Our Flawed copies keep the plain name ("Serration", marked beginner). Case differs
+      // between the sources ("Bane Of Corpus", "Bane of Corpus").
+      const ids = idsByName.get(key(listed.replace(/^Flawed /, "")));
+      if (!ids) {
+        log.info(
+          "INCOMPATIBLE_NAME_UNKNOWN",
+          `${m.name}: incompatible mod "${listed}" isn't a weapon mod`,
+        );
+        continue;
+      }
+      for (const id of ids) {
+        if (id === m.id) continue;
+        clashes.get(m.id)!.add(id);
+        clashes.get(id)!.add(m.id);
+      }
+    }
+  });
+  for (const m of mods) m.incompatibleModIds = [...clashes.get(m.id)!].sort();
+  return mods;
 }

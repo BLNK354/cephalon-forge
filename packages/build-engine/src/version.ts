@@ -7,3 +7,11 @@
  * 0.3.0: arcanes and Archon Shards, flat bonuses.
  */
 export const CALCULATION_VERSION = "0.3.0";
+
+/**
+ * Version of the weapon calculation rules, separate so weapon changes don't flag
+ * Warframe builds.
+ *
+ * 0.1.0: weapon slots, capacity, arsenal stats and damage numbers without enemies (V0.6).
+ */
+export const WEAPON_CALCULATION_VERSION = "0.1.0";

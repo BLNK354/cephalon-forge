@@ -7,7 +7,7 @@
 | Repository       | https://github.com/WFCD/warframe-items                                     |
 | Licence          | MIT (the collection and code). Game data itself © Digital Extremes Ltd.    |
 | Reviewed         | 2026-12-17                                                                 |
-| Version in use   | `v1.1276.58` (data release `v3`), game update 45.0.2 as reported by source |
+| Version in use   | `v1.1276.58` (data release `v4`), game update 45.0.2 as reported by source |
 | Files used       | `Warframes`, `Mods`, `Arcanes`, `Primary`, `Secondary`, `Melee` (`.json`)  |
 | How it's fetched | Raw files at the pinned git tag; SHA-256 recorded in each release manifest |
 | Attribution      | Shown on every catalog page and stored in each manifest                    |
@@ -73,6 +73,8 @@ them.
 - Stances match by tag or by class name. A mod naming a weapon fits its family ("Soma" covers
   Soma Prime) unless it names an exact variant.
 - Flawed and Conclave copies take the wiki entry of the mod with the same name.
+- Mods that can't be fitted together come from the wiki's `Incompatible` field (from release
+  v4). Names are matched without "Flawed " and without case, and both mods list each other.
 - One mod is left unresolved on purpose: Harrowing Spire (a Bayonet stance for Vinquibus, whose
   tag the wiki spells differently). It fits no weapon until the wiki agrees with itself.
 

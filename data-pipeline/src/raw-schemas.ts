@@ -135,6 +135,8 @@ export const WikiModSchema = z.looseObject({
   InternalName: z.string().min(1),
   CompatibilityTags: z.array(z.string()).optional(),
   IncompatibilityTags: z.array(z.string()).optional(),
+  /** Names of mods that can't be equipped alongside this one. */
+  Incompatible: z.array(z.string()).optional(),
 });
 
 export type RawAttack = z.infer<typeof RawAttackSchema>;

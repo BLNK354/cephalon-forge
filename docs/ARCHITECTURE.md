@@ -126,6 +126,32 @@ excludedTags}` or `{kind: "unresolved"}`. `weaponModFits` and `weaponArcaneFits`
   (`data-pipeline/src/lua-table.ts`) that never runs the code.
 - `/weapons` and `/weapons/[id]` show the unmodded weapon. The builder comes in step 3.
 
+## Weapon engine (V0.6, step 2)
+
+- `calculateWeaponBuild(input, WeaponCatalog)` in `packages/build-engine/src/weapon.ts` is separate
+  from `calculateBuild`; the Warframe code and its tests are unchanged. It reuses the configuration
+  shape (`orokinReactor` means the Orokin Catalyst) and has its own `WEAPON_CALCULATION_VERSION`,
+  so a weapon rule change never flags saved Warframe builds.
+- `EQUIPMENT_KINDS` (`equipment.ts`) lists each kind's special slot, slot counts, arcane slots and
+  capacity item. Weapon slots are `stance` (melee only), `exilus`, `mod-1`…`mod-8` and `arcane-1`;
+  `WeaponSlotKind` is its own type so the Warframe `SlotKind` stays as it is.
+- Checks: the mod fits the weapon (`weaponModFits`), Conclave mods, stances only in the stance
+  slot, Exilus mods need `isUtility`, ranks, duplicates by family plus the wiki's
+  `incompatibleModIds`, capacity (weapon max rank, doubled by a Catalyst, plus the stance's bonus),
+  Forma (no Umbra on primaries) and the arcane (`weaponArcaneFits`).
+- `weapon-effects.ts` reads whole effect lines, like the Warframe parser. Bow-only doubling
+  ("x2 for Bows") is applied by weapon type; anything else is listed as not counted with a reason.
+- `weapon-damage.ts` follows the wiki's Damage/Calculation: physical mods scale their own type,
+  elements add a share of base damage and pair in slot order (the weapon's own element last unless
+  a mod of the same element is fitted), every type is rounded to 1/32 of the base, then damage mods
+  multiply. The arsenal's total line is kept separately because the game doesn't round it.
+- Damage numbers (average shot, burst and sustained damage per second, status per second) carry
+  `DAMAGE_CONDITIONS` ("No enemies, armour or conditions"). Melee damage per second is null until
+  the melee builder adds combos.
+- Each weapon rule is in `RULES` with its wiki page and status; the charge-weapon fire rate is
+  "conflicting" because two wiki pages disagree, and rank-40 capacity, stance mismatch and magazine
+  rounding are "unverified".
+
 ## Engine coverage
 
 Effect coverage is reported on two axes instead of one: `implementation`

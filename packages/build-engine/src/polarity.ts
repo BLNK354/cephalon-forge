@@ -41,7 +41,10 @@ export interface DrainResult {
   rules: RuleKey[];
 }
 
-function relationOf(slot: string | null, mod: Mod): SlotRelation {
+/** The fields drain depends on, shared by Warframe and weapon mods. */
+export type DrainMod = Pick<Mod, "baseDrain" | "polarity">;
+
+function relationOf(slot: string | null, mod: DrainMod): SlotRelation {
   if (mod.polarity === "universal" || mod.polarity === "aura") return "special";
   if (slot === null) return "none";
   if (slot === UNIVERSAL) return "universal";
@@ -49,7 +52,7 @@ function relationOf(slot: string | null, mod: Mod): SlotRelation {
 }
 
 /** Capacity cost of a normal or Exilus mod at a rank in a slot of the given polarity. */
-export function modDrain(mod: Mod, rank: number, slotPolarity: string | null): DrainResult {
+export function modDrain(mod: DrainMod, rank: number, slotPolarity: string | null): DrainResult {
   const raw = mod.baseDrain + rank;
   const relation = relationOf(slotPolarity, mod);
   const rules: RuleKey[] = ["modDrain"];
@@ -83,7 +86,7 @@ export function modDrain(mod: Mod, rank: number, slotPolarity: string | null): D
 }
 
 /** Capacity added by an aura mod (returned as a negative drain). */
-export function auraBonus(mod: Mod, rank: number, slotPolarity: string | null): DrainResult {
+export function auraBonus(mod: DrainMod, rank: number, slotPolarity: string | null): DrainResult {
   const raw = Math.abs(mod.baseDrain) + rank;
   const relation = relationOf(slotPolarity, mod);
   const rules: RuleKey[] = ["auraBonus"];

@@ -132,7 +132,16 @@ export function checkCatalog(catalog: Catalog, log: IssueLog): void {
 /** References and coverage for weapons: every mod and arcane fits something, every weapon gets mods. */
 function checkWeapons(catalog: Catalog, log: IssueLog): void {
   const weaponIds = new Set(catalog.weapons.map((w) => w.id));
+  const weaponModIds = new Set(catalog.weaponMods.map((m) => m.id));
   for (const m of catalog.weaponMods) {
+    for (const id of m.incompatibleModIds) {
+      if (!weaponModIds.has(id)) {
+        log.error(
+          "MISSING_REFERENCE",
+          `Weapon mod ${m.name}: incompatible mod "${id}" not in catalog`,
+        );
+      }
+    }
     const c = m.compatibility;
     if (c.kind !== "rule") continue;
     for (const id of c.weaponIds ?? []) {

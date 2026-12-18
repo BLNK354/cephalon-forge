@@ -243,6 +243,181 @@ export const RULES = {
     sources: [`${WIKI}/Archon_Shard`],
     notes: "They give nothing to Warframes without Shields (e.g. Inaros) or Energy (e.g. Lavos).",
   },
+
+  // ── Weapons (V0.6). Researched 2026-12-18 against the wiki pages named in each source.
+  weaponSlotLayout: {
+    id: "weapon-slot-layout",
+    summary:
+      "Weapons have 8 mod slots, one Exilus slot and one arcane slot; melee weapons also have a stance slot.",
+    status: "verified",
+    sources: [`${WIKI}/Exilus_Weapon_Adapter`, `${WIKI}/Stance`],
+    notes:
+      "The Exilus slot needs an Exilus Weapon Adapter in game; the builder assumes it's fitted.",
+  },
+  weaponCapacity: {
+    id: "weapon-capacity",
+    summary:
+      "A max-rank weapon has capacity equal to its rank (30); an Orokin Catalyst doubles it.",
+    status: "verified",
+    sources: [`${WIKI}/Orokin_Catalyst`],
+    notes: "Catalyst page: a rank 30 weapon with a Catalyst has 60.",
+  },
+  overlevelCapacity: {
+    id: "overlevel-capacity",
+    summary:
+      "Kuva, Tenet, Coda and similar weapons reach rank 40 and have 40 capacity (80 with a Catalyst).",
+    status: "unverified",
+    sources: [`${WIKI}/Kuva_Weapons`],
+    notes:
+      "The wiki says these weapons rank up to 40 through Forma; that capacity follows rank is our inference from the Catalyst page.",
+  },
+  stanceBonus: {
+    id: "stance-bonus",
+    summary:
+      "A stance adds capacity like an aura: its drain value plus rank, doubled in a matching slot.",
+    status: "verified",
+    sources: [`${WIKI}/Stance`],
+    notes:
+      "Stance page: every stance gives 5 when maxed, 10 in a matching slot (Blind Justice: 2 + 3 ranks).",
+  },
+  stanceMismatch: {
+    id: "stance-mismatch",
+    summary: "A stance in a mismatched slot adds 20% less capacity, rounded down, as auras do.",
+    status: "unverified",
+    sources: [`${WIKI}/Stance`],
+    notes:
+      "The Stance page says a mismatch reduces the bonus but gives no amount; we use the aura rule.",
+  },
+  weaponIncompatibleMods: {
+    id: "weapon-incompatible-mods",
+    summary:
+      "Some weapon mods can't be equipped together (Critical Delay and Point Strike, Serration and Amalgam Serration).",
+    status: "verified",
+    sources: [`${WIKI}/Critical_Delay`, `${WIKI}/Amalgam_Serration`],
+    notes: "Lists come from the wiki's mod data (Module:Mods/data, field Incompatible).",
+  },
+  weaponModEffectText: {
+    id: "weapon-mod-effect-text",
+    summary:
+      "Weapon mod effects are read from their text; only unconditional lines naming an arsenal stat are counted.",
+    status: "verified",
+    sources: [`${WIKI}/Damage/Calculation`],
+    notes:
+      "On-kill, on-hit, when-aiming, faction and set effects aren't in the arsenal and are listed as not counted.",
+  },
+  weaponStatScaling: {
+    id: "weapon-stat-scaling",
+    summary:
+      "Critical chance, critical multiplier, status chance, fire rate, multishot and magazine are base × (1 + sum of bonuses).",
+    status: "verified",
+    sources: [`${WIKI}/Critical_Hit`, `${WIKI}/Multishot`, `${WIKI}/Fire_Rate`],
+    notes:
+      "Braton 12% with Point Strike (+150%) has 30%; Lex with +180% multishot fires 2.8 projectiles. The game also stores the critical multiplier in steps of 32/4095, which we don't model (a difference under 0.01).",
+  },
+  bowFireRate: {
+    id: "bow-fire-rate",
+    summary: "Fire rate mods marked “x2 for Bows” give bows twice the bonus.",
+    status: "verified",
+    sources: [`${WIKI}/Speed_Trigger`],
+    notes: "Stated in the mods' own text.",
+  },
+  semiAutoCap: {
+    id: "semi-auto-cap",
+    summary: "Semi-automatic weapons fire at most 10 times a second.",
+    status: "verified",
+    sources: [`${WIKI}/Fire_Rate`],
+  },
+  reloadTime: {
+    id: "reload-time",
+    summary: "Reload time is base reload ÷ (1 + reload speed bonuses).",
+    status: "verified",
+    sources: [`${WIKI}/Reload`],
+    notes: "Braton 2.0 s with Fast Hands (+30%) reloads in 1.54 s.",
+  },
+  magazineRounding: {
+    id: "magazine-rounding",
+    summary:
+      "Magazine size is base × (1 + bonuses), rounded to the nearest whole round; bows don't use magazine bonuses.",
+    status: "unverified",
+    sources: [`${WIKI}/Ammo`],
+    notes: "The wiki doesn't state how magazine size rounds.",
+  },
+  physicalDamageMods: {
+    id: "physical-damage-mods",
+    summary: "Impact, Puncture and Slash mods only raise that part of the weapon's base damage.",
+    status: "verified",
+    sources: [`${WIKI}/Damage`, `${WIKI}/Damage/Calculation`],
+    notes: "Slash 40 with Maim (+120%) becomes 87.5 after rounding to 1/32 of the base.",
+  },
+  elementalDamageMods: {
+    id: "elemental-damage-mods",
+    summary: "Elemental mods add a share of the weapon's whole base damage, whatever its types.",
+    status: "verified",
+    sources: [`${WIKI}/Damage`, `${WIKI}/Damage/Calculation`],
+    notes: "Nagantaka Prime (173) with Cryo Rounds and Malignant Force: Viral 259.5.",
+  },
+  elementOrder: {
+    id: "element-order",
+    summary:
+      "Elements combine in pairs in slot order, top left to bottom right; the weapon's own elements come last unless a mod of the same element is equipped.",
+    status: "verified",
+    sources: [`${WIKI}/Damage`],
+    notes:
+      "Cold, Toxin, Heat, Electricity gives Viral and Radiation. A weapon's own combined element (Detron's Radiation) never combines further.",
+  },
+  baseDamageMods: {
+    id: "base-damage-mods",
+    summary: "Damage mods (Serration, Pressure Point) multiply every damage type.",
+    status: "verified",
+    sources: [`${WIKI}/Damage/Calculation`],
+  },
+  damageQuantization: {
+    id: "damage-quantization",
+    summary:
+      "Each damage type is rounded to the nearest 1/32 of the weapon's base damage before damage mods.",
+    status: "verified",
+    sources: [`${WIKI}/Damage/Calculation`],
+    notes:
+      "The wiki says the page is still being worked on. Its worked example (Nagantaka Prime) is in our tests. The arsenal's total damage line isn't rounded this way.",
+  },
+  averageCritical: {
+    id: "average-critical",
+    summary:
+      "Average damage counts critical hits as 1 + critical chance × (critical multiplier − 1), which also covers chances above 100%.",
+    status: "verified",
+    sources: [`${WIKI}/Critical_Hit`],
+    notes: "Paris with no critical mods: ×1.3.",
+  },
+  burstDps: {
+    id: "burst-dps",
+    summary: "Burst damage per second is the average shot × fire rate.",
+    status: "verified",
+    sources: [`${WIKI}/Damage/Calculation`],
+  },
+  sustainedDps: {
+    id: "sustained-dps",
+    summary:
+      "Sustained damage per second is burst × shots per magazine ÷ (fire rate × reload time + shots per magazine).",
+    status: "verified",
+    sources: [`${WIKI}/Damage/Calculation`],
+    notes: "Assumes one round per shot; battery and per-shell reloads aren't modelled yet.",
+  },
+  chargeFireRate: {
+    id: "charge-fire-rate",
+    summary:
+      "Charged weapons fire every charge time + 1 ÷ fire rate seconds; fire rate bonuses shorten both.",
+    status: "conflicting",
+    sources: [`${WIKI}/Damage/Calculation`, `${WIKI}/Fire_Rate`],
+    notes:
+      "Damage/Calculation gives 1 ÷ (charge time + 1 ÷ fire rate); Fire Rate gives 1 ÷ charge time for bows. We follow Damage/Calculation.",
+  },
+  statusPerSecond: {
+    id: "status-per-second",
+    summary: "Status effects per second are status chance × projectiles per shot × fire rate.",
+    status: "verified",
+    sources: [`${WIKI}/Status_Effect`, `${WIKI}/Multishot`],
+    notes: "Each projectile rolls its own status chance.",
+  },
 } as const satisfies Record<string, GameRule>;
 
 export type RuleKey = keyof typeof RULES;
