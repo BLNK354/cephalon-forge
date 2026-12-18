@@ -1,7 +1,21 @@
 import type { BuildCalculationResult } from "@cephalon-forge/build-engine";
-export function CapacityPanel({ result }: { result: BuildCalculationResult }) {
+/** Capacity of a Warframe (aura bonus), a melee weapon (stance bonus) or a gun (no bonus). */
+export function CapacityPanel({
+  result,
+}: {
+  result: {
+    capacity: Pick<BuildCalculationResult["capacity"], "base" | "maximum" | "used" | "remaining"> &
+      ({ auraBonus: number } | { stanceBonus: number } | object);
+  };
+}) {
   const { capacity } = result;
   const over = capacity.remaining < 0;
+  const bonus =
+    "auraBonus" in capacity
+      ? { label: "Aura", value: capacity.auraBonus }
+      : "stanceBonus" in capacity
+        ? { label: "Stance", value: capacity.stanceBonus }
+        : null;
   const pct = capacity.maximum > 0 ? Math.min(100, (capacity.used / capacity.maximum) * 100) : 0;
 
   return (
@@ -28,15 +42,17 @@ export function CapacityPanel({ result }: { result: BuildCalculationResult }) {
           style={{ width: `${over ? 100 : pct}%` }}
         />
       </div>
-      <dl className="mt-3 grid grid-cols-3 gap-2 text-xs">
+      <dl className={`mt-3 grid gap-2 text-xs ${bonus ? "grid-cols-3" : "grid-cols-2"}`}>
         <div>
           <dt className="text-slate-500">Base</dt>
           <dd className="font-mono text-slate-200">{capacity.base}</dd>
         </div>
-        <div>
-          <dt className="text-slate-500">Aura</dt>
-          <dd className="font-mono text-slate-200">+{capacity.auraBonus}</dd>
-        </div>
+        {bonus && (
+          <div>
+            <dt className="text-slate-500">{bonus.label}</dt>
+            <dd className="font-mono text-slate-200">+{bonus.value}</dd>
+          </div>
+        )}
         <div>
           <dt className="text-slate-500">Used</dt>
           <dd className="font-mono text-slate-200">{capacity.used}</dd>
@@ -46,7 +62,11 @@ export function CapacityPanel({ result }: { result: BuildCalculationResult }) {
   );
 }
 
-export function IssuesPanel({ result }: { result: BuildCalculationResult }) {
+export function IssuesPanel({
+  result,
+}: {
+  result: Pick<BuildCalculationResult, "errors" | "warnings" | "rules" | "valid">;
+}) {
   const { errors, warnings, rules, valid } = result;
   const uncertain = rules.filter((r) => r.status !== "verified");
 

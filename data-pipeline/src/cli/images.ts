@@ -111,6 +111,7 @@ const jobs: Job[] = [
     ["umbra-forma", "Umbra Forma"],
     ["omni-forma", "Omni Forma"],
     ["orokin-reactor", "Orokin Reactor"],
+    ["orokin-catalyst", "Orokin Catalyst"],
   ].map(([id, name]) => ({ folder: "items", id: id!, imageName: miscImage(name!), size: 160 })),
 ];
 

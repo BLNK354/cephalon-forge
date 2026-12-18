@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getAbility, warframes } from "@cephalon-forge/game-data";
 import { BuildRequest } from "@/components/builder/BuildRequest";
 import { WarframeCatalog, type WarframeSummary } from "@/components/warframes/WarframeCatalog";
@@ -22,7 +23,13 @@ export default function BuilderIndexPage() {
       <h1 className="font-display text-4xl font-semibold tracking-wide text-slate-50 uppercase">
         New build
       </h1>
-      <p className="mt-2 max-w-2xl text-slate-400">Choose a Warframe to open it in the builder.</p>
+      <p className="mt-2 max-w-2xl text-slate-400">
+        Choose a Warframe to open it in the builder, or{" "}
+        <Link href="/weapons" className="text-cyan-300 hover:underline">
+          pick a weapon
+        </Link>{" "}
+        to build a primary or secondary.
+      </p>
       <section aria-label="Describe a build" className="mt-4 max-w-2xl">
         <BuildRequest />
       </section>

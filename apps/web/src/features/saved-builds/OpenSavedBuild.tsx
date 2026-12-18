@@ -4,9 +4,10 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/features/authentication/AuthProvider";
-import { getMyBuild } from "@/services/builds";
+import { getMySavedBuild } from "@/services/builds";
+import { builderHref } from "./builderHref";
 
-/** /builds/[id]: finds the build's Warframe and opens it in the builder. */
+/** /builds/[id]: finds the build's Warframe or weapon and opens it in the builder. */
 export function OpenSavedBuild() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
@@ -15,8 +16,8 @@ export function OpenSavedBuild() {
 
   useEffect(() => {
     if (!ready || !user) return;
-    getMyBuild(id).then((build) => {
-      if (build) router.replace(`/builder/${build.warframeId}?build=${build.id}`);
+    getMySavedBuild(id).then((build) => {
+      if (build) router.replace(builderHref(build));
       else setMissing(true);
     });
   }, [id, ready, user, router]);

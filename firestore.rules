@@ -32,12 +32,31 @@ service cloud.firestore {
     // ── Saved builds ──────────────────────────────────────────────────────
     // Always private: owner-only reads and writes. Publishing makes a copy in /published.
 
-    // `basedOn` (the shared build it was copied from) is optional and never changes, and so
-    // is `remix` (true when it was remixed rather than copied as it was; only with `basedOn`).
+    // Fields every saved build has. A Warframe build adds `warframeId` (and has no `kind`, so
+    // builds saved before V0.6 keep working); a weapon build adds `kind` and `itemId`.
     function buildFields() {
-      return ['id', 'ownerId', 'name', 'warframeId', 'gameDataVersion', 'schemaVersion',
+      return ['id', 'ownerId', 'name', 'gameDataVersion', 'schemaVersion',
               'calculationVersion', 'configuration', 'validation', 'visibility',
               'createdAt', 'updatedAt'];
+    }
+
+    // `basedOn` (the shared build it was copied from) is optional and never changes, and so
+    // is `remix` (true when it was remixed rather than copied as it was; only with `basedOn`).
+    function warframeBuild(d) {
+      return d.keys().hasOnly(buildFields().concat(['warframeId', 'basedOn', 'remix']))
+        && d.keys().hasAll(buildFields().concat(['warframeId']))
+        && shortString(d.warframeId, 128)
+        && (!('basedOn' in d) || shortString(d.basedOn, 128))
+        && (!('remix' in d) || (d.remix == true && 'basedOn' in d));
+    }
+
+    // Weapons have no Archon Shard slots. Weapon builds can't be shared or remixed yet.
+    function weaponBuild(d) {
+      return d.keys().hasOnly(buildFields().concat(['kind', 'itemId']))
+        && d.keys().hasAll(buildFields().concat(['kind', 'itemId']))
+        && d.kind in ['primary', 'secondary', 'melee']
+        && shortString(d.itemId, 128)
+        && d.configuration.shards.size() == 0;
     }
 
     function shortString(value, max) {
@@ -65,20 +84,16 @@ service cloud.firestore {
 
     // Shape and values every stored build must have after a write.
     function validBuild(d) {
-      return d.keys().hasOnly(buildFields().concat(['basedOn', 'remix']))
-        && d.keys().hasAll(buildFields())
-        && (!('basedOn' in d) || shortString(d.basedOn, 128))
-        && (!('remix' in d) || (d.remix == true && 'basedOn' in d))
-        && d.ownerId == request.auth.uid
+      return d.ownerId == request.auth.uid
         && shortString(d.name, 80) && d.name.matches('.*[^ ].*')
-        && shortString(d.warframeId, 128)
         && shortString(d.gameDataVersion, 32)
         && d.schemaVersion is int
         && shortString(d.calculationVersion, 32)
         && validConfiguration(d.configuration)
         && validValidation(d.validation)
         && d.visibility == 'private'
-        && d.updatedAt == request.time;
+        && d.updatedAt == request.time
+        && (warframeBuild(d) || weaponBuild(d));
     }
 
     match /builds/{buildId} {
@@ -93,7 +108,9 @@ service cloud.firestore {
         && resource.data.ownerId == request.auth.uid
         && validBuild(request.resource.data)
         && request.resource.data.id == resource.data.id
-        && request.resource.data.warframeId == resource.data.warframeId
+        && request.resource.data.get('warframeId', null) == resource.data.get('warframeId', null)
+        && request.resource.data.get('kind', null) == resource.data.get('kind', null)
+        && request.resource.data.get('itemId', null) == resource.data.get('itemId', null)
         && request.resource.data.get('basedOn', null) == resource.data.get('basedOn', null)
         && request.resource.data.get('remix', null) == resource.data.get('remix', null)
         && request.resource.data.createdAt == resource.data.createdAt;

@@ -161,6 +161,9 @@ beforeEach(async () => {
     await setDoc(doc(store, "builds/a-draft"), saved("a-draft", "alice", false));
     await setDoc(doc(store, "builds/c1"), saved("c1", "carol"));
     await setDoc(doc(store, "builds/a-live"), saved("a-live", "alice"));
+    const weapon: Record<string, unknown> = { ...saved("a-soma", "alice") };
+    delete weapon.warframeId;
+    await setDoc(doc(store, "builds/a-soma"), { ...weapon, kind: "primary", itemId: "soma-prime" });
     await setDoc(
       doc(store, "published/a-live"),
       published("a-live", "alice", { createdAt: LONG_AGO, updatedAt: LONG_AGO }),
@@ -240,6 +243,10 @@ describe("publishing", () => {
     await assertFails(publish(db("alice"), "nope", "alice"));
     await assertFails(publish(db("bob"), "a1", "bob"));
     await assertFails(publish(db("bob"), "a1", "alice"));
+  });
+
+  it("refuses weapon builds until weapon sharing is built", async () => {
+    await assertFails(publish(db("alice"), "a-soma", "alice"));
   });
 
   it("refuses a copy that differs from the saved build", async () => {

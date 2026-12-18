@@ -7,6 +7,8 @@ import type { BuildCalculationResult, BuildIssue } from "./types";
  */
 export const DATA_INTEGRITY_ERRORS: ReadonlySet<string> = new Set([
   "UNKNOWN_WARFRAME",
+  "UNKNOWN_WEAPON",
+  "NO_SHARD_SLOTS",
   "UNKNOWN_MOD",
   "INVALID_SLOT",
   "DUPLICATE_SLOT",

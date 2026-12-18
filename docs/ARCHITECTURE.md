@@ -152,6 +152,25 @@ excludedTags}` or `{kind: "unresolved"}`. `weaponModFits` and `weaponArcaneFits`
   "conflicting" because two wiki pages disagree, and rank-40 capacity, stance mismatch and magazine
   rounding are "unverified".
 
+## Weapon builder (V0.6, step 3)
+
+- `/builder/weapon/[id]` (primary and secondary weapons; melee in step 4) renders
+  `components/weapon-builder/WeaponEditor`. It has its own zustand store (`stores/weaponEditor.ts`)
+  and context, and reuses the Warframe editor's slot styling, cards (`ModCardFace` and
+  `ArcaneCardFace` take an art folder), drag hooks and the capacity, validation and coverage
+  panels, which now accept any result with the fields they show.
+- **Saved builds have kinds.** A weapon build stores `kind` (primary, secondary, melee) and `itemId`
+  instead of `warframeId`, and no shards. A build without `kind` is a Warframe build, so older
+  builds need no migration. `buildKind` and `buildItemId` in shared read either shape.
+- The rules accept either shape, keep `kind`, `itemId` and `warframeId` fixed on update (a build
+  never changes kind), and refuse publishing a weapon build: the published copy must match the
+  saved build's `warframeId`, which a weapon build doesn't have.
+- `listMyBuilds` and `getMyBuild` still return Warframe builds only (compare, share and copy use
+  them). `listAllMyBuilds` and `getMySavedBuild` return any kind; "My builds" filters by kind, and
+  `/builds/[id]` opens a build in the right builder.
+- Weapon builds store `WEAPON_CALCULATION_VERSION`, so the loader's "older rules" notice compares
+  against the weapon rules.
+
 ## Engine coverage
 
 Effect coverage is reported on two axes instead of one: `implementation`

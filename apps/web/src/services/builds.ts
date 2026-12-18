@@ -16,14 +16,20 @@ import {
 import {
   blockingSaveErrors,
   CALCULATION_VERSION,
+  WEAPON_CALCULATION_VERSION,
   type BuildCalculationResult,
 } from "@cephalon-forge/build-engine";
 import {
   SaveBuildRequestSchema,
   SavedWarframeBuildSchema,
+  SavedWeaponBuildSchema,
+  SaveWeaponBuildRequestSchema,
   SCHEMA_VERSION,
   type SaveBuildRequest,
+  type SavedBuild,
   type SavedWarframeBuild,
+  type SavedWeaponBuild,
+  type SaveWeaponBuildRequest,
 } from "@cephalon-forge/shared";
 import { getFirebase } from "@/lib/firebase/client";
 
@@ -101,6 +107,51 @@ export async function updateBuild(
   await updateDoc(doc(getFirebase().db, BUILDS, buildId), storedFields(checked, result));
 }
 
+function checkWeaponBeforeSave(request: SaveWeaponBuildRequest, result: SaveCheck) {
+  const parsed = SaveWeaponBuildRequestSchema.safeParse(request);
+  if (!parsed.success) throw new SaveRejected("The build data is malformed.");
+  if (!parsed.data.name.trim()) throw new SaveRejected("Give the build a name first.");
+  const blocking = blockingSaveErrors(result);
+  if (blocking.length > 0) throw new SaveRejected(blocking.map((e) => e.message).join(" "));
+  return parsed.data;
+}
+
+function storedWeaponFields(request: SaveWeaponBuildRequest, result: SaveCheck) {
+  return {
+    ...storedFields({ ...request, warframeId: request.itemId }, result),
+    calculationVersion: WEAPON_CALCULATION_VERSION,
+  };
+}
+
+/** Creates a new private weapon build owned by `uid`. Returns its id. */
+export async function createWeaponBuild(
+  uid: string,
+  request: SaveWeaponBuildRequest,
+  result: SaveCheck,
+): Promise<string> {
+  const checked = checkWeaponBeforeSave(request, result);
+  const ref = doc(collection(getFirebase().db, BUILDS));
+  await setDoc(ref, {
+    ...storedWeaponFields(checked, result),
+    id: ref.id,
+    ownerId: uid,
+    kind: checked.kind,
+    itemId: checked.itemId,
+    createdAt: serverTimestamp(),
+  });
+  return ref.id;
+}
+
+/** Overwrites the editable fields of a weapon build. Rules keep owner, id, kind and weapon fixed. */
+export async function updateWeaponBuild(
+  buildId: string,
+  request: SaveWeaponBuildRequest,
+  result: SaveCheck,
+): Promise<void> {
+  const checked = checkWeaponBeforeSave(request, result);
+  await updateDoc(doc(getFirebase().db, BUILDS, buildId), storedWeaponFields(checked, result));
+}
+
 /** Deletes a build together with its public copy, if it was shared. */
 export async function deleteBuild(buildId: string): Promise<void> {
   const { db } = getFirebase();
@@ -111,17 +162,26 @@ export async function deleteBuild(buildId: string): Promise<void> {
 }
 
 /** Firestore stores server timestamps; the app model uses epoch milliseconds. */
-function toModel(data: DocumentData): SavedWarframeBuild | null {
+function withMillis(data: DocumentData) {
   const millis = (v: unknown) => (v instanceof Timestamp ? v.toMillis() : v);
-  const parsed = SavedWarframeBuildSchema.safeParse({
-    ...data,
-    createdAt: millis(data.createdAt),
-    updatedAt: millis(data.updatedAt),
-  });
+  return { ...data, createdAt: millis(data.createdAt), updatedAt: millis(data.updatedAt) };
+}
+
+/** A Warframe build, or null for weapon builds and documents that don't match the schema. */
+function toModel(data: DocumentData): SavedWarframeBuild | null {
+  if ("kind" in data) return null;
+  const parsed = SavedWarframeBuildSchema.safeParse(withMillis(data));
   return parsed.success ? parsed.data : null;
 }
 
-export async function listMyBuilds(uid: string): Promise<SavedWarframeBuild[]> {
+/** Any kind of build, or null when the document doesn't match the schema. */
+function toAnyModel(data: DocumentData): SavedBuild | null {
+  if (!("kind" in data)) return toModel(data);
+  const parsed = SavedWeaponBuildSchema.safeParse(withMillis(data));
+  return parsed.success ? parsed.data : null;
+}
+
+async function myBuildDocs(uid: string) {
   const snap = await getDocs(
     query(
       collection(getFirebase().db, BUILDS),
@@ -129,9 +189,22 @@ export async function listMyBuilds(uid: string): Promise<SavedWarframeBuild[]> {
       orderBy("updatedAt", "desc"),
     ),
   );
+  return snap.docs.map((d) => d.data());
+}
+
+/** The player's Warframe builds (for comparing and sharing, which only Warframes have yet). */
+export async function listMyBuilds(uid: string): Promise<SavedWarframeBuild[]> {
   // Skip (rather than crash on) any document that doesn't match the current schema.
-  return snap.docs.flatMap((d) => {
-    const build = toModel(d.data());
+  return (await myBuildDocs(uid)).flatMap((d) => {
+    const build = toModel(d);
+    return build ? [build] : [];
+  });
+}
+
+/** Every build the player saved, of any kind, newest first. */
+export async function listAllMyBuilds(uid: string): Promise<SavedBuild[]> {
+  return (await myBuildDocs(uid)).flatMap((d) => {
+    const build = toAnyModel(d);
     return build ? [build] : [];
   });
 }
@@ -145,6 +218,23 @@ export async function getMyBuild(buildId: string): Promise<SavedWarframeBuild | 
     if ((err as { code?: string }).code === "permission-denied") return null;
     throw err;
   }
+}
+
+/** Any kind of saved build. Null when it's missing or belongs to someone else. */
+export async function getMySavedBuild(buildId: string): Promise<SavedBuild | null> {
+  try {
+    const snap = await getDoc(doc(getFirebase().db, BUILDS, buildId));
+    return snap.exists() ? toAnyModel(snap.data()) : null;
+  } catch (err) {
+    if ((err as { code?: string }).code === "permission-denied") return null;
+    throw err;
+  }
+}
+
+/** Null when the build is missing, isn't a weapon build or isn't the player's. */
+export async function getMyWeaponBuild(buildId: string): Promise<SavedWeaponBuild | null> {
+  const build = await getMySavedBuild(buildId);
+  return build && "kind" in build ? build : null;
 }
 
 /** A readable message for a failed save or delete. */

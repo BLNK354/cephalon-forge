@@ -233,6 +233,56 @@ describe("updating builds", () => {
   });
 });
 
+describe("weapon builds", () => {
+  /** A weapon build: `kind` and `itemId` instead of `warframeId`, and no shards. */
+  function weaponBuild(owner: string, id: string, overrides: Record<string, unknown> = {}) {
+    const rest: Record<string, unknown> = { ...build(owner, id) };
+    delete rest.warframeId;
+    return { ...rest, name: "Crit Soma", kind: "primary", itemId: "soma-prime", ...overrides };
+  }
+  const edit = { name: "Edited", updatedAt: serverTimestamp() };
+
+  it("saves a well-formed weapon build", async () => {
+    const ref = doc(db("alice"), "builds/soma");
+    await assertSucceeds(setDoc(ref, weaponBuild("alice", "soma")));
+    await assertSucceeds(updateDoc(ref, edit));
+    await assertSucceeds(getDoc(ref));
+  });
+
+  it("refuses unknown kinds, a Warframe id alongside, shards and sources", async () => {
+    const ref = doc(db("alice"), "builds/soma");
+    await assertFails(setDoc(ref, weaponBuild("alice", "soma", { kind: "archgun" })));
+    await assertFails(setDoc(ref, weaponBuild("alice", "soma", { kind: "warframe" })));
+    await assertFails(setDoc(ref, weaponBuild("alice", "soma", { itemId: "" })));
+    await assertFails(setDoc(ref, weaponBuild("alice", "soma", { warframeId: "saryn-prime" })));
+    await assertFails(setDoc(ref, weaponBuild("alice", "soma", { basedOn: "shared-1" })));
+    const noItem: Record<string, unknown> = weaponBuild("alice", "soma");
+    delete noItem.itemId;
+    await assertFails(setDoc(ref, noItem));
+    const shards = [{ slotId: "shard-1", shardId: "crimson" }];
+    const config = { orokinReactor: false, slots: [], shards, arcanes: [] };
+    await assertFails(setDoc(ref, weaponBuild("alice", "soma", { configuration: config })));
+  });
+
+  it("keeps the kind and weapon, and never turns a build into another kind", async () => {
+    const ref = doc(db("alice"), "builds/soma");
+    await assertSucceeds(setDoc(ref, weaponBuild("alice", "soma")));
+    await assertFails(updateDoc(ref, { ...edit, itemId: "braton" }));
+    await assertFails(updateDoc(ref, { ...edit, kind: "secondary" }));
+    await assertFails(
+      updateDoc(ref, { ...edit, kind: deleteField(), itemId: deleteField(), warframeId: "frost" }),
+    );
+    await assertFails(
+      updateDoc(doc(db("alice"), "builds/alice-build"), {
+        ...edit,
+        warframeId: deleteField(),
+        kind: "primary",
+        itemId: "soma-prime",
+      }),
+    );
+  });
+});
+
 describe("deleting builds", () => {
   it("lets the owner delete", async () => {
     await assertSucceeds(deleteDoc(doc(db("alice"), "builds/alice-build")));

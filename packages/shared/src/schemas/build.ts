@@ -75,6 +75,38 @@ export const SavedWarframeBuildSchema = z.object({
 
 export type SavedWarframeBuild = z.infer<typeof SavedWarframeBuildSchema>;
 
+/** Kinds of saved build. Warframe builds have no `kind` field, so builds saved before V0.6 keep working. */
+export const WEAPON_BUILD_KINDS = ["primary", "secondary", "melee"] as const;
+export const BuildKindSchema = z.enum(["warframe", ...WEAPON_BUILD_KINDS]);
+export type BuildKind = z.infer<typeof BuildKindSchema>;
+
+/**
+ * A saved weapon build. Same as a Warframe build, but with `kind` and `itemId` (the weapon)
+ * instead of `warframeId`, and no shards. Weapon builds can't be shared or remixed yet.
+ */
+export const SavedWeaponBuildSchema = SavedWarframeBuildSchema.omit({
+  warframeId: true,
+  basedOn: true,
+  remix: true,
+}).extend({
+  kind: z.enum(WEAPON_BUILD_KINDS),
+  itemId: Id,
+});
+
+export type SavedWeaponBuild = z.infer<typeof SavedWeaponBuildSchema>;
+
+/** Any saved build. Use `buildKind` to tell them apart. */
+export type SavedBuild = SavedWarframeBuild | SavedWeaponBuild;
+
+export function buildKind(build: SavedBuild): BuildKind {
+  return "kind" in build ? build.kind : "warframe";
+}
+
+/** The weapon or Warframe a saved build is for. */
+export function buildItemId(build: SavedBuild): string {
+  return "kind" in build ? build.itemId : build.warframeId;
+}
+
 /**
  * The editable part of a build: what the user controls. The save service adds
  * id, owner, versions, validation and timestamps; Firestore rules check them.
@@ -87,3 +119,13 @@ export const SaveBuildRequestSchema = SavedWarframeBuildSchema.pick({
 }).strict();
 
 export type SaveBuildRequest = z.infer<typeof SaveBuildRequestSchema>;
+
+export const SaveWeaponBuildRequestSchema = SavedWeaponBuildSchema.pick({
+  name: true,
+  kind: true,
+  itemId: true,
+  gameDataVersion: true,
+  configuration: true,
+}).strict();
+
+export type SaveWeaponBuildRequest = z.infer<typeof SaveWeaponBuildRequestSchema>;

@@ -2,19 +2,20 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import type { SavedWarframeBuild } from "@cephalon-forge/shared";
+import { buildItemId, buildKind, type BuildKind, type SavedBuild } from "@cephalon-forge/shared";
 import { GameArt } from "@/components/game/GameArt";
 import { useAuth } from "@/features/authentication/AuthProvider";
 import { PublicName } from "@/features/community/PublicName";
 import { compareHref, myBuildRef } from "@/features/compare/compareLink";
 import { listMyPublished } from "@/services/community";
-import { buildErrorMessage, deleteBuild, listMyBuilds } from "@/services/builds";
+import { buildErrorMessage, deleteBuild, listAllMyBuilds } from "@/services/builds";
+import { builderHref } from "./builderHref";
 
 type State =
   | { kind: "loading" }
   | {
       kind: "ready";
-      builds: SavedWarframeBuild[];
+      builds: SavedBuild[];
       shared: Awaited<ReturnType<typeof listMyPublished>>;
     }
   | { kind: "error"; message: string };
@@ -22,9 +23,18 @@ type State =
 const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" });
 
 interface Props {
+  /** Display names by Warframe and weapon id. */
   warframeNames: Record<string, string>;
+  weaponNames: Record<string, string>;
   currentDataVersion: string;
 }
+
+const KIND_LABELS: Record<BuildKind, string> = {
+  warframe: "Warframes",
+  primary: "Primary",
+  secondary: "Secondary",
+  melee: "Melee",
+};
 
 /** Keyed by account, so one account's list is never shown to the next. */
 export function MyBuildsList(props: Props) {
@@ -36,12 +46,13 @@ function AccountBuilds(props: Props) {
   const { user, ready } = useAuth();
   const [state, setState] = useState<State>({ kind: "loading" });
   const [deleting, setDeleting] = useState<string | null>(null);
+  const [filter, setFilter] = useState<BuildKind | "all">("all");
 
   useEffect(() => {
     if (!ready || !user) return;
     let cancelled = false;
     // Sharing labels are extra: the list still works without them.
-    Promise.all([listMyBuilds(user.uid), listMyPublished(user.uid).catch(() => ({}))])
+    Promise.all([listAllMyBuilds(user.uid), listMyPublished(user.uid).catch(() => ({}))])
       .then(([builds, shared]) => !cancelled && setState({ kind: "ready", builds, shared }))
       .catch(
         () => !cancelled && setState({ kind: "error", message: "Your builds couldn't be loaded." }),
@@ -51,7 +62,7 @@ function AccountBuilds(props: Props) {
     };
   }, [ready, user]);
 
-  async function remove(build: SavedWarframeBuild) {
+  async function remove(build: SavedBuild) {
     if (
       !window.confirm(
         `Delete "${build.name}"?${state.kind === "ready" && state.shared[build.id] ? " Its shared page goes too." : ""} This can't be undone.`,
@@ -107,67 +118,98 @@ function AccountBuilds(props: Props) {
   }
 
   const { shared } = state;
+  const kinds = (Object.keys(KIND_LABELS) as BuildKind[]).filter((k) =>
+    state.builds.some((b) => buildKind(b) === k),
+  );
+  const shown = state.builds.filter((b) => filter === "all" || buildKind(b) === filter);
+  const filterButton = (value: BuildKind | "all", label: string) => (
+    <button
+      key={value}
+      type="button"
+      aria-pressed={filter === value}
+      onClick={() => setFilter(value)}
+      className={`min-h-9 rounded-full border px-3 text-sm focus-visible:outline-2 focus-visible:outline-cyan-300 ${filter === value ? "border-cyan-300 bg-cyan-300/10 text-cyan-100" : "border-slate-700 text-slate-300 hover:border-slate-500"}`}
+    >
+      {label}
+    </button>
+  );
   return (
     <>
       <PublicName user={user} />
+      {kinds.length > 1 && (
+        <div role="group" aria-label="Show builds for" className="mt-6 flex flex-wrap gap-2">
+          {filterButton("all", "All")}
+          {kinds.map((k) => filterButton(k, KIND_LABELS[k]))}
+        </div>
+      )}
       <ul className="mt-6 space-y-3">
-        {state.builds.map((b) => (
-          <li key={b.id} className="hud flex flex-wrap items-center justify-between gap-3 p-3">
-            <GameArt
-              folder="warframes"
-              id={b.warframeId}
-              className="h-16 w-16 object-contain object-bottom"
-            />
-            <Link
-              href={`/builder/${b.warframeId}?build=${b.id}`}
-              className="min-w-0 flex-1 basis-44 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
-            >
-              <span className="block truncate font-medium text-slate-100 hover:text-cyan-200">
-                {b.name}
-              </span>
-              <span className="mt-0.5 block text-xs text-slate-400">
-                {props.warframeNames[b.warframeId] ?? b.warframeId} · updated{" "}
-                {dateFormat.format(b.updatedAt)}
-              </span>
-              <span className="mt-1 flex flex-wrap gap-2 text-xs">
-                <span className={b.validation.valid ? "text-emerald-300" : "text-amber-300"}>
-                  {b.validation.valid
-                    ? "Valid"
-                    : `Draft · ${b.validation.errorCount} problem${b.validation.errorCount === 1 ? "" : "s"}`}
-                </span>
-                {b.gameDataVersion !== props.currentDataVersion && (
-                  <span className="text-sky-300">Older data ({b.gameDataVersion})</span>
-                )}
-              </span>
-            </Link>
-            {shared[b.id] && (
+        {shown.map((b) => {
+          const kind = buildKind(b);
+          const itemId = buildItemId(b);
+          const itemName =
+            (kind === "warframe" ? props.warframeNames[itemId] : props.weaponNames[itemId]) ??
+            itemId;
+          return (
+            <li key={b.id} className="hud flex flex-wrap items-center justify-between gap-3 p-3">
+              <GameArt
+                folder={kind === "warframe" ? "warframes" : "weapons"}
+                id={itemId}
+                className="h-16 w-16 object-contain object-bottom"
+              />
               <Link
-                href={`/community/${b.id}`}
-                aria-label={`Shared page of ${b.name}`}
-                className="inline-flex min-h-10 items-center rounded-md border border-emerald-400/40 px-3 text-sm text-emerald-200 hover:border-emerald-300 focus-visible:outline-2 focus-visible:outline-cyan-300"
+                href={builderHref(b)}
+                className="min-w-0 flex-1 basis-44 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
               >
-                {shared[b.id] === "public" ? "Public" : "Unlisted"}
+                <span className="block truncate font-medium text-slate-100 hover:text-cyan-200">
+                  {b.name}
+                </span>
+                <span className="mt-0.5 block text-xs text-slate-400">
+                  {itemName}
+                  {kind !== "warframe" && ` (${KIND_LABELS[kind].toLowerCase()})`} · updated{" "}
+                  {dateFormat.format(b.updatedAt)}
+                </span>
+                <span className="mt-1 flex flex-wrap gap-2 text-xs">
+                  <span className={b.validation.valid ? "text-emerald-300" : "text-amber-300"}>
+                    {b.validation.valid
+                      ? "Valid"
+                      : `Draft · ${b.validation.errorCount} problem${b.validation.errorCount === 1 ? "" : "s"}`}
+                  </span>
+                  {b.gameDataVersion !== props.currentDataVersion && (
+                    <span className="text-sky-300">Older data ({b.gameDataVersion})</span>
+                  )}
+                </span>
               </Link>
-            )}
-            <Link
-              href={compareHref(myBuildRef(b.id), null)}
-              prefetch={false}
-              aria-label={`Compare ${b.name}`}
-              className="inline-flex min-h-10 items-center rounded-md border border-slate-700 px-3 text-sm text-slate-300 hover:border-cyan-300 hover:text-cyan-200 focus-visible:outline-2 focus-visible:outline-cyan-300"
-            >
-              Compare
-            </Link>
-            <button
-              type="button"
-              disabled={deleting === b.id}
-              onClick={() => remove(b)}
-              aria-label={`Delete ${b.name}`}
-              className="min-h-10 rounded-md border border-slate-700 px-3 text-sm text-slate-300 hover:border-rose-400 hover:text-rose-200 focus-visible:outline-2 focus-visible:outline-cyan-300 disabled:opacity-60"
-            >
-              {deleting === b.id ? "Deleting…" : "Delete"}
-            </button>
-          </li>
-        ))}
+              {shared[b.id] && (
+                <Link
+                  href={`/community/${b.id}`}
+                  aria-label={`Shared page of ${b.name}`}
+                  className="inline-flex min-h-10 items-center rounded-md border border-emerald-400/40 px-3 text-sm text-emerald-200 hover:border-emerald-300 focus-visible:outline-2 focus-visible:outline-cyan-300"
+                >
+                  {shared[b.id] === "public" ? "Public" : "Unlisted"}
+                </Link>
+              )}
+              {kind === "warframe" && (
+                <Link
+                  href={compareHref(myBuildRef(b.id), null)}
+                  prefetch={false}
+                  aria-label={`Compare ${b.name}`}
+                  className="inline-flex min-h-10 items-center rounded-md border border-slate-700 px-3 text-sm text-slate-300 hover:border-cyan-300 hover:text-cyan-200 focus-visible:outline-2 focus-visible:outline-cyan-300"
+                >
+                  Compare
+                </Link>
+              )}
+              <button
+                type="button"
+                disabled={deleting === b.id}
+                onClick={() => remove(b)}
+                aria-label={`Delete ${b.name}`}
+                className="min-h-10 rounded-md border border-slate-700 px-3 text-sm text-slate-300 hover:border-rose-400 hover:text-rose-200 focus-visible:outline-2 focus-visible:outline-cyan-300 disabled:opacity-60"
+              >
+                {deleting === b.id ? "Deleting…" : "Delete"}
+              </button>
+            </li>
+          );
+        })}
       </ul>
     </>
   );

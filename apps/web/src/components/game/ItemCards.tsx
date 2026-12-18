@@ -1,6 +1,7 @@
 import type { Arcane, Mod, Shard } from "@cephalon-forge/shared";
 import type { SlotRelation } from "@cephalon-forge/build-engine";
 import { RELATION_COLOR, SHARD_STYLE } from "@/components/builder/labels";
+import type { ArtFolder } from "@/lib/gameArt";
 import { GameArt } from "./GameArt";
 import { PolarityGlyph } from "./PolarityGlyph";
 
@@ -11,7 +12,9 @@ export function rarityClass(rarity: string): string {
 
 /** Face of a mod card, as seen in the collection and while dragging. */
 export function ModCardFace(props: {
-  mod: Mod;
+  mod: Pick<Mod, "id" | "name" | "rarity" | "polarity" | "rankDescriptions">;
+  /** Weapon mods keep their pictures in their own folder. */
+  folder?: ArtFolder;
   cost?: { drain: number; relation: SlotRelation };
   note?: string;
 }) {
@@ -19,7 +22,7 @@ export function ModCardFace(props: {
   return (
     <span className={`card-face ${rarityClass(mod.rarity)} flex h-40 flex-col justify-end`}>
       <GameArt
-        folder="mods"
+        folder={props.folder ?? "mods"}
         id={mod.id}
         className="absolute inset-0 h-full w-full object-cover"
         fallback={<span className="absolute inset-0 bg-slate-800" />}
@@ -45,14 +48,18 @@ export function ModCardFace(props: {
   );
 }
 
-export function ArcaneCardFace(props: { arcane: Arcane; note?: string }) {
+export function ArcaneCardFace(props: {
+  arcane: Pick<Arcane, "id" | "name" | "rarity" | "rankDescriptions">;
+  folder?: ArtFolder;
+  note?: string;
+}) {
   const { arcane } = props;
   return (
     <span
       className={`card-face ${rarityClass(arcane.rarity)} flex h-40 flex-col items-center justify-end bg-slate-900`}
     >
       <GameArt
-        folder="arcanes"
+        folder={props.folder ?? "arcanes"}
         id={arcane.id}
         className="absolute top-2 h-20 w-20 object-contain"
       />

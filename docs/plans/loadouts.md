@@ -104,13 +104,18 @@ kind, so the most useful parts arrive first.
 - Effects the arsenal doesn't count (on kill, on headshot, Galvanized stacks, combo multiplier) are
   listed as "not counted", with the reason.
 
-**3. Primary and secondary builder**
+**3. Primary and secondary builder** (done)
 
 - `/builder/weapon/[id]`, the same editor as for Warframes, without the Warframe-only parts.
 - **Saved builds** get a `kind` field. A missing `kind` means a Warframe build, so existing builds
   keep working. Other kinds store `itemId`. The Firestore rules check each kind's shape and deploy
   before the website.
 - "My builds" shows every kind, with a filter.
+
+  As built: `/builder/weapon/[id]` is its own editor (store, slots, collection, panels) that
+  reuses the Warframe editor's cards, slot looks and panels, so the tuned Warframe editor didn't
+  change. Forma is picked in the slot panel. Melee pages say the melee builder comes next. Weapon
+  builds can't be shared, compared or remixed yet (steps 6 and 7).
 
 **4. Melee**
 

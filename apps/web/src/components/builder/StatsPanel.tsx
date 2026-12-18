@@ -82,7 +82,7 @@ export function StatsPanel({ result }: { result: BuildCalculationResult }) {
 }
 
 /** Which effect lines of each equipped mod, arcane and shard are calculated. */
-export function CoveragePanel({ result }: { result: BuildCalculationResult }) {
+export function CoveragePanel({ result }: { result: Pick<BuildCalculationResult, "coverage"> }) {
   const { coverage } = result;
   if (coverage.length === 0) return null;
 
@@ -129,6 +129,7 @@ export function CoveragePanel({ result }: { result: BuildCalculationResult }) {
                       {c.implementation === "implemented" && c.verification === "unverified" && (
                         <span className="text-amber-300"> (unconfirmed rule)</span>
                       )}
+                      {c.reason && <span className="block text-slate-500">{c.reason}</span>}
                     </span>
                   </li>
                 ))}
