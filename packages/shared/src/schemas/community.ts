@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { SavedWarframeBuildSchema } from "./build";
+import { SavedWarframeBuildSchema, WEAPON_BUILD_KINDS, type BuildKind } from "./build";
 
 /*
  * Published builds, public names and reports (V0.2).
@@ -52,6 +52,17 @@ export const WEAPON_GOALS = {
 } as const;
 
 export type WeaponBuildGoal = keyof typeof WEAPON_GOALS;
+
+/** Every goal's label. Warframe and weapon goals have different ids. */
+export const GOAL_LABELS: Record<BuildGoal | WeaponBuildGoal, string> = {
+  ...BUILD_GOALS,
+  ...WEAPON_GOALS,
+};
+
+/** The goals a kind of build can have. */
+export function goalsFor(kind: BuildKind): Record<string, string> {
+  return kind === "warframe" ? BUILD_GOALS : WEAPON_GOALS;
+}
 export type BuildContent = keyof typeof BUILD_CONTENT;
 export type ReportReason = keyof typeof REPORT_REASONS;
 export type PublishVisibility = (typeof PUBLISH_VISIBILITIES)[number];
@@ -99,7 +110,8 @@ export const DisplayNameSchema = z
 export const PublishDetailsSchema = z
   .object({
     description: z.string().trim().max(DESCRIPTION_MAX),
-    goal: z.enum(keys(BUILD_GOALS)),
+    /** A Warframe goal for Warframe builds, a weapon goal for weapon builds. */
+    goal: z.enum(keys(GOAL_LABELS)),
     content: z.enum(keys(BUILD_CONTENT)),
     visibility: z.enum(PUBLISH_VISIBILITIES),
   })
@@ -111,10 +123,9 @@ export type PublishDetails = z.infer<typeof PublishDetailsSchema>;
  * Public copy of a saved build, stored under the same id. It's separate so that
  * later edits to the saved build stay private until the author publishes again.
  */
-export const PublishedBuildSchema = SavedWarframeBuildSchema.pick({
+const PublishedFields = SavedWarframeBuildSchema.pick({
   id: true,
   name: true,
-  warframeId: true,
   gameDataVersion: true,
   schemaVersion: true,
   calculationVersion: true,
@@ -135,7 +146,38 @@ export const PublishedBuildSchema = SavedWarframeBuildSchema.pick({
   picked: z.boolean().default(false),
 });
 
-export type PublishedBuild = z.infer<typeof PublishedBuildSchema>;
+/** Copies shared before V0.6 have no `kind`; every newer one has it. */
+export const PublishedWarframeBuildSchema = PublishedFields.extend({
+  kind: z.literal("warframe").optional(),
+  warframeId: SavedWarframeBuildSchema.shape.warframeId,
+  goal: z.enum(keys(BUILD_GOALS)),
+});
+
+export const PublishedWeaponBuildSchema = PublishedFields.extend({
+  kind: z.enum(WEAPON_BUILD_KINDS),
+  itemId: SavedWarframeBuildSchema.shape.warframeId,
+  goal: z.enum(keys(WEAPON_GOALS)),
+});
+
+export const PublishedBuildSchema = z.union([
+  PublishedWeaponBuildSchema,
+  PublishedWarframeBuildSchema,
+]);
+
+export type PublishedWarframeBuild = z.infer<typeof PublishedWarframeBuildSchema>;
+export type PublishedWeaponBuild = z.infer<typeof PublishedWeaponBuildSchema>;
+export type PublishedBuild = PublishedWarframeBuild | PublishedWeaponBuild;
+
+export const isPublishedWeapon = (b: PublishedBuild): b is PublishedWeaponBuild => "itemId" in b;
+
+export function publishedKind(b: PublishedBuild): BuildKind {
+  return isPublishedWeapon(b) ? b.kind : "warframe";
+}
+
+/** The Warframe or weapon a shared build is for. */
+export function publishedItemId(b: PublishedBuild): string {
+  return isPublishedWeapon(b) ? b.itemId : b.warframeId;
+}
 
 const TERM_MIN = 2;
 const TERM_MAX = 15;

@@ -1,5 +1,11 @@
-import type { BuildConfiguration, BuildGoal } from "@cephalon-forge/shared";
+import {
+  RIVEN_MOD_ID,
+  type BuildConfiguration,
+  type BuildGoal,
+  type WeaponBuildGoal,
+} from "@cephalon-forge/shared";
 import { calculateBuild } from "./calculate";
+import { calculateWeaponBuild, type WeaponCatalog } from "./weapon";
 import type { StatId } from "./effects";
 import { GOAL_RULES, type GoalRule } from "./score";
 import type { EngineCatalog } from "./types";
@@ -82,7 +88,10 @@ export interface WarframeStats {
 /** "v2" → 2. Versions the site doesn't recognise count as current. */
 const versionNumber = (v: string) => Number(/^v(\d+)$/.exec(v)?.[1] ?? NaN);
 
-export function buildWeight(build: CountableBuild, currentVersion: string): number {
+export function buildWeight(
+  build: Pick<CountableBuild, "likeCount" | "picked" | "gameDataVersion">,
+  currentVersion: string,
+): number {
   const behind = versionNumber(currentVersion) - versionNumber(build.gameDataVersion);
   const age = Number.isFinite(behind) && behind > 0 ? 0.5 ** behind : 1;
   return build.likeCount * (build.picked ? 2 : 1) * age;
@@ -187,6 +196,101 @@ export function countPlayerBuilds(
       };
     }
     if (Object.keys(goals).length > 0) out.push({ warframeId, goals });
+  }
+  return out;
+}
+
+// ── Weapons ──────────────────────────────────────────────────────────────────
+
+export interface CountableWeaponBuild {
+  weaponId: string;
+  goal: WeaponBuildGoal;
+  authorId: string;
+  likeCount: number;
+  picked: boolean;
+  gameDataVersion: string;
+  configuration: BuildConfiguration;
+}
+
+/** Weapons have no shards or ability stats: only mods and arcanes are counted. */
+export interface WeaponGoalStats {
+  builds: number;
+  authors: number;
+  likes: number;
+  ready: boolean;
+  /** Never the Riven: each one is its owner's own. */
+  mods: ItemShare[];
+  arcanes: ItemShare[];
+}
+
+export interface WeaponPlayerStats {
+  weaponId: string;
+  goals: Partial<Record<WeaponBuildGoal, WeaponGoalStats>>;
+}
+
+/**
+ * Counts published weapon builds the same way as Warframe builds: liked ones only, one per
+ * author for each weapon and goal, weighted by likes, picks and data age.
+ */
+export function countPlayerWeaponBuilds(
+  builds: readonly CountableWeaponBuild[],
+  catalog: WeaponCatalog,
+  currentVersion: string,
+): WeaponPlayerStats[] {
+  type Group = { builds: number; best: Map<string, CountableWeaponBuild> };
+  const groups = new Map<string, Map<WeaponBuildGoal, Group>>();
+  for (const b of builds) {
+    if (b.likeCount < COMMUNITY_RULES.minLikes || !catalog.weapons.has(b.weaponId)) continue;
+    const byGoal = groups.get(b.weaponId) ?? new Map<WeaponBuildGoal, Group>();
+    groups.set(b.weaponId, byGoal);
+    const group = byGoal.get(b.goal) ?? { builds: 0, best: new Map() };
+    byGoal.set(b.goal, group);
+    group.builds++;
+    const theirs = group.best.get(b.authorId);
+    if (!theirs || buildWeight(b, currentVersion) > buildWeight(theirs, currentVersion)) {
+      group.best.set(b.authorId, b);
+    }
+  }
+
+  const out: WeaponPlayerStats[] = [];
+  for (const [weaponId, byGoal] of [...groups].sort(([a], [b]) => a.localeCompare(b))) {
+    const goals: WeaponPlayerStats["goals"] = {};
+    for (const [goal, group] of byGoal) {
+      const mods = new Map<string, number>();
+      const arcanes = new Map<string, number>();
+      let total = 0;
+      let likes = 0;
+      let authors = 0;
+      for (const b of group.best.values()) {
+        const result = calculateWeaponBuild(
+          { weaponId, gameDataVersion: b.gameDataVersion, configuration: b.configuration },
+          catalog,
+        );
+        if (result.errors.length > 0) continue;
+        const w = buildWeight(b, currentVersion);
+        if (w <= 0) continue;
+        total += w;
+        likes += b.likeCount;
+        authors++;
+        const modIds = b.configuration.slots.map((s) => s.modId);
+        for (const id of new Set(modIds.filter((id) => id && id !== RIVEN_MOD_ID))) {
+          mods.set(id!, (mods.get(id!) ?? 0) + w);
+        }
+        for (const id of new Set(b.configuration.arcanes.map((a) => a.arcaneId).filter(Boolean))) {
+          arcanes.set(id!, (arcanes.get(id!) ?? 0) + w);
+        }
+      }
+      if (total === 0) continue;
+      goals[goal] = {
+        builds: group.builds,
+        authors,
+        likes,
+        ready: group.builds >= COMMUNITY_RULES.minBuilds && authors >= COMMUNITY_RULES.minAuthors,
+        mods: topShares(mods, total),
+        arcanes: topShares(arcanes, total),
+      };
+    }
+    if (Object.keys(goals).length > 0) out.push({ weaponId, goals });
   }
   return out;
 }

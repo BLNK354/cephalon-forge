@@ -1,14 +1,21 @@
 "use server";
 
 import type { ReactNode } from "react";
-import { calculateBuild } from "@cephalon-forge/build-engine";
-import { getWarframe, manifest } from "@cephalon-forge/game-data";
-import { BuildConfigurationSchema, type BuildConfiguration } from "@cephalon-forge/shared";
-import { engineCatalog } from "@/lib/engineCatalog";
+import { calculateBuild, calculateWeaponBuild } from "@cephalon-forge/build-engine";
+import { getWarframe, getWeapon, manifest } from "@cephalon-forge/game-data";
+import {
+  BuildConfigurationSchema,
+  type BuildConfiguration,
+  type BuildKind,
+} from "@cephalon-forge/shared";
+import { engineCatalog, weaponEngineCatalog } from "@/lib/engineCatalog";
 import { Comparison } from "./Comparison";
+import { WeaponComparison } from "./WeaponComparison";
 
 export interface CompareInput {
-  warframeId: string;
+  kind: BuildKind;
+  /** The Warframe or weapon. */
+  itemId: string;
   configuration: BuildConfiguration;
 }
 
@@ -19,8 +26,10 @@ export interface CompareInput {
  * hence the checks.
  */
 export async function renderComparison(a: CompareInput, b: CompareInput): Promise<ReactNode> {
+  if (a?.kind !== b?.kind) return null;
+  if (a.kind !== "warframe") return compareWeapons(a, b);
   const sides = [a, b].map((input) => {
-    const warframe = getWarframe(String(input?.warframeId));
+    const warframe = getWarframe(String(input?.itemId));
     const configuration = BuildConfigurationSchema.safeParse(input?.configuration);
     if (!warframe || !configuration.success) return null;
     return {
@@ -39,4 +48,25 @@ export async function renderComparison(a: CompareInput, b: CompareInput): Promis
   const [x, y] = sides;
   if (!x || !y) return null;
   return <Comparison a={x} b={y} />;
+}
+
+function compareWeapons(a: CompareInput, b: CompareInput): ReactNode {
+  const sides = [a, b].map((input) => {
+    const weapon = getWeapon(String(input?.itemId));
+    const configuration = BuildConfigurationSchema.safeParse(input?.configuration);
+    if (!weapon || weapon.slot !== input.kind || !configuration.success) return null;
+    const engineInput = {
+      weaponId: weapon.id,
+      gameDataVersion: manifest.version,
+      configuration: configuration.data,
+    };
+    return {
+      weapon,
+      input: engineInput,
+      result: calculateWeaponBuild(engineInput, weaponEngineCatalog),
+    };
+  });
+  const [x, y] = sides;
+  if (!x || !y) return null;
+  return <WeaponComparison a={x} b={y} />;
 }

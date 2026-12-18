@@ -7,6 +7,7 @@ import {
   type WeaponMod,
   type WeaponSlot,
 } from "@cephalon-forge/shared";
+import { PLAYER_BONUS, type WeaponGoalStats } from "./community";
 import { WEAPON_ARCANE_SLOTS } from "./equipment";
 import { modFamily } from "./families";
 import { playerMods } from "./variants";
@@ -43,6 +44,8 @@ export interface MadeWeaponBuild {
   added: string[];
   /** Arcanes it put in an empty arcane slot. */
   addedArcanes: string[];
+  /** Mods and arcanes it chose that liked player builds use, with their share. */
+  popular: Record<string, number>;
 }
 
 export interface MakeWeaponBuildsOptions {
@@ -55,7 +58,15 @@ export interface MakeWeaponBuildsOptions {
   include?: readonly string[];
   /** Fill an empty arcane slot with this site's pick for the goal. */
   arcanes?: boolean;
+  /**
+   * What liked player builds for this weapon and goal use. Used only when `ready`: popular
+   * mods get bonus points while choosing, and popular arcanes come first.
+   */
+  players?: WeaponGoalStats;
 }
+
+/** Share of counted builds an arcane needs before the maker prefers it. */
+const PLAYER_ARCANE_SHARE = 0.25;
 
 /*
  * Arcanes for each weapon kind and goal. Weapon arcanes work when something happens in a
@@ -176,6 +187,9 @@ interface Search {
   kept: WeaponPick[];
   candidates: WeaponPick[];
   baseline: WeaponCalculationResult;
+  players: WeaponGoalStats | undefined;
+  /** Mod id → share of liked player builds that use it. */
+  popularMods: Map<string, number>;
 }
 
 function searchFor(
@@ -217,6 +231,8 @@ function searchFor(
     }
   }
   const keptFamilies = new Set(kept.map(family));
+  const players = options.players?.ready ? options.players : undefined;
+  const popularMods = new Map((players?.mods ?? []).map((m) => [m.id, m.share]));
 
   const candidates: WeaponPick[] = [];
   for (const mod of playerMods(catalog.weaponMods.values())) {
@@ -224,10 +240,12 @@ function searchFor(
     if (keptFamilies.has(modFamily(mod))) continue;
     for (const kind of ["stance", "exilus", "normal"] as const) {
       if (room(kind) === 0 || !isWeaponModPickable(mod, kind, weapon)) continue;
-      // Stances are chosen for capacity. Other mods only help if the score can see them.
+      // Stances are chosen for capacity. Other mods only help if the score can see them,
+      // unless players use them.
       if (
         kind !== "stance" &&
-        weaponRankEffects(mod, mod.maxRank, weapon.type).effects.length === 0
+        weaponRankEffects(mod, mod.maxRank, weapon.type).effects.length === 0 &&
+        !popularMods.has(mod.id)
       )
         continue;
       candidates.push({
@@ -245,7 +263,13 @@ function searchFor(
   }
   // Same order every time, so the same request makes the same builds.
   candidates.sort((a, b) => a.mod.id.localeCompare(b.mod.id) || a.kind.localeCompare(b.kind));
-  return { kept, candidates, baseline: weaponBaseline(weapon, input, catalog) };
+  return {
+    kept,
+    candidates,
+    baseline: weaponBaseline(weapon, input, catalog),
+    players,
+    popularMods,
+  };
 }
 
 /** Makes one build for a goal with at most `budget` Forma. */
@@ -267,7 +291,12 @@ function makeOne(
     );
     const ok = result.valid && result.forma.total <= forma;
     const score = judge(result, search.baseline, goal);
-    return { configuration, result, ok, value: score.exact, score: score.score };
+    // Popular mods count a little extra while choosing; the shown score never includes it.
+    const bonus = picks.reduce(
+      (sum, p) => sum + (search.popularMods.get(p.mod.id) ?? 0) * PLAYER_BONUS,
+      0,
+    );
+    return { configuration, result, ok, value: score.exact + bonus, score: score.score };
   };
   type Built = ReturnType<typeof build>;
   const better = (a: Built, b: Built) =>
@@ -379,13 +408,17 @@ function addArcane(
   catalog: WeaponCatalog,
   weapon: Weapon,
   goal: WeaponBuildGoal,
-): { configuration: BuildConfiguration; added: string[] } {
+  players: WeaponGoalStats | undefined,
+): { configuration: BuildConfiguration; added: string[]; popular: Record<string, number> } {
   const free = WEAPON_ARCANE_SLOTS.filter(
     (slotId) => !configuration.arcanes.some((a) => a.slotId === slotId && a.arcaneId),
   );
   const added: string[] = [];
+  const popular: Record<string, number> = {};
   let arcanes = configuration.arcanes;
-  for (const pick of WEAPON_ARCANE_PICKS[weapon.slot][goal]) {
+  // What players use comes before this site's picks.
+  const fromPlayers = (players?.arcanes ?? []).filter((a) => a.share >= PLAYER_ARCANE_SHARE);
+  for (const pick of [...fromPlayers, ...WEAPON_ARCANE_PICKS[weapon.slot][goal]]) {
     const slotId = free[added.length];
     if (!slotId) break;
     const arcane = catalog.weaponArcanes.get(pick.id);
@@ -396,8 +429,9 @@ function addArcane(
       { slotId, arcaneId: arcane.id, rank: arcane.maxRank },
     ];
     added.push(arcane.id);
+    if ("share" in pick) popular[arcane.id] = pick.share;
   }
-  return { configuration: { ...configuration, arcanes }, added };
+  return { configuration: { ...configuration, arcanes }, added, popular };
 }
 
 /**
@@ -428,8 +462,13 @@ export function makeWeaponBuilds(
     let configuration = b.configuration;
     let addedArcanes: string[] = [];
     let result = b.result;
+    const popular: Record<string, number> = {};
+    for (const p of b.picks) {
+      const share = search.popularMods.get(p.mod.id);
+      if (share && !p.kept) popular[p.mod.id] = share;
+    }
     if (options.arcanes) {
-      const withArcane = addArcane(configuration, catalog, weapon, goal);
+      const withArcane = addArcane(configuration, catalog, weapon, goal, search.players);
       const check = calculateWeaponBuild(
         { ...input, configuration: withArcane.configuration, comboMultiplier: SCORE_COMBO },
         catalog,
@@ -437,6 +476,7 @@ export function makeWeaponBuilds(
       if (check.valid) {
         configuration = withArcane.configuration;
         addedArcanes = withArcane.added;
+        Object.assign(popular, withArcane.popular);
         result = check;
       }
     }
@@ -447,6 +487,7 @@ export function makeWeaponBuilds(
       capacityLeft: result.capacity.remaining,
       added: b.picks.filter((p) => !p.kept).map((p) => p.mod.id),
       addedArcanes,
+      popular,
     });
   }
   const filled = (m: MadeWeaponBuild) => m.configuration.slots.filter((s) => s.modId).length;

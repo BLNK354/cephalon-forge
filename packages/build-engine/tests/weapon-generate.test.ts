@@ -3,6 +3,8 @@ import { weaponArcanes, weaponMods, weapons } from "@cephalon-forge/game-data";
 import { RIVEN_MOD_ID, WEAPON_GOALS, type BuildConfiguration } from "@cephalon-forge/shared";
 import {
   calculateWeaponBuild,
+  COMMUNITY_RULES,
+  countPlayerWeaponBuilds,
   createWeaponConfiguration,
   makeWeaponBuilds,
   NOT_IN_GAME_MOD_IDS,
@@ -10,7 +12,9 @@ import {
   scoreWeaponGoals,
   WEAPON_ARCANE_PICKS,
   WEAPON_GOAL_RULES,
+  type CountableWeaponBuild,
   type WeaponCatalog,
+  type WeaponGoalStats,
 } from "../src";
 
 const catalog: WeaponCatalog = {
@@ -176,5 +180,84 @@ describe("weapon build maker", () => {
         }
       }
     }
+  });
+});
+
+describe("learning from player weapon builds", () => {
+  /** A made-up liked Soma Prime build with Serration, a Riven and an arcane. */
+  const liked = (n: number, extra: Partial<CountableWeaponBuild> = {}): CountableWeaponBuild => {
+    const base = input("soma-prime").configuration;
+    const configuration: BuildConfiguration = {
+      ...base,
+      slots: base.slots.map((s) =>
+        s.slotId === "mod-1"
+          ? { ...s, modId: "serration", rank: 10 }
+          : s.slotId === "mod-2"
+            ? { ...s, modId: RIVEN_MOD_ID, rank: 8 }
+            : s,
+      ),
+      riven: {
+        polarity: "madurai",
+        rank: 8,
+        drain: 18,
+        stats: [
+          { statId: "criticalChance", value: 100 },
+          { statId: "multishot", value: 80 },
+        ],
+      },
+      arcanes: [{ slotId: "arcane-1", arcaneId: "primary-deadhead", rank: 5 }],
+    };
+    return {
+      weaponId: "soma-prime",
+      goal: "critical",
+      authorId: `author-${n}`,
+      likeCount: 5,
+      picked: false,
+      gameDataVersion: "test",
+      configuration,
+      ...extra,
+    };
+  };
+
+  it("counts liked builds per weapon and goal, one per author, and never the Riven", () => {
+    const { minBuilds, minAuthors, minLikes } = COMMUNITY_RULES;
+    const builds = Array.from({ length: minBuilds }, (_, n) => liked(n % minAuthors));
+    const [soma] = countPlayerWeaponBuilds(
+      [...builds, liked(99, { likeCount: minLikes - 1 }), liked(98, { weaponId: "nope" })],
+      catalog,
+      "test",
+    );
+    const stats = soma!.goals.critical!;
+    expect(soma!.weaponId).toBe("soma-prime");
+    expect(stats).toMatchObject({ builds: minBuilds, authors: minAuthors, ready: true });
+    expect(stats.mods).toEqual([{ id: "serration", share: 1 }]);
+    expect(stats.arcanes).toEqual([{ id: "primary-deadhead", share: 1 }]);
+    const few = countPlayerWeaponBuilds(builds.slice(0, 3), catalog, "test");
+    expect(few[0]!.goals.critical!.ready).toBe(false);
+  });
+
+  it("makes builds with what players use, only when the counts are ready", () => {
+    const players: WeaponGoalStats = {
+      builds: 25,
+      authors: 12,
+      likes: 200,
+      ready: true,
+      mods: [{ id: "ammo-drum", share: 1 }],
+      arcanes: [{ id: "primary-deadhead", share: 0.8 }],
+    };
+    const make = (stats: WeaponGoalStats) =>
+      makeWeaponBuilds(input("soma-prime"), catalog, "sustained", {
+        maxForma: 4,
+        arcanes: true,
+        players: stats,
+      })[0]!;
+    const withPlayers = make(players);
+    expect(modsIn(withPlayers.configuration)).toContain("ammo-drum");
+    expect(withPlayers.configuration.arcanes[0]!.arcaneId).toBe("primary-deadhead");
+    expect(withPlayers.popular).toEqual({ "ammo-drum": 1, "primary-deadhead": 0.8 });
+
+    const notReady = make({ ...players, ready: false });
+    expect(modsIn(notReady.configuration)).not.toContain("ammo-drum");
+    expect(notReady.popular).toEqual({});
   });
 });

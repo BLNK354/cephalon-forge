@@ -152,7 +152,7 @@ excludedTags}` or `{kind: "unresolved"}`. `weaponModFits` and `weaponArcaneFits`
   "conflicting" because two wiki pages disagree, and rank-40 capacity, stance mismatch and magazine
   rounding are "unverified".
 
-## Weapon builder (V0.6, steps 3 to 6)
+## Weapon builder (V0.6, steps 3 to 7)
 
 - `/builder/weapon/[id]` (primary, secondary and melee weapons) renders
   `components/weapon-builder/WeaponEditor`. It has its own zustand store (`stores/weaponEditor.ts`)
@@ -162,12 +162,29 @@ excludedTags}` or `{kind: "unresolved"}`. `weaponModFits` and `weaponArcaneFits`
 - **Saved builds have kinds.** A weapon build stores `kind` (primary, secondary, melee) and `itemId`
   instead of `warframeId`, and no shards. A build without `kind` is a Warframe build, so older
   builds need no migration. `buildKind` and `buildItemId` in shared read either shape.
-- The rules accept either shape, keep `kind`, `itemId` and `warframeId` fixed on update (a build
-  never changes kind), and refuse publishing a weapon build: the published copy must match the
-  saved build's `warframeId`, which a weapon build doesn't have.
-- `listMyBuilds` and `getMyBuild` still return Warframe builds only (compare, share and copy use
-  them). `listAllMyBuilds` and `getMySavedBuild` return any kind; "My builds" filters by kind, and
+- The rules accept either shape and keep `kind`, `itemId`, `warframeId`, `basedOn` and `remix`
+  fixed on update (a build never changes kind or source).
+- `getMyBuild` still returns Warframe builds only (the Warframe editor loads with it).
+  `listAllMyBuilds` and `getMySavedBuild` return any kind; "My builds" filters by kind, and
   `/builds/[id]` opens a build in the right builder.
+- **Sharing** (step 7): `PublishedBuildSchema` is a union. Every copy written since step 7 has
+  `kind`; a Warframe copy has `warframeId` and a Warframe goal, a weapon copy `itemId` and a
+  weapon goal (`goalsFor(kind)`, `GOAL_LABELS`). The rules check the pair and that `kind`, the
+  item and everything else match the saved build. Copies shared earlier have no `kind`: the
+  schema reads them as Warframe builds, and the daily job (`lib/communityStats/job.ts`) adds
+  `kind: "warframe"` with the admin SDK so `where("kind", ...)` finds them. Use
+  `publishedKind`/`publishedItemId` (shared) and `builderPath`/`itemPagePath`/`artFolderFor`
+  (`features/community/items.ts`) rather than reading `warframeId`.
+- The shared page, cards and compare calculate weapon builds with `weaponEngineCatalog`
+  (`lib/engineCatalog.ts`, server only). `features/compare/WeaponComparison.tsx` reuses the
+  numbers table (`RowsTable`) and item lists (`Items`) of the Warframe comparison;
+  `compareWeaponItems` lines up mods and arcanes. Compare only pairs builds of the same kind.
+- Remixes: the weapon store's `startRemix` and `WeaponRemixLoader` (`?remix=`) work like the
+  Warframe ones; `createWeaponBuild` takes `basedOn` and `remix`.
+- Player counts: `countPlayerWeaponBuilds` (engine `community.ts`) counts mods (never the Riven)
+  and arcanes per weapon and goal, stored as `communityStats/weapon_{weaponId}` and served by
+  `/api/player-stats/weapon/[weaponId]`. `makeWeaponBuilds` takes `players` and uses it only
+  when `ready`, like the Warframe maker.
 - **Melee** takes a `comboMultiplier` (1 to 12) in the engine input. It's an editor view setting,
   not part of the saved build. `result.melee` holds the heavy attack, slams, slide and
   follow-through; guns get `null`. Heavy attack damage is the arsenal damage before damage mods ×

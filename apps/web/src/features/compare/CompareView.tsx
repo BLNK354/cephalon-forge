@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { GameArt } from "@/components/game/GameArt";
 import { AuthorLink } from "@/features/community/AuthorLink";
+import { artFolderFor, KIND_LABEL } from "@/features/community/items";
 import { plainButton } from "@/features/community/styles";
 import { ErrorText } from "@/features/community/ui";
 import { renderComparison } from "./actions";
@@ -13,7 +14,8 @@ import { compareHref } from "./compareLink";
 import { SideBadge } from "./SideBadge";
 import { useSide, type Side, type SideBuild } from "./useSide";
 
-export function CompareView({ warframeNames }: { warframeNames: Record<string, string> }) {
+/** `itemNames`: Warframe and weapon names by id. */
+export function CompareView({ itemNames }: { itemNames: Record<string, string> }) {
   const params = useSearchParams();
   const refs = { a: params.get("a"), b: params.get("b") };
   const a = useSide(refs.a);
@@ -28,14 +30,14 @@ export function CompareView({ warframeNames }: { warframeNames: Record<string, s
           letter="a"
           side={a}
           other={y}
-          warframeNames={warframeNames}
+          itemNames={itemNames}
           hrefFor={(ref) => compareHref(ref, refs.b)}
         />
         <SideCard
           letter="b"
           side={b}
           other={x}
-          warframeNames={warframeNames}
+          itemNames={itemNames}
           hrefFor={(ref) => compareHref(refs.a, ref)}
         />
       </div>
@@ -50,7 +52,15 @@ export function CompareView({ warframeNames }: { warframeNames: Record<string, s
           >
             Swap A and B
           </Link>
-          <Result a={x} b={y} />
+          {x.kind === y.kind ? (
+            <Result a={x} b={y} />
+          ) : (
+            <p className="text-sm text-amber-200">
+              A is a {KIND_LABEL[x.kind].toLowerCase()} build and B a{" "}
+              {KIND_LABEL[y.kind].toLowerCase()} build. Only builds of the same kind can be
+              compared: choose another one.
+            </p>
+          )}
         </>
       )}
     </div>
@@ -61,10 +71,10 @@ function SideCard(props: {
   letter: "a" | "b";
   side: Side;
   other: SideBuild | null;
-  warframeNames: Record<string, string>;
+  itemNames: Record<string, string>;
   hrefFor: (ref: string) => string;
 }) {
-  const { letter, side, other, warframeNames, hrefFor } = props;
+  const { letter, side, other, itemNames, hrefFor } = props;
   const change = (text: string) => (
     <Link href={hrefFor("")} scroll={false} prefetch={false} className={plainButton}>
       {text}
@@ -82,7 +92,7 @@ function SideCard(props: {
 
   let body: ReactNode;
   if (side.kind === "empty") {
-    body = <BuildPicker other={other} warframeNames={warframeNames} hrefFor={hrefFor} />;
+    body = <BuildPicker other={other} itemNames={itemNames} hrefFor={hrefFor} />;
   } else if (side.kind === "loading") {
     body = (
       <p role="status" className="text-sm text-slate-400">
@@ -107,8 +117,8 @@ function SideCard(props: {
     body = (
       <div className="flex items-center gap-3">
         <GameArt
-          folder="warframes"
-          id={build.warframeId}
+          folder={artFolderFor(build.kind)}
+          id={build.itemId}
           className="h-20 w-16 shrink-0 object-contain object-bottom"
         />
         <div className="min-w-0 flex-1">
@@ -118,7 +128,7 @@ function SideCard(props: {
             </Link>
           </p>
           <p className="text-sm text-slate-400">
-            {warframeNames[build.warframeId] ?? build.warframeId} ·{" "}
+            {itemNames[build.itemId] ?? build.itemId} ·{" "}
             {build.mine ? (
               "your saved build"
             ) : (
@@ -160,7 +170,11 @@ function Result({ a, b }: { a: SideBuild; b: SideBuild }) {
 
   useEffect(() => {
     let cancelled = false;
-    const input = ({ warframeId, configuration }: SideBuild) => ({ warframeId, configuration });
+    const input = ({ kind, itemId, configuration }: SideBuild) => ({
+      kind,
+      itemId,
+      configuration,
+    });
     renderComparison(input(a), input(b))
       .then((view) => {
         if (cancelled) return;

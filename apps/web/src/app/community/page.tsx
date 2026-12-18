@@ -13,7 +13,7 @@ import { listCommunityBuilds } from "@/services/publishedBuild";
 export const metadata: Metadata = {
   title: "Community builds",
   description:
-    "Warframe builds shared by players, with stats calculated the same way for everyone.",
+    "Warframe and weapon builds shared by players, with stats calculated the same way for everyone.",
 };
 
 const families = [...new Map(warframes.map((w) => [w.familyId, w.familyName]))]

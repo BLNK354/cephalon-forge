@@ -51,12 +51,14 @@ service cloud.firestore {
         && !('riven' in d.configuration);
     }
 
-    // Weapons have no Archon Shard slots. Weapon builds can't be shared or remixed yet.
+    // Weapons have no Archon Shard slots. Credit works as for Warframe builds.
     function weaponBuild(d) {
-      return d.keys().hasOnly(buildFields().concat(['kind', 'itemId']))
+      return d.keys().hasOnly(buildFields().concat(['kind', 'itemId', 'basedOn', 'remix']))
         && d.keys().hasAll(buildFields().concat(['kind', 'itemId']))
         && d.kind in ['primary', 'secondary', 'melee']
         && shortString(d.itemId, 128)
+        && (!('basedOn' in d) || shortString(d.basedOn, 128))
+        && (!('remix' in d) || (d.remix == true && 'basedOn' in d))
         && d.configuration.shards.size() == 0;
     }
 
@@ -240,20 +242,35 @@ service cloud.firestore {
       allow update: if moderator() && request.resource.data == {'uid': 'removed'};
     }
 
+    // Every write sets `kind`. Copies shared before V0.6 have none and are Warframe builds.
     function publishedFields() {
-      return ['id', 'authorId', 'name', 'description', 'warframeId', 'goal', 'content',
+      return ['id', 'authorId', 'name', 'description', 'kind', 'goal', 'content',
               'formaCount', 'visibility', 'gameDataVersion', 'schemaVersion',
               'calculationVersion', 'configuration', 'createdAt', 'updatedAt'];
     }
 
+    function optionalPublished() {
+      return ['basedOn', 'remix', 'terms', 'likeCount'];
+    }
+
+    // A Warframe build names its Warframe; a weapon build its weapon and has weapon goals.
+    function publishedItem(d) {
+      return d.kind == 'warframe'
+        ? d.keys().hasOnly(publishedFields().concat(optionalPublished()).concat(['warframeId']))
+          && d.keys().hasAll(publishedFields().concat(['warframeId']))
+          && d.goal in ['general', 'nuke', 'tank', 'ability-spam', 'weapon-platform', 'support',
+                        'farming', 'speed', 'endurance']
+        : d.kind in ['primary', 'secondary', 'melee']
+          && d.keys().hasOnly(publishedFields().concat(optionalPublished()).concat(['itemId']))
+          && d.keys().hasAll(publishedFields().concat(['itemId']))
+          && d.goal in ['sustained', 'burst', 'critical', 'status', 'comfort'];
+    }
+
     function validPublished(d, buildId) {
-      return d.keys().hasOnly(publishedFields().concat(['basedOn', 'remix', 'terms', 'likeCount']))
-        && d.keys().hasAll(publishedFields())
+      return publishedItem(d)
         && d.id == buildId
         && d.authorId == request.auth.uid
         && d.description is string && d.description.size() <= 1000
-        && d.goal in ['general', 'nuke', 'tank', 'ability-spam', 'weapon-platform', 'support',
-                      'farming', 'speed', 'endurance']
         && d.content in ['any', 'star-chart', 'steel-path', 'archon-hunts', 'arbitrations',
                          'endurance-runs', 'level-cap']
         && d.visibility in ['public', 'unlisted']
@@ -269,7 +286,9 @@ service cloud.firestore {
       return saved.ownerId == request.auth.uid
         && saved.validation.valid == true
         && d.name == saved.name
-        && d.warframeId == saved.warframeId
+        && d.get('warframeId', null) == saved.get('warframeId', null)
+        && d.get('itemId', null) == saved.get('itemId', null)
+        && d.kind == saved.get('kind', 'warframe')
         && d.configuration == saved.configuration
         && d.gameDataVersion == saved.gameDataVersion
         && d.schemaVersion == saved.schemaVersion

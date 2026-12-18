@@ -9,6 +9,7 @@ import { CapacityPanel, IssuesPanel } from "@/components/builder/StatusPanels";
 import { CoveragePanel } from "@/components/builder/StatsPanel";
 import { SLOT_LABEL, TYPE_LABEL } from "@/components/weapons/labels";
 import { WeaponBuildLoader } from "./WeaponBuildLoader";
+import { WeaponRemixLoader } from "./WeaponRemixLoader";
 import { WeaponCollection } from "./WeaponCollection";
 import { WeaponDragLayer } from "./WeaponDragLayer";
 import { useWeaponCalculation, useWeaponEditor, WeaponEditorProvider } from "./WeaponEditorContext";
@@ -72,6 +73,7 @@ function Header() {
       </div>
       <Suspense fallback={null}>
         <WeaponBuildLoader />
+        <WeaponRemixLoader />
       </Suspense>
     </header>
   );

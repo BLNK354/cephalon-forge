@@ -1,14 +1,24 @@
 import { useEffect, useState } from "react";
-import type { BuildConfiguration } from "@cephalon-forge/shared";
+import {
+  buildItemId,
+  buildKind,
+  publishedItemId,
+  publishedKind,
+  type BuildConfiguration,
+  type BuildKind,
+} from "@cephalon-forge/shared";
 import { useAuth } from "@/features/authentication/AuthProvider";
-import { buildErrorMessage, getMyBuild } from "@/services/builds";
+import { builderPath } from "@/features/community/items";
+import { buildErrorMessage, getMySavedBuild } from "@/services/builds";
 import { getDisplayName, getPublishedBuild } from "@/services/community";
 import { parseRef } from "./compareLink";
 
 export interface SideBuild {
   ref: string;
   name: string;
-  warframeId: string;
+  kind: BuildKind;
+  /** The Warframe or weapon. */
+  itemId: string;
   configuration: BuildConfiguration;
   href: string;
   mine: boolean;
@@ -25,18 +35,22 @@ export type Side =
   | { kind: "ready"; build: SideBuild };
 
 async function loadSide(ref: string, id: string, mine: boolean): Promise<Side> {
-  const build = mine ? await getMyBuild(id) : await getPublishedBuild(id);
+  const build = mine ? await getMySavedBuild(id) : await getPublishedBuild(id);
   if (!build) return { kind: "missing", mine };
-  const { name, warframeId, configuration } = build;
+  const [kind, itemId] =
+    "authorId" in build
+      ? [publishedKind(build), publishedItemId(build)]
+      : [buildKind(build), buildItemId(build)];
   return {
     kind: "ready",
     build: {
       ref,
-      name,
-      warframeId,
-      configuration,
+      name: build.name,
+      kind,
+      itemId,
+      configuration: build.configuration,
       mine,
-      href: mine ? `/builder/${warframeId}?build=${id}` : `/community/${id}`,
+      href: mine ? `${builderPath(kind, itemId)}?build=${id}` : `/community/${id}`,
       // A missing name shouldn't hide the build.
       authorName:
         "authorId" in build ? await getDisplayName(build.authorId).catch(() => null) : null,

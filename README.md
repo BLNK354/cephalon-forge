@@ -244,6 +244,20 @@ Remixing shared builds ([plan](docs/plans/remix.md)):
 - [x] **4. Comparing and credit:** "Remix of …" on shared pages, and a link to compare with the
       original
 
+## V0.6 milestones
+
+More equipment ([plan](docs/plans/loadouts.md)). Phase A, weapons, is done:
+
+- [x] **Weapon builder:** primary, secondary and melee weapons, with arsenal stats, damage
+      numbers, heavy attacks and the combo multiplier
+- [x] **Rivens:** typed in as the game shows them, counted in the stats
+- [x] **Weapon build maker:** goal scores and whole builds for a goal, from settings or a typed
+      request
+- [x] **Sharing weapon builds:** publishing, the Community page's Equipment filter, copying,
+      remixing, comparing, and learning from liked weapon builds
+- [ ] Phases B to F: companions, loadouts, Archwing and Necramech, Kitguns and Zaws, K-Drive,
+      amps and Railjack
+
 How to become a moderator and handle reports: [docs/MODERATION.md](docs/MODERATION.md).
 
 When `firestore.rules` or `firestore.indexes.json` changes, deploy them **before** the website. An
@@ -252,8 +266,8 @@ to build, and lists that need them fail until then. The emulators don't check in
 
 ## Known limitations
 
-- Catalog covers Warframes, abilities, Warframe mods, Warframe arcanes and Archon Shards. No weapons
-  or companions yet.
+- Catalog covers Warframes, abilities, Warframe mods, Warframe arcanes, Archon Shards, and primary,
+  secondary and melee weapons with their mods and arcanes. No companions or Archwing yet.
 - Calculated stats: Ability Strength, Duration, Efficiency (and energy cost), Range, Sprint Speed,
   and the mod bonus for Health, Shields, Energy and Armor. Conditional effects, set bonuses,
   resistances, parkour and other mechanics are listed as "not calculated" in the builder.

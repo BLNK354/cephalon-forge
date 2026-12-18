@@ -1,8 +1,12 @@
 import {
   BUILD_CONTENT,
   BUILD_GOALS,
+  BuildKindSchema,
+  GOAL_LABELS,
+  WEAPON_GOALS,
   type BuildContent,
-  type BuildGoal,
+  type BuildKind,
+  type PublishDetails,
 } from "@cephalon-forge/shared";
 
 /** Forma choices. Firestore matches each count separately, so keep the ranges short. */
@@ -11,9 +15,12 @@ export const FORMA_LIMITS = [0, 2, 4] as const;
 /** What the Community page is showing. The page address holds the same values. */
 export interface CommunityFilters {
   q: string;
-  /** Warframe family, so "saryn" covers Saryn Prime too. */
+  /** Warframe builds, or one kind of weapon build. */
+  kind: BuildKind | "";
+  /** Warframe family, so "saryn" covers Saryn Prime too. Only with Warframe builds. */
   warframe: string;
-  goal: BuildGoal | "";
+  /** A goal of the chosen kind; either kind's goal when no kind is chosen. */
+  goal: PublishDetails["goal"] | "";
   content: BuildContent | "";
   /** At most this many Forma. */
   forma: number | null;
@@ -34,10 +41,17 @@ export function readFilters(params: Params, families: ReadonlySet<string>): Comm
     return (Array.isArray(v) ? v[0] : v) ?? "";
   };
   const forma = one("forma");
+  const chosen = BuildKindSchema.safeParse(one("kind"));
+  const weaponKind = chosen.success && chosen.data !== "warframe";
+  // A weapon kind drops the Warframe; choosing a Warframe means Warframe builds.
+  const warframe = !weaponKind && families.has(one("warframe")) ? one("warframe") : "";
+  const kind: BuildKind | "" = warframe ? "warframe" : chosen.success ? chosen.data : "";
+  const goals = kind === "" ? GOAL_LABELS : kind === "warframe" ? BUILD_GOALS : WEAPON_GOALS;
   return {
     q: one("q").trim().slice(0, 80),
-    warframe: families.has(one("warframe")) ? one("warframe") : "",
-    goal: Object.hasOwn(BUILD_GOALS, one("goal")) ? (one("goal") as BuildGoal) : "",
+    kind,
+    warframe,
+    goal: Object.hasOwn(goals, one("goal")) ? (one("goal") as PublishDetails["goal"]) : "",
     content: Object.hasOwn(BUILD_CONTENT, one("content")) ? (one("content") as BuildContent) : "",
     forma: FORMA_LIMITS.find((n) => String(n) === forma) ?? null,
     current: one("current") === "1",
@@ -50,6 +64,7 @@ export function readFilters(params: Params, families: ReadonlySet<string>): Comm
 export function communityHref(f: CommunityFilters, after?: string): string {
   const p = new URLSearchParams();
   if (f.q) p.set("q", f.q);
+  if (f.kind && !f.warframe) p.set("kind", f.kind);
   if (f.warframe) p.set("warframe", f.warframe);
   if (f.goal) p.set("goal", f.goal);
   if (f.content) p.set("content", f.content);

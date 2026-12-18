@@ -3,55 +3,74 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useState, type FormEvent } from "react";
-import type { PublishedBuild, SavedWarframeBuild } from "@cephalon-forge/shared";
+import {
+  buildItemId,
+  buildKind,
+  publishedItemId,
+  publishedKind,
+  type BuildKind,
+  type PublishedBuild,
+  type SavedBuild,
+} from "@cephalon-forge/shared";
 import { useAuth } from "@/features/authentication/AuthProvider";
 import { fieldClass, plainButton } from "@/features/community/styles";
 import { ErrorText } from "@/features/community/ui";
-import { buildErrorMessage, listMyBuilds } from "@/services/builds";
+import { KIND_LABEL } from "@/features/community/items";
+import { buildErrorMessage, listAllMyBuilds } from "@/services/builds";
 import { listSharedFor } from "@/services/community";
 import { myBuildRef, refFromLink } from "./compareLink";
 
 interface Option {
   ref: string;
   name: string;
-  warframeId: string;
+  kind: BuildKind;
+  itemId: string;
 }
 
-const toOption =
-  (mine: boolean) =>
-  (b: SavedWarframeBuild | PublishedBuild): Option => ({
-    ref: mine ? myBuildRef(b.id) : b.id,
-    name: b.name,
-    warframeId: b.warframeId,
-  });
+const mineOption = (b: SavedBuild): Option => ({
+  ref: myBuildRef(b.id),
+  name: b.name,
+  kind: buildKind(b),
+  itemId: buildItemId(b),
+});
+
+const sharedOption = (b: PublishedBuild): Option => ({
+  ref: b.id,
+  name: b.name,
+  kind: publishedKind(b),
+  itemId: publishedItemId(b),
+});
 
 /** Chooses a build for an empty side: one of yours, a shared one, or a pasted link. */
 export function BuildPicker(props: {
-  /** The build on the other side. Its Warframe's builds come first. */
-  other: { ref: string; warframeId: string } | null;
-  warframeNames: Record<string, string>;
+  /** The build on the other side. Only builds of its kind are offered; its item's come first. */
+  other: { ref: string; kind: BuildKind; itemId: string } | null;
+  /** Warframe and weapon names by id. */
+  itemNames: Record<string, string>;
   hrefFor: (ref: string) => string;
 }) {
-  const { other, warframeNames, hrefFor } = props;
+  const { other, itemNames, hrefFor } = props;
   const { user, ready } = useAuth();
   const router = useRouter();
   const linkId = useId();
   const [link, setLink] = useState("");
   const [linkError, setLinkError] = useState<string | null>(null);
   const uid = user?.uid;
-  const warframeId = other?.warframeId;
+  const itemId = other?.itemId;
+  const kind = other?.kind;
 
   const mine = useOptions(uid ? `mine ${uid}` : null, () =>
-    listMyBuilds(uid!).then((builds) => builds.map(toOption(true))),
+    listAllMyBuilds(uid!).then((builds) => builds.map(mineOption)),
   );
-  const shared = useOptions(warframeId ? `shared ${warframeId}` : null, () =>
-    listSharedFor(warframeId!).then((builds) => builds.map(toOption(false))),
+  const shared = useOptions(kind && itemId ? `shared ${kind} ${itemId}` : null, () =>
+    listSharedFor(kind!, itemId!).then((builds) => builds.map(sharedOption)),
   );
 
-  const usable = (options: Option[]) => options.filter((o) => o.ref !== other?.ref);
+  const usable = (options: Option[]) =>
+    options.filter((o) => o.ref !== other?.ref && (!kind || o.kind === kind));
   const sameFirst = (options: Option[]) => [
-    ...options.filter((o) => o.warframeId === warframeId),
-    ...options.filter((o) => o.warframeId !== warframeId),
+    ...options.filter((o) => o.itemId === itemId),
+    ...options.filter((o) => o.itemId !== itemId),
   ];
 
   function openLink(e: FormEvent) {
@@ -82,7 +101,8 @@ export function BuildPicker(props: {
               >
                 <span className="min-w-0 break-words">{o.name}</span>
                 <span className="text-xs text-slate-400">
-                  {warframeNames[o.warframeId] ?? o.warframeId}
+                  {itemNames[o.itemId] ?? o.itemId}
+                  {!kind && o.kind !== "warframe" && ` · ${KIND_LABEL[o.kind]}`}
                 </span>
               </Link>
             </li>
@@ -95,7 +115,15 @@ export function BuildPicker(props: {
   return (
     <div className="space-y-4">
       {!ready ? null : user ? (
-        list("Your saved builds", mine, "No other saved builds.")
+        list(
+          kind && kind !== "warframe"
+            ? `Your saved ${KIND_LABEL[kind].toLowerCase()} weapon builds`
+            : kind
+              ? "Your saved Warframe builds"
+              : "Your saved builds",
+          mine,
+          "No other saved builds.",
+        )
       ) : (
         <p className="text-sm text-slate-300">
           <Link
@@ -107,9 +135,9 @@ export function BuildPicker(props: {
           to pick one of your own builds.
         </p>
       )}
-      {warframeId &&
+      {itemId &&
         list(
-          `Shared ${warframeNames[warframeId] ?? "Warframe"} builds`,
+          `Shared ${itemNames[itemId] ?? itemId} builds`,
           shared,
           "Nobody has shared another one yet.",
         )}

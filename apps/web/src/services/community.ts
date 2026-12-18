@@ -15,17 +15,21 @@ import {
   type DocumentData,
 } from "firebase/firestore";
 import {
+  buildKind,
+  buildItemId,
   DisplayNameSchema,
+  goalsFor,
   PublishDetailsSchema,
   PublishedBuildSchema,
   REPORT_DETAILS_MAX,
   searchTerms,
   type PublishDetails,
+  type BuildKind,
   type PublishedBuild,
   type ReportReason,
 } from "@cephalon-forge/shared";
 import { getFirebase } from "@/lib/firebase/client";
-import { getMyBuild } from "./builds";
+import { getMySavedBuild } from "./builds";
 
 /*
  * Public names, published builds and reports. As with saved builds, the browser
@@ -142,13 +146,14 @@ export async function listMyPublished(
   );
 }
 
-/** The latest public builds for a Warframe. */
-export async function listSharedFor(warframeId: string): Promise<PublishedBuild[]> {
+/** The latest public builds for a Warframe or weapon. */
+export async function listSharedFor(kind: BuildKind, itemId: string): Promise<PublishedBuild[]> {
   const snap = await getDocs(
     query(
       collection(getFirebase().db, "published"),
       where("visibility", "==", "public"),
-      where("warframeId", "==", warframeId),
+      // Builds shared before weapons have no `kind`, so Warframes are found by their id.
+      where(kind === "warframe" ? "warframeId" : "itemId", "==", itemId),
       orderBy("updatedAt", "desc"),
       limit(12),
     ),
@@ -161,22 +166,27 @@ export async function publishBuild(
   uid: string,
   buildId: string,
   details: PublishDetails,
-  facts: { formaCount: number; warframeName: string },
+  facts: { formaCount: number; itemName: string },
 ): Promise<void> {
   const parsed = PublishDetailsSchema.safeParse(details);
   if (!parsed.success) throw new CommunityError("Check the description and choices.");
   const { db } = getFirebase();
   const ref = doc(db, "published", buildId);
   // Read back what's saved: the rules compare the public copy with it.
-  const [saved, existing] = await Promise.all([getMyBuild(buildId), getDoc(ref)]);
+  const [saved, existing] = await Promise.all([getMySavedBuild(buildId), getDoc(ref)]);
   if (!saved) throw new CommunityError("Save this build before publishing it.");
+  const kind = buildKind(saved);
+  if (!Object.hasOwn(goalsFor(kind), parsed.data.goal)) {
+    throw new CommunityError("Choose a goal for this build.");
+  }
 
   const batch = writeBatch(db);
   batch.set(ref, {
     id: buildId,
     authorId: uid,
     name: saved.name,
-    warframeId: saved.warframeId,
+    kind,
+    ...(kind === "warframe" ? { warframeId: buildItemId(saved) } : { itemId: buildItemId(saved) }),
     gameDataVersion: saved.gameDataVersion,
     schemaVersion: saved.schemaVersion,
     calculationVersion: saved.calculationVersion,
@@ -185,7 +195,7 @@ export async function publishBuild(
     ...(saved.basedOn && { basedOn: saved.basedOn }),
     ...(saved.remix && { remix: true }),
     formaCount: facts.formaCount,
-    terms: searchTerms(saved.name, facts.warframeName),
+    terms: searchTerms(saved.name, facts.itemName),
     // Left out on purpose: `picked`. Moderators picked the version they saw.
     likeCount: existing.data()?.likeCount ?? 0,
     createdAt: existing.data()?.createdAt ?? serverTimestamp(),

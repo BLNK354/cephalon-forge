@@ -16,6 +16,7 @@ import { BuildRequest } from "@/components/builder/BuildRequest";
 import { pct } from "@/components/builder/statText";
 import { fieldClass } from "@/features/community/styles";
 import { primedIds, type ReadRequest } from "@/services/buildRequest";
+import { playerStatsText, useWeaponPlayerStats } from "@/services/playerStats";
 import { rivenName } from "./RivenEditor";
 import {
   useWeaponBuildMaker,
@@ -77,6 +78,10 @@ function MadeBuildCard(props: {
   const kept = mods.filter((s) => !added.has(s.modId!)).length;
   const name = (id: string) =>
     id === RIVEN_MOD_ID ? rivenName(weapon) : (modById.get(id)?.name ?? id);
+  const { popular } = build;
+  const goalLabel = WEAPON_GOALS[props.goal];
+  const popularMods = build.added.filter((id) => popular[id]);
+  const fromPlayers = build.addedArcanes.some((id) => popular[id]);
   return (
     <li className="py-3 text-sm">
       <div className="flex items-baseline justify-between gap-3">
@@ -97,14 +102,31 @@ function MadeBuildCard(props: {
             <li key={s.slotId}>{name(s.modId!)}</li>
           ))}
       </ul>
+      {popularMods.length > 0 && (
+        <p className="mt-1 text-xs text-slate-300">
+          <span className="text-slate-400">Popular with players: </span>
+          {popularMods
+            .map((id) => `${name(id)} (in ${pct(popular[id]!)} of liked ${goalLabel} builds)`)
+            .join(", ")}
+        </p>
+      )}
       {build.addedArcanes.length > 0 && (
         <div className="mt-1 text-xs">
-          <p className="text-slate-400">Arcane, chosen by this site:</p>
+          <p className="text-slate-400">
+            {fromPlayers ? "Arcane:" : "Arcane, chosen by this site:"}
+          </p>
           <ul className="text-slate-300">
             {build.addedArcanes.map((id) => (
               <li key={id}>
                 {arcaneById.get(id)?.name ?? id}
-                {why.get(id) && <span className="text-slate-400"> · {why.get(id)}</span>}
+                {popular[id] ? (
+                  <span className="text-slate-400">
+                    {" "}
+                    · in {pct(popular[id])} of liked {goalLabel} builds
+                  </span>
+                ) : (
+                  why.get(id) && <span className="text-slate-400"> · {why.get(id)}</span>
+                )}
               </li>
             ))}
           </ul>
@@ -135,6 +157,9 @@ function WeaponBuildMaker(props: { goal: WeaponBuildGoal; setGoal: (g: WeaponBui
   const [maxForma, setMaxForma] = useState(4);
   const [keepMods, setKeepMods] = useState(true);
   const [arcanes, setArcanes] = useState(true);
+  const [usePlayers, setUsePlayers] = useState(true);
+  const playerStats = useWeaponPlayerStats(weaponId);
+  const goalStats = playerStats?.goals[goal];
   const [working, setWorking] = useState(false);
   const [made, setMade] = useState<{
     goal: WeaponBuildGoal;
@@ -164,6 +189,8 @@ function WeaponBuildMaker(props: { goal: WeaponBuildGoal; setGoal: (g: WeaponBui
         exclude: new Set(request?.exclude ?? []),
         include: include.map((m) => m.id),
         arcanes,
+        // Only counts that are ready are used; the engine checks too.
+        players: usePlayers ? playerStats?.goals[forGoal] : undefined,
       });
       const used = new Set(builds.flatMap((b) => b.configuration.slots.map((s) => s.modId)));
       setMade({
@@ -209,6 +236,11 @@ function WeaponBuildMaker(props: { goal: WeaponBuildGoal; setGoal: (g: WeaponBui
         {hasRiven && ", and uses your Riven if it helps"}. It can also fill an empty arcane slot.
         {!catalyst && " Turn on the Orokin Catalyst first for twice the capacity."}
       </p>
+      {playerStats && (
+        <p data-testid="player-stats" className="mt-1 text-xs text-slate-500">
+          Player builds: {playerStatsText(goal, goalStats)}
+        </p>
+      )}
       <BuildRequest
         weaponId={weaponId}
         maxForma={maxForma}
@@ -242,6 +274,17 @@ function WeaponBuildMaker(props: { goal: WeaponBuildGoal; setGoal: (g: WeaponBui
           />
           Add an arcane
         </label>
+        {goalStats?.ready && (
+          <label className="flex min-h-10 items-center gap-2 text-sm text-slate-300">
+            <input
+              type="checkbox"
+              checked={usePlayers}
+              onChange={(e) => setUsePlayers(e.target.checked)}
+              className="size-4 accent-cyan-400"
+            />
+            Use what players use
+          </label>
+        )}
         {hasMods && (
           <label className="flex min-h-10 items-center gap-2 text-sm text-slate-300">
             <input

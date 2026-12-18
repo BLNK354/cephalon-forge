@@ -23,6 +23,20 @@ export interface SavedWeaponRef {
   ownerId: string;
   gameDataVersion: string;
   calculationVersion: string;
+  /** Shared build this one came from, if any. */
+  basedOn?: string;
+  /** True when it was remixed from `basedOn`, not copied as it was. */
+  remix?: boolean;
+}
+
+/** The shared weapon build a remix started from. */
+export interface WeaponRemixOf {
+  buildId: string;
+  name: string;
+  /** Null if the author has no display name any more. */
+  authorName: string | null;
+  /** Set only for public builds: saving credits them. Unlisted links aren't spread. */
+  basedOn?: string;
 }
 
 /**
@@ -34,6 +48,8 @@ export interface WeaponEditorState {
   configuration: BuildConfiguration;
   name: string;
   saved: SavedWeaponRef | null;
+  /** Set while this build is a remix of a shared one, before and after saving. */
+  remix: WeaponRemixOf | null;
   selectedSlotId: string;
   dirty: boolean;
   /** Melee combo multiplier for the numbers (1 to 12). A view setting: not saved. */
@@ -64,6 +80,8 @@ export interface WeaponEditorState {
   reset: () => void;
   /** Back to a new, unsaved build, as if the page had just been opened. */
   startNew: () => void;
+  /** Opens a shared build as a new, unsaved build of the player's own. */
+  startRemix: (original: WeaponRemixOf, configuration: BuildConfiguration) => void;
   load: (build: SavedWeaponBuild) => void;
   markSaved: (saved: SavedWeaponRef) => void;
 }
@@ -83,6 +101,7 @@ export function createWeaponEditorStore(weapon: Weapon) {
       configuration: createWeaponConfiguration(weapon),
       name: `${weapon.name} build`,
       saved: null,
+      remix: null,
       selectedSlotId: firstSlot(weapon),
       dirty: false,
     });
@@ -148,8 +167,17 @@ export function createWeaponEditorStore(weapon: Weapon) {
       applyConfiguration: (configuration) => set({ configuration, dirty: true }),
       reset: () => set({ configuration: createWeaponConfiguration(weapon), dirty: true }),
       startNew: () => set(fresh()),
+      startRemix: (original, configuration) =>
+        set({
+          ...fresh(),
+          configuration,
+          name: `${original.name} (remix)`.slice(0, 80),
+          remix: original,
+          dirty: true,
+        }),
       load: (build) =>
         set({
+          remix: null,
           configuration: build.configuration,
           name: build.name,
           saved: {
@@ -157,6 +185,8 @@ export function createWeaponEditorStore(weapon: Weapon) {
             ownerId: build.ownerId,
             gameDataVersion: build.gameDataVersion,
             calculationVersion: build.calculationVersion,
+            basedOn: build.basedOn,
+            remix: build.remix,
           },
           selectedSlotId: firstSlot(weapon),
           dirty: false,

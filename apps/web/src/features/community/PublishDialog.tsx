@@ -6,10 +6,10 @@ import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import {
   BUILD_CONTENT,
-  BUILD_GOALS,
   DESCRIPTION_MAX,
+  goalsFor,
   type BuildContent,
-  type BuildGoal,
+  type BuildKind,
   type PublishDetails,
   type PublishVisibility,
 } from "@cephalon-forge/shared";
@@ -29,7 +29,7 @@ import { VerifyEmail } from "./VerifyEmail";
 const VISIBILITY: Record<PublishVisibility, { label: string; hint: string }> = {
   public: {
     label: "Public",
-    hint: `Anyone can open it. It's listed on the Community page. Once it has ${COMMUNITY_RULES.minLikes} likes, it also helps the build maker learn what players use: its mods, arcanes and shards are counted with other liked builds, as totals, without your name.`,
+    hint: `Anyone can open it. It's listed on the Community page. Once it has ${COMMUNITY_RULES.minLikes} likes, it also helps the build maker learn what players use: what it equips is counted with other liked builds, as totals, without your name.`,
   },
   unlisted: {
     label: "Unlisted",
@@ -37,12 +37,12 @@ const VISIBILITY: Record<PublishVisibility, { label: string; hint: string }> = {
   },
 };
 
-const NEW_DETAILS: PublishDetails = {
+const newDetails = (kind: BuildKind): PublishDetails => ({
   description: "",
-  goal: "general",
+  goal: kind === "warframe" ? "general" : "sustained",
   content: "any",
   visibility: "public",
-};
+});
 
 type Loaded = { name: string | null; details: PublishDetails | null; picked: boolean };
 
@@ -52,7 +52,9 @@ export function PublishDialog(props: {
   buildId: string;
   buildName: string;
   formaCount: number;
-  warframeName: string;
+  kind: BuildKind;
+  /** The Warframe's or weapon's name, for search. */
+  itemName: string;
   /** Why the saved build can't be published right now, if it can't. */
   problem: string | null;
   onClose: () => void;
@@ -128,7 +130,8 @@ function PublishForm(props: {
   buildId: string;
   buildName: string;
   formaCount: number;
-  warframeName: string;
+  kind: BuildKind;
+  itemName: string;
   problem: string | null;
   authorName: string;
   published: PublishDetails | null;
@@ -136,7 +139,7 @@ function PublishForm(props: {
   onClose: () => void;
 }) {
   const [live, setLive] = useState(props.published !== null);
-  const [details, setDetails] = useState(props.published ?? NEW_DETAILS);
+  const [details, setDetails] = useState(props.published ?? newDetails(props.kind));
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -214,10 +217,10 @@ function PublishForm(props: {
           <select
             id="publish-goal"
             value={details.goal}
-            onChange={(e) => change({ goal: e.target.value as BuildGoal })}
+            onChange={(e) => change({ goal: e.target.value as PublishDetails["goal"] })}
             className={fieldClass}
           >
-            {Object.entries(BUILD_GOALS).map(([id, label]) => (
+            {Object.entries(goalsFor(props.kind)).map(([id, label]) => (
               <option key={id} value={id}>
                 {label}
               </option>

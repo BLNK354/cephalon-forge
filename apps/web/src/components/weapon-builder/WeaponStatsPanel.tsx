@@ -6,7 +6,7 @@ import {
 } from "@cephalon-forge/build-engine";
 import { DAMAGE_LABEL, percent, short } from "@/components/weapons/labels";
 
-function format(value: number | null, unit: WeaponStatLine["unit"]): string {
+export function formatWeaponStat(value: number | null, unit: WeaponStatLine["unit"]): string {
   if (value === null) return "—";
   switch (unit) {
     case "percent":
@@ -48,10 +48,10 @@ export function WeaponStatsPanel({ result }: { result: WeaponCalculationResult }
           >
             <dt className="text-slate-300">{line.label}</dt>
             <dd className="text-right font-mono">
-              <span className={changeClass(line)}>{format(line.value, line.unit)}</span>
+              <span className={changeClass(line)}>{formatWeaponStat(line.value, line.unit)}</span>
               {line.base !== null && line.value !== line.base && (
                 <span className="ml-2 text-xs text-slate-500">
-                  from {format(line.base, line.unit)}
+                  from {formatWeaponStat(line.base, line.unit)}
                 </span>
               )}
             </dd>

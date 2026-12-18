@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import { isPublishedWeapon } from "@cephalon-forge/shared";
+import { builderPath } from "@/features/community/items";
 import { compareHref, myBuildRef } from "@/features/compare/compareLink";
 import { getDisplayName, getPublishedBuild } from "@/services/community";
 import { useEditor, useEditorStore } from "./EditorContext";
@@ -37,6 +39,10 @@ export function RemixLoader() {
       const build = await getPublishedBuild(remixId);
       if (cancelled) return;
       if (!build) return setFailure({ buildId: remixId, outcome: "not-found" });
+      if (isPublishedWeapon(build)) {
+        router.replace(`${builderPath(build.kind, build.itemId)}?remix=${build.id}`);
+        return;
+      }
       if (build.warframeId !== warframeId) {
         router.replace(`/builder/${build.warframeId}?remix=${build.id}`);
         return;

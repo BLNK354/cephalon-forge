@@ -1,35 +1,92 @@
 import Link from "next/link";
-import { calculateBuild } from "@cephalon-forge/build-engine";
-import { getWarframe, manifest } from "@cephalon-forge/game-data";
-import { BUILD_CONTENT, BUILD_GOALS } from "@cephalon-forge/shared";
+import { calculateBuild, calculateWeaponBuild } from "@cephalon-forge/build-engine";
+import { getWarframe, getWeapon, manifest } from "@cephalon-forge/game-data";
+import {
+  BUILD_CONTENT,
+  GOAL_LABELS,
+  isPublishedWeapon,
+  RIVEN_MOD_ID,
+  type PublishedBuild,
+} from "@cephalon-forge/shared";
 import { GameArt } from "@/components/game/GameArt";
-import { engineCatalog } from "@/lib/engineCatalog";
+import { SLOT_LABEL } from "@/components/weapons/labels";
+import { engineCatalog, weaponEngineCatalog } from "@/lib/engineCatalog";
+import type { ArtFolder } from "@/lib/gameArt";
 import type { SharedBuild } from "@/services/publishedBuild";
 import { AuthorLink } from "./AuthorLink";
 import { formatDate } from "./dates";
 import { likesText } from "./likes";
 import { PickedBadge } from "./PickedBadge";
 
-function BuildCard({ shared, showAuthor }: { shared: SharedBuild; showAuthor: boolean }) {
-  const { build, authorName } = shared;
+interface CardFacts {
+  item: { id: string; name: string };
+  /** Under the name: the Warframe, or the weapon and its slot. */
+  caption: string;
+  folder: ArtFolder;
+  modFolder: ArtFolder;
+  mods: { slotId: string; mod: { id: string; name: string } }[];
+  forma: number;
+}
+
+/** Calculates what a card shows. Null when the item is no longer in the game data. */
+function cardFacts(build: PublishedBuild): CardFacts | null {
+  const { configuration } = build;
+  const gameDataVersion = manifest.version;
+  if (isPublishedWeapon(build)) {
+    const weapon = getWeapon(build.itemId);
+    if (!weapon) return null;
+    const result = calculateWeaponBuild(
+      { weaponId: weapon.id, gameDataVersion, configuration },
+      weaponEngineCatalog,
+    );
+    return {
+      item: weapon,
+      caption: `${weapon.name} · ${SLOT_LABEL[weapon.slot]}`,
+      folder: "weapons",
+      modFolder: "weapon-mods",
+      mods: result.slots.flatMap((s) => {
+        const mod =
+          s.modId === RIVEN_MOD_ID
+            ? { id: RIVEN_MOD_ID, name: `${weapon.familyName} Riven` }
+            : s.modId
+              ? weaponEngineCatalog.weaponMods.get(s.modId)
+              : undefined;
+        return mod ? [{ slotId: s.slotId, mod }] : [];
+      }),
+      forma: result.forma.total,
+    };
+  }
   const warframe = getWarframe(build.warframeId);
   if (!warframe) return null;
-  const { configuration } = build;
   const result = calculateBuild(
-    { warframeId: warframe.id, gameDataVersion: manifest.version, configuration },
+    { warframeId: warframe.id, gameDataVersion, configuration },
     engineCatalog,
   );
-  const equipped = result.slots.flatMap((s) => {
-    const mod = s.modId ? engineCatalog.mods.get(s.modId) : undefined;
-    return mod ? [{ slotId: s.slotId, mod }] : [];
-  });
+  return {
+    item: warframe,
+    caption: warframe.name,
+    folder: "warframes",
+    modFolder: "mods",
+    mods: result.slots.flatMap((s) => {
+      const mod = s.modId ? engineCatalog.mods.get(s.modId) : undefined;
+      return mod ? [{ slotId: s.slotId, mod }] : [];
+    }),
+    forma: result.forma.total,
+  };
+}
+
+function BuildCard({ shared, showAuthor }: { shared: SharedBuild; showAuthor: boolean }) {
+  const { build, authorName } = shared;
+  const facts = cardFacts(build);
+  if (!facts) return null;
+  const equipped = facts.mods;
 
   return (
     <li className="hud group relative flex flex-col p-0 hover:border-cyan-300/60 has-[h3_a:focus-visible]:outline-2 has-[h3_a:focus-visible]:outline-cyan-300">
       <div className="flex gap-3 p-3 pb-2">
         <GameArt
-          folder="warframes"
-          id={warframe.id}
+          folder={facts.folder}
+          id={facts.item.id}
           className="h-24 w-20 shrink-0 object-contain object-bottom"
         />
         <div className="min-w-0 flex-1">
@@ -44,7 +101,7 @@ function BuildCard({ shared, showAuthor }: { shared: SharedBuild; showAuthor: bo
             </Link>
           </h3>
           <p className="mt-0.5 text-sm text-slate-300">
-            {warframe.name}
+            {facts.caption}
             {build.picked && <PickedBadge />}
           </p>
           {showAuthor && (
@@ -62,16 +119,21 @@ function BuildCard({ shared, showAuthor }: { shared: SharedBuild; showAuthor: bo
               title={mod.name}
               className="h-10 overflow-hidden rounded-sm bg-slate-800"
             >
-              <GameArt folder="mods" id={mod.id} className="h-full w-full object-cover" />
+              <GameArt
+                folder={facts.modFolder}
+                id={mod.id}
+                className="h-full w-full object-cover"
+                fallback={<span className="block h-full w-full bg-violet-900/70" />}
+              />
               <span className="sr-only">{mod.name}</span>
             </li>
           ))}
         </ul>
       )}
       <p className="mt-auto flex flex-wrap gap-x-3 gap-y-1 p-3 text-xs text-slate-300">
-        <span>{BUILD_GOALS[build.goal]}</span>
+        <span>{GOAL_LABELS[build.goal]}</span>
         <span>{BUILD_CONTENT[build.content]}</span>
-        <span>{result.forma.total} Forma</span>
+        <span>{facts.forma} Forma</span>
         {build.likeCount > 0 && (
           <span className="text-rose-200">
             <span aria-hidden>♥ {build.likeCount}</span>

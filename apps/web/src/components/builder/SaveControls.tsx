@@ -186,7 +186,8 @@ export function SaveControls() {
           buildId={saved.buildId}
           buildName={name}
           formaCount={result.forma.total}
-          warframeName={warframeName}
+          kind="warframe"
+          itemName={warframeName}
           problem={
             dirty
               ? "Save your changes first, then share the build."

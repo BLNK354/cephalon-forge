@@ -249,19 +249,29 @@ describe("weapon builds", () => {
     await assertSucceeds(getDoc(ref));
   });
 
-  it("refuses unknown kinds, a Warframe id alongside, shards and sources", async () => {
+  it("refuses unknown kinds, a Warframe id alongside and shards", async () => {
     const ref = doc(db("alice"), "builds/soma");
     await assertFails(setDoc(ref, weaponBuild("alice", "soma", { kind: "archgun" })));
     await assertFails(setDoc(ref, weaponBuild("alice", "soma", { kind: "warframe" })));
     await assertFails(setDoc(ref, weaponBuild("alice", "soma", { itemId: "" })));
     await assertFails(setDoc(ref, weaponBuild("alice", "soma", { warframeId: "saryn-prime" })));
-    await assertFails(setDoc(ref, weaponBuild("alice", "soma", { basedOn: "shared-1" })));
     const noItem: Record<string, unknown> = weaponBuild("alice", "soma");
     delete noItem.itemId;
     await assertFails(setDoc(ref, noItem));
     const shards = [{ slotId: "shard-1", shardId: "crimson" }];
     const config = { orokinReactor: false, slots: [], shards, arcanes: [] };
     await assertFails(setDoc(ref, weaponBuild("alice", "soma", { configuration: config })));
+  });
+
+  it("credits the shared build a copy or remix came from", async () => {
+    const ref = doc(db("alice"), "builds/soma");
+    await assertFails(setDoc(ref, weaponBuild("alice", "soma", { remix: true })));
+    await assertFails(setDoc(ref, weaponBuild("alice", "soma", { basedOn: 7 })));
+    await assertSucceeds(
+      setDoc(ref, weaponBuild("alice", "soma", { basedOn: "shared-1", remix: true })),
+    );
+    await assertFails(updateDoc(ref, { ...edit, basedOn: "shared-2" }));
+    await assertFails(updateDoc(ref, { ...edit, remix: deleteField() }));
   });
 
   it("saves a Riven with a weapon build, but not with a Warframe build", async () => {

@@ -115,6 +115,9 @@ export function listCommunityBuilds(f: CommunityFilters, after?: string): Promis
   if (f.warframe) {
     const ids = warframes.filter((w) => w.familyId === f.warframe).map((w) => w.id);
     filters.push(where("warframeId", "in", ids));
+  } else if (f.kind) {
+    // Builds shared before weapons get `kind` from the daily job (lib/communityStats/job.ts).
+    filters.push(where("kind", "==", f.kind));
   }
   if (f.goal) filters.push(where("goal", "==", f.goal));
   if (f.content) filters.push(where("content", "==", f.content));

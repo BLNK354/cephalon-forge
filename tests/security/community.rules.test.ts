@@ -13,6 +13,7 @@ import {
   PUBLISH_VISIBILITIES,
   REPORT_REASONS,
   RESERVED_NAMES,
+  WEAPON_GOALS,
 } from "@cephalon-forge/shared";
 import {
   collection,
@@ -88,6 +89,7 @@ const published = (id: string, authorId: string, overrides: Record<string, unkno
   ...content,
   id,
   authorId,
+  kind: "warframe",
   description: "Spread spores, press 4.",
   goal: "nuke",
   content: "steel-path",
@@ -178,7 +180,10 @@ describe("lists in the rules", () => {
   }
 
   it("match the shared package", () => {
-    expect(listAfter("d\\.goal in")).toEqual(Object.keys(BUILD_GOALS));
+    const goals = [...rules.matchAll(/d\.goal in\s*\[([^\]]*)\]/g)].map((m) =>
+      [...m[1]!.matchAll(/'([^']+)'/g)].map((g) => g[1]!),
+    );
+    expect(goals).toEqual([Object.keys(BUILD_GOALS), Object.keys(WEAPON_GOALS)]);
     expect(listAfter("d\\.content in")).toEqual(Object.keys(BUILD_CONTENT));
     expect(listAfter("d\\.visibility in")).toEqual([...PUBLISH_VISIBILITIES]);
     expect(listAfter("data\\.reason in")).toEqual(Object.keys(REPORT_REASONS));
@@ -245,8 +250,36 @@ describe("publishing", () => {
     await assertFails(publish(db("bob"), "a1", "alice"));
   });
 
-  it("refuses weapon builds until weapon sharing is built", async () => {
-    await assertFails(publish(db("alice"), "a-soma", "alice"));
+  it("publishes weapon builds with their weapon and a weapon goal", async () => {
+    const weapon = (overrides: Record<string, unknown> = {}) => {
+      const d: Record<string, unknown> = published("a-soma", "alice", {
+        kind: "primary",
+        itemId: "soma-prime",
+        goal: "critical",
+        ...overrides,
+      });
+      if (!("warframeId" in overrides)) delete d.warframeId;
+      return d;
+    };
+    const publishWeapon = (d: Record<string, unknown>) => {
+      const store = db("alice");
+      const batch = writeBatch(store);
+      batch.set(doc(store, "published", "a-soma"), d);
+      batch.set(doc(store, "activity", "alice"), { publishedAt: now() }, { merge: true });
+      return batch.commit();
+    };
+    for (const change of [
+      { goal: "nuke" },
+      { itemId: "braton" },
+      { kind: "melee" },
+      { kind: "warframe" },
+      { warframeId: "saryn-prime" },
+    ])
+      await assertFails(publishWeapon(weapon(change)));
+    // A Warframe build can't be shared as a weapon build, or with a weapon goal.
+    await assertFails(publish(db("alice"), "a1", "alice", { kind: "primary" }));
+    await assertFails(publish(db("alice"), "a1", "alice", { goal: "critical" }));
+    await assertSucceeds(publishWeapon(weapon()));
   });
 
   it("refuses a copy that differs from the saved build", async () => {

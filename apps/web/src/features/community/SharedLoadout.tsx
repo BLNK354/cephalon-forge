@@ -1,24 +1,44 @@
-import type { BuildCalculationResult, EngineCatalog } from "@cephalon-forge/build-engine";
+import type {
+  BuildCalculationResult,
+  EngineCatalog,
+  WeaponCalculationResult,
+  WeaponCatalog,
+} from "@cephalon-forge/build-engine";
+import { RIVEN_MOD_ID, type Weapon } from "@cephalon-forge/shared";
 import { polarityLabel, RELATION_COLOR, SHARD_STYLE, slotLabel } from "@/components/builder/labels";
 import { RankPips } from "@/components/builder/SlotParts";
 import { GameArt } from "@/components/game/GameArt";
 import { rarityClass, ShardGem } from "@/components/game/ItemCards";
 import { PolarityGlyph } from "@/components/game/PolarityGlyph";
+import type { ArtFolder } from "@/lib/gameArt";
 
 type SlotOf<K extends "slots" | "arcanes" | "shards"> = BuildCalculationResult[K][number];
+type ModSlot = Pick<
+  SlotOf<"slots">,
+  "slotId" | "rank" | "polarity" | "defaultPolarity" | "relation" | "drain"
+>;
+interface ShownItem {
+  id: string;
+  name: string;
+  rarity: string;
+  maxRank: number;
+}
 
-function ModCard({ slot, catalog }: { slot: SlotOf<"slots">; catalog: EngineCatalog }) {
-  const mod = slot.modId ? catalog.mods.get(slot.modId) : undefined;
+function ModCard(props: { slot: ModSlot; mod: ShownItem | undefined; folder: ArtFolder }) {
+  const { slot, mod } = props;
   const forma = slot.polarity !== slot.defaultPolarity;
   return (
     <li className={`slot relative h-28 ${mod ? rarityClass(mod.rarity) : ""}`}>
       {mod && (
         <span className="absolute inset-0 overflow-hidden">
           <GameArt
-            folder="mods"
+            folder={props.folder}
             id={mod.id}
             eager
             className="h-full w-full object-cover object-[50%_30%]"
+            fallback={
+              <span className="absolute inset-0 bg-linear-to-b from-violet-900/70 to-slate-950" />
+            }
           />
           <span className="absolute inset-0 bg-linear-to-t from-slate-950 via-slate-950/60 to-slate-950/10" />
         </span>
@@ -59,8 +79,12 @@ function ModCard({ slot, catalog }: { slot: SlotOf<"slots">; catalog: EngineCata
   );
 }
 
-function ArcaneCard({ slot, catalog }: { slot: SlotOf<"arcanes">; catalog: EngineCatalog }) {
-  const arcane = slot.arcaneId ? catalog.arcanes.get(slot.arcaneId) : undefined;
+function ArcaneCard(props: {
+  slot: Pick<SlotOf<"arcanes">, "slotId" | "rank">;
+  arcane: ShownItem | undefined;
+  folder: ArtFolder;
+}) {
+  const { slot, arcane } = props;
   return (
     <li
       className={`slot relative flex h-28 flex-col justify-between p-2 ${arcane ? rarityClass(arcane.rarity) : ""}`}
@@ -69,7 +93,7 @@ function ArcaneCard({ slot, catalog }: { slot: SlotOf<"arcanes">; catalog: Engin
       {arcane ? (
         <span className="block text-center">
           <GameArt
-            folder="arcanes"
+            folder={props.folder}
             id={arcane.id}
             eager
             className="mx-auto -mt-3 h-12 w-12 object-contain"
@@ -92,14 +116,62 @@ function ArcaneCard({ slot, catalog }: { slot: SlotOf<"arcanes">; catalog: Engin
 /** Every mod and arcane slot, for reading only. */
 export function SharedSlots(props: { result: BuildCalculationResult; catalog: EngineCatalog }) {
   const { result, catalog } = props;
-  const card = (s: SlotOf<"slots">) => <ModCard key={s.slotId} slot={s} catalog={catalog} />;
+  const card = (s: SlotOf<"slots">) => (
+    <ModCard
+      key={s.slotId}
+      slot={s}
+      mod={s.modId ? catalog.mods.get(s.modId) : undefined}
+      folder="mods"
+    />
+  );
   const grid = "grid grid-cols-2 gap-3 sm:grid-cols-4";
   return (
     <section aria-label="Mods and arcanes" className="space-y-3">
       <ul className={grid}>
         {result.slots.filter((s) => s.kind !== "normal").map(card)}
         {result.arcanes.map((s) => (
-          <ArcaneCard key={s.slotId} slot={s} catalog={catalog} />
+          <ArcaneCard
+            key={s.slotId}
+            slot={s}
+            arcane={s.arcaneId ? catalog.arcanes.get(s.arcaneId) : undefined}
+            folder="arcanes"
+          />
+        ))}
+      </ul>
+      <ul className={grid}>{result.slots.filter((s) => s.kind === "normal").map(card)}</ul>
+    </section>
+  );
+}
+
+/** A weapon build's stance, Exilus, mod and arcane slots, for reading only. */
+export function SharedWeaponSlots(props: {
+  weapon: Weapon;
+  result: WeaponCalculationResult;
+  catalog: WeaponCatalog;
+}) {
+  const { weapon, result, catalog } = props;
+  const modOf = (modId: string | null): ShownItem | undefined =>
+    modId === RIVEN_MOD_ID
+      ? // The Riven shows like a mod: its own name and colour, no picture, ranks to 8.
+        { id: RIVEN_MOD_ID, name: `${weapon.familyName} Riven`, rarity: "Riven", maxRank: 8 }
+      : modId
+        ? catalog.weaponMods.get(modId)
+        : undefined;
+  const card = (s: WeaponCalculationResult["slots"][number]) => (
+    <ModCard key={s.slotId} slot={s} mod={modOf(s.modId)} folder="weapon-mods" />
+  );
+  const grid = "grid grid-cols-2 gap-3 sm:grid-cols-4";
+  return (
+    <section aria-label="Mods and arcanes" className="space-y-3">
+      <ul className={grid}>
+        {result.slots.filter((s) => s.kind !== "normal").map(card)}
+        {result.arcanes.map((s) => (
+          <ArcaneCard
+            key={s.slotId}
+            slot={s}
+            arcane={s.arcaneId ? catalog.weaponArcanes.get(s.arcaneId) : undefined}
+            folder="weapon-arcanes"
+          />
         ))}
       </ul>
       <ul className={grid}>{result.slots.filter((s) => s.kind === "normal").map(card)}</ul>

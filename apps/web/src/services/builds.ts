@@ -128,6 +128,9 @@ export async function createWeaponBuild(
   uid: string,
   request: SaveWeaponBuildRequest,
   result: SaveCheck,
+  /** The shared build this copies or remixes, credited on the copy. */
+  basedOn?: string,
+  remix = false,
 ): Promise<string> {
   const checked = checkWeaponBeforeSave(request, result);
   const ref = doc(collection(getFirebase().db, BUILDS));
@@ -137,6 +140,8 @@ export async function createWeaponBuild(
     ownerId: uid,
     kind: checked.kind,
     itemId: checked.itemId,
+    ...(basedOn && { basedOn }),
+    ...(basedOn && remix && { remix: true }),
     createdAt: serverTimestamp(),
   });
   return ref.id;
@@ -190,15 +195,6 @@ async function myBuildDocs(uid: string) {
     ),
   );
   return snap.docs.map((d) => d.data());
-}
-
-/** The player's Warframe builds (for comparing and sharing, which only Warframes have yet). */
-export async function listMyBuilds(uid: string): Promise<SavedWarframeBuild[]> {
-  // Skip (rather than crash on) any document that doesn't match the current schema.
-  return (await myBuildDocs(uid)).flatMap((d) => {
-    const build = toModel(d);
-    return build ? [build] : [];
-  });
 }
 
 /** Every build the player saved, of any kind, newest first. */

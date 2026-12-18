@@ -43,7 +43,7 @@ export function Comparison({ a, b }: { a: Side; b: Side }) {
 
 // ── Numbers ──────────────────────────────────────────────────────────────────
 
-interface Row {
+export interface Row {
   label: string;
   a: string;
   b: string;
@@ -63,7 +63,7 @@ function statRow(s: StatComparison): Row {
 }
 
 /** A whole number. `goal` says whether more or less of it is better, if either is. */
-function countRow(label: string, a: number, b: number, goal: "more" | "less" | null): Row {
+export function countRow(label: string, a: number, b: number, goal: "more" | "less" | null): Row {
   const diff = b - a;
   const higher = diff > 0 ? "b" : "a";
   const lower = diff > 0 ? "a" : "b";
@@ -118,6 +118,26 @@ function NumbersTable(props: { a: Side; b: Side; stats: StatComparison[]; sameWa
     ],
     ["Goal scores, out of 100", scoreRows],
   ];
+  return (
+    <RowsTable
+      groups={groups}
+      note={
+        <>
+          {props.sameWarframe
+            ? "Health, Shields, Energy and Armor show bonuses, not totals."
+            : "These are different Warframes. Health, Shields, Energy and Armor bonuses add to each one's own base value, so they aren't compared."}{" "}
+          Max level is the highest enemy level a build survives without abilities or healing. Goal
+          scores are a guide, based on the calculated stats alone. They don&apos;t know how strong a
+          Warframe&apos;s abilities are. More of a stat isn&apos;t always better for a build.
+          Effects marked &ldquo;not calculated&rdquo; below aren&apos;t in these numbers.
+        </>
+      }
+    />
+  );
+}
+
+export function RowsTable(props: { groups: [string, Row[]][]; note: ReactNode }) {
+  const { groups } = props;
   return (
     <section aria-labelledby="numbers-heading" className="hud p-4">
       <h2 id="numbers-heading" className="hud-title">
@@ -178,15 +198,7 @@ function NumbersTable(props: { a: Side; b: Side; stats: StatComparison[]; sameWa
           </tbody>
         ))}
       </table>
-      <p className="mt-3 text-xs text-slate-400">
-        {props.sameWarframe
-          ? "Health, Shields, Energy and Armor show bonuses, not totals."
-          : "These are different Warframes. Health, Shields, Energy and Armor bonuses add to each one's own base value, so they aren't compared."}{" "}
-        Max level is the highest enemy level a build survives without abilities or healing. Goal
-        scores are a guide, based on the calculated stats alone. They don&apos;t know how strong a
-        Warframe&apos;s abilities are. More of a stat isn&apos;t always better for a build. Effects
-        marked &ldquo;not calculated&rdquo; below aren&apos;t in these numbers.
-      </p>
+      <div className="mt-3 text-xs text-slate-400">{props.note}</div>
     </section>
   );
 }
@@ -195,12 +207,21 @@ const valueClass = (better: boolean) => (better ? "font-semibold text-slate-50" 
 
 // ── Items ────────────────────────────────────────────────────────────────────
 
-function Items(props: {
+type Described = { name: string; art: ReactNode; tone: string };
+type WithCoverage = Pick<BuildCalculationResult, "coverage">;
+
+/** What one build has and the other doesn't. Weapon builds pass their own `describe`. */
+export function Items(props: {
   title: string;
   items: ItemComparison;
-  a: BuildCalculationResult;
-  b: BuildCalculationResult;
+  a: WithCoverage;
+  b: WithCoverage;
+  describe?: (item: ComparedItem) => Described;
+  /** For items only in B, when B names them differently (another weapon's Riven). */
+  describeB?: (item: ComparedItem) => Described;
 }) {
+  const describe = props.describe ?? describeWarframeItem;
+  const describeB = props.describeB ?? describe;
   const { title, items } = props;
   const { both, onlyA, onlyB } = items;
   if (both.length + onlyA.length + onlyB.length === 0) return null;
@@ -214,8 +235,8 @@ function Items(props: {
         <p className="mt-2 text-sm text-slate-300">Both builds use the same ones.</p>
       ) : (
         <div className="mt-3 grid gap-4 sm:grid-cols-2">
-          <Only side="a" items={onlyA} result={props.a} />
-          <Only side="b" items={onlyB} result={props.b} />
+          <Only side="a" items={onlyA} result={props.a} describe={describe} />
+          <Only side="b" items={onlyB} result={props.b} describe={describeB} />
         </div>
       )}
       {both.length > 0 && (
@@ -239,7 +260,7 @@ function Items(props: {
   );
 }
 
-function describe(item: ComparedItem): { name: string; art: ReactNode; tone: string } {
+function describeWarframeItem(item: ComparedItem): Described {
   const art = "h-12 w-12 shrink-0 rounded-sm";
   const mod = catalog.mods.get(item.id);
   if (mod) {
@@ -269,7 +290,13 @@ function describe(item: ComparedItem): { name: string; art: ReactNode; tone: str
 }
 
 /** What one build has and the other doesn't, with what each does. */
-function Only(props: { side: "a" | "b"; items: ComparedItem[]; result: BuildCalculationResult }) {
+function Only(props: {
+  side: "a" | "b";
+  items: ComparedItem[];
+  result: WithCoverage;
+  describe: (item: ComparedItem) => Described;
+}) {
+  const { describe } = props;
   return (
     <div>
       <h3 className="flex items-center gap-2 text-sm font-medium text-slate-300">

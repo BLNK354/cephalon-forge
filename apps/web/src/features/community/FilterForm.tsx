@@ -4,7 +4,8 @@ import type { Route } from "next";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTransition, type ReactNode } from "react";
-import { BUILD_CONTENT, BUILD_GOALS } from "@cephalon-forge/shared";
+import { BUILD_CONTENT, BUILD_GOALS, WEAPON_GOALS } from "@cephalon-forge/shared";
+import { KIND_LABEL } from "./items";
 import { communityHref, FORMA_LIMITS, readFilters, type CommunityFilters } from "./filters";
 import { fieldClass, plainButton, primaryButton } from "./styles";
 
@@ -53,8 +54,10 @@ export function FilterForm(props: {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
 
-  function apply(form: HTMLFormElement) {
+  function apply(form: HTMLFormElement, changed?: string) {
     const entries = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    // Choosing "Everything" lets go of the Warframe too, or it would keep the list to Warframes.
+    if (changed === "kind" && !entries.kind) delete entries.warframe;
     const next = readFilters(entries, new Set(families.map((x) => x.id)));
     startTransition(() => router.push(communityHref(next) as Route, { scroll: false }));
   }
@@ -70,7 +73,8 @@ export function FilterForm(props: {
         apply(e.currentTarget);
       }}
       onChange={(e) => {
-        if ((e.target as Element).id !== "filter-q") apply(e.currentTarget);
+        const target = e.target as Element & { name?: string };
+        if (target.id !== "filter-q") apply(e.currentTarget, target.name);
       }}
       className="hud space-y-4 p-4"
     >
@@ -85,7 +89,7 @@ export function FilterForm(props: {
             type="search"
             maxLength={80}
             defaultValue={f.q}
-            placeholder="Build or Warframe name"
+            placeholder="Build, Warframe or weapon name"
             className={fieldClass}
           />
         </div>
@@ -98,18 +102,31 @@ export function FilterForm(props: {
           </Link>
         )}
       </div>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
-        <Select name="warframe" label="Warframe" value={f.warframe}>
-          <option value="">All Warframes</option>
-          {families.map((x) => (
-            <option key={x.id} value={x.id}>
-              {x.name}
-            </option>
-          ))}
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+        <Select name="kind" label="Equipment" value={f.kind}>
+          <option value="">Everything</option>
+          {options(KIND_LABEL)}
         </Select>
+        {(f.kind === "" || f.kind === "warframe") && (
+          <Select name="warframe" label="Warframe" value={f.warframe}>
+            <option value="">All Warframes</option>
+            {families.map((x) => (
+              <option key={x.id} value={x.id}>
+                {x.name}
+              </option>
+            ))}
+          </Select>
+        )}
         <Select name="goal" label="Goal" value={f.goal}>
           <option value="">Any goal</option>
-          {options(BUILD_GOALS)}
+          {f.kind !== "" ? (
+            options(f.kind === "warframe" ? BUILD_GOALS : WEAPON_GOALS)
+          ) : (
+            <>
+              <optgroup label="Warframe builds">{options(BUILD_GOALS)}</optgroup>
+              <optgroup label="Weapon builds">{options(WEAPON_GOALS)}</optgroup>
+            </>
+          )}
         </Select>
         <Select name="content" label="Made for" value={f.content}>
           <option value="">Everything</option>

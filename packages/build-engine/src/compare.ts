@@ -1,4 +1,5 @@
 import type { BuildCalculationResult, StatLine } from "./types";
+import type { WeaponCalculationResult } from "./weapon";
 
 /** One stat of two builds. `null` where a build doesn't have that line. */
 export interface StatComparison {
@@ -89,6 +90,23 @@ function equipped(result: BuildCalculationResult) {
       shardId ? [{ id: shardId, effectId, slotId, rank: 0 }] : [],
     ),
   };
+}
+
+/** The mods and arcanes of two weapon builds. Their numbers are compared where they're shown. */
+export function compareWeaponItems(
+  a: WeaponCalculationResult,
+  b: WeaponCalculationResult,
+): Pick<BuildComparison, "mods" | "arcanes"> {
+  const items = (r: WeaponCalculationResult) => ({
+    mods: r.slots.flatMap(({ modId, slotId, rank }) =>
+      modId ? [{ id: modId, effectId: null, slotId, rank }] : [],
+    ),
+    arcanes: r.arcanes.flatMap(({ arcaneId, slotId, rank }) =>
+      arcaneId ? [{ id: arcaneId, effectId: null, slotId, rank }] : [],
+    ),
+  });
+  const [x, y] = [items(a), items(b)];
+  return { mods: compareItems(x.mods, y.mods), arcanes: compareItems(x.arcanes, y.arcanes) };
 }
 
 /** Lines two calculated builds up against each other. */

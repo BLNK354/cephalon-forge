@@ -1,9 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { COMMUNITY_RULES, type GoalStats } from "@cephalon-forge/build-engine";
-import { BUILD_GOALS, type BuildGoal } from "@cephalon-forge/shared";
-import type { PlayerStatsReply } from "@/lib/communityStats/read";
+import {
+  COMMUNITY_RULES,
+  type GoalStats,
+  type WeaponGoalStats,
+} from "@cephalon-forge/build-engine";
+import { GOAL_LABELS, type BuildGoal, type WeaponBuildGoal } from "@cephalon-forge/shared";
+import type { PlayerStatsReply, WeaponPlayerStatsReply } from "@/lib/communityStats/read";
 
 /*
  * The browser's side of player build counts. Loaded once per Warframe and kept for the
@@ -11,38 +15,58 @@ import type { PlayerStatsReply } from "@/lib/communityStats/read";
  * the build maker works the same without it.
  */
 
-const loaded = new Map<string, Promise<PlayerStatsReply | null>>();
+const loaded = new Map<string, Promise<unknown>>();
 
-export function fetchPlayerStats(warframeId: string): Promise<PlayerStatsReply | null> {
-  let pending = loaded.get(warframeId);
+function load<T>(path: string): Promise<T | null> {
+  let pending = loaded.get(path) as Promise<T | null> | undefined;
   if (!pending) {
-    pending = fetch(`/api/player-stats/${encodeURIComponent(warframeId)}`)
-      .then((res) => (res.ok ? (res.json() as Promise<PlayerStatsReply>) : null))
+    pending = fetch(path)
+      .then((res) => (res.ok ? (res.json() as Promise<T>) : null))
       .catch(() => null);
-    loaded.set(warframeId, pending);
+    loaded.set(path, pending);
   }
   return pending;
 }
 
-/** Null until loaded, or when the counts can't be loaded. */
-export function usePlayerStats(warframeId: string): PlayerStatsReply | null {
-  const [reply, setReply] = useState<{ id: string; stats: PlayerStatsReply | null } | null>(null);
+export function fetchPlayerStats(warframeId: string): Promise<PlayerStatsReply | null> {
+  return load(`/api/player-stats/${encodeURIComponent(warframeId)}`);
+}
+
+export function fetchWeaponPlayerStats(weaponId: string): Promise<WeaponPlayerStatsReply | null> {
+  return load(`/api/player-stats/weapon/${encodeURIComponent(weaponId)}`);
+}
+
+function useLoaded<T>(id: string, fetcher: (id: string) => Promise<T | null>): T | null {
+  const [reply, setReply] = useState<{ id: string; stats: T | null } | null>(null);
   useEffect(() => {
     let cancelled = false;
-    fetchPlayerStats(warframeId).then((stats) => {
-      if (!cancelled) setReply({ id: warframeId, stats });
+    fetcher(id).then((stats) => {
+      if (!cancelled) setReply({ id, stats });
     });
     return () => {
       cancelled = true;
     };
-  }, [warframeId]);
-  return reply?.id === warframeId ? reply.stats : null;
+  }, [id, fetcher]);
+  return reply?.id === id ? reply.stats : null;
 }
 
-/** One sentence on how far a Warframe and goal is from being learned from. */
-export function playerStatsText(goal: BuildGoal, stats: GoalStats | undefined): string {
+/** Null until loaded, or when the counts can't be loaded. */
+export function usePlayerStats(warframeId: string): PlayerStatsReply | null {
+  return useLoaded(warframeId, fetchPlayerStats);
+}
+
+/** Null until loaded, or when the counts can't be loaded. */
+export function useWeaponPlayerStats(weaponId: string): WeaponPlayerStatsReply | null {
+  return useLoaded(weaponId, fetchWeaponPlayerStats);
+}
+
+/** One sentence on how far a Warframe or weapon and goal is from being learned from. */
+export function playerStatsText(
+  goal: BuildGoal | WeaponBuildGoal,
+  stats: GoalStats | WeaponGoalStats | undefined,
+): string {
   const { minBuilds, minAuthors, minLikes } = COMMUNITY_RULES;
-  const label = BUILD_GOALS[goal];
+  const label = GOAL_LABELS[goal];
   const needs = `${minBuilds} builds from ${minAuthors} players with ${minLikes}+ likes each`;
   if (!stats) return `No liked ${label} builds from players yet. It learns from them at ${needs}.`;
   const counted = `${stats.builds} liked ${label} ${stats.builds === 1 ? "build" : "builds"} from ${stats.authors} ${stats.authors === 1 ? "player" : "players"}`;

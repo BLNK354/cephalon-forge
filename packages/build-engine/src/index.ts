@@ -94,6 +94,7 @@ export { calculateStats, STAT_DEFINITIONS } from "./stats";
 export { DATA_INTEGRITY_ERRORS, blockingSaveErrors } from "./save-checks";
 export {
   compareBuilds,
+  compareWeaponItems,
   type BuildComparison,
   type ComparedItem,
   type ItemComparison,
@@ -132,6 +133,7 @@ export {
 } from "./remix";
 export {
   countPlayerBuilds,
+  countPlayerWeaponBuilds,
   buildWeight,
   COMMUNITY_RULES,
   PLAYER_BONUS,
@@ -143,6 +145,9 @@ export {
   type ItemShare,
   type ShardShare,
   type WarframeStats,
+  type CountableWeaponBuild,
+  type WeaponGoalStats,
+  type WeaponPlayerStats,
 } from "./community";
 export {
   RIVEN_STATS,

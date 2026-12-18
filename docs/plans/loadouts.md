@@ -169,11 +169,24 @@ The makers and pickers now share one rule for which mods a player can have: the 
 Moved to step 7, because they need shared weapon builds: remixes of shared weapon builds, and
 "learn from players' builds" counting public weapon builds.
 
-**7. Sharing and comparing weapon builds**
+**7. Sharing and comparing weapon builds** (done)
 
 Publishing, the community pages (filter by kind), copying with credit, reporting and moderation,
 and comparing two builds of the same kind of equipment. Then, as for Warframes: remixes of shared
 weapon builds, and "learn from players' builds" counting liked public weapon builds.
+
+As built: the weapon builder's Share button opens the same dialog, with weapon goals. A shared
+copy now always says its `kind`, and a weapon build names its weapon in `itemId`; the daily job
+gives builds shared before this their `kind`, so the Community page's new Equipment filter
+(Warframes, Primary, Secondary, Melee) finds them after its next run. Cards, the shared page,
+likes, comments, reports and moderation work the same for both kinds; the shared weapon page
+shows the slots, arsenal stats, damage numbers and every goal's score, recalculated on the
+server. "Copy to my builds" and "Remix" open the weapon builder, and saving credits the
+original. Compare takes two builds of the same kind (two primaries, say) and lines up their
+arsenal stats, damage, Forma, capacity, goal scores, mods and arcanes. The daily job counts liked
+public weapon builds per weapon and goal, as for Warframes but without Rivens; once a weapon and
+goal has enough of them, the weapon maker gives popular mods bonus points, puts popular arcanes
+first and says which picks came from players.
 
 ### Phase B: companions
 

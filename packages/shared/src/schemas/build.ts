@@ -111,12 +111,10 @@ export type BuildKind = z.infer<typeof BuildKindSchema>;
 
 /**
  * A saved weapon build. Same as a Warframe build, but with `kind` and `itemId` (the weapon)
- * instead of `warframeId`, and no shards. Weapon builds can't be shared or remixed yet.
+ * instead of `warframeId`, and no shards.
  */
 export const SavedWeaponBuildSchema = SavedWarframeBuildSchema.omit({
   warframeId: true,
-  basedOn: true,
-  remix: true,
 }).extend({
   kind: z.enum(WEAPON_BUILD_KINDS),
   itemId: Id,

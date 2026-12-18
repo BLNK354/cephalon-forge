@@ -5,6 +5,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { WEAPON_CALCULATION_VERSION } from "@cephalon-forge/build-engine";
 import { useAuth } from "@/features/authentication/AuthProvider";
+import { PublishDialog } from "@/features/community/PublishDialog";
 import {
   buildErrorMessage,
   createWeaponBuild,
@@ -27,7 +28,7 @@ type Status =
 const button =
   "min-h-10 rounded-md border px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 disabled:opacity-60";
 
-/** Build name, save / save as copy / delete. Writes only on an explicit click. */
+/** Build name, save / share / save as copy / delete. Writes only on an explicit click. */
 export function WeaponSaveControls() {
   const router = useRouter();
   const pathname = usePathname();
@@ -38,10 +39,16 @@ export function WeaponSaveControls() {
   const name = useWeaponEditor((s) => s.name);
   const rename = useWeaponEditor((s) => s.rename);
   const saved = useWeaponEditor((s) => s.saved);
+  // A remix credits the shared build it came from; so do its copies once saved.
+  const basedOn = useWeaponEditor((s) => s.saved?.basedOn ?? s.remix?.basedOn);
+  const isRemix = useWeaponEditor((s) =>
+    s.saved ? Boolean(s.saved.remix) : Boolean(s.remix?.basedOn),
+  );
   const dirty = useWeaponEditor((s) => s.dirty);
   const weapon = useWeaponEditor((s) => s.weapon);
   const result = useWeaponCalculation();
   const [status, setStatus] = useState<Status>({ kind: "idle" });
+  const [sharing, setSharing] = useState(false);
   const busy = status.kind === "busy";
 
   async function save(asCopy = false) {
@@ -66,7 +73,7 @@ export function WeaponSaveControls() {
         await updateWeaponBuild(saved.buildId, request, result);
         buildId = saved.buildId;
       } else {
-        buildId = await createWeaponBuild(user.uid, request, result);
+        buildId = await createWeaponBuild(user.uid, request, result, basedOn, isRemix);
       }
       if (asCopy) store.getState().rename(request.name);
       store.getState().markSaved({
@@ -74,6 +81,8 @@ export function WeaponSaveControls() {
         ownerId: user.uid,
         gameDataVersion,
         calculationVersion: WEAPON_CALCULATION_VERSION,
+        basedOn,
+        remix: Boolean(basedOn) && isRemix,
       });
       setStatus({
         kind: "done",
@@ -142,6 +151,14 @@ export function WeaponSaveControls() {
                 <button
                   type="button"
                   disabled={busy}
+                  onClick={() => setSharing(true)}
+                  className={`${button} border-amber-200/60 text-amber-100 hover:border-amber-200`}
+                >
+                  Share
+                </button>
+                <button
+                  type="button"
+                  disabled={busy}
                   onClick={() => save(true)}
                   className={`${button} border-slate-700 text-slate-200 hover:border-slate-500`}
                 >
@@ -173,6 +190,25 @@ export function WeaponSaveControls() {
       >
         {statusText}
       </p>
+      {sharing && user && saved && (
+        <PublishDialog
+          key={saved.buildId}
+          user={user}
+          buildId={saved.buildId}
+          buildName={name}
+          formaCount={result.forma.total}
+          kind={weapon.slot}
+          itemName={weapon.name}
+          problem={
+            dirty
+              ? "Save your changes first, then share the build."
+              : result.valid
+                ? null
+                : "Fix this build's problems and save it before sharing."
+          }
+          onClose={() => setSharing(false)}
+        />
+      )}
     </div>
   );
 }

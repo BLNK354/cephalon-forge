@@ -229,6 +229,17 @@ describe.skipIf(!HOST)("learning from made-up player builds", () => {
     expect(saryn.mods.map((m) => m.id)).not.toContain("rage");
     expect(saryn.mods.find((m) => m.id === "contagion-cloud")?.share).toBe(1);
     expect(stats.get("nidus-prime")!.goals.nuke!.ready).toBe(false);
+    expect(report.weapons).toBe(0);
+  });
+
+  it("gives builds shared before weapons their kind, once", async () => {
+    // The made-up builds have no `kind`, like those shared before weapon builds.
+    expect(report.kindsAdded).toBe(report.read);
+    const sample = await db.collection("published").where("visibility", "==", "public").get();
+    expect(sample.docs.every((d) => d.get("kind") === "warframe")).toBe(true);
+    const again = await runCommunityStats(db);
+    expect(again.kindsAdded).toBe(0);
+    expect(again.usable).toBe(report.usable);
   });
 
   it("makes builds that differ by Warframe, like the players' do", () => {
