@@ -14,6 +14,8 @@ export {
   weaponSlotLayout,
   weaponSlotProblem,
   DAMAGE_CONDITIONS,
+  MAX_COMBO_MULTIPLIER,
+  type MeleeNumbers,
   type WeaponCatalog,
   type WeaponEngineInput,
   type WeaponCalculationResult,

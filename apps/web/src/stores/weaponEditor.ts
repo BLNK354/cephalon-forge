@@ -30,6 +30,8 @@ export interface WeaponEditorState {
   saved: SavedWeaponRef | null;
   selectedSlotId: string;
   dirty: boolean;
+  /** Melee combo multiplier for the numbers (1 to 12). A view setting: not saved. */
+  comboMultiplier: number;
 
   selectSlot: (slotId: string) => void;
   equip: (slotId: string, modId: string, rank: number) => void;
@@ -40,6 +42,7 @@ export interface WeaponEditorState {
   moveMod: (from: string, to: string) => void;
   moveArcane: (from: string, to: string) => void;
   toggleCatalyst: (installed: boolean) => void;
+  setComboMultiplier: (combo: number) => void;
   rename: (name: string) => void;
   reset: () => void;
   /** Back to a new, unsaved build, as if the page had just been opened. */
@@ -79,6 +82,9 @@ export function createWeaponEditorStore(weapon: Weapon) {
       moveMod: (from, to) => edit((c) => moveMod(c, from, to)),
       moveArcane: (from, to) => edit((c) => moveArcane(c, from, to)),
       toggleCatalyst: (installed) => edit((c) => setReactor(c, installed)),
+      comboMultiplier: 1,
+      setComboMultiplier: (combo) =>
+        set({ comboMultiplier: Math.min(12, Math.max(1, Math.round(combo) || 1)) }),
       rename: (name) => set({ name, dirty: true }),
       reset: () => set({ configuration: createWeaponConfiguration(weapon), dirty: true }),
       startNew: () => set(fresh()),

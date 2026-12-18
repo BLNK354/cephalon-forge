@@ -12,9 +12,9 @@ import {
 import type { Weapon, WeaponMod } from "@cephalon-forge/shared";
 import { WeaponEditor } from "@/components/weapon-builder/WeaponEditor";
 
-/** Weapons the builder opens. Melee joins with stances and combos in the next step. */
+/** Weapons the builder opens: primary, secondary and melee. */
 function buildable(weapon: Weapon | undefined): weapon is Weapon {
-  return Boolean(weapon && weapon.slot !== "melee");
+  return Boolean(weapon);
 }
 
 export function generateStaticParams() {

@@ -117,10 +117,17 @@ kind, so the most useful parts arrive first.
   change. Forma is picked in the slot panel. Melee pages say the melee builder comes next. Weapon
   builds can't be shared, compared or remixed yet (steps 6 and 7).
 
-**4. Melee**
+**4. Melee** (done)
 
 Stance slot, melee arcanes, attack speed, range, follow-through, and heavy-attack and slam damage
 where the source gives them.
+
+As built: melee weapons open in the same weapon builder. A combo multiplier slider (1× to 12×,
+not saved) drives heavy attacks, heavy slams, Blood Rush and Weeping Wounds; normal attacks don't
+change with it. The Melee panel shows the heavy attack (with its own critical chance, since True
+Steel doubles for heavy attacks), wind-up, slam, heavy slam, slide and follow-through on 3
+enemies. Killing Blow's heavy-only damage adds to Pressure Point; Seismic Wave multiplies slams.
+Combo duration, Tennokai and stance combo damage aren't calculated: the data has no combo lists.
 
 **5. Riven mods**
 

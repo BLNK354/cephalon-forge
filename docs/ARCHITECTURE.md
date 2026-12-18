@@ -152,9 +152,9 @@ excludedTags}` or `{kind: "unresolved"}`. `weaponModFits` and `weaponArcaneFits`
   "conflicting" because two wiki pages disagree, and rank-40 capacity, stance mismatch and magazine
   rounding are "unverified".
 
-## Weapon builder (V0.6, step 3)
+## Weapon builder (V0.6, steps 3 and 4)
 
-- `/builder/weapon/[id]` (primary and secondary weapons; melee in step 4) renders
+- `/builder/weapon/[id]` (primary, secondary and melee weapons) renders
   `components/weapon-builder/WeaponEditor`. It has its own zustand store (`stores/weaponEditor.ts`)
   and context, and reuses the Warframe editor's slot styling, cards (`ModCardFace` and
   `ArcaneCardFace` take an art folder), drag hooks and the capacity, validation and coverage
@@ -168,6 +168,11 @@ excludedTags}` or `{kind: "unresolved"}`. `weaponModFits` and `weaponArcaneFits`
 - `listMyBuilds` and `getMyBuild` still return Warframe builds only (compare, share and copy use
   them). `listAllMyBuilds` and `getMySavedBuild` return any kind; "My builds" filters by kind, and
   `/builds/[id]` opens a build in the right builder.
+- **Melee** takes a `comboMultiplier` (1 to 12) in the engine input. It's an editor view setting,
+  not part of the saved build. `result.melee` holds the heavy attack, slams, slide and
+  follow-through; guns get `null`. Heavy attack damage is the arsenal damage before damage mods ×
+  (1 + damage + heavy-only damage) × the class multiplier (the data's heavy attack ÷ base damage)
+  × the combo.
 - Weapon builds store `WEAPON_CALCULATION_VERSION`, so the loader's "older rules" notice compares
   against the weapon rules.
 

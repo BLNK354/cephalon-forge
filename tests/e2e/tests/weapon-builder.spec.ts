@@ -71,9 +71,31 @@ test("a weapon build saves, opens from My builds and deletes", async ({ page }) 
   await expect(page.getByRole("listitem").filter({ hasText: "Braton test" })).toHaveCount(0);
 });
 
-test("melee weapons wait for the melee builder", async ({ page }) => {
+test("a melee build shows heavy attacks at the chosen combo", async ({ page }) => {
   await page.goto("/weapons/nikana-prime");
-  await expect(page.getByRole("link", { name: "Build this weapon" })).toHaveCount(0);
-  await page.goto("/builder/weapon/nikana-prime");
-  await expect(page.getByRole("heading", { name: "Can't build this weapon yet" })).toBeVisible();
+  await page.getByRole("link", { name: "Build this weapon" }).click();
+  await expect(page).toHaveURL("/builder/weapon/nikana-prime");
+  await waitForEditor(page);
+
+  await equipMod(page, "Stance", "Blind Justice");
+  await expect(slot(page, "Stance")).toHaveAccessibleName(/Blind Justice/);
+  // The data has a second, internal "Pressure Point"; pick the real one by its effect.
+  await slot(page, "Mod 1").click();
+  await page.getByLabel("Add a mod").fill("Pressure Point");
+  await page
+    .getByRole("region", { name: "Collection" })
+    .getByRole("button", { name: /^Pressure Point, .*\+120% Melee Damage$/ })
+    .click();
+  await equipMod(page, "Mod 2", "Blood Rush");
+
+  // Nikana Prime: 990 heavy attack damage × 2.2 from Pressure Point.
+  const melee = page.getByRole("region", { name: "Melee", exact: true });
+  const row = (label: string) => melee.getByText(label, { exact: true }).locator("..");
+  await expect(row("Heavy attack")).toContainText("2178");
+
+  // At 12× the heavy attack is 12 times stronger and Blood Rush adds 0.4 × 11 to crit.
+  await melee.getByLabel("Combo multiplier").fill("12");
+  await expect(row("Heavy attack")).toContainText("26136");
+  const stats = page.getByRole("region", { name: "Arsenal stats", exact: true });
+  await expect(stats.getByText("Critical chance").locator("..")).toContainText("151.2%");
 });

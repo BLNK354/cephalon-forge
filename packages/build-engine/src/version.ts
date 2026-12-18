@@ -13,5 +13,7 @@ export const CALCULATION_VERSION = "0.3.0";
  * Warframe builds.
  *
  * 0.1.0: weapon slots, capacity, arsenal stats and damage numbers without enemies (V0.6).
+ * 0.2.0: melee heavy attacks, slams, follow-through and the combo multiplier; Blood Rush and
+ *        Weeping Wounds now count.
  */
-export const WEAPON_CALCULATION_VERSION = "0.1.0";
+export const WEAPON_CALCULATION_VERSION = "0.2.0";

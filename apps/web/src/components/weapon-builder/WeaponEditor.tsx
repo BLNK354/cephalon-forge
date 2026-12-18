@@ -15,7 +15,7 @@ import { useWeaponCalculation, useWeaponEditor, WeaponEditorProvider } from "./W
 import { WeaponSaveControls } from "./WeaponSaveControls";
 import { WeaponSlotGrid } from "./WeaponSlotGrid";
 import { WeaponSlotPanel } from "./WeaponSlotPanel";
-import { DamageNumbersPanel, WeaponStatsPanel } from "./WeaponStatsPanel";
+import { DamageNumbersPanel, MeleePanel, WeaponStatsPanel } from "./WeaponStatsPanel";
 
 function Header() {
   const weapon = useWeaponEditor((s) => s.weapon);
@@ -103,6 +103,7 @@ function shownCapacity({ equipment, capacity }: WeaponCalculationResult) {
 
 function Panels({ column }: { column: "left" | "right" }) {
   const result = useWeaponCalculation();
+  const setComboMultiplier = useWeaponEditor((s) => s.setComboMultiplier);
   return column === "left" ? (
     <>
       <CapacityPanel result={{ capacity: shownCapacity(result) }} />
@@ -112,6 +113,7 @@ function Panels({ column }: { column: "left" | "right" }) {
     <>
       <WeaponSlotPanel />
       <DamageNumbersPanel result={result} />
+      <MeleePanel result={result} onComboChange={setComboMultiplier} />
       <IssuesPanel result={result} />
       <CoveragePanel result={result} />
     </>

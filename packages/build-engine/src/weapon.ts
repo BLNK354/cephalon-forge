@@ -52,6 +52,28 @@ export interface WeaponEngineInput {
   weaponId: string;
   gameDataVersion: string;
   configuration: BuildConfiguration;
+  /** Melee combo multiplier, 1 to 12, for heavy attacks, Blood Rush and Weeping Wounds. Default 1. */
+  comboMultiplier?: number;
+}
+
+export const MAX_COMBO_MULTIPLIER = 12;
+
+/** Melee numbers beyond the normal attack. Null parts mean the source doesn't give them. */
+export interface MeleeNumbers {
+  comboMultiplier: number;
+  heavyAttack: {
+    /** Per hit, before critical hits, at the combo multiplier. */
+    damage: number;
+    criticalChance: number;
+    /** Critical hits averaged in. */
+    averageHit: number;
+    windUp: number | null;
+  } | null;
+  slam: number | null;
+  heavySlam: number | null;
+  slide: number | null;
+  /** Share of damage each further enemy in one swing takes, and the total against 3 enemies. */
+  followThrough: { value: number; threeEnemies: number } | null;
 }
 
 export type WeaponSlotKind = "stance" | "exilus" | "normal";
@@ -133,6 +155,8 @@ export interface WeaponCalculationResult {
   stats: WeaponStats;
   statLines: WeaponStatLine[];
   numbers: WeaponDamageNumbers;
+  /** Heavy attack, slams and follow-through. Null for guns. */
+  melee: MeleeNumbers | null;
   errors: BuildIssue[];
   warnings: BuildIssue[];
   coverage: EffectCoverage[];
@@ -426,7 +450,8 @@ export function calculateWeaponBuild(
   const order = (slotId: string) =>
     slotId.startsWith("mod-") ? Number(slotId.slice(4)) : slotId === "exilus" ? 9 : 10;
   const sources = [...equipped].sort((a, b) => order(a.slotId) - order(b.slotId));
-  const calc = calculateWeaponStats(weapon, sources, rulesUsed);
+  const combo = Math.min(MAX_COMBO_MULTIPLIER, Math.max(1, Math.floor(input.comboMultiplier ?? 1)));
+  const calc = calculateWeaponStats(weapon, sources, rulesUsed, combo);
 
   if (calc.notCountedCount > 0) {
     warnings.push({
@@ -461,6 +486,7 @@ export function calculateWeaponBuild(
     stats: calc.stats,
     statLines: calc.lines,
     numbers: calc.numbers,
+    melee: calc.melee,
     errors,
     warnings: dedupe(warnings),
     coverage: calc.coverage,
@@ -548,6 +574,7 @@ interface StatsCalculation {
   stats: WeaponStats;
   lines: WeaponStatLine[];
   numbers: WeaponDamageNumbers;
+  melee: MeleeNumbers | null;
   coverage: EffectCoverage[];
   notCountedCount: number;
 }
@@ -556,7 +583,10 @@ function calculateWeaponStats(
   weapon: Weapon,
   sources: EquippedEffects[],
   rules: Set<RuleKey>,
+  combo: number,
 ): StatsCalculation {
+  /** Extra critical chance heavy attacks get from "x2 for Heavy Attacks" mods. */
+  let heavyCritical = 0;
   const bonus = new Map<WeaponStatId, number>();
   const damageBonuses: DamageBonuses = emptyBonuses();
   const coverage: EffectCoverage[] = [];
@@ -568,6 +598,10 @@ function calculateWeaponStats(
       if (e.kind === "stat") {
         bonus.set(e.stat, (bonus.get(e.stat) ?? 0) + e.value);
         if (e.stat === "fireRate" && /for Bows/.test(e.text)) rules.add("bowFireRate");
+        if (e.heavyFactor) {
+          heavyCritical += e.value * (e.heavyFactor - 1);
+          rules.add("heavyCriticalChance");
+        }
       } else if ((PHYSICAL_TYPES as readonly string[]).includes(e.type)) {
         const t = e.type as PhysicalType;
         damageBonuses.physical[t] = (damageBonuses.physical[t] ?? 0) + e.value;
@@ -585,7 +619,10 @@ function calculateWeaponStats(
         ...from,
         text: e.text,
         implementation: "implemented",
-        verification: e.kind === "stat" && e.stat === "magazine" ? "unverified" : "verified",
+        verification:
+          e.kind === "stat" && ["magazine", "windUpSpeed", "slamDamage"].includes(e.stat)
+            ? "unverified"
+            : "verified",
       });
     }
     for (const n of s.notCounted) {
@@ -613,9 +650,13 @@ function calculateWeaponStats(
   const modded = modDamage(base.damage, damageBonuses);
   const scale = (value: number, stat: WeaponStatId) => value * Math.max(0, 1 + b(stat));
 
-  const criticalChance = scale(base.criticalChance, "criticalChance");
+  // Blood Rush and Weeping Wounds grow with the combo multiplier (nothing at 1×).
+  const comboCritical = b("comboCriticalChance") * (combo - 1);
+  const comboStatus = b("comboStatusChance") * (combo - 1);
+  if (b("comboCriticalChance") || b("comboStatusChance")) rules.add("comboScaling");
+  const criticalChance = base.criticalChance * Math.max(0, 1 + b("criticalChance") + comboCritical);
   const criticalMultiplier = scale(base.criticalMultiplier, "criticalMultiplier");
-  const statusChance = scale(base.statusChance, "statusChance");
+  const statusChance = base.statusChance * Math.max(0, 1 + b("statusChance") + comboStatus);
   let fireRate = scale(base.fireRate, "fireRate");
   const notes: string[] = [];
   if (weapon.trigger === "Semi" && fireRate > SEMI_AUTO_CAP) {
@@ -651,10 +692,24 @@ function calculateWeaponStats(
   let sustainedDps: number | null = null;
   let statusPerSecond: number | null = null;
 
+  let meleeNumbers: MeleeNumbers | null = null;
   if (melee) {
     notes.push(
-      "Melee damage per second depends on the stance's combos and the combo multiplier, which come with the melee builder.",
+      "Melee damage per second depends on the stance's combos, which aren't in the data yet.",
     );
+    rules.add("comboNormalAttacks");
+    meleeNumbers = calculateMelee(weapon, {
+      combo,
+      modded,
+      damageBonus: b("damage"),
+      heavyBonus: b("heavyDamage"),
+      slamBonus: b("slamDamage"),
+      windUpSpeed: b("windUpSpeed"),
+      heavyCriticalChance:
+        base.criticalChance * Math.max(0, 1 + b("criticalChance") + heavyCritical + comboCritical),
+      criticalMultiplier,
+      rules,
+    });
   } else if (fireRate > 0) {
     effectiveFireRate = fireRate;
     if (chargeTime !== null) {
@@ -789,8 +844,84 @@ function calculateWeaponStats(
       conditions: DAMAGE_CONDITIONS,
       notes,
     },
+    melee: meleeNumbers,
     coverage,
     notCountedCount,
+  };
+}
+
+/** Heavy attack, slams, slide and follow-through (wiki: Melee). */
+function calculateMelee(
+  weapon: Weapon,
+  m: {
+    combo: number;
+    modded: ReturnType<typeof modDamage>;
+    damageBonus: number;
+    heavyBonus: number;
+    slamBonus: number;
+    windUpSpeed: number;
+    heavyCriticalChance: number;
+    criticalMultiplier: number;
+    rules: Set<RuleKey>;
+  },
+): MeleeNumbers {
+  const data = weapon.melee;
+  const baseTotal = weapon.stats.totalDamage;
+  const damageFactor = Math.max(0, 1 + m.damageBonus);
+  // The normal attack's damage before damage mods, so heavy-only damage can be added to them.
+  // Like the wiki's formula and the arsenal, heavy attacks aren't rounded by damage type.
+  const beforeDamageMods = damageFactor > 0 ? m.modded.arsenalTotal / damageFactor : 0;
+  const heavyFactor = Math.max(0, 1 + m.damageBonus + m.heavyBonus);
+  if (m.heavyBonus) m.rules.add("heavyOnlyDamage");
+  // Slams and slides scale like the arsenal's damage line (elements and damage mods).
+  const scaleLike = baseTotal > 0 ? m.modded.arsenalTotal / baseTotal : 0;
+  const slamFactor = Math.max(0, 1 + m.slamBonus);
+
+  let heavyAttack: MeleeNumbers["heavyAttack"] = null;
+  if (data?.heavyAttackDamage && baseTotal > 0) {
+    m.rules.add("heavyAttackDamage");
+    const classMultiplier = data.heavyAttackDamage / baseTotal;
+    const damage = beforeDamageMods * heavyFactor * classMultiplier * m.combo;
+    let windUp: number | null = null;
+    if (data.windUp !== null) {
+      m.rules.add("windUp");
+      const speed = 1 + m.windUpSpeed;
+      windUp = speed > 0 ? data.windUp / speed : null;
+    }
+    heavyAttack = {
+      damage: round(damage),
+      criticalChance: round(m.heavyCriticalChance),
+      averageHit: round(damage * (1 + m.heavyCriticalChance * (m.criticalMultiplier - 1))),
+      windUp: windUp === null ? null : round(windUp),
+    };
+  }
+
+  const slamRule = () => m.rules.add("slamDamage");
+  const slam = data?.slamAttack ? (slamRule(), data.slamAttack * scaleLike * slamFactor) : null;
+  const heavySlam = data?.heavySlamAttack
+    ? (slamRule(),
+      data.heavySlamAttack *
+        scaleLike *
+        (damageFactor > 0 ? heavyFactor / damageFactor : 0) *
+        slamFactor *
+        m.combo)
+    : null;
+  const slide = data?.slideAttack ? (slamRule(), data.slideAttack * scaleLike) : null;
+
+  let followThrough: MeleeNumbers["followThrough"] = null;
+  if (data?.followThrough !== null && data?.followThrough !== undefined) {
+    m.rules.add("followThrough");
+    const ft = data.followThrough;
+    followThrough = { value: ft, threeEnemies: round(1 + ft + ft * ft) };
+  }
+
+  return {
+    comboMultiplier: m.combo,
+    heavyAttack,
+    slam: slam === null ? null : round(slam),
+    heavySlam: heavySlam === null ? null : round(heavySlam),
+    slide: slide === null ? null : round(slide),
+    followThrough,
   };
 }
 
@@ -827,6 +958,7 @@ function unknownWeaponResult(weaponId: string): WeaponCalculationResult {
       conditions: DAMAGE_CONDITIONS,
       notes: [],
     },
+    melee: null,
     errors: [{ code: "UNKNOWN_WEAPON", message: `Unknown weapon "${weaponId}".` }],
     warnings: [],
     coverage: [],

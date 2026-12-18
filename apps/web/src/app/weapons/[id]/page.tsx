@@ -229,19 +229,12 @@ async function WeaponDetail({ params }: { params: Promise<{ id: string }> }) {
               ))}
             </p>
           )}
-          {weapon.slot === "melee" ? (
-            <p className="mt-4 text-sm text-slate-400">
-              The melee builder is coming next. Until then, this page shows the weapon as it comes,
-              with no mods.
-            </p>
-          ) : (
-            <Link
-              href={`/builder/weapon/${weapon.id}`}
-              className="mt-4 inline-flex min-h-10 items-center rounded-md bg-cyan-400 px-4 text-sm font-medium text-slate-950 hover:bg-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
-            >
-              Build this weapon
-            </Link>
-          )}
+          <Link
+            href={`/builder/weapon/${weapon.id}`}
+            className="mt-4 inline-flex min-h-10 items-center rounded-md bg-cyan-400 px-4 text-sm font-medium text-slate-950 hover:bg-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+          >
+            Build this weapon
+          </Link>
         </div>
       </header>
 

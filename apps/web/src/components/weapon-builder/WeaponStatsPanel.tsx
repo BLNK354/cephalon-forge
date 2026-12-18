@@ -1,5 +1,9 @@
 import type { DamageType } from "@cephalon-forge/shared";
-import type { WeaponCalculationResult, WeaponStatLine } from "@cephalon-forge/build-engine";
+import {
+  MAX_COMBO_MULTIPLIER,
+  type WeaponCalculationResult,
+  type WeaponStatLine,
+} from "@cephalon-forge/build-engine";
 import { DAMAGE_LABEL, percent, short } from "@/components/weapons/labels";
 
 function format(value: number | null, unit: WeaponStatLine["unit"]): string {
@@ -109,6 +113,73 @@ export function DamageNumbersPanel({ result }: { result: WeaponCalculationResult
           ))}
         </ul>
       )}
+    </section>
+  );
+}
+
+/**
+ * Heavy attack, slams, slide and follow-through, with the combo multiplier they depend on.
+ * Normal attacks don't change with the combo; heavy attacks, Blood Rush and Weeping Wounds do.
+ */
+export function MeleePanel({
+  result,
+  onComboChange,
+}: {
+  result: WeaponCalculationResult;
+  onComboChange: (combo: number) => void;
+}) {
+  const melee = result.melee;
+  if (!melee) return null;
+  const rows: [string, string][] = [];
+  const heavy = melee.heavyAttack;
+  if (heavy) {
+    rows.push(["Heavy attack", short(heavy.damage)]);
+    rows.push(["Heavy attack critical chance", percent(heavy.criticalChance)]);
+    rows.push(["Heavy attack, critical hits averaged", short(heavy.averageHit)]);
+    if (heavy.windUp !== null) rows.push(["Wind-up", `${short(heavy.windUp)} s`]);
+  }
+  if (melee.slam !== null) rows.push(["Slam", short(melee.slam)]);
+  if (melee.heavySlam !== null) rows.push(["Heavy slam", short(melee.heavySlam)]);
+  if (melee.slide !== null) rows.push(["Slide attack", short(melee.slide)]);
+  if (melee.followThrough)
+    rows.push([
+      "Follow-through",
+      `${short(melee.followThrough.value)} · ${short(melee.followThrough.threeEnemies)}× on 3 enemies`,
+    ]);
+
+  return (
+    <section aria-labelledby="melee-heading" className="hud p-4">
+      <h2 id="melee-heading" className="hud-title">
+        Melee
+      </h2>
+      <label className="mt-3 flex items-center justify-between gap-3 text-sm text-slate-300">
+        <span>Combo multiplier</span>
+        <span className="flex items-center gap-2">
+          <input
+            type="range"
+            min={1}
+            max={MAX_COMBO_MULTIPLIER}
+            step={1}
+            value={melee.comboMultiplier}
+            onChange={(e) => onComboChange(Number(e.target.value))}
+            className="w-28 accent-cyan-400"
+            aria-valuetext={`${melee.comboMultiplier}×`}
+          />
+          <span className="w-8 text-right font-mono text-slate-100">{melee.comboMultiplier}×</span>
+        </span>
+      </label>
+      <dl className="mt-2 divide-y divide-slate-800/80">
+        {rows.map(([label, value]) => (
+          <div key={label} className="flex items-baseline justify-between gap-3 py-1.5 text-sm">
+            <dt className="text-slate-300">{label}</dt>
+            <dd className="font-mono text-slate-100">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-2 text-xs text-slate-500">
+        Heavy attacks, heavy slams, Blood Rush and Weeping Wounds use the combo multiplier; normal
+        attacks don&apos;t. Slam, heavy slam and slide base damage come from the data source.
+      </p>
     </section>
   );
 }

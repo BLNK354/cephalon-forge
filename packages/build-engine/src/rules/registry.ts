@@ -418,6 +418,71 @@ export const RULES = {
     sources: [`${WIKI}/Status_Effect`, `${WIKI}/Multishot`],
     notes: "Each projectile rolls its own status chance.",
   },
+
+  // ── Melee (V0.6, step 4). Researched 2026-12-18 on the wiki's Melee page and mod pages.
+  heavyAttackDamage: {
+    id: "heavy-attack-damage",
+    summary:
+      "A heavy attack deals the modded damage × the weapon class's heavy attack multiplier × the combo multiplier.",
+    status: "verified",
+    sources: [`${WIKI}/Melee#Heavy_Attack_Damage`],
+    notes:
+      "The data's heavy attack damage already includes the class multiplier (Nikana Prime: 198 × 5 = 990). Paracesis with Pressure Point and Fever Strike at 7× combo: 222 × 2.2 × 1.9 × 6 × 7.",
+  },
+  heavyOnlyDamage: {
+    id: "heavy-only-damage",
+    summary:
+      "“Melee Damage on Heavy Attack” (Killing Blow) adds to Pressure Point, on heavy attacks and heavy slams only.",
+    status: "verified",
+    sources: [`${WIKI}/Melee#Melee_Damage_on_Heavy_Attack`],
+  },
+  heavyCriticalChance: {
+    id: "heavy-critical-chance",
+    summary: "Mods marked “x2 for Heavy Attacks” (True Steel) give heavy attacks twice the bonus.",
+    status: "verified",
+    sources: [`${WIKI}/True_Steel`],
+    notes: "Stated in the mods' own text.",
+  },
+  comboScaling: {
+    id: "combo-scaling",
+    summary:
+      "Blood Rush and Weeping Wounds add their bonus × (combo multiplier − 1) to critical or status chance.",
+    status: "verified",
+    sources: [`${WIKI}/Blood_Rush`, `${WIKI}/Weeping_Wounds`],
+    notes: "20% base with True Steel and Blood Rush at 4×: 20% × (1 + 1.2 + 0.4 × 3) = 68%.",
+  },
+  comboNormalAttacks: {
+    id: "combo-normal-attacks",
+    summary: "The combo multiplier doesn't multiply normal attacks, only heavy attacks.",
+    status: "verified",
+    sources: [`${WIKI}/Melee_Combo`],
+  },
+  windUp: {
+    id: "wind-up",
+    summary:
+      "Wind-up is the weapon's wind-up ÷ (1 + wind-up speed bonuses); attack speed doesn't change it.",
+    status: "unverified",
+    sources: [`${WIKI}/Melee#Wind_Up`],
+    notes:
+      "The wiki says attack speed doesn't shorten wind-up and there's no cap, but not the formula.",
+  },
+  slamDamage: {
+    id: "slam-damage",
+    summary:
+      "Slams and slides scale with the weapon's damage and elemental mods like the normal attack; Slam Damage (Seismic Wave) multiplies slams on top.",
+    status: "unverified",
+    sources: [`${WIKI}/Melee#Slam_Damage`],
+    notes:
+      "The wiki confirms Slam Damage multiplies with Pressure Point. The slam, heavy slam and slide base damage comes from the data source, whose attack list sometimes gives other numbers.",
+  },
+  followThrough: {
+    id: "follow-through",
+    summary:
+      "Each extra enemy hit by one swing takes follow-through × the previous one's damage; slams don't use it.",
+    status: "verified",
+    sources: [`${WIKI}/Melee#Follow_Through`],
+    notes: "Skana (0.6) against 3 enemies deals 1 + 0.6 + 0.36 = 1.96 × its damage in total.",
+  },
 } as const satisfies Record<string, GameRule>;
 
 export type RuleKey = keyof typeof RULES;

@@ -79,8 +79,10 @@ export function useWeaponCalculation(): WeaponCalculationResult {
   const { catalog, gameDataVersion } = useWeaponContext();
   const weaponId = useWeaponEditor((s) => s.weapon.id);
   const configuration = useWeaponEditor((s) => s.configuration);
+  const comboMultiplier = useWeaponEditor((s) => s.comboMultiplier);
   return useMemo(
-    () => calculateWeaponBuild({ weaponId, gameDataVersion, configuration }, catalog),
-    [catalog, configuration, gameDataVersion, weaponId],
+    () =>
+      calculateWeaponBuild({ weaponId, gameDataVersion, configuration, comboMultiplier }, catalog),
+    [catalog, configuration, gameDataVersion, weaponId, comboMultiplier],
   );
 }

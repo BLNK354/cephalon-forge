@@ -292,3 +292,73 @@ describe("damage numbers without enemies", () => {
     expect(r.numbers.notes.join(" ")).toMatch(/combo/);
   });
 });
+
+describe("melee numbers", () => {
+  function melee(weaponId: string, mods: string[], comboMultiplier: number) {
+    const config = createWeaponConfiguration(weapon(weaponId));
+    mods.forEach((modId, i) => {
+      const slot = config.slots.find((s) => s.slotId === `mod-${i + 1}`)!;
+      slot.modId = modId;
+      slot.rank = catalog.weaponMods.get(modId)!.maxRank;
+    });
+    config.orokinReactor = true;
+    return calculateWeaponBuild(
+      { weaponId, gameDataVersion: "test", configuration: config, comboMultiplier },
+      catalog,
+    );
+  }
+
+  it("matches the wiki's Paracesis heavy attack: 222 × 2.2 × 1.9 × 6 × 7", () => {
+    const r = melee("paracesis", ["pressure-point-weaponmeleedamagemod", "fever-strike"], 7);
+    expect(r.errors).toEqual([]);
+    expect(r.melee?.comboMultiplier).toBe(7);
+    expect(r.melee?.heavyAttack?.damage).toBeCloseTo(38974.32, 1);
+    expect(r.rules.map((x) => x.ruleId)).toContain("heavy-attack-damage");
+  });
+
+  it("doesn't multiply normal attacks by the combo multiplier", () => {
+    const one = melee("paracesis", ["pressure-point-weaponmeleedamagemod"], 1);
+    const twelve = melee("paracesis", ["pressure-point-weaponmeleedamagemod"], 12);
+    expect(twelve.numbers.averageShot).toBe(one.numbers.averageShot);
+    expect(twelve.melee!.heavyAttack!.damage).toBeCloseTo(one.melee!.heavyAttack!.damage * 12, 1);
+  });
+
+  it("grows Blood Rush and Weeping Wounds with the combo (wiki: 20% → 68% at 4×)", () => {
+    // Skana: 5% crit and 16% status, so check the formula's shape rather than 20%.
+    const r = melee("skana", ["true-steel", "blood-rush", "weeping-wounds"], 4);
+    expect(r.stats.criticalChance).toBeCloseTo(0.05 * (1 + 1.2 + 0.4 * 3), 4);
+    expect(r.stats.statusChance).toBeCloseTo(0.16 * (1 + 0.4 * 3), 4);
+    // True Steel's "x2 for Heavy Attacks": heavy attacks get 2.4 instead of 1.2.
+    expect(r.melee?.heavyAttack?.criticalChance).toBeCloseTo(0.05 * (1 + 2.4 + 0.4 * 3), 4);
+    const at1 = melee("skana", ["blood-rush"], 1);
+    expect(at1.stats.criticalChance).toBeCloseTo(0.05, 4);
+  });
+
+  it("adds Killing Blow to heavy attacks only and shortens wind-up", () => {
+    const plain = melee("skana", [], 1);
+    const r = melee("skana", ["killing-blow"], 1);
+    expect(r.numbers.averageShot).toBe(plain.numbers.averageShot);
+    expect(r.melee!.heavyAttack!.damage).toBeCloseTo(plain.melee!.heavyAttack!.damage * 2.2, 1);
+    expect(r.melee?.heavyAttack?.windUp).toBeCloseTo(0.6 / 1.6, 2);
+    expect(plain.melee?.heavyAttack?.windUp).toBe(0.6);
+  });
+
+  it("multiplies slams by Seismic Wave but not slides", () => {
+    const plain = melee("nikana-prime", [], 1);
+    const r = melee("nikana-prime", ["seismic-wave"], 1);
+    expect(plain.melee?.slam).toBe(594);
+    expect(r.melee?.slam).toBeCloseTo(594 * 3, 1);
+    expect(r.melee?.heavySlam).toBeCloseTo(792 * 3, 1);
+    expect(r.melee?.slide).toBe(plain.melee?.slide);
+  });
+
+  it("gives follow-through against 3 enemies (wiki: Skana 0.6 → 1.96)", () => {
+    expect(melee("skana", [], 1).melee?.followThrough).toEqual({ value: 0.6, threeEnemies: 1.96 });
+  });
+
+  it("gives guns no melee numbers and clamps the combo multiplier", () => {
+    expect(build("soma-prime", []).melee).toBeNull();
+    expect(melee("skana", [], 40).melee?.comboMultiplier).toBe(12);
+    expect(melee("skana", [], 0).melee?.comboMultiplier).toBe(1);
+  });
+});

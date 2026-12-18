@@ -14,7 +14,13 @@ export type WeaponStatId =
   | "multishot"
   | "magazine"
   | "reloadSpeed"
-  | "range";
+  | "range"
+  // Melee only.
+  | "slamDamage"
+  | "heavyDamage"
+  | "windUpSpeed"
+  | "comboCriticalChance"
+  | "comboStatusChance";
 
 /** Damage types a mod can add: the three physical types and the elements. */
 export const PHYSICAL_TYPES = ["impact", "puncture", "slash"] as const;
@@ -32,7 +38,14 @@ export type PrimaryElement = (typeof PRIMARY_ELEMENTS)[number];
 export type CombinedElement = (typeof COMBINED_ELEMENTS)[number];
 
 export type WeaponEffect =
-  | { kind: "stat"; stat: WeaponStatId; value: number; text: string }
+  | {
+      kind: "stat";
+      stat: WeaponStatId;
+      value: number;
+      /** Heavy attacks get value × heavyFactor ("x2 for Heavy Attacks"). */
+      heavyFactor?: number;
+      text: string;
+    }
   | {
       kind: "damageType";
       type: PhysicalType | PrimaryElement | CombinedElement;
@@ -68,7 +81,7 @@ const STAT_PATTERNS: { stat: WeaponStatId; regex: RegExp; flat?: true }[] = [
   // "(x2 for Heavy Attacks)" only changes heavy attacks; the normal attack gets the plain value.
   {
     stat: "criticalChance",
-    regex: new RegExp(`^${NUMBER}% Critical Chance(?: \\(x\\d+ for Heavy Attacks\\))?$`),
+    regex: new RegExp(`^${NUMBER}% Critical Chance(?: \\(x(\\d+) for Heavy Attacks\\))?$`),
   },
   { stat: "criticalMultiplier", regex: new RegExp(`^${NUMBER}% Critical Damage$`) },
   { stat: "statusChance", regex: new RegExp(`^${NUMBER}% Status Chance$`) },
@@ -77,6 +90,19 @@ const STAT_PATTERNS: { stat: WeaponStatId; regex: RegExp; flat?: true }[] = [
   { stat: "magazine", regex: new RegExp(`^${NUMBER}% Magazine Capacity$`) },
   { stat: "reloadSpeed", regex: new RegExp(`^${NUMBER}% Reload Speed$`) },
   { stat: "range", regex: new RegExp(`^${NUMBER} Range$`), flat: true },
+  { stat: "slamDamage", regex: new RegExp(`^${NUMBER}% Slam Attack Damage$`) },
+  // Additive with Pressure Point, on heavy attacks and heavy slams only (wiki: Melee).
+  { stat: "heavyDamage", regex: new RegExp(`^${NUMBER}% Melee Damage on Heavy Attack$`) },
+  { stat: "windUpSpeed", regex: new RegExp(`^${NUMBER}% Heavy Attack Wind Up Speed$`) },
+  // Blood Rush and Weeping Wounds: the bonus × (combo multiplier − 1).
+  {
+    stat: "comboCriticalChance",
+    regex: new RegExp(`^${NUMBER}% Critical Chance stacks with Combo Multiplier$`),
+  },
+  {
+    stat: "comboStatusChance",
+    regex: new RegExp(`^${NUMBER}% Status Chance per Combo Multiplier$`),
+  },
 ];
 const BOW_FIRE_RATE = new RegExp(`^${NUMBER}% Fire Rate \\(x(\\d+) for Bows\\)$`);
 const DAMAGE_TYPE = new RegExp(`^${NUMBER}% (${Object.keys(DAMAGE_TYPE_LABELS).join("|")})$`);
@@ -94,7 +120,13 @@ export function parseWeaponEffectLine(line: string, weaponType: WeaponType): Wea
   }
   for (const { stat, regex, flat } of STAT_PATTERNS) {
     const m = regex.exec(text);
-    if (m) return { kind: "stat", stat, value: flat ? Number(m[1]) : Number(m[1]) / 100, text };
+    if (m) {
+      const value = flat ? Number(m[1]) : Number(m[1]) / 100;
+      // "(x2 for Heavy Attacks)": the normal attack gets the plain value.
+      return m[2]
+        ? { kind: "stat", stat, value, heavyFactor: Number(m[2]), text }
+        : { kind: "stat", stat, value, text };
+    }
   }
   const d = DAMAGE_TYPE.exec(text);
   if (d)
