@@ -37,6 +37,9 @@ body {
   .rarity-legendary {
     --rarity: #f4f1ff;
   }
+  .rarity-riven {
+    --rarity: #c9a6ff;
+  }
 
   .arsenal {
     position: relative;

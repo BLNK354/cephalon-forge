@@ -4,7 +4,45 @@ import { STANDARD_POLARITIES, UMBRA, UNIVERSAL } from "@cephalon-forge/build-eng
 import { PolarityGlyph } from "@/components/game/PolarityGlyph";
 import { polarityLabel, RELATION_TEXT, slotLabel } from "@/components/builder/labels";
 import { EmptyHint, RankControl, RemoveButton } from "@/components/builder/PanelParts";
+import { rivenClass } from "@cephalon-forge/build-engine";
+import { RIVEN_MOD_ID } from "@cephalon-forge/shared";
+import { rivenLines, rivenName } from "./RivenEditor";
 import { useWeaponCalculation, useWeaponCatalog, useWeaponEditor } from "./WeaponEditorContext";
+
+/** The Riven in the selected slot: its traits, cost and buttons to edit or take it off. */
+function RivenSlotDetails({ slotId }: { slotId: string }) {
+  const weapon = useWeaponEditor((s) => s.weapon);
+  const riven = useWeaponEditor((s) => s.configuration.riven);
+  const openRivenEditor = useWeaponEditor((s) => s.openRivenEditor);
+  const remove = useWeaponEditor((s) => s.remove);
+  const slot = useWeaponCalculation().slots.find((s) => s.slotId === slotId);
+  if (!riven || !slot) return null;
+  return (
+    <div className="space-y-3">
+      <p className="font-medium text-violet-100">{rivenName(weapon)}</p>
+      {slot.relation && (
+        <p className="text-xs text-slate-400">
+          Costs {slot.drain} capacity · {RELATION_TEXT[slot.relation]} · rank {riven.rank}
+        </p>
+      )}
+      <ul className="space-y-1 text-sm text-slate-300">
+        {rivenLines(riven, rivenClass(weapon)).map((l) => (
+          <li key={l}>{l}</li>
+        ))}
+      </ul>
+      <div className="flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={() => openRivenEditor(true)}
+          className="min-h-9 rounded-md border border-violet-300/60 px-3 text-sm text-violet-100 hover:bg-violet-300/10 focus-visible:outline-2 focus-visible:outline-violet-300"
+        >
+          Edit Riven
+        </button>
+        <RemoveButton onClick={() => remove(slotId)}>Take the Riven off</RemoveButton>
+      </div>
+    </div>
+  );
+}
 
 /** Forma for the selected slot: pick a polarity, or go back to the weapon's own. */
 function PolarityChoice({ slotId }: { slotId: string }) {
@@ -73,7 +111,10 @@ export function WeaponSlotPanel() {
           ))}
         </ul>
       )}
-      {modSlot &&
+      {modSlot?.modId === RIVEN_MOD_ID ? (
+        <RivenSlotDetails slotId={slotId} />
+      ) : (
+        modSlot &&
         (mod ? (
           <div className="space-y-3">
             <p className="font-medium text-slate-100">{mod.name}</p>
@@ -106,7 +147,8 @@ export function WeaponSlotPanel() {
             Pick a {modSlot.kind === "stance" ? "stance" : "mod"} from the collection, or drag one
             here.
           </EmptyHint>
-        ))}
+        ))
+      )}
       {arcaneSlot &&
         (arcane ? (
           <div className="space-y-3">

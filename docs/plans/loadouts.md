@@ -129,12 +129,21 @@ Steel doubles for heavy attacks), wind-up, slam, heavy slam, slide and follow-th
 enemies. Killing Blow's heavy-only damage adds to Pressure Point; Seismic Wave multiplies slams.
 Combo duration, Tennokai and stance combo damage aren't calculated: the data has no combo lists.
 
-**5. Riven mods**
+**5. Riven mods** (done)
 
 - The player types in their Riven: which weapon it's for, its stats and their values.
 - The engine checks the stats against the Riven rules on the wiki (how many positive and negative
   stats, and which stats are allowed). Values outside the weapon's usual range get a warning.
 - A Riven is stored with the build, never shared separately.
+
+As built: "Add a Riven" in the Mods tab opens a dialog for polarity, rank, capacity cost and 2 to 4
+traits typed as the game shows them. The Riven belongs to the build's weapon and is saved in its
+configuration. The engine checks it against the wiki's rules (2 or 3 bonuses, at most one curse,
+the weapon class's traits, bonus-only and curse-only traits) and warns when a value is outside
+what that rank rolls. The wiki says disposition is retired, so every weapon uses the 1.2 range.
+Damage, critical, status, fire rate, multishot, magazine, reload, range, element and heavy-attack
+traits count; faction, ammo, zoom, recoil, punch through and combo traits are listed as not
+counted.
 
 **6. Weapon build maker, typed requests and remixes**
 

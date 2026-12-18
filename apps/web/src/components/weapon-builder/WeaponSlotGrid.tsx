@@ -10,6 +10,8 @@ import { useDragItem, useSlotDrop } from "@/components/builder/DragLayer";
 import { polarityLabel, RELATION_COLOR, slotLabel } from "@/components/builder/labels";
 import { RankPips, slotState, UnequipButton } from "@/components/builder/SlotParts";
 import { canDropOnWeapon } from "./drag";
+import { RIVEN_MOD_ID } from "@cephalon-forge/shared";
+import { rivenName } from "./RivenEditor";
 import { useWeaponCalculation, useWeaponCatalog, useWeaponEditor } from "./WeaponEditorContext";
 
 type Fits = (item: DragItem, slotId: string) => boolean;
@@ -27,12 +29,19 @@ function ModSlot({
   const selectSlot = useWeaponEditor((s) => s.selectSlot);
   const remove = useWeaponEditor((s) => s.remove);
   const { modById } = useWeaponCatalog();
-  const mod = slot.modId ? modById.get(slot.modId) : undefined;
+  const weapon = useWeaponEditor((s) => s.weapon);
+  const isRiven = slot.modId === RIVEN_MOD_ID;
+  // The Riven shows like a mod: its own name and colour, no picture, ranks to 8.
+  const mod = isRiven
+    ? { id: RIVEN_MOD_ID, name: rivenName(weapon), rarity: "Riven", maxRank: 8 }
+    : slot.modId
+      ? modById.get(slot.modId)
+      : undefined;
   const formaApplied = slot.polarity !== slot.defaultPolarity;
   const { dropRef, ...drop } = useSlotDrop(slot.slotId, (item) => fits(item, slot.slotId));
   const { dragRef, handlers, isDragging } = useDragItem(
     slot.slotId,
-    mod ? { type: "mod", id: mod.id, from: slot.slotId } : null,
+    mod && !isRiven ? { type: "mod", id: mod.id, from: slot.slotId } : null,
   );
   const label = slotLabel(slot.slotId);
 
@@ -47,7 +56,10 @@ function ModSlot({
         aria-label={`${label}: ${mod ? `${mod.name} rank ${slot.rank}` : "empty"}, ${polarityLabel(slot.polarity)}${hasError ? ", has a problem" : ""}`}
         className={`slot tilt h-28 w-full text-left ${mod ? rarityClass(mod.rarity) : ""} ${slotState({ selected, hasError, drop, ready: drop.ready, dragging: isDragging })}`}
       >
-        {mod && (
+        {isRiven && (
+          <span className="slot-fill absolute inset-0 bg-linear-to-b from-violet-900/70 to-slate-950" />
+        )}
+        {mod && !isRiven && (
           <span key={mod.id} className="slot-fill absolute inset-0 overflow-hidden">
             <GameArt
               folder="weapon-mods"

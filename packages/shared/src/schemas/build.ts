@@ -29,13 +29,42 @@ export const ArcaneSlotSchema = z.object({
   rank: z.number().int().min(0),
 });
 
+/** A slot holding this mod id holds the build's Riven (`configuration.riven`). */
+export const RIVEN_MOD_ID = "riven";
+export const RIVEN_POLARITIES = ["madurai", "vazarin", "naramon"] as const;
+export const RIVEN_MAX_RANK = 8;
+
+/**
+ * One Riven trait as the game shows it: percent traits as the percent number (+150.4 for
+ * "+150.4% Critical Chance", −60 for a curse), faction traits as the multiplier (1.52 for
+ * "x1.52 Damage to Grineer"), and metre, second and combo traits as the number.
+ */
+export const RivenStatSchema = z.object({
+  statId: Id,
+  value: z.number().finite().min(-10000).max(10000),
+});
+
+/** A Riven the player typed in. It belongs to the build's weapon and is never shared alone. */
+export const RivenSchema = z.object({
+  polarity: z.enum(RIVEN_POLARITIES),
+  rank: z.number().int().min(0).max(RIVEN_MAX_RANK),
+  /** Capacity cost on the mod card at this rank, before the slot's polarity. */
+  drain: z.number().int().min(0).max(40),
+  stats: z.array(RivenStatSchema).min(1).max(4),
+});
+
 export const BuildConfigurationSchema = z.object({
   /** Orokin Reactor installed (doubles base mod capacity). */
   orokinReactor: z.boolean(),
   slots: z.array(ModSlotSchema).max(32),
   shards: z.array(ShardSlotSchema).max(16),
   arcanes: z.array(ArcaneSlotSchema).max(8),
+  /** Weapon builds only. */
+  riven: RivenSchema.optional(),
 });
+
+export type RivenStat = z.infer<typeof RivenStatSchema>;
+export type Riven = z.infer<typeof RivenSchema>;
 
 export type ModSlot = z.infer<typeof ModSlotSchema>;
 export type ShardSlot = z.infer<typeof ShardSlotSchema>;

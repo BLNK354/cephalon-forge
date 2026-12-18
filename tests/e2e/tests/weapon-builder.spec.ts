@@ -99,3 +99,36 @@ test("a melee build shows heavy attacks at the chosen combo", async ({ page }) =
   const stats = page.getByRole("region", { name: "Arsenal stats", exact: true });
   await expect(stats.getByText("Critical chance").locator("..")).toContainText("151.2%");
 });
+
+test("a Riven is typed in, counted and saved with the build", async ({ page }) => {
+  await signUp(page);
+  await page.goto("/builder/weapon/soma-prime");
+  await waitForEditor(page);
+  await slot(page, "Mod 1").click();
+  await page.getByRole("button", { name: "Add a Riven" }).click();
+  const dialog = page.getByRole("dialog", { name: "Soma Riven" });
+  await dialog.getByLabel("Trait 1", { exact: true }).selectOption("criticalChance");
+  await dialog.getByLabel("Trait 1 value").fill("180");
+  await dialog.getByLabel("Trait 2", { exact: true }).selectOption("multishot");
+  await dialog.getByLabel("Trait 2 value").fill("100");
+  // A third trait out of range only warns.
+  await dialog.getByRole("button", { name: "Add a trait" }).click();
+  await dialog.getByLabel("Trait 3", { exact: true }).selectOption("damage");
+  await dialog.getByLabel("Trait 3 value").fill("999");
+  await expect(dialog).toContainText("outside what a rank 8 Riven rolls");
+  await dialog.getByRole("button", { name: "Remove trait 3" }).click();
+  await dialog.getByRole("button", { name: "Save Riven" }).click();
+  await expect(dialog).toHaveCount(0);
+
+  // Soma Prime: 30% critical chance × 2.8, multishot 1 × 2; the Riven costs 18 halved by Madurai.
+  await expect(slot(page, "Mod 1")).toHaveAccessibleName(/^Mod 1: Soma Riven rank 8/);
+  const stats = page.getByRole("region", { name: "Arsenal stats", exact: true });
+  await expect(stats.getByText("Critical chance").locator("..")).toContainText("84%");
+  await expect(panel(page)).toContainText("Costs 9 capacity");
+
+  await save(page);
+  await page.reload();
+  await waitForEditor(page);
+  await expect(slot(page, "Mod 1")).toHaveAccessibleName(/^Mod 1: Soma Riven rank 8/);
+  await expect(stats.getByText("Critical chance").locator("..")).toContainText("84%");
+});

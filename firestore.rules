@@ -47,7 +47,8 @@ service cloud.firestore {
         && d.keys().hasAll(buildFields().concat(['warframeId']))
         && shortString(d.warframeId, 128)
         && (!('basedOn' in d) || shortString(d.basedOn, 128))
-        && (!('remix' in d) || (d.remix == true && 'basedOn' in d));
+        && (!('remix' in d) || (d.remix == true && 'basedOn' in d))
+        && !('riven' in d.configuration);
     }
 
     // Weapons have no Archon Shard slots. Weapon builds can't be shared or remixed yet.
@@ -63,9 +64,21 @@ service cloud.firestore {
       return value is string && value.size() > 0 && value.size() <= max;
     }
 
+    // A Riven the player typed in (weapon builds only). Trait values are checked by the engine.
+    function validRiven(r) {
+      return r is map
+        && r.keys().hasOnly(['polarity', 'rank', 'drain', 'stats'])
+        && r.keys().hasAll(['polarity', 'rank', 'drain', 'stats'])
+        && r.polarity in ['madurai', 'vazarin', 'naramon']
+        && r.rank is int && r.rank >= 0 && r.rank <= 8
+        && r.drain is int && r.drain >= 0 && r.drain <= 40
+        && r.stats is list && r.stats.size() >= 1 && r.stats.size() <= 4;
+    }
+
     function validConfiguration(c) {
       return c is map
-        && c.keys().hasOnly(['orokinReactor', 'slots', 'shards', 'arcanes'])
+        && c.keys().hasOnly(['orokinReactor', 'slots', 'shards', 'arcanes', 'riven'])
+        && (!('riven' in c) || validRiven(c.riven))
         && c.keys().hasAll(['orokinReactor', 'slots', 'shards', 'arcanes'])
         && c.orokinReactor is bool
         && c.slots is list && c.slots.size() <= 32

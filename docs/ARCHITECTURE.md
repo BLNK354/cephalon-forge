@@ -173,6 +173,11 @@ excludedTags}` or `{kind: "unresolved"}`. `weaponModFits` and `weaponArcaneFits`
   follow-through; guns get `null`. Heavy attack damage is the arsenal damage before damage mods ×
   (1 + damage + heavy-only damage) × the class multiplier (the data's heavy attack ÷ base damage)
   × the combo.
+- **Rivens** (step 5) live in `configuration.riven` (polarity, rank, capacity cost, traits) and a
+  slot holds them with the mod id `riven`. Only weapon builds may have one (the rules refuse it on
+  Warframe builds and check its shape; the engine checks the traits). The trait table and ranges
+  are in `build-engine/src/riven.ts`. Clearing a Riven removes the key, since Firestore refuses
+  `undefined`.
 - Weapon builds store `WEAPON_CALCULATION_VERSION`, so the loader's "older rules" notice compares
   against the weapon rules.
 

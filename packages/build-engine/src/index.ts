@@ -125,3 +125,20 @@ export {
   type ShardShare,
   type WarframeStats,
 } from "./community";
+export {
+  RIVEN_STATS,
+  RIVEN_DISPOSITION,
+  checkRiven,
+  formatRivenValue,
+  isRivenBonus,
+  rivenClass,
+  rivenEffects,
+  rivenFactor,
+  rivenLabel,
+  rivenStat,
+  rivenStatsFor,
+  rivenValueRange,
+  type RivenClass,
+  type RivenStatDefinition,
+  type RivenUnit,
+} from "./riven";

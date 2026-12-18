@@ -15,6 +15,7 @@ import { useWeaponCalculation, useWeaponEditor, WeaponEditorProvider } from "./W
 import { WeaponSaveControls } from "./WeaponSaveControls";
 import { WeaponSlotGrid } from "./WeaponSlotGrid";
 import { WeaponSlotPanel } from "./WeaponSlotPanel";
+import { RivenEditor } from "./RivenEditor";
 import { DamageNumbersPanel, MeleePanel, WeaponStatsPanel } from "./WeaponStatsPanel";
 
 function Header() {
@@ -141,6 +142,7 @@ export function WeaponEditor(props: {
   return (
     <WeaponEditorProvider {...props}>
       <UnsavedChangesGuard />
+      <RivenEditor />
       <WeaponDragLayer>
         <div className="arsenal mx-auto max-w-[110rem] px-4 py-5 sm:px-6">
           <Header />

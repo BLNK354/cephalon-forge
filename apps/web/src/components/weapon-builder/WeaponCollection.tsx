@@ -5,6 +5,7 @@ import { useMemo, useState, type ReactNode } from "react";
 import {
   auraBonus,
   isWeaponModPickable,
+  rivenClass,
   modDrain,
   modFamily,
   STANDARD_POLARITIES,
@@ -16,7 +17,66 @@ import { tiltHandlers } from "@/components/game/tilt";
 import { COLLECTION_DROP_ID, type DragItem } from "@/components/builder/drag";
 import { useDragItem } from "@/components/builder/DragLayer";
 import { polarityLabel, slotLabel } from "@/components/builder/labels";
+import { RIVEN_MOD_ID } from "@cephalon-forge/shared";
+import { RivenCardFace, rivenLines, rivenName } from "./RivenEditor";
 import { useWeaponCalculation, useWeaponCatalog, useWeaponEditor } from "./WeaponEditorContext";
+
+/** The build's Riven, first in the Mods tab: equip it, or type one in. */
+function RivenCard() {
+  const weapon = useWeaponEditor((s) => s.weapon);
+  const riven = useWeaponEditor((s) => s.configuration.riven);
+  const selectedSlotId = useWeaponEditor((s) => s.selectedSlotId);
+  const equipRiven = useWeaponEditor((s) => s.equipRiven);
+  const openRivenEditor = useWeaponEditor((s) => s.openRivenEditor);
+  const result = useWeaponCalculation();
+  const slot = result.slots.find((s) => s.slotId === selectedSlotId);
+  if (!slot || slot.kind !== "normal") return null;
+  const name = rivenName(weapon);
+  if (!riven) {
+    return (
+      <li className="collection-card">
+        <button
+          type="button"
+          onClick={() => openRivenEditor(true)}
+          className="flex h-full min-h-28 w-full flex-col items-center justify-center rounded-md border border-dashed border-violet-300/50 p-2 text-sm text-violet-200 hover:border-violet-200 hover:bg-violet-300/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300"
+        >
+          Add a Riven
+        </button>
+      </li>
+    );
+  }
+  const here = slot.modId === RIVEN_MOD_ID;
+  const cost = modDrain(
+    { baseDrain: riven.drain - riven.rank, polarity: riven.polarity },
+    riven.rank,
+    slot.polarity,
+  ).drain;
+  return (
+    <li className="collection-card space-y-1">
+      <button
+        type="button"
+        disabled={here}
+        aria-label={`${name}, ${polarityLabel(riven.polarity)}, ${here ? "in this slot" : `costs ${cost} capacity`}. ${rivenLines(riven, rivenClass(weapon)).join(" ")}`}
+        onClick={() => equipRiven(selectedSlotId)}
+        className="block w-full rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300 disabled:opacity-50"
+      >
+        <RivenCardFace
+          riven={riven}
+          weapon={weapon}
+          cost={cost}
+          note={here ? "In this slot" : undefined}
+        />
+      </button>
+      <button
+        type="button"
+        onClick={() => openRivenEditor(true)}
+        className="w-full text-center text-xs text-violet-200 underline hover:text-violet-100"
+      >
+        Edit Riven
+      </button>
+    </li>
+  );
+}
 
 type Tab = "stance" | "mod" | "exilus" | "arcane";
 const TAB_LABEL: Record<Tab, string> = {
@@ -108,6 +168,7 @@ function ModCards(props: { kind: WeaponSlotKind; tab: Tab; query: string; polari
 
   return (
     <List count={candidates.length} noun="mod" hint="cost shown at max rank in this slot">
+      {tab === "mod" && <RivenCard />}
       {candidates.map((m) => {
         const cost =
           kind === "stance"

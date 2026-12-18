@@ -264,6 +264,48 @@ describe("weapon builds", () => {
     await assertFails(setDoc(ref, weaponBuild("alice", "soma", { configuration: config })));
   });
 
+  it("saves a Riven with a weapon build, but not with a Warframe build", async () => {
+    const riven = {
+      polarity: "madurai",
+      rank: 8,
+      drain: 18,
+      stats: [
+        { statId: "criticalChance", value: 180 },
+        { statId: "multishot", value: 100 },
+      ],
+    };
+    const withRiven = (r: unknown) => ({
+      orokinReactor: false,
+      slots: [{ slotId: "mod-1", modId: "riven", rank: 8 }],
+      shards: [],
+      arcanes: [],
+      riven: r,
+    });
+    const ref = doc(db("alice"), "builds/soma");
+    await assertSucceeds(
+      setDoc(ref, weaponBuild("alice", "soma", { configuration: withRiven(riven) })),
+    );
+    for (const bad of [
+      { ...riven, polarity: "zenurik" },
+      { ...riven, rank: 9 },
+      { ...riven, drain: 2.5 },
+      { ...riven, stats: [] },
+      { ...riven, stats: Array.from({ length: 5 }, () => riven.stats[0]) },
+      { ...riven, owner: "bob" },
+      "riven",
+    ]) {
+      await assertFails(
+        setDoc(ref, weaponBuild("alice", "soma", { configuration: withRiven(bad) })),
+      );
+    }
+    await assertFails(
+      setDoc(doc(db("alice"), "builds/frost"), {
+        ...build("alice", "frost"),
+        configuration: withRiven(riven),
+      }),
+    );
+  });
+
   it("keeps the kind and weapon, and never turns a build into another kind", async () => {
     const ref = doc(db("alice"), "builds/soma");
     await assertSucceeds(setDoc(ref, weaponBuild("alice", "soma")));

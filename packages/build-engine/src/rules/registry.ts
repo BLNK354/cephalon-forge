@@ -483,6 +483,25 @@ export const RULES = {
     sources: [`${WIKI}/Melee#Follow_Through`],
     notes: "Skana (0.6) against 3 enemies deals 1 + 0.6 + 0.36 = 1.96 × its damage in total.",
   },
+
+  // ── Riven mods (V0.6, step 5). Researched 2026-12-18 on the wiki's Riven Mods page.
+  rivenTraits: {
+    id: "riven-traits",
+    summary:
+      "A Riven has 2 or 3 bonuses and at most one curse, only from its weapon class's traits; some traits are bonus-only or curse-only.",
+    status: "verified",
+    sources: [`${WIKI}/Riven_Mods#Traits`],
+    notes: "Rivens can't go in Exilus or stance slots. Polarity is Madurai, Vazarin or Naramon.",
+  },
+  rivenValues: {
+    id: "riven-values",
+    summary:
+      "A trait rolls base × (rank + 1) ÷ 9 × 1.2 × the bonus or curse factor × 0.9 to 1.1; disposition no longer varies.",
+    status: "verified",
+    sources: [`${WIKI}/Riven_Mods#Attribute_Value_Formula`],
+    notes:
+      "Factors: 2 bonuses 0.99 (1.2375 with a curse, curse −0.495); 3 bonuses 0.75 (0.9375 with a curse, curse −0.75). Rifle Critical Chance, 2 bonuses, rank 8: 149.994 × 1.2 × 0.99 × 0.9 to 1.1 = 160.4% to 196.0%, as the wiki's table.",
+  },
 } as const satisfies Record<string, GameRule>;
 
 export type RuleKey = keyof typeof RULES;

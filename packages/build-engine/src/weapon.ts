@@ -1,4 +1,5 @@
 import {
+  RIVEN_MOD_ID,
   weaponArcaneFits,
   weaponModFits,
   type BuildConfiguration,
@@ -21,6 +22,7 @@ import {
   type DrainResult,
   type SlotRelation,
 } from "./polarity";
+import { checkRiven, rivenEffects } from "./riven";
 import { RULES, type RuleKey } from "./rules/registry";
 import type { ArcaneSlotResult, BuildIssue, EffectCoverage, RuleUsage } from "./types";
 import { WEAPON_CALCULATION_VERSION } from "./version";
@@ -308,6 +310,8 @@ export function calculateWeaponBuild(
     errors.push({ code: "NO_SHARD_SLOTS", message: "Weapons have no Archon Shard slots." });
   }
 
+  let rivenPlaced = false;
+
   const families = new Map<string, WeaponMod>();
   const equipped: EquippedEffects[] = [];
   const slots: WeaponSlotResult[] = [];
@@ -350,6 +354,60 @@ export function calculateWeaponBuild(
     };
     slots.push(result);
     if (!cfg?.modId) continue;
+
+    if (cfg.modId === RIVEN_MOD_ID) {
+      const riven = config.riven;
+      if (!riven) {
+        errors.push({
+          code: "UNKNOWN_MOD",
+          message: "This slot holds a Riven, but the build has no Riven typed in.",
+          slotId: def.slotId,
+        });
+        continue;
+      }
+      result.modId = RIVEN_MOD_ID;
+      result.rank = riven.rank;
+      rulesUsed.add("rivenTraits").add("rivenValues");
+      if (def.kind !== "normal") {
+        errors.push({
+          code: "INCOMPATIBLE_SLOT",
+          message: "A Riven can't go in the Exilus or stance slot.",
+          slotId: def.slotId,
+        });
+        continue;
+      }
+      if (rivenPlaced) {
+        errors.push({
+          code: "DUPLICATE_MOD",
+          message: "A weapon takes one Riven.",
+          slotId: def.slotId,
+        });
+        continue;
+      }
+      rivenPlaced = true;
+      const check = checkRiven(riven, weapon, def.slotId);
+      errors.push(...check.errors);
+      warnings.push(...check.warnings);
+      const drain = modDrain(
+        { baseDrain: riven.drain - riven.rank, polarity: riven.polarity },
+        riven.rank,
+        polarity,
+      );
+      drain.rules.forEach((r) => rulesUsed.add(r));
+      result.drain = drain.drain;
+      result.relation = drain.relation;
+      used += drain.drain;
+      if (check.errors.length === 0) {
+        equipped.push({
+          kind: "mod",
+          id: RIVEN_MOD_ID,
+          name: `${weapon.familyName} Riven`,
+          slotId: def.slotId,
+          ...rivenEffects(riven, weapon),
+        });
+      }
+      continue;
+    }
 
     const mod = catalog.weaponMods.get(cfg.modId);
     if (!mod) {

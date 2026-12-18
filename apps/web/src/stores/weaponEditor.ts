@@ -1,5 +1,11 @@
 import { createStore } from "zustand/vanilla";
-import type { BuildConfiguration, SavedWeaponBuild, Weapon } from "@cephalon-forge/shared";
+import {
+  RIVEN_MOD_ID,
+  type BuildConfiguration,
+  type Riven,
+  type SavedWeaponBuild,
+  type Weapon,
+} from "@cephalon-forge/shared";
 import {
   createWeaponConfiguration,
   moveArcane,
@@ -42,6 +48,15 @@ export interface WeaponEditorState {
   moveMod: (from: string, to: string) => void;
   moveArcane: (from: string, to: string) => void;
   toggleCatalyst: (installed: boolean) => void;
+  /** The Riven dialog is open. */
+  rivenEditorOpen: boolean;
+  openRivenEditor: (open: boolean) => void;
+  /** Keeps the typed-in Riven; puts it in the selected mod slot if it isn't equipped yet. */
+  saveRiven: (riven: Riven) => void;
+  /** Moves the Riven to this slot. */
+  equipRiven: (slotId: string) => void;
+  /** Forgets the Riven and takes it off the weapon. */
+  deleteRiven: () => void;
   setComboMultiplier: (combo: number) => void;
   rename: (name: string) => void;
   reset: () => void;
@@ -83,6 +98,48 @@ export function createWeaponEditorStore(weapon: Weapon) {
       moveArcane: (from, to) => edit((c) => moveArcane(c, from, to)),
       toggleCatalyst: (installed) => edit((c) => setReactor(c, installed)),
       comboMultiplier: 1,
+      rivenEditorOpen: false,
+      openRivenEditor: (open) => set({ rivenEditorOpen: open }),
+      saveRiven: (riven) =>
+        set((s) => {
+          let slots = s.configuration.slots.map((slot) =>
+            slot.modId === RIVEN_MOD_ID ? { ...slot, rank: riven.rank } : slot,
+          );
+          const placed = slots.some((slot) => slot.modId === RIVEN_MOD_ID);
+          if (!placed && s.selectedSlotId.startsWith("mod-")) {
+            slots = slots.map((slot) =>
+              slot.slotId === s.selectedSlotId
+                ? { ...slot, modId: RIVEN_MOD_ID, rank: riven.rank }
+                : slot,
+            );
+          }
+          return {
+            configuration: { ...s.configuration, slots, riven },
+            dirty: true,
+            rivenEditorOpen: false,
+          };
+        }),
+      equipRiven: (slotId) =>
+        edit((c) => ({
+          ...c,
+          slots: c.slots.map((slot) =>
+            slot.slotId === slotId
+              ? { ...slot, modId: RIVEN_MOD_ID, rank: c.riven?.rank ?? 0 }
+              : slot.modId === RIVEN_MOD_ID
+                ? { ...slot, modId: null, rank: 0 }
+                : slot,
+          ),
+        })),
+      deleteRiven: () =>
+        set((s) => {
+          // Firestore refuses undefined values, so the key goes rather than being set to undefined.
+          const { riven: _riven, ...rest } = s.configuration;
+          void _riven;
+          const slots = rest.slots.map((slot) =>
+            slot.modId === RIVEN_MOD_ID ? { ...slot, modId: null, rank: 0 } : slot,
+          );
+          return { configuration: { ...rest, slots }, dirty: true, rivenEditorOpen: false };
+        }),
       setComboMultiplier: (combo) =>
         set({ comboMultiplier: Math.min(12, Math.max(1, Math.round(combo) || 1)) }),
       rename: (name) => set({ name, dirty: true }),
