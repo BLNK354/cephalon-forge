@@ -17,7 +17,7 @@ import {
   useRemixOriginalForma,
 } from "./EditorContext";
 import { markMissing, unmarkMissing, useMissingMods } from "./missingMods";
-import type { ReadRequest } from "@/services/buildRequest";
+import { primedIds, type ReadRequest } from "@/services/buildRequest";
 import { BuildRequest } from "./BuildRequest";
 
 const buttonClass =
@@ -216,7 +216,10 @@ export function RemixPanel({
     setMaxForma({ remixId: remix!.buildId, value: forForma });
     make(forGoal, forForma, {
       include: request.include,
-      exclude: request.exclude.map((m) => m.id),
+      exclude: [
+        ...request.exclude.map((m) => m.id),
+        ...(request.noPrimed ? primedIds(modById.values()) : []),
+      ],
     });
   }
 

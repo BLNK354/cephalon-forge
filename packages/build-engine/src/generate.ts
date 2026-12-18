@@ -3,6 +3,7 @@ import { calculateBuild } from "./calculate";
 import { slotCompatibility } from "./compatibility";
 import { rankEffects } from "./effects";
 import { modFamily } from "./families";
+import { playerMods } from "./variants";
 import { auraBonus, modDrain, STANDARD_POLARITIES, UMBRA, UNIVERSAL } from "./polarity";
 import { setArcane, setShard } from "./configuration";
 import { ARCANE_SLOTS, SHARD_SLOTS } from "./extras";
@@ -10,7 +11,7 @@ import { EXILUS_UNCONFIRMED } from "./rules/registry";
 import { survivableLevel } from "./level";
 import { PLAYER_BONUS, playerRule, type GoalStats } from "./community";
 import { scoreBuild } from "./score";
-import { slotLayout, type SlotDefinition, type SlotKind } from "./slots";
+import { slotLayout, type SlotKind } from "./slots";
 import type { BuildCalculationResult, BuildEngineInput, EngineCatalog } from "./types";
 
 /*
@@ -128,15 +129,22 @@ export interface Pick {
   locked: boolean;
 }
 
+/** What arrangeMods needs to know about a pick. Weapons use it too, with stances as auras. */
+export interface ArrangePick {
+  mod: { id: string; polarity: Mod["polarity"]; baseDrain: number };
+  rank: number;
+  kind: SlotKind;
+}
+
 /** What a mod costs in a slot: aura bonuses are negative, so lower is always better. */
-function drainIn(pick: Pick, polarity: string | null): number {
+export function drainIn(pick: ArrangePick, polarity: string | null): number {
   return pick.kind === "aura"
     ? auraBonus(pick.mod, pick.rank, polarity).drain
     : modDrain(pick.mod, pick.rank, polarity).drain;
 }
 
 /** The polarity Forma could give a slot to suit this mod, if any. */
-function formaTarget(pick: Pick): string | null {
+function formaTarget(pick: ArrangePick): string | null {
   const p = pick.mod.polarity;
   if (p === UMBRA) return pick.kind === "normal" ? UMBRA : null;
   return (STANDARD_POLARITIES as readonly string[]).includes(p) ? p : null;
@@ -146,8 +154,12 @@ function formaTarget(pick: Pick): string | null {
  * Puts mods in slots and spends up to `budget` Forma where it saves the most capacity.
  * Mods can go in any slot of their kind, so only the polarities matter.
  */
-export function arrangeMods(layout: SlotDefinition[], picks: Pick[], budget: number): ModSlot[] {
-  const placed = new Map<string, Pick>();
+export function arrangeMods(
+  layout: { slotId: string; kind: SlotKind; defaultPolarity: string | null }[],
+  picks: ArrangePick[],
+  budget: number,
+): ModSlot[] {
+  const placed = new Map<string, ArrangePick>();
   const polarity = new Map(layout.map((s) => [s.slotId, s.defaultPolarity]));
 
   for (const kind of ["aura", "exilus", "normal"] as const) {
@@ -157,7 +169,7 @@ export function arrangeMods(layout: SlotDefinition[], picks: Pick[], budget: num
       .sort((a, b) => Math.abs(b.mod.baseDrain) + b.rank - (Math.abs(a.mod.baseDrain) + a.rank));
     for (const [i, pick] of group.entries()) {
       // A slot whose polarity suits a mod still to come is worth keeping for it.
-      const wanted = (slot: SlotDefinition) =>
+      const wanted = (slot: (typeof layout)[number]) =>
         group.slice(i + 1).filter((p) => p.mod.polarity === slot.defaultPolarity).length +
         (slot.defaultPolarity === null || slot.defaultPolarity === UNIVERSAL ? 0.5 : 0);
       const slot = free
@@ -423,8 +435,8 @@ export function searchFor(
     );
 
   const candidates: Pick[] = [];
-  for (const mod of catalog.mods.values()) {
-    if (options.exclude?.has(mod.id) || mod.sourceVariant === "beginner") continue;
+  for (const mod of playerMods(catalog.mods.values())) {
+    if (options.exclude?.has(mod.id)) continue;
     if (keptFamilies.has(modFamily(mod))) continue;
     for (const kind of ["aura", "exilus", "normal"] as const) {
       if (!fitsKind(mod, kind, warframe)) continue;

@@ -1,4 +1,5 @@
-import { mods, warframes } from "@cephalon-forge/game-data";
+import { playerMods } from "@cephalon-forge/build-engine";
+import { mods, warframes, weaponMods, weapons } from "@cephalon-forge/game-data";
 
 /*
  * Turning the names the AI wrote back into game ids. The AI only ever returns names;
@@ -7,31 +8,46 @@ import { mods, warframes } from "@cephalon-forge/game-data";
 
 const key = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, "");
 
-const warframeIds = new Map(warframes.map((w) => [key(w.name), { id: w.id, name: w.name }]));
-
 export interface Named {
   id: string;
   name: string;
 }
 
-const modIds = new Map<string, Named>();
-// Beginner copies share a name with the real mod: the real one wins.
-for (const mod of [...mods].sort(
-  (a, b) => Number(a.sourceVariant === "beginner") - Number(b.sourceVariant === "beginner"),
-)) {
-  if (!modIds.has(key(mod.name))) modIds.set(key(mod.name), { id: mod.id, name: mod.name });
-}
+const byName = (list: Named[]) => {
+  const map = new Map<string, Named>();
+  for (const item of list) if (!map.has(key(item.name))) map.set(key(item.name), item);
+  return map;
+};
+
+const warframeIds = byName(warframes.map((w) => ({ id: w.id, name: w.name })));
+const weaponIds = byName(weapons.map((w) => ({ id: w.id, name: w.name })));
+// One entry per in-game mod, as the builders' pickers show them.
+const modIds = {
+  warframe: byName(playerMods(mods).map((m) => ({ id: m.id, name: m.name }))),
+  weapon: byName(playerMods(weaponMods).map((m) => ({ id: m.id, name: m.name }))),
+};
 
 export const WARFRAME_NAMES = warframes.map((w) => w.name);
+export const WEAPON_NAMES = weapons.map((w) => w.name);
 
 export const findWarframe = (name: string): Named | null => warframeIds.get(key(name)) ?? null;
 
+/** A weapon by its name. "Soma P" is read as "Soma Prime", as players write it. */
+export function findWeapon(name: string): Named | null {
+  return (
+    weaponIds.get(key(name)) ?? weaponIds.get(key(name.replace(/\s+p$/i, " prime"))) ?? null
+  );
+}
+
 /** The mods the names match, and the names that match none. */
-export function findMods(names: readonly string[]): { found: Named[]; unknown: string[] } {
+export function findMods(
+  names: readonly string[],
+  kind: keyof typeof modIds = "warframe",
+): { found: Named[]; unknown: string[] } {
   const found: Named[] = [];
   const unknown: string[] = [];
   for (const name of names) {
-    const mod = modIds.get(key(name));
+    const mod = modIds[kind].get(key(name));
     if (mod) {
       if (!found.some((m) => m.id === mod.id)) found.push(mod);
     } else if (name.trim()) unknown.push(name.trim().slice(0, 60));

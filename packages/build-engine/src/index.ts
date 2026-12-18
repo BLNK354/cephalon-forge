@@ -26,6 +26,24 @@ export {
   type WeaponStatLine,
   type WeaponStats,
 } from "./weapon";
+export {
+  scoreWeaponGoals,
+  scoreWeaponResult,
+  weaponBaseline,
+  SCORE_COMBO,
+  WEAPON_GOAL_RULES,
+  type WeaponGoalRule,
+  type WeaponGoalScore,
+  type WeaponGoalScores,
+  type WeaponScoreMeasure,
+  type WeaponScorePart,
+} from "./weapon-score";
+export {
+  makeWeaponBuilds,
+  WEAPON_ARCANE_PICKS,
+  type MadeWeaponBuild,
+  type MakeWeaponBuildsOptions,
+} from "./weapon-generate";
 export { modDamage, combine, type DamageBonuses, type ModdedDamage } from "./weapon-damage";
 export {
   parseWeaponEffectLine,
@@ -50,6 +68,7 @@ export {
 } from "./polarity";
 export { countForma, type FormaCount } from "./forma";
 export { modFamily } from "./families";
+export { NOT_IN_GAME_MOD_IDS, playerMods } from "./variants";
 export { slotCompatibility, isPickable } from "./compatibility";
 export { RULES, EXILUS_UNCONFIRMED, type GameRule, type RuleStatus } from "./rules/registry";
 export {

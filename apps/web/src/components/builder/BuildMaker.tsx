@@ -5,7 +5,7 @@ import { ARCANE_PICKS, type MadeBuild, type ShardChoice } from "@cephalon-forge/
 import { BUILD_GOALS, type BuildConfiguration, type BuildGoal } from "@cephalon-forge/shared";
 import { fieldClass } from "@/features/community/styles";
 import { useBuildMaker, useEditor, useEditorCatalog, useEditorStore } from "./EditorContext";
-import type { ReadRequest } from "@/services/buildRequest";
+import { primedIds, type ReadRequest } from "@/services/buildRequest";
 import { BuildRequest } from "./BuildRequest";
 import { useMissingMods } from "./missingMods";
 import { playerStatsText, usePlayerStats } from "@/services/playerStats";
@@ -143,6 +143,7 @@ export function BuildMaker({
 }) {
   const make = useBuildMaker();
   const store = useEditorStore();
+  const { modById } = useEditorCatalog();
   const missing = useMissingMods();
   const hasMods = useEditor((s) => s.configuration.slots.some((slot) => slot.modId));
   const [maxForma, setMaxForma] = useState(4);
@@ -210,7 +211,10 @@ export function BuildMaker({
     if (FORMA_CHOICES.includes(forma)) setMaxForma(forma);
     run(forGoal, forma, {
       include: request.include,
-      exclude: request.exclude.map((m) => m.id),
+      exclude: [
+        ...request.exclude.map((m) => m.id),
+        ...(request.noPrimed ? primedIds(modById.values()) : []),
+      ],
     });
   }
 

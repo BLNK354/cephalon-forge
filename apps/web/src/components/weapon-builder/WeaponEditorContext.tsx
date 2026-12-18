@@ -5,9 +5,15 @@ import { useStore } from "zustand";
 import type { Weapon, WeaponArcane, WeaponMod } from "@cephalon-forge/shared";
 import {
   calculateWeaponBuild,
+  makeWeaponBuilds,
+  scoreWeaponGoals,
+  type MadeWeaponBuild,
+  type MakeWeaponBuildsOptions,
   type WeaponCalculationResult,
   type WeaponCatalog,
+  type WeaponGoalScores,
 } from "@cephalon-forge/build-engine";
+import type { WeaponBuildGoal } from "@cephalon-forge/shared";
 import {
   createWeaponEditorStore,
   type WeaponEditorState,
@@ -85,4 +91,29 @@ export function useWeaponCalculation(): WeaponCalculationResult {
       calculateWeaponBuild({ weaponId, gameDataVersion, configuration, comboMultiplier }, catalog),
     [catalog, configuration, gameDataVersion, weaponId, comboMultiplier],
   );
+}
+
+/** The build's score for every weapon goal. Melee scores use a fixed combo, not the slider. */
+export function useWeaponScores(): WeaponGoalScores | null {
+  const { catalog, gameDataVersion } = useWeaponContext();
+  const weaponId = useWeaponEditor((s) => s.weapon.id);
+  const configuration = useWeaponEditor((s) => s.configuration);
+  return useMemo(
+    () => scoreWeaponGoals({ weaponId, gameDataVersion, configuration }, catalog),
+    [catalog, configuration, gameDataVersion, weaponId],
+  );
+}
+
+/** Makes whole builds for a goal from the current one. Runs only on request. */
+export function useWeaponBuildMaker() {
+  const { catalog, gameDataVersion, store } = useWeaponContext();
+  return (goal: WeaponBuildGoal, options: MakeWeaponBuildsOptions): MadeWeaponBuild[] => {
+    const { weapon, configuration } = store.getState();
+    return makeWeaponBuilds(
+      { weaponId: weapon.id, gameDataVersion, configuration },
+      catalog,
+      goal,
+      options,
+    );
+  };
 }

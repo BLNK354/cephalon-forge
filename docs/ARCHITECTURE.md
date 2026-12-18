@@ -152,7 +152,7 @@ excludedTags}` or `{kind: "unresolved"}`. `weaponModFits` and `weaponArcaneFits`
   "conflicting" because two wiki pages disagree, and rank-40 capacity, stance mismatch and magazine
   rounding are "unverified".
 
-## Weapon builder (V0.6, steps 3 and 4)
+## Weapon builder (V0.6, steps 3 to 6)
 
 - `/builder/weapon/[id]` (primary, secondary and melee weapons) renders
   `components/weapon-builder/WeaponEditor`. It has its own zustand store (`stores/weaponEditor.ts`)
@@ -180,6 +180,20 @@ excludedTags}` or `{kind: "unresolved"}`. `weaponModFits` and `weaponArcaneFits`
   `undefined`.
 - Weapon builds store `WEAPON_CALCULATION_VERSION`, so the loader's "older rules" notice compares
   against the weapon rules.
+- **Weapon scores and maker** (step 6): `weapon-score.ts` has `WEAPON_GOAL_RULES` (sustained,
+  burst, critical, status, comfort; one table for guns, one for melee). Each part compares the
+  build with the unmodded weapon (`weaponBaseline`), and melee scores use `SCORE_COMBO` (5×).
+  `weapon-generate.ts` (`makeWeaponBuilds`) reuses `arrangeMods` from the Warframe maker with
+  the stance slot treated as an aura slot, ranks builds by the unrounded score, and treats the
+  player's Riven as a candidate mod. `WEAPON_ARCANE_PICKS` are this site's arcane choices.
+- `playerMods` (`variants.ts`) is the one rule for which listed mods a player can have: standard
+  mods, other copies only when no standard mod has the name, minus `NOT_IN_GAME_MOD_IDS`. Both
+  makers and both builder pages use it.
+- Typed requests (`lib/buildRequest`) also read `weapon`, `weaponGoal` and `noPrimed`. A request
+  naming a weapon or weapon goal, or typed in a weapon's builder without naming a Warframe, is a
+  weapon request; its mod names are matched against weapon mods. `isWeaponRequest` and
+  `builderPathFor` live in the browser's `services/buildRequest.ts`, since `handle.ts` is
+  server-only.
 
 ## Engine coverage
 

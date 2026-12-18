@@ -41,6 +41,17 @@ export const REPORT_REASONS = {
 export const PUBLISH_VISIBILITIES = ["public", "unlisted"] as const;
 
 export type BuildGoal = keyof typeof BUILD_GOALS;
+
+/** What a weapon build is for (V0.6). Scores for these live in the engine's weapon-score.ts. */
+export const WEAPON_GOALS = {
+  sustained: "Sustained damage",
+  burst: "Burst damage",
+  critical: "Critical hits",
+  status: "Status effects",
+  comfort: "Comfort",
+} as const;
+
+export type WeaponBuildGoal = keyof typeof WEAPON_GOALS;
 export type BuildContent = keyof typeof BUILD_CONTENT;
 export type ReportReason = keyof typeof REPORT_REASONS;
 export type PublishVisibility = (typeof PUBLISH_VISIBILITIES)[number];

@@ -5,11 +5,29 @@ import type { BuildRequestReply, ReadRequest } from "@/lib/buildRequest/handle";
 
 export type { ReadRequest };
 
+/** True when a read request is for a weapon build (its mods are weapon mods). */
+export const isWeaponRequest = (r: ReadRequest) =>
+  Boolean(r.weapon || r.unknownWeapon || r.weaponGoal);
+
+/** The builder page for what a request names, if it names something. */
+export function builderPathFor(request: ReadRequest): string | null {
+  if (request.weapon) return `/builder/weapon/${request.weapon.id}`;
+  if (request.warframe && !isWeaponRequest(request)) return `/builder/${request.warframe.id}`;
+  return null;
+}
+
+/** Mod ids of every Primed mod in a list, for requests that leave them out. */
+export function primedIds(mods: Iterable<{ id: string; name: string }>): string[] {
+  return [...mods].filter((m) => m.name.startsWith("Primed ")).map((m) => m.id);
+}
+
 export class RequestError extends Error {}
 
 export async function readBuildRequest(
   user: User,
   text: string,
+  /** The builder it was typed in, if any. */
+  page?: "warframe" | "weapon",
 ): Promise<{ request: ReadRequest; left: number } | { offTopic: true; left: number }> {
   let res: Response;
   try {
@@ -19,7 +37,7 @@ export async function readBuildRequest(
         "Content-Type": "application/json",
         Authorization: `Bearer ${await user.getIdToken()}`,
       },
-      body: JSON.stringify({ text }),
+      body: JSON.stringify({ text, page }),
     });
   } catch {
     throw new RequestError("Couldn't reach the site. Check your connection and try again.");
@@ -33,21 +51,22 @@ export async function readBuildRequest(
   return reply;
 }
 
-/** A request read on one page, waiting for the builder of the Warframe it names. */
+/** A request read on one page, waiting for the builder of the Warframe or weapon it names. */
 const HANDOFF = "cephalon-forge:build-request";
 
 export function handOff(request: ReadRequest, text: string) {
   sessionStorage.setItem(HANDOFF, JSON.stringify({ request, text }));
 }
 
-/** The request handed off for this Warframe, if any. Read during the first render. */
-export function peekHandOff(warframeId: string): { request: ReadRequest; text: string } | null {
+/** The request handed off for this Warframe or weapon, if any. Read during the first render. */
+export function peekHandOff(id: string): { request: ReadRequest; text: string } | null {
   if (typeof window === "undefined") return null;
   try {
     const raw = sessionStorage.getItem(HANDOFF);
     if (!raw) return null;
     const value = JSON.parse(raw) as { request: ReadRequest; text: string };
-    return value.request.warframe?.id === warframeId ? value : null;
+    const target = value.request.weapon?.id ?? value.request.warframe?.id;
+    return target === id ? value : null;
   } catch {
     return null;
   }

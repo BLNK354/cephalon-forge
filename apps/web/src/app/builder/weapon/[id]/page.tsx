@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { isWeaponModPickable, weaponSlotLayout } from "@cephalon-forge/build-engine";
+import { isWeaponModPickable, playerMods, weaponSlotLayout } from "@cephalon-forge/build-engine";
 import {
   getArcanesForWeapon,
   getModsForWeapon,
@@ -29,19 +29,13 @@ export async function generateMetadata(
   return { title: buildable(weapon) ? `${weapon.name} build` : "Weapon builder" };
 }
 
-/**
- * Mods this weapon can use in some slot. Same-named copies from other source paths (Flawed
- * and Conclave copies are already left out by the slot check) show once.
- */
+/** Mods this weapon can use in some slot, one entry per in-game mod. */
 function modsFor(weapon: Weapon): WeaponMod[] {
   const kinds = [...new Set(weaponSlotLayout(weapon).map((s) => s.kind))];
   const fits = getModsForWeapon(weapon).filter((m) =>
     kinds.some((kind) => isWeaponModPickable(m, kind, weapon)),
   );
-  const standardNames = new Set(
-    fits.filter((m) => m.sourceVariant === "standard").map((m) => m.name),
-  );
-  return fits.filter((m) => m.sourceVariant === "standard" || !standardNames.has(m.name));
+  return playerMods(fits);
 }
 
 export default function WeaponBuilderPage(props: PageProps<"/builder/weapon/[id]">) {

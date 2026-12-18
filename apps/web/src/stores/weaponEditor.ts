@@ -59,6 +59,8 @@ export interface WeaponEditorState {
   deleteRiven: () => void;
   setComboMultiplier: (combo: number) => void;
   rename: (name: string) => void;
+  /** Replaces the mods, Forma, Catalyst and arcanes with a made build. */
+  applyConfiguration: (configuration: BuildConfiguration) => void;
   reset: () => void;
   /** Back to a new, unsaved build, as if the page had just been opened. */
   startNew: () => void;
@@ -143,6 +145,7 @@ export function createWeaponEditorStore(weapon: Weapon) {
       setComboMultiplier: (combo) =>
         set({ comboMultiplier: Math.min(12, Math.max(1, Math.round(combo) || 1)) }),
       rename: (name) => set({ name, dirty: true }),
+      applyConfiguration: (configuration) => set({ configuration, dirty: true }),
       reset: () => set({ configuration: createWeaponConfiguration(weapon), dirty: true }),
       startNew: () => set(fresh()),
       load: (build) =>

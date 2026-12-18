@@ -16,6 +16,7 @@ import { WeaponSaveControls } from "./WeaponSaveControls";
 import { WeaponSlotGrid } from "./WeaponSlotGrid";
 import { WeaponSlotPanel } from "./WeaponSlotPanel";
 import { RivenEditor } from "./RivenEditor";
+import { WeaponScorePanel } from "./WeaponScorePanel";
 import { DamageNumbersPanel, MeleePanel, WeaponStatsPanel } from "./WeaponStatsPanel";
 
 function Header() {
@@ -115,6 +116,7 @@ function Panels({ column }: { column: "left" | "right" }) {
       <WeaponSlotPanel />
       <DamageNumbersPanel result={result} />
       <MeleePanel result={result} onComboChange={setComboMultiplier} />
+      <WeaponScorePanel />
       <IssuesPanel result={result} />
       <CoveragePanel result={result} />
     </>

@@ -145,7 +145,7 @@ Damage, critical, status, fire rate, multishot, magazine, reload, range, element
 traits count; faction, ammo, zoom, recoil, punch through and combo traits are listed as not
 counted.
 
-**6. Weapon build maker, typed requests and remixes**
+**6. Weapon build maker and typed requests** (done)
 
 - **Goals:** sustained damage, burst damage, critical-focused, status-focused, and comfort
   (magazine, reload, ammo). Each has a score that adds up its parts, shown like Warframe scores.
@@ -153,14 +153,27 @@ counted.
   out, and arcanes.
 - **Typed requests** learn weapon words: "Soma Prime crit build, 2 forma, no Primed mods". The AI
   still only reads the request.
-- Remixes of shared weapon builds work as they do for Warframes.
-- "Learn from players' builds" also counts public weapon builds.
 - In V0.7, the scores take enemies into account; the goals stay the same.
+
+As built: the weapon builder has a Goal score panel with the five goals. Every line compares the
+build with the same weapon unmodded (times its damage, its chance, metres of range added), so a
+weapon never scores for what it does by itself. Targets sit near what strong builds reach with an
+Orokin Catalyst; melee scores use a 5× combo. "Make a whole build" works like the Warframe one:
+up to three builds (the Forma limit, about half, none), a stance chosen for capacity, the
+player's Riven when it helps, and one of this site's arcane picks for the goal and weapon kind.
+Typed requests name a weapon and a weapon goal, can leave out every Primed mod, and open the
+weapon's builder; typed in a weapon's builder, a request that names nothing is for that weapon.
+The makers and pickers now share one rule for which mods a player can have: the data's
+"Expert" and "Intermediate" copies and the internal Pressure Point are left out.
+
+Moved to step 7, because they need shared weapon builds: remixes of shared weapon builds, and
+"learn from players' builds" counting public weapon builds.
 
 **7. Sharing and comparing weapon builds**
 
 Publishing, the community pages (filter by kind), copying with credit, reporting and moderation,
-and comparing two builds of the same kind of equipment.
+and comparing two builds of the same kind of equipment. Then, as for Warframes: remixes of shared
+weapon builds, and "learn from players' builds" counting liked public weapon builds.
 
 ### Phase B: companions
 

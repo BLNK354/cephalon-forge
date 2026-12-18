@@ -79,7 +79,7 @@ test("a melee build shows heavy attacks at the chosen combo", async ({ page }) =
 
   await equipMod(page, "Stance", "Blind Justice");
   await expect(slot(page, "Stance")).toHaveAccessibleName(/Blind Justice/);
-  // The data has a second, internal "Pressure Point"; pick the real one by its effect.
+  // Pick Pressure Point by its effect, so the test fails if the wrong one is ever listed.
   await slot(page, "Mod 1").click();
   await page.getByLabel("Add a mod").fill("Pressure Point");
   await page

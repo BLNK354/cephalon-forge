@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { isPickable } from "@cephalon-forge/build-engine";
+import { isPickable, playerMods } from "@cephalon-forge/build-engine";
 import { arcanes, getWarframe, manifest, mods, shards, warframes } from "@cephalon-forge/game-data";
 import type { Mod, Warframe } from "@cephalon-forge/shared";
 import { BuildEditor } from "@/components/builder/BuildEditor";
@@ -25,10 +25,7 @@ function modsFor(warframe: Warframe): Mod[] {
   const fits = mods.filter((m) =>
     (["aura", "exilus", "normal"] as const).some((kind) => isPickable(m, kind, warframe)),
   );
-  const standardNames = new Set(
-    fits.filter((m) => m.sourceVariant === "standard").map((m) => m.name),
-  );
-  return fits.filter((m) => m.sourceVariant === "standard" || !standardNames.has(m.name));
+  return playerMods(fits);
 }
 
 export default function BuilderPage(props: PageProps<"/builder/[id]">) {
