@@ -23,9 +23,10 @@ type State =
 const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" });
 
 interface Props {
-  /** Display names by Warframe and weapon id. */
+  /** Display names by Warframe, weapon and companion id. */
   warframeNames: Record<string, string>;
   weaponNames: Record<string, string>;
+  companionNames: Record<string, string>;
   currentDataVersion: string;
 }
 
@@ -34,7 +35,10 @@ const KIND_LABELS: Record<BuildKind, string> = {
   primary: "Primary",
   secondary: "Secondary",
   melee: "Melee",
+  companion: "Companions",
 };
+
+const ART_FOLDER = { warframe: "warframes", companion: "companions" } as const;
 
 /** Keyed by account, so one account's list is never shown to the next. */
 export function MyBuildsList(props: Props) {
@@ -146,13 +150,17 @@ function AccountBuilds(props: Props) {
         {shown.map((b) => {
           const kind = buildKind(b);
           const itemId = buildItemId(b);
-          const itemName =
-            (kind === "warframe" ? props.warframeNames[itemId] : props.weaponNames[itemId]) ??
-            itemId;
+          const names =
+            kind === "warframe"
+              ? props.warframeNames
+              : kind === "companion"
+                ? props.companionNames
+                : props.weaponNames;
+          const itemName = names[itemId] ?? itemId;
           return (
             <li key={b.id} className="hud flex flex-wrap items-center justify-between gap-3 p-3">
               <GameArt
-                folder={kind === "warframe" ? "warframes" : "weapons"}
+                folder={kind === "warframe" || kind === "companion" ? ART_FOLDER[kind] : "weapons"}
                 id={itemId}
                 className="h-16 w-16 object-contain object-bottom"
               />
@@ -165,8 +173,10 @@ function AccountBuilds(props: Props) {
                 </span>
                 <span className="mt-0.5 block text-xs text-slate-400">
                   {itemName}
-                  {kind !== "warframe" && ` (${KIND_LABELS[kind].toLowerCase()})`} · updated{" "}
-                  {dateFormat.format(b.updatedAt)}
+                  {kind === "companion"
+                    ? " (companion)"
+                    : kind !== "warframe" && ` (${KIND_LABELS[kind].toLowerCase()})`}{" "}
+                  · updated {dateFormat.format(b.updatedAt)}
                 </span>
                 <span className="mt-1 flex flex-wrap gap-2 text-xs">
                   <span className={b.validation.valid ? "text-emerald-300" : "text-amber-300"}>

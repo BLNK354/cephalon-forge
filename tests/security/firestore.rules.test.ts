@@ -335,6 +335,52 @@ describe("weapon builds", () => {
   });
 });
 
+describe("companion builds", () => {
+  function companionBuild(owner: string, id: string, overrides: Record<string, unknown> = {}) {
+    const rest: Record<string, unknown> = { ...build(owner, id) };
+    delete rest.warframeId;
+    return {
+      ...rest,
+      name: "Loot Helios",
+      kind: "companion",
+      itemId: "helios-prime",
+      ...overrides,
+    };
+  }
+  const config = (extra: Record<string, unknown>) => ({
+    orokinReactor: true,
+    slots: [{ slotId: "mod-1", modId: "vacuum", rank: 5 }],
+    shards: [],
+    arcanes: [],
+    ...extra,
+  });
+
+  it("saves a companion build and keeps it a companion build", async () => {
+    const ref = doc(db("alice"), "builds/helios");
+    await assertSucceeds(setDoc(ref, companionBuild("alice", "helios")));
+    await assertSucceeds(updateDoc(ref, { name: "Edited", updatedAt: serverTimestamp() }));
+    await assertFails(updateDoc(ref, { kind: "primary", updatedAt: serverTimestamp() }));
+  });
+
+  it("refuses arcanes, a Riven and credit to a shared build", async () => {
+    const ref = doc(db("alice"), "builds/helios");
+    const arcanes = [{ slotId: "arcane-1", arcaneId: "primary-merciless", rank: 5 }];
+    await assertFails(
+      setDoc(ref, companionBuild("alice", "helios", { configuration: config({ arcanes }) })),
+    );
+    const riven = {
+      polarity: "madurai",
+      rank: 8,
+      drain: 18,
+      stats: [{ statId: "damage", value: 100 }],
+    };
+    await assertFails(
+      setDoc(ref, companionBuild("alice", "helios", { configuration: config({ riven }) })),
+    );
+    await assertFails(setDoc(ref, companionBuild("alice", "helios", { basedOn: "shared-1" })));
+  });
+});
+
 describe("deleting builds", () => {
   it("lets the owner delete", async () => {
     await assertSucceeds(deleteDoc(doc(db("alice"), "builds/alice-build")));

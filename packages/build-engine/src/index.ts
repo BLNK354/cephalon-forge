@@ -1,9 +1,33 @@
 export * from "./types";
-export { CALCULATION_VERSION, WEAPON_CALCULATION_VERSION } from "./version";
+export {
+  CALCULATION_VERSION,
+  COMPANION_CALCULATION_VERSION,
+  WEAPON_CALCULATION_VERSION,
+} from "./version";
+export {
+  calculateCompanionBuild,
+  companionRank30Stats,
+  companionSlotLayout,
+  companionSlotProblem,
+  createCompanionConfiguration,
+  SENTINEL_RANK_30_MULTIPLIER,
+  type CompanionCalculationResult,
+  type CompanionCatalog,
+  type CompanionEngineInput,
+  type CompanionPrecept,
+  type CompanionSlotDefinition,
+  type CompanionSlotResult,
+  type CompanionStatId,
+  type CompanionStatLine,
+} from "./companion";
 export {
   EQUIPMENT_KINDS,
   WEAPON_ARCANE_SLOTS,
   equipmentKindOf,
+  hasBuiltInCatalyst,
+  hasExilusSlot,
+  hasStanceSlot,
+  weaponArcaneSlots,
   type EquipmentKind,
   type EquipmentKindInfo,
 } from "./equipment";

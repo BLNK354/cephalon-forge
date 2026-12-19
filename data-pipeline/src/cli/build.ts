@@ -73,6 +73,11 @@ const { catalog, excluded } = buildCatalog(
       ...((rawFiles["Primary.json"] as unknown[] | undefined) ?? []),
       ...((rawFiles["Secondary.json"] as unknown[] | undefined) ?? []),
       ...((rawFiles["Melee.json"] as unknown[] | undefined) ?? []),
+      ...((rawFiles["SentinelWeapons.json"] as unknown[] | undefined) ?? []),
+    ],
+    companions: [
+      ...((rawFiles["Sentinels.json"] as unknown[] | undefined) ?? []),
+      ...((rawFiles["Pets.json"] as unknown[] | undefined) ?? []),
     ],
     wiki: {
       weapons: WIKI_SOURCE.modules
@@ -80,6 +85,7 @@ const { catalog, excluded } = buildCatalog(
         .map((m) => rawFiles[m.file])
         .filter((text): text is string => typeof text === "string"),
       mods: (rawFiles["wiki-mods.lua"] as string | undefined) ?? null,
+      companions: (rawFiles["wiki-companions.lua"] as string | undefined) ?? null,
     },
   },
   WFCD_SOURCE.dataset,
@@ -108,7 +114,7 @@ const manifest = {
   source: {
     dataset: WFCD_SOURCE.dataset,
     sourceVersion,
-    license: `${WFCD_SOURCE.license} Weapon classes and tags: ${WIKI_SOURCE.license}`,
+    license: `${WFCD_SOURCE.license} Weapon classes, companion types, beast claws and tags: ${WIKI_SOURCE.license}`,
     attribution: `${WFCD_SOURCE.attribution} ${SHARD_ATTRIBUTION} ${WIKI_SOURCE.attribution}`,
   },
   files: { ...CATALOG_FILES },

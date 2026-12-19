@@ -55,8 +55,8 @@ export function WeaponBuildLoader() {
       .then((build) => {
         if (cancelled) return;
         if (!build) return setFailure({ buildId, outcome: "not-found" });
-        // A Warframe build, or one for another weapon: open it where it belongs.
-        if (!("kind" in build) || build.itemId !== weaponId) {
+        // A Warframe or companion build, or one for another weapon: open it where it belongs.
+        if (!("kind" in build) || build.kind === "companion" || build.itemId !== weaponId) {
           router.replace(builderHref(build));
           return;
         }

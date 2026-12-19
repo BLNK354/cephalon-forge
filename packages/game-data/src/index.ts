@@ -1,8 +1,11 @@
 import {
+  companionModFits,
   weaponArcaneFits,
   weaponModFits,
   type Ability,
   type Arcane,
+  type Companion,
+  type CompanionMod,
   type GameDataManifest,
   type Mod,
   type Shard,
@@ -27,10 +30,13 @@ export const shards = currentRelease.shards as unknown as Shard[];
 export const weapons = currentRelease.weapons as unknown as Weapon[];
 export const weaponMods = currentRelease.weaponMods as unknown as WeaponMod[];
 export const weaponArcanes = currentRelease.weaponArcanes as unknown as WeaponArcane[];
+export const companions = currentRelease.companions as unknown as Companion[];
+export const companionMods = currentRelease.companionMods as unknown as CompanionMod[];
 
 const warframeById = new Map(warframes.map((w) => [w.id, w]));
 const abilityById = new Map(abilities.map((a) => [a.id, a]));
 const weaponById = new Map(weapons.map((w) => [w.id, w]));
+const companionById = new Map(companions.map((c) => [c.id, c]));
 
 export function getWarframe(id: string): Warframe | undefined {
   return warframeById.get(id);
@@ -80,4 +86,13 @@ export function getSpecificWeaponMods(weapon: Weapon): WeaponMod[] {
 
 export function getArcanesForWeapon(weapon: Weapon): WeaponArcane[] {
   return weaponArcanes.filter((a) => weaponArcaneFits(a, weapon));
+}
+
+export function getCompanion(id: string): Companion | undefined {
+  return companionById.get(id);
+}
+
+/** Every mod that fits this companion, precepts included. Its claws' mods are weapon mods. */
+export function getModsForCompanion(companion: Companion): CompanionMod[] {
+  return companionMods.filter((m) => companionModFits(m, companion));
 }

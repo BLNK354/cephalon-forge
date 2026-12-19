@@ -13,7 +13,14 @@ import {
 } from "@cephalon-forge/game-data";
 import { GameArt } from "@/components/game/GameArt";
 import { DataSourceNote } from "@/components/shared/DataSourceNote";
-import { DAMAGE_LABEL, SLOT_LABEL, TYPE_LABEL, percent, short } from "@/components/weapons/labels";
+import {
+  COMPANION_WEAPON_LABEL,
+  DAMAGE_LABEL,
+  SLOT_LABEL,
+  TYPE_LABEL,
+  percent,
+  short,
+} from "@/components/weapons/labels";
 
 export function generateStaticParams() {
   return weapons.map((w) => ({ id: w.id }));
@@ -105,9 +112,9 @@ function mainStats(weapon: Weapon): { label: string; value: string }[] {
 function meleeStats(weapon: Weapon): { label: string; value: string }[] {
   const m = weapon.melee;
   if (!m) return [];
-  const rows: { label: string; value: string }[] = [
-    { label: "Range", value: `${short(m.range)} m` },
-  ];
+  // Beast claws have no range in the source.
+  const rows: { label: string; value: string }[] =
+    m.range > 0 ? [{ label: "Range", value: `${short(m.range)} m` }] : [];
   const add = (label: string, value: number | null, unit = "") => {
     if (value !== null) rows.push({ label, value: `${short(value)}${unit}` });
   };
@@ -202,7 +209,9 @@ async function WeaponDetail({ params }: { params: Promise<{ id: string }> }) {
               {weapon.name}
             </h1>
             <span className="rounded border border-cyan-400/40 px-2 py-0.5 text-xs text-cyan-200">
-              {SLOT_LABEL[weapon.slot]}
+              {weapon.companion
+                ? COMPANION_WEAPON_LABEL[weapon.companion]
+                : SLOT_LABEL[weapon.slot]}
             </span>
             <span className="rounded border border-slate-600 px-2 py-0.5 text-xs text-slate-300">
               {weapon.className}

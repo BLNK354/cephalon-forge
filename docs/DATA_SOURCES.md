@@ -7,8 +7,9 @@
 | Repository       | https://github.com/WFCD/warframe-items                                     |
 | Licence          | MIT (the collection and code). Game data itself © Digital Extremes Ltd.    |
 | Reviewed         | 2026-12-17                                                                 |
-| Version in use   | `v1.1276.58` (data release `v4`), game update 45.0.2 as reported by source |
-| Files used       | `Warframes`, `Mods`, `Arcanes`, `Primary`, `Secondary`, `Melee` (`.json`)  |
+| Version in use   | `v1.1276.58` (data release `v5`), game update 45.0.2 as reported by source |
+| Files used       | `Warframes`, `Mods`, `Arcanes`, `Primary`, `Secondary`, `Melee`,           |
+|                  | `Sentinels`, `Pets`, `SentinelWeapons` (`.json`)                           |
 | How it's fetched | Raw files at the pinned git tag; SHA-256 recorded in each release manifest |
 | Attribution      | Shown on every catalog page and stored in each manifest                    |
 
@@ -45,7 +46,7 @@ Extremes' own public export data, MIT licensed, and widely used by Warframe comm
   Enkaus, the Doppelganger Grimoire and Dark Split-Sword. So are Sirocco (an Operator amp listed
   as a pistol), Zaw parts and the wiki class "Exalted Weapon" (Exalted Blade and the like).
 
-## Warframe Wiki (weapon classes and mod tags)
+## Warframe Wiki (weapon classes, companion types and mod tags)
 
 |                  |                                                                                 |
 | ---------------- | ------------------------------------------------------------------------------- |
@@ -53,7 +54,8 @@ Extremes' own public export data, MIT licensed, and widely used by Warframe comm
 | Licence          | CC BY-NC-SA 3.0 (non-commercial, attribution, share-alike)                      |
 | Reviewed         | 2026-12-17                                                                      |
 | Pages used       | `Module:Weapons/data/primary` rev 2830076, `…/secondary` rev 2830876,           |
-|                  | `…/melee` rev 2832340, `Module:Mods/data` rev 2830235                           |
+|                  | `…/melee` rev 2832340, `…/companion` rev 2830824, `Module:Mods/data` rev        |
+|                  | 2830235, `Module:Companions/data` rev 2830662                                   |
 | How it's fetched | `action=raw` of each pinned revision; SHA-256 recorded in each release manifest |
 | Attribution      | Shown on every catalog page and stored in each manifest                         |
 
@@ -78,7 +80,24 @@ them.
 - One mod is left unresolved on purpose: Harrowing Spire (a Bayonet stance for Vinquibus, whose
   tag the wiki spells differently). It fits no weapon until the wiki agrees with itself.
 
-Recheck the revisions when a game update adds weapons or classes: update them in
+**Companions** (`data-pipeline/src/normalize/companions.ts`, from release v5):
+
+- Sentinels come from `Sentinels.json`, beasts from `Pets.json`. Each one's type (Kavat,
+  Vulpaphyla…) and mod tags (`KAVAT_MOD`, `SENTINEL_MOD`…) come from `Module:Companions/data`.
+  Wyrm Prime is filed there under Wyrm's internal name, so a companion is also matched by name.
+- A companion mod's target ("Companion", "Beast", "Robotic", "Kavat"…) maps to those tags in the
+  hand-written `data-pipeline/src/authored/companion-mod-groups.ts`. When the wiki lists a mod's
+  tags, they win: that's how Link mods stay off sentinels.
+- Sentinel weapons come from `SentinelWeapons.json` and take their class from
+  `Module:Weapons/data/companion`. Beast claws aren't in the WFCD files at all, so they come from
+  that wiki table (stats, attacks, block angle and tags; no pictures).
+- Facts written by us, checked on the wiki on 2026-12-18 and to recheck after companion changes:
+  a sentinel's stats grow to 3.5× by rank 30 (Sentinel page, "Max Stats"); beasts have their rank
+  30 stats from rank 0 (Update 37); companion weapons have no Exilus or arcane slots (Sentinel
+  page); claws have a pre-installed Catalyst and a posture slot (Kavat page); companions have 10
+  mod slots and 30 capacity.
+
+Recheck the revisions when a game update adds weapons, classes or companions: update them in
 `data-pipeline/src/config.ts`, fetch again and read the build report.
 
 ## Archon Shards (authored)
@@ -96,9 +115,10 @@ Recheck this file by hand when a game update changes shards; the importer can't 
 
 ## Images
 
-Frame portraits, weapon pictures, mod art, arcane, shard, Forma and Reactor icons come from the `data/img` folder of
+Frame portraits, weapon and companion pictures, mod art, arcane, shard, Forma and Reactor icons come from the `data/img` folder of
 the same pinned warframe-items tag. `pnpm data:images` downloads, shrinks and saves them in
-`apps/web/public/game`, named by our own ids. Run it again after publishing a data release.
+`apps/web/public/game`, named by our own ids. Run it again after publishing a data release. Beast
+claws have no picture in the source, so they show their name instead.
 
 **The art belongs to Digital Extremes**; the MIT licence covers WFCD's collection, not the art.
 Digital Extremes' [content policy](https://www.warframe.com/en/contentpolicy) (dated 2020-07-16,

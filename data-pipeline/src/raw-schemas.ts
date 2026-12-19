@@ -120,12 +120,60 @@ export const RawWeaponSchema = z.looseObject({
   excludeFromCodex: z.boolean().optional(),
 });
 
+/** A record from Sentinels.json or Pets.json. */
+export const RawCompanionSchema = z.looseObject({
+  uniqueName: z.string().min(1),
+  name: z.string().min(1),
+  type: z.string(),
+  description: z.string().optional(),
+  health: z.number().optional(),
+  shield: z.number().optional(),
+  armor: z.number().optional(),
+  power: z.number().optional(),
+  masteryReq: z.number().optional(),
+  polarities: z.array(z.string()).optional(),
+  isPrime: z.boolean().optional(),
+  vaulted: z.boolean().optional(),
+  releaseDate: z.string().optional(),
+  introduced: z.looseObject({ name: z.string() }).optional(),
+  wikiaUrl: z.string().optional(),
+});
+
+/** An attack as the wiki's companion weapon table writes it (beast claws). */
+export const WikiAttackSchema = z.looseObject({
+  AttackName: z.string().min(1),
+  CritChance: z.number().optional(),
+  CritMultiplier: z.number().optional(),
+  StatusChance: z.number().optional(),
+  FireRate: z.number().optional(),
+  Damage: z.record(z.string(), z.number()),
+});
+
 /** The fields we read from the wiki's weapon tables. */
 export const WikiWeaponSchema = z.looseObject({
   Name: z.string().min(1),
   InternalName: z.string().min(1),
   Class: z.string().min(1),
   Family: z.string().optional(),
+  CompatibilityTags: z.array(z.string()).optional(),
+  /** Companion weapons only: "Robotic", "Beast" or "Hound". */
+  Slot: z.string().optional(),
+  /** Companion weapons only: who carries it ("Smeeta Kavat"). */
+  Users: z.array(z.string()).optional(),
+  /** The page it links to, for beast claws the beast's own page. */
+  Link: z.string().optional(),
+  MaxRank: z.number().optional(),
+  BlockAngle: z.number().optional(),
+  Attacks: z.array(WikiAttackSchema).optional(),
+  Mastery: z.number().optional(),
+  Introduced: z.string().optional(),
+});
+
+/** The fields we read from the wiki's companion table. */
+export const WikiCompanionSchema = z.looseObject({
+  Name: z.string().min(1),
+  InternalName: z.string().min(1),
+  Type: z.string().min(1),
   CompatibilityTags: z.array(z.string()).optional(),
 });
 
@@ -137,12 +185,17 @@ export const WikiModSchema = z.looseObject({
   IncompatibilityTags: z.array(z.string()).optional(),
   /** Names of mods that can't be equipped alongside this one. */
   Incompatible: z.array(z.string()).optional(),
+  /** What the mod is for ("Claws", "Companion", "Robotic", "Smeeta Kavat"…). */
+  Type: z.string().optional(),
 });
 
 export type RawAttack = z.infer<typeof RawAttackSchema>;
 export type RawWeapon = z.infer<typeof RawWeaponSchema>;
 export type WikiWeapon = z.infer<typeof WikiWeaponSchema>;
 export type WikiMod = z.infer<typeof WikiModSchema>;
+export type WikiAttack = z.infer<typeof WikiAttackSchema>;
+export type WikiCompanion = z.infer<typeof WikiCompanionSchema>;
+export type RawCompanion = z.infer<typeof RawCompanionSchema>;
 export type RawArcane = z.infer<typeof RawArcaneSchema>;
 export type RawWarframe = z.infer<typeof RawWarframeSchema>;
 export type RawAbility = z.infer<typeof RawAbilitySchema>;

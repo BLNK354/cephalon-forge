@@ -25,6 +25,8 @@ return data`);
 
   it("reads `return { … }` and negative numbers", () => {
     expect(parseLuaTable("return { -2, 3.5e1, { } }")).toEqual([-2, 35, []]);
+    // Unlimited ammo in the companion weapon table.
+    expect(parseLuaTable("return { AmmoMax = math.huge }")).toEqual({ AmmoMax: null });
   });
 
   it("fails loudly on something it doesn't understand", () => {

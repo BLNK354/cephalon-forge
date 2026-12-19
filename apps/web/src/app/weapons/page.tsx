@@ -5,7 +5,8 @@ import { WeaponCatalog, type WeaponSummary } from "@/components/weapons/WeaponCa
 
 export const metadata: Metadata = {
   title: "Weapons",
-  description: "Browse every primary, secondary and melee weapon with its stats and polarities.",
+  description:
+    "Browse every primary, secondary, melee and companion weapon with its stats and polarities.",
 };
 
 export default function WeaponsPage() {
@@ -15,6 +16,7 @@ export default function WeaponsPage() {
     name: w.name,
     slot: w.slot,
     className: w.className,
+    companion: Boolean(w.companion),
   }));
 
   return (
@@ -23,8 +25,9 @@ export default function WeaponsPage() {
         Weapons
       </h1>
       <p className="mt-2 max-w-2xl text-slate-400">
-        Every primary, secondary and melee weapon in the current data release. Pick one to see its
-        stats, attacks, polarities and the mods made for it. Kitguns and Zaws come later.
+        Every primary, secondary and melee weapon in the current data release, and the weapons of
+        sentinels and beasts. Pick one to see its stats, attacks, polarities and the mods made for
+        it. Kitguns and Zaws come later.
       </p>
       <div className="mt-8">
         <WeaponCatalog weapons={summaries} />

@@ -106,7 +106,7 @@ export type SavedWarframeBuild = z.infer<typeof SavedWarframeBuildSchema>;
 
 /** Kinds of saved build. Warframe builds have no `kind` field, so builds saved before V0.6 keep working. */
 export const WEAPON_BUILD_KINDS = ["primary", "secondary", "melee"] as const;
-export const BuildKindSchema = z.enum(["warframe", ...WEAPON_BUILD_KINDS]);
+export const BuildKindSchema = z.enum(["warframe", ...WEAPON_BUILD_KINDS, "companion"]);
 export type BuildKind = z.infer<typeof BuildKindSchema>;
 
 /**
@@ -122,14 +122,24 @@ export const SavedWeaponBuildSchema = SavedWarframeBuildSchema.omit({
 
 export type SavedWeaponBuild = z.infer<typeof SavedWeaponBuildSchema>;
 
+/**
+ * A saved companion build (a sentinel or beast, V0.6): like a weapon build, with `itemId` the
+ * companion. Its weapon is built and saved on its own, as a weapon build.
+ */
+export const SavedCompanionBuildSchema = SavedWeaponBuildSchema.extend({
+  kind: z.literal("companion"),
+});
+
+export type SavedCompanionBuild = z.infer<typeof SavedCompanionBuildSchema>;
+
 /** Any saved build. Use `buildKind` to tell them apart. */
-export type SavedBuild = SavedWarframeBuild | SavedWeaponBuild;
+export type SavedBuild = SavedWarframeBuild | SavedWeaponBuild | SavedCompanionBuild;
 
 export function buildKind(build: SavedBuild): BuildKind {
   return "kind" in build ? build.kind : "warframe";
 }
 
-/** The weapon or Warframe a saved build is for. */
+/** The Warframe, weapon or companion a saved build is for. */
 export function buildItemId(build: SavedBuild): string {
   return "kind" in build ? build.itemId : build.warframeId;
 }
@@ -156,3 +166,13 @@ export const SaveWeaponBuildRequestSchema = SavedWeaponBuildSchema.pick({
 }).strict();
 
 export type SaveWeaponBuildRequest = z.infer<typeof SaveWeaponBuildRequestSchema>;
+
+export const SaveCompanionBuildRequestSchema = SavedCompanionBuildSchema.pick({
+  name: true,
+  kind: true,
+  itemId: true,
+  gameDataVersion: true,
+  configuration: true,
+}).strict();
+
+export type SaveCompanionBuildRequest = z.infer<typeof SaveCompanionBuildRequestSchema>;

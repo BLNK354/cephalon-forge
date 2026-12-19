@@ -24,11 +24,15 @@ export default function BuilderIndexPage() {
         New build
       </h1>
       <p className="mt-2 max-w-2xl text-slate-400">
-        Choose a Warframe to open it in the builder, or{" "}
+        Choose a Warframe to open it in the builder,{" "}
         <Link href="/weapons" className="text-cyan-300 hover:underline">
           pick a weapon
         </Link>{" "}
-        to build a primary or secondary.
+        to build a primary, secondary or melee, or{" "}
+        <Link href="/companions" className="text-cyan-300 hover:underline">
+          pick a companion
+        </Link>
+        .
       </p>
       <section aria-label="Describe a build" className="mt-4 max-w-2xl">
         <BuildRequest />

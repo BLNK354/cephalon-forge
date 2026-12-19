@@ -25,7 +25,30 @@ const CATEGORY_BY_TYPE: Record<string, Category> = {
   "Secondary Mod": "secondary",
   "Melee Mod": "melee",
   "Stance Mod": "stance",
+  /** A beast's claws take a posture in their stance slot. */
+  "Posture Mod": "stance",
 };
+
+/**
+ * Beast claw mods are companion mods in the source; their target says which claws.
+ * Written by hand from https://wiki.warframe.com/w/Beast_Claws_Mods (read 2026-12-18); the
+ * tags are the claws' own, from the wiki's companion weapon table.
+ */
+const CLAW_TARGET_TAGS: Record<string, string> = {
+  Claws: "BEAST_WEAPON",
+  "Kavat Claws": "KAVAT_WEAPON",
+  "Kubrow Claws": "KUBROW_WEAPON",
+  "Helminth Claws": "HELMINTH_WEAPON",
+};
+/** Claws take only beast claw mods, so every other melee mod leaves them out. */
+const BEAST_CLAWS_TAG = "BEAST_WEAPON";
+
+function categoryOf(raw: RawMod): Category | undefined {
+  if (raw.type === "Companion Mod") {
+    return CLAW_TARGET_TAGS[raw.compatName ?? ""] ? "melee" : undefined;
+  }
+  return CATEGORY_BY_TYPE[raw.type];
+}
 
 const slotOf = (category: Category): WeaponSlot => (category === "stance" ? "melee" : category);
 
@@ -41,7 +64,9 @@ export function weaponSourceVariantOf(uniqueName: string): SourceVariant {
     /^\/Lotus\/Upgrades\/Grimoire\//.test(uniqueName) ||
     // Tennokai mods and weapon augments that live with their weapon.
     /^\/Lotus\/Upgrades\/EmpoweredHeavyMelee\//.test(uniqueName) ||
-    /^\/Lotus\/Weapons\/Tenno\/.+Augment$/.test(uniqueName)
+    /^\/Lotus\/Weapons\/Tenno\/.+Augment$/.test(uniqueName) ||
+    // Postures and a few beast claw mods live with the companions.
+    /^\/Lotus\/Types\/Friendly\/Pets\//.test(uniqueName)
   ) {
     return "standard";
   }
@@ -85,7 +110,7 @@ export function normalizeWeaponMods(
   dataset: string,
   log: IssueLog,
 ): WeaponMod[] {
-  const weaponMods = raws.filter((m) => CATEGORY_BY_TYPE[m.type] !== undefined);
+  const weaponMods = raws.filter((m) => categoryOf(m) !== undefined);
 
   // Flawed and other copies share a name but not an internal name; they take the
   // wiki entry of the same name when theirs is missing.
@@ -100,7 +125,7 @@ export function normalizeWeaponMods(
   // carry ("POLEARMS_STANCE"), learnt from the stances themselves.
   const stanceTagByTarget = new Map<string, string>();
   for (const raw of weaponMods) {
-    if (CATEGORY_BY_TYPE[raw.type] !== "stance" || !raw.compatName) continue;
+    if (raw.type !== "Stance Mod" || !raw.compatName) continue;
     const tags = (wikiFor(raw)?.CompatibilityTags ?? []).map(normalizeTag);
     if (tags.length === 1) stanceTagByTarget.set(raw.compatName, tags[0]!);
   }
@@ -124,8 +149,9 @@ export function normalizeWeaponMods(
   const mods = weaponMods.map((raw, index): WeaponMod => {
     const base = baseIds[index]!;
     const id = counts.get(base)! > 1 ? `${base}-${uniqueNameTail(raw.uniqueName)}` : base;
-    const category = CATEGORY_BY_TYPE[raw.type]!;
+    const category = categoryOf(raw)!;
     const slot = slotOf(category);
+    const clawTag = raw.type === "Companion Mod" ? CLAW_TARGET_TAGS[raw.compatName ?? ""] : null;
 
     for (const field of ["polarity", "rarity", "baseDrain", "fusionLimit"] as const) {
       if (raw[field] === undefined) log.error("MISSING_FIELD", `Mod ${raw.name}: ${field} missing`);
@@ -153,11 +179,16 @@ export function normalizeWeaponMods(
     });
 
     const group = WEAPON_MOD_GROUPS[target];
-    if (category === "stance") {
+    if (raw.type === "Posture Mod") {
+      compatibility = rule({ anyOfTags: [BEAST_CLAWS_TAG] }, false);
+    } else if (clawTag) {
+      compatibility = rule({ anyOfTags: [clawTag] }, false);
+    } else if (category === "stance") {
       // The stance tag, or the class by name where the wiki's tags miss a weapon
       // (typos such as Galariak Prime's SCYTHE_STANCE, or a stance with no tag).
+      // Companion weapons have no stance slot (beast claws take a posture instead).
       const ids = weapons
-        .filter((w) => w.slot === "melee")
+        .filter((w) => w.slot === "melee" && !w.companion)
         .filter(
           (w) =>
             wikiAnyOf.some((t) => w.compatibilityTags.includes(t)) ||
@@ -180,6 +211,15 @@ export function normalizeWeaponMods(
       }
     }
 
+    if (
+      compatibility.kind === "rule" &&
+      compatibility.slot === "melee" &&
+      !clawTag &&
+      raw.type !== "Posture Mod" &&
+      !compatibility.excludedTags.includes(BEAST_CLAWS_TAG)
+    ) {
+      compatibility.excludedTags = [...compatibility.excludedTags, BEAST_CLAWS_TAG].sort();
+    }
     if (compatibility.kind === "unresolved") {
       log.warn(
         "UNRESOLVED_MOD_TARGET",

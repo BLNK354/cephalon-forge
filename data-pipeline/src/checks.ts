@@ -1,6 +1,9 @@
 import {
   AbilityListSchema,
   ArcaneListSchema,
+  CompanionListSchema,
+  CompanionModListSchema,
+  companionModFits,
   KNOWN_POLARITIES,
   ModListSchema,
   ShardListSchema,
@@ -12,6 +15,8 @@ import {
   weaponModFits,
   type Ability,
   type Arcane,
+  type Companion,
+  type CompanionMod,
   type Mod,
   type Shard,
   type Warframe,
@@ -30,6 +35,8 @@ export interface Catalog {
   weapons: Weapon[];
   weaponMods: WeaponMod[];
   weaponArcanes: WeaponArcane[];
+  companions: Companion[];
+  companionMods: CompanionMod[];
 }
 
 /** Schema, duplicate, reference and vocabulary checks on a normalized catalog. */
@@ -43,6 +50,8 @@ export function checkCatalog(catalog: Catalog, log: IssueLog): void {
     ["weapons", WeaponListSchema.safeParse(catalog.weapons)],
     ["weaponMods", WeaponModListSchema.safeParse(catalog.weaponMods)],
     ["weaponArcanes", WeaponArcaneListSchema.safeParse(catalog.weaponArcanes)],
+    ["companions", CompanionListSchema.safeParse(catalog.companions)],
+    ["companionMods", CompanionModListSchema.safeParse(catalog.companionMods)],
   ] as const;
   for (const [name, result] of schemaChecks) {
     if (!result.success) {
@@ -94,6 +103,7 @@ export function checkCatalog(catalog: Catalog, log: IssueLog): void {
   }
 
   checkWeapons(catalog, log);
+  checkCompanions(catalog, log);
 
   for (const s of catalog.shards) {
     if (new Set(s.effects.map((e) => e.id)).size !== s.effects.length) {
@@ -115,6 +125,8 @@ export function checkCatalog(catalog: Catalog, log: IssueLog): void {
     if (w.polarities.stance) note(w.polarities.stance);
   }
   catalog.weaponMods.forEach((m) => note(m.polarity));
+  catalog.companions.forEach((c) => c.polarities.forEach(note));
+  catalog.companionMods.forEach((m) => note(m.polarity));
   for (const [p, count] of seenPolarities) {
     if (!known.has(p))
       log.warn("UNKNOWN_POLARITY", `Polarity "${p}" used ${count}× is not recognised`);
@@ -170,6 +182,43 @@ function checkWeapons(catalog: Catalog, log: IssueLog): void {
     }
     if (w.slot !== "melee" && !w.attacks.length) {
       log.warn("NO_ATTACKS", `${w.name} lists no attacks`);
+    }
+  }
+}
+
+/** Every beast has its claws, every companion gets mods, every companion mod fits someone. */
+function checkCompanions(catalog: Catalog, log: IssueLog): void {
+  const weapons = new Map(catalog.weapons.map((w) => [w.id, w]));
+  const companionIds = new Set(catalog.companions.map((c) => c.id));
+  const modIds = new Set(catalog.companionMods.map((m) => m.id));
+  for (const c of catalog.companions) {
+    if (c.class === "beast") {
+      const claws = c.weaponId ? weapons.get(c.weaponId) : undefined;
+      if (!claws || claws.companion !== "beast") {
+        log.error("MISSING_REFERENCE", `Beast ${c.name}: claws "${c.weaponId}" not in catalog`);
+      }
+    }
+    const fits = catalog.companionMods.filter(
+      (m) => m.sourceVariant !== "pvp" && companionModFits(m, c),
+    );
+    if (fits.length < 15) log.warn("FEW_MODS", `${c.name} fits only ${fits.length} mods`);
+    if (!fits.some((m) => m.isPrecept)) log.warn("NO_PRECEPTS", `${c.name} has no precepts`);
+  }
+  for (const m of catalog.companionMods) {
+    for (const id of m.incompatibleModIds) {
+      if (!modIds.has(id)) {
+        log.error("MISSING_REFERENCE", `Companion mod ${m.name}: mod "${id}" not in catalog`);
+      }
+    }
+    if (m.compatibility.kind === "rule") {
+      for (const id of m.compatibility.companionIds ?? []) {
+        if (!companionIds.has(id)) {
+          log.error("MISSING_REFERENCE", `Companion mod ${m.name}: "${id}" not in catalog`);
+        }
+      }
+    }
+    if (!catalog.companions.some((c) => companionModFits(m, c))) {
+      log.warn("MOD_FITS_NOTHING", `Companion mod ${m.name} (${m.id}) fits no companion`);
     }
   }
 }

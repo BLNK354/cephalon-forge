@@ -246,7 +246,7 @@ Remixing shared builds ([plan](docs/plans/remix.md)):
 
 ## V0.6 milestones
 
-More equipment ([plan](docs/plans/loadouts.md)). Phase A, weapons, is done:
+More equipment ([plan](docs/plans/loadouts.md)). Phase A, weapons, is done; Phase B, companions, has begun:
 
 - [x] **Weapon builder:** primary, secondary and melee weapons, with arsenal stats, damage
       numbers, heavy attacks and the combo multiplier
@@ -255,8 +255,10 @@ More equipment ([plan](docs/plans/loadouts.md)). Phase A, weapons, is done:
       request
 - [x] **Sharing weapon builds:** publishing, the Community page's Equipment filter, copying,
       remixing, comparing, and learning from liked weapon builds
-- [ ] Phases B to F: companions, loadouts, Archwing and Necramech, Kitguns and Zaws, K-Drive,
-      amps and Railjack
+- [x] **Companions:** sentinels and beasts with health, shields, armour and precepts; sentinel
+      weapons and beast claws in the weapon builder
+- [ ] Hounds and MOAs, the companion build maker, then phases C to F: loadouts, Archwing and
+      Necramech, Kitguns and Zaws, K-Drive, amps and Railjack
 
 How to become a moderator and handle reports: [docs/MODERATION.md](docs/MODERATION.md).
 
@@ -266,8 +268,10 @@ to build, and lists that need them fail until then. The emulators don't check in
 
 ## Known limitations
 
-- Catalog covers Warframes, abilities, Warframe mods, Warframe arcanes, Archon Shards, and primary,
-  secondary and melee weapons with their mods and arcanes. No companions or Archwing yet.
+- Catalog covers Warframes, abilities, Warframe mods, Warframe arcanes, Archon Shards, primary,
+  secondary and melee weapons with their mods and arcanes, and sentinels and beasts with their mods
+  and weapons. No Hounds, MOAs, Archwing or companion weapon Rivens yet; companion builds can't
+  be shared yet.
 - Calculated stats: Ability Strength, Duration, Efficiency (and energy cost), Range, Sprint Speed,
   and the mod bonus for Health, Shields, Energy and Armor. Conditional effects, set bonuses,
   resistances, parkour and other mechanics are listed as "not calculated" in the builder.

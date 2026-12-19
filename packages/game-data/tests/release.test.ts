@@ -4,6 +4,8 @@ import { describe, expect, it } from "vitest";
 import {
   AbilityListSchema,
   ArcaneListSchema,
+  CompanionListSchema,
+  CompanionModListSchema,
   GameDataManifestSchema,
   ModListSchema,
   SHARD_COLORS,
@@ -17,7 +19,11 @@ import { currentRelease } from "../src/current.generated";
 import {
   abilities,
   arcanes,
+  companionMods,
+  companions,
   getArcanesForWeapon,
+  getCompanion,
+  getModsForCompanion,
   getModsForWeapon,
   getSpecificMods,
   getSpecificWeaponMods,
@@ -53,6 +59,8 @@ describe("current release", () => {
     expect(WeaponListSchema.safeParse(currentRelease.weapons).success).toBe(true);
     expect(WeaponModListSchema.safeParse(currentRelease.weaponMods).success).toBe(true);
     expect(WeaponArcaneListSchema.safeParse(currentRelease.weaponArcanes).success).toBe(true);
+    expect(CompanionListSchema.safeParse(currentRelease.companions).success).toBe(true);
+    expect(CompanionModListSchema.safeParse(currentRelease.companionMods).success).toBe(true);
   });
 
   it("has counts matching its manifest", () => {
@@ -65,6 +73,8 @@ describe("current release", () => {
       weapons: weapons.length,
       weaponMods: weaponMods.length,
       weaponArcanes: weaponArcanes.length,
+      companions: companions.length,
+      companionMods: companionMods.length,
     });
   });
 
@@ -78,6 +88,8 @@ describe("current release", () => {
       weapons,
       weaponMods,
       weaponArcanes,
+      companions,
+      companionMods,
     ]) {
       expect(new Set(list.map((r) => r.id)).size).toBe(list.length);
     }
@@ -99,7 +111,8 @@ describe("current release", () => {
       expect(w.className, w.id).toBeTruthy();
       const fitting = getModsForWeapon(w).filter((m) => m.sourceVariant === "standard");
       expect(fitting.length, w.id).toBeGreaterThan(10);
-      if (w.slot === "melee")
+      // Sentinels' glaives (Deconstructor) have no stance slot.
+      if (w.slot === "melee" && w.companion !== "robotic")
         expect(
           fitting.some((m) => m.category === "stance"),
           w.id,
@@ -129,6 +142,67 @@ describe("current release", () => {
     expect(manifest.source.license).toMatch(/MIT/);
     expect(manifest.source.attribution).toMatch(/WFCD/);
     expect(manifest.rawSnapshot?.length).toBeGreaterThan(0);
+  });
+});
+
+// Known facts, checked on the wiki (Sentinel, Kavat and Beast Claws Mods pages, 2026-12-18).
+describe("companion facts", () => {
+  const modIds = (id: string) => getModsForCompanion(getCompanion(id)!).map((m) => m.id);
+  const weaponModIds = (id: string) => getModsForWeapon(getWeapon(id)!).map((m) => m.id);
+
+  it("has sentinels and fixed-stat beasts, but not Hounds or MOAs yet", () => {
+    expect(getCompanion("helios-prime")).toMatchObject({
+      class: "robotic",
+      type: "Sentinel",
+      statsGrowWithRank: true,
+      stats: { health: 700, shield: 300, armor: 100 },
+      weaponId: null,
+    });
+    expect(getCompanion("smeeta-kavat")).toMatchObject({
+      class: "beast",
+      type: "Kavat",
+      statsGrowWithRank: false,
+      weaponId: "smeeta-claws",
+    });
+    expect(getCompanion("wyrm-prime")).toBeDefined();
+    expect(companions.some((c) => /Hound|Moa/.test(c.name))).toBe(false);
+    for (const c of companions.filter((c) => c.class === "beast")) {
+      expect(getWeapon(c.weaponId!)?.companion, c.id).toBe("beast");
+    }
+  });
+
+  it("gives each companion its own precepts and the right shared mods", () => {
+    expect(modIds("smeeta-kavat")).toEqual(expect.arrayContaining(["charm", "mischief", "fetch"]));
+    expect(modIds("helios-prime")).toEqual(
+      expect.arrayContaining(["investigator", "vacuum", "regen"]),
+    );
+    expect(modIds("helios")).toContain("investigator");
+    expect(modIds("prisma-shade")).toContain("ghost");
+    expect(modIds("helios-prime")).not.toContain("charm");
+    expect(modIds("smeeta-kavat")).not.toContain("vacuum");
+    // Link mods aren't for sentinels; Enhanced Vitality is for everyone.
+    expect(modIds("helios-prime")).not.toContain("link-vitality");
+    expect(modIds("helios-prime")).toContain("enhanced-vitality");
+    expect(modIds("smeeta-kavat")).toContain("link-vitality");
+    const precepts = companionMods.filter((m) => m.isPrecept).map((m) => m.id);
+    expect(precepts).toEqual(expect.arrayContaining(["vacuum", "charm", "fetch"]));
+    expect(precepts).not.toContain("enhanced-vitality");
+    const clashes = companionMods.find((m) => m.id === "link-vitality")!.incompatibleModIds;
+    expect(clashes).toContain("enhanced-vitality");
+  });
+
+  it("mods sentinel weapons by type, and beast claws only with claw mods", () => {
+    expect(getWeapon("sweeper-prime")).toMatchObject({ slot: "primary", type: "shotgun" });
+    expect(weaponModIds("sweeper-prime")).toContain("point-blank");
+    expect(weaponModIds("laser-rifle")).toContain("serration");
+    expect(weaponModIds("deconstructor-prime")).toContain("organ-shatter");
+    expect(getArcanesForWeapon(getWeapon("laser-rifle")!)).toEqual([]);
+    expect(weaponModIds("smeeta-claws")).toEqual(
+      expect.arrayContaining(["maul", "bite", "swipe", "assassin-posture"]),
+    );
+    expect(weaponModIds("smeeta-claws")).not.toContain("organ-shatter");
+    expect(weaponModIds("chesa-claws")).not.toContain("swipe");
+    expect(weaponModIds("nikana-prime")).not.toContain("maul");
   });
 });
 

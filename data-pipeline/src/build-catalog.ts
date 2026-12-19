@@ -3,21 +3,30 @@ import { checkCatalog, type Catalog } from "./checks";
 import type { IssueLog } from "./issues";
 import { ARCHON_SHARDS } from "./authored/shards";
 import { normalizeArcanes, normalizeWeaponArcanes } from "./normalize/arcanes";
+import { normalizeCompanionMods, normalizeCompanions } from "./normalize/companions";
 import { normalizeMods } from "./normalize/mods";
 import { normalizeWarframes } from "./normalize/warframes";
 import { normalizeWeaponMods } from "./normalize/weapon-mods";
 import { normalizeWeapons } from "./normalize/weapons";
 import { EMPTY_WIKI, readWiki } from "./normalize/wiki";
-import { RawArcaneSchema, RawModSchema, RawWarframeSchema, RawWeaponSchema } from "./raw-schemas";
+import {
+  RawArcaneSchema,
+  RawCompanionSchema,
+  RawModSchema,
+  RawWarframeSchema,
+  RawWeaponSchema,
+} from "./raw-schemas";
 
 export interface RawSources {
   warframes: unknown;
   mods: unknown;
   arcanes: unknown;
-  /** Primary.json, Secondary.json and Melee.json records together. */
+  /** Primary.json, Secondary.json, Melee.json and SentinelWeapons.json records together. */
   weapons?: unknown;
+  /** Sentinels.json and Pets.json records together. */
+  companions?: unknown;
   /** The wiki's Lua tables, as text. */
-  wiki?: { weapons: string[]; mods: string | null };
+  wiki?: { weapons: string[]; mods: string | null; companions?: string | null };
 }
 
 /** Raw source JSON → normalized, checked catalog. Pure: no file access. */
@@ -30,6 +39,7 @@ export function buildCatalog(
   const rawMods = z.array(RawModSchema).parse(raw.mods);
   const rawArcanes = z.array(RawArcaneSchema).parse(raw.arcanes);
   const rawWeapons = z.array(RawWeaponSchema).parse(raw.weapons ?? []);
+  const rawCompanions = z.array(RawCompanionSchema).parse(raw.companions ?? []);
   const wiki = raw.wiki ? readWiki(raw.wiki, log) : EMPTY_WIKI;
 
   const { warframes, abilities, excluded } = normalizeWarframes(rawWarframes, dataset, log);
@@ -38,6 +48,8 @@ export function buildCatalog(
   const weapons = normalizeWeapons(rawWeapons, wiki, dataset, log);
   const weaponMods = normalizeWeaponMods(rawMods, weapons.weapons, wiki, dataset, log);
   const weaponArcanes = normalizeWeaponArcanes(rawArcanes, dataset, log);
+  const companions = normalizeCompanions(rawCompanions, weapons.weapons, wiki, dataset, log);
+  const companionMods = normalizeCompanionMods(rawMods, companions.companions, wiki, dataset, log);
 
   const byId = <T extends { id: string }>(list: T[]) =>
     [...list].sort((a, b) => a.id.localeCompare(b.id));
@@ -50,10 +62,19 @@ export function buildCatalog(
     weapons: [...weapons.weapons].sort((a, b) => a.name.localeCompare(b.name)),
     weaponMods: byId(weaponMods),
     weaponArcanes: byId(weaponArcanes.arcanes),
+    companions: [...companions.companions].sort((a, b) => a.name.localeCompare(b.name)),
+    companionMods: byId(companionMods.mods),
   };
   checkCatalog(catalog, log);
   return {
     catalog,
-    excluded: [...excluded, ...arcanes.excluded, ...weapons.excluded, ...weaponArcanes.excluded],
+    excluded: [
+      ...excluded,
+      ...arcanes.excluded,
+      ...weapons.excluded,
+      ...weaponArcanes.excluded,
+      ...companions.excluded,
+      ...companionMods.excluded,
+    ],
   };
 }

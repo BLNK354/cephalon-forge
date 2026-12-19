@@ -212,6 +212,29 @@ excludedTags}` or `{kind: "unresolved"}`. `weaponModFits` and `weaponArcaneFits`
   `builderPathFor` live in the browser's `services/buildRequest.ts`, since `handle.ts` is
   server-only.
 
+## Companions (V0.6, step 8)
+
+- Data release v5 adds `companions.json` and `companion-mods.json`. A companion has a `class`
+  (`robotic` or `beast`), its wiki `type` and `compatibilityTags`, rank 0 stats, pre-installed
+  polarities and, for a beast, its claws' `weaponId`. A companion mod's `compatibility` is
+  `{kind: "rule", companionIds, anyOfTags}`; `companionModFits` in shared decides, and
+  `isPrecept` marks precepts.
+- Sentinel weapons and beast claws are ordinary weapons with `companion: "robotic" | "beast"`.
+  Claw mods and postures need the `BEAST_WEAPON` tag; every other melee mod excludes it.
+- `calculateCompanionBuild(input, CompanionCatalog)` in `packages/build-engine/src/companion.ts`
+  has its own `COMPANION_CALCULATION_VERSION`. It checks slots, fit, duplicates and the wiki's
+  incompatible pairs, capacity (30, 60 with a Reactor) and Forma (no Umbra), adds Health, Shield
+  and Armor bonuses to the rank 30 stats, and lists precepts by slot. Link mods are listed as not
+  counted. `equipment.ts` holds the companion weapon rules the weapon engine uses: no Exilus or
+  arcane slots (`hasExilusSlot`, `weaponArcaneSlots`), a posture slot only on claws
+  (`hasStanceSlot`) and the claws' built-in Catalyst (`hasBuiltInCatalyst`). The weapon maker
+  works unchanged; it finds no arcane slot to fill.
+- `/companions` lists sentinels and beasts; `/builder/companion/[id]` is a simpler editor than the
+  weapon one (click to equip, no drag and drop) with its own store, `stores/companionEditor.ts`.
+- Saved companion builds are `{kind: "companion", itemId}` with `SavedCompanionBuildSchema`.
+  `firestore.rules` accepts them with no shards, arcanes, Riven or `basedOn`, and the published
+  rules don't take the kind, so they can't be shared yet.
+
 ## Engine coverage
 
 Effect coverage is reported on two axes instead of one: `implementation`

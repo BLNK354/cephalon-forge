@@ -51,15 +51,20 @@ service cloud.firestore {
         && !('riven' in d.configuration);
     }
 
-    // Weapons have no Archon Shard slots. Credit works as for Warframe builds.
+    // Weapons and companions have no Archon Shard slots. Credit works as for Warframe builds.
+    // Companions (V0.6) also have no arcanes or Riven, and can't be shared or copied yet.
     function weaponBuild(d) {
       return d.keys().hasOnly(buildFields().concat(['kind', 'itemId', 'basedOn', 'remix']))
         && d.keys().hasAll(buildFields().concat(['kind', 'itemId']))
-        && d.kind in ['primary', 'secondary', 'melee']
+        && d.kind in ['primary', 'secondary', 'melee', 'companion']
         && shortString(d.itemId, 128)
         && (!('basedOn' in d) || shortString(d.basedOn, 128))
         && (!('remix' in d) || (d.remix == true && 'basedOn' in d))
-        && d.configuration.shards.size() == 0;
+        && d.configuration.shards.size() == 0
+        && (d.kind != 'companion'
+          || (d.configuration.arcanes.size() == 0
+            && !('riven' in d.configuration)
+            && !('basedOn' in d)));
     }
 
     function shortString(value, max) {

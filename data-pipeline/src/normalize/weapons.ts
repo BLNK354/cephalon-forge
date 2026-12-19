@@ -9,7 +9,7 @@ import {
 } from "@cephalon-forge/shared";
 import { derivedWeaponTags, normalizeTag } from "../authored/weapon-mod-groups";
 import type { IssueLog } from "../issues";
-import type { RawAttack, RawWeapon } from "../raw-schemas";
+import type { RawAttack, RawWeapon, WikiAttack } from "../raw-schemas";
 import { slugify, stripGameMarkup } from "../text";
 import type { WikiData } from "./wiki";
 
@@ -37,6 +37,25 @@ const EXCLUDED_CATEGORIES: Record<string, string> = {
 const EXCLUDED_TYPES: Record<string, string> = {
   "Zaw Component": "Zaw part (planned with Kitguns and Zaws)",
 };
+
+const COMPANION_WEAPON_CATEGORY = "SentinelWeapons";
+const LATER_COMPANION_WEAPONS = "MOA or Hound weapon (planned with Hounds and MOAs)";
+
+/**
+ * Robotic weapons by the wiki's class: each takes the mods of its type (Sentinel page,
+ * https://wiki.warframe.com/w/Sentinel, read 2026-12-18), so a Sweeper takes shotgun mods
+ * and Burst Laser pistol mods. Deconstructor is a glaive and takes melee mods.
+ */
+const ROBOTIC_BY_CLASS: Record<string, { slot: WeaponSlot; type: WeaponType }> = {
+  Rifle: { slot: "primary", type: "rifle" },
+  "Sniper Rifle": { slot: "primary", type: "sniper" },
+  Shotgun: { slot: "primary", type: "shotgun" },
+  Pistol: { slot: "secondary", type: "pistol" },
+  Glaive: { slot: "melee", type: "melee" },
+};
+
+/** Beasts whose claws aren't built yet: Venari belongs to Khora's ability. */
+const EXCLUDED_CLAW_USERS = new Set(["Venari", "Venari Prime"]);
 
 /**
  * The source stores single-precision floats (0.30000001, 15.000001). Six significant
@@ -88,6 +107,11 @@ export function normalizeWeapons(
 
   for (const raw of raws) {
     const category = raw.productCategory ?? "";
+    if (category === COMPANION_WEAPON_CATEGORY) {
+      const weapon = roboticWeapon(raw, wiki, dataset, log, excluded);
+      if (weapon) weapons.push(weapon);
+      continue;
+    }
     if (EXCLUDED_TYPES[raw.type]) {
       excluded.push({ name: raw.name, reason: EXCLUDED_TYPES[raw.type]! });
       continue;
@@ -181,6 +205,7 @@ export function normalizeWeapons(
             }
           : null,
       attacks: (raw.attacks ?? []).map((a) => attackOf(a, raw.name, log)),
+      companion: null,
       disposition:
         raw.disposition && raw.disposition >= 1 && raw.disposition <= 5
           ? Math.round(raw.disposition)
@@ -193,5 +218,185 @@ export function normalizeWeapons(
       source: { dataset, uniqueName: raw.uniqueName },
     });
   }
+  weapons.push(...beastClaws(wiki, log, excluded));
   return { weapons, excluded };
+}
+
+/** A sentinel's weapon from SentinelWeapons.json, typed by the wiki's class. */
+function roboticWeapon(
+  raw: RawWeapon,
+  wiki: WikiData,
+  dataset: string,
+  log: IssueLog,
+  excluded: { name: string; reason: string }[],
+): Weapon | null {
+  const info = wiki.weapons.get(raw.uniqueName);
+  if (/\/MoaPets\/|\/ZanukaPets\//.test(raw.uniqueName) || info?.Slot === "Hound") {
+    excluded.push({ name: raw.name, reason: LATER_COMPANION_WEAPONS });
+    return null;
+  }
+  if (!info) {
+    log.warn("NOT_ON_WIKI", `${raw.name} (${raw.uniqueName}) has no wiki entry, so no class`);
+    excluded.push({ name: raw.name, reason: `no wiki entry for ${raw.uniqueName}` });
+    return null;
+  }
+  const kind = ROBOTIC_BY_CLASS[info.Class];
+  if (!kind) {
+    log.error("UNKNOWN_WEAPON_TYPE", `${raw.name}: robotic weapon class "${info.Class}"`);
+    return null;
+  }
+  const melee = kind.slot === "melee";
+  return {
+    id: slugify(raw.name),
+    name: raw.name,
+    slot: kind.slot,
+    type: kind.type,
+    classId: slugify(info.Class),
+    className: info.Class,
+    familyName: info.Family ?? raw.name,
+    description: stripGameMarkup(raw.description ?? ""),
+    masteryRequirement: raw.masteryReq ?? 0,
+    maxRank: raw.maxLevelCap ?? 30,
+    polarities: { normal: raw.polarities ?? [], exilus: null, stance: null },
+    compatibilityTags: [
+      ...new Set([
+        ...(info.CompatibilityTags ?? []).map(normalizeTag).filter(Boolean),
+        ...derivedWeaponTags({ trigger: raw.trigger ?? null, className: info.Class }),
+      ]),
+    ].sort(),
+    trigger: raw.trigger ?? null,
+    stats: {
+      damage: damageOf(raw.damage ?? {}, raw.name, log),
+      totalDamage: clean(raw.totalDamage ?? 0),
+      criticalChance: clean(raw.criticalChance ?? 0),
+      criticalMultiplier: clean(raw.criticalMultiplier ?? 0),
+      statusChance: clean(raw.procChance ?? 0),
+      fireRate: clean(raw.fireRate ?? 0),
+      multishot: melee ? null : clean(raw.multishot ?? 1),
+      magazineSize: raw.magazineSize === undefined ? null : Math.round(raw.magazineSize),
+      reloadTime: optional(raw.reloadTime),
+    },
+    melee: melee
+      ? {
+          range: clean(raw.range ?? 0),
+          followThrough: optional(raw.followThrough),
+          blockingAngle: optional(raw.blockingAngle),
+          comboDuration: null,
+          heavyAttackDamage: null,
+          windUp: null,
+          slamAttack: null,
+          heavySlamAttack: null,
+          slideAttack: null,
+        }
+      : null,
+    attacks: (raw.attacks ?? []).map((a) => attackOf(a, raw.name, log)),
+    companion: "robotic",
+    disposition:
+      raw.disposition && raw.disposition >= 1 && raw.disposition <= 5
+        ? Math.round(raw.disposition)
+        : null,
+    isPrime: raw.isPrime ?? false,
+    vaulted: raw.vaulted ?? null,
+    releaseDate: raw.releaseDate ?? null,
+    introducedIn: raw.introduced?.name ?? null,
+    wikiUrl: raw.wikiaUrl ?? null,
+    source: { dataset, uniqueName: raw.uniqueName },
+  };
+}
+
+function wikiAttackOf(raw: WikiAttack, weapon: string, log: IssueLog): WeaponAttack {
+  const damage = Object.fromEntries(
+    Object.entries(raw.Damage).map(([type, amount]) => [type.toLowerCase(), amount]),
+  );
+  return {
+    name: raw.AttackName,
+    damage: damageOf(damage, `${weapon} / ${raw.AttackName}`, log),
+    criticalChance: clean(raw.CritChance ?? 0),
+    criticalMultiplier: clean(raw.CritMultiplier ?? 0),
+    statusChance: clean(raw.StatusChance ?? 0),
+    fireRate: clean(raw.FireRate ?? 1),
+    shotType: null,
+    chargeTime: null,
+  };
+}
+
+/** The wiki's page for a title: "Smeeta Kavat" → https://wiki.warframe.com/w/Smeeta_Kavat. */
+function wikiPage(title: string): string {
+  return `https://wiki.warframe.com/w/${encodeURIComponent(title.replace(/ /g, "_"))}`;
+}
+
+/**
+ * Beasts' claws. The source doesn't list them (they arrived with Update 37's companion
+ * rework), so they come from the wiki's companion weapon table, with credit.
+ */
+function beastClaws(
+  wiki: WikiData,
+  log: IssueLog,
+  excluded: { name: string; reason: string }[],
+): Weapon[] {
+  const claws: Weapon[] = [];
+  for (const info of wiki.weapons.values()) {
+    if (info.Slot !== "Beast") continue;
+    if ((info.Users ?? []).some((u) => EXCLUDED_CLAW_USERS.has(u))) {
+      excluded.push({ name: info.Name, reason: "Venari's claws (part of Khora's ability)" });
+      continue;
+    }
+    const attacks = (info.Attacks ?? []).map((a) => wikiAttackOf(a, info.Name, log));
+    const main = attacks[0];
+    if (!main) {
+      log.error("MISSING_FIELD", `Beast claws ${info.Name}: no attacks`);
+      continue;
+    }
+    const total = Object.values(main.damage).reduce((sum, v) => sum + (v ?? 0), 0);
+    claws.push({
+      id: slugify(info.Name),
+      name: info.Name,
+      slot: "melee",
+      type: "melee",
+      classId: "beast-claws",
+      className: "Beast Claws",
+      familyName: info.Family ?? info.Name,
+      description: "",
+      masteryRequirement: info.Mastery ?? 0,
+      maxRank: info.MaxRank ?? 30,
+      // The posture slot is Penjaga (https://wiki.warframe.com/w/Kavat, Update 37 notes).
+      polarities: { normal: [], exilus: null, stance: "penjaga" },
+      compatibilityTags: [
+        ...new Set((info.CompatibilityTags ?? []).map(normalizeTag).filter(Boolean)),
+      ].sort(),
+      trigger: null,
+      stats: {
+        damage: main.damage,
+        totalDamage: clean(total),
+        criticalChance: main.criticalChance,
+        criticalMultiplier: main.criticalMultiplier,
+        statusChance: main.statusChance,
+        fireRate: main.fireRate,
+        multishot: null,
+        magazineSize: null,
+        reloadTime: null,
+      },
+      melee: {
+        range: 0,
+        followThrough: null,
+        blockingAngle: info.BlockAngle ?? null,
+        comboDuration: null,
+        heavyAttackDamage: null,
+        windUp: null,
+        slamAttack: null,
+        heavySlamAttack: null,
+        slideAttack: null,
+      },
+      attacks,
+      companion: "beast",
+      disposition: null,
+      isPrime: false,
+      vaulted: null,
+      releaseDate: null,
+      introducedIn: info.Introduced ? `Update ${info.Introduced}` : null,
+      wikiUrl: wikiPage(info.Link ?? info.Name),
+      source: { dataset: "warframe-wiki", uniqueName: info.InternalName },
+    });
+  }
+  return claws;
 }

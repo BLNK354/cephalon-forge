@@ -8,6 +8,7 @@ import {
 } from "@cephalon-forge/shared";
 import {
   createWeaponConfiguration,
+  hasStanceSlot,
   moveArcane,
   moveMod,
   setArcane,
@@ -88,9 +89,9 @@ export interface WeaponEditorState {
 
 export type WeaponEditorStore = ReturnType<typeof createWeaponEditorStore>;
 
-/** The slot selected when the editor opens: the stance for melee, else the first mod slot. */
+/** The slot selected when the editor opens: the stance (a beast's posture), else the first mod slot. */
 export function firstSlot(weapon: Weapon): string {
-  return weapon.slot === "melee" ? "stance" : "mod-1";
+  return hasStanceSlot(weapon) ? "stance" : "mod-1";
 }
 
 export function createWeaponEditorStore(weapon: Weapon) {

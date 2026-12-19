@@ -46,6 +46,11 @@ const weaponImages = new Map([
   ...imageByUniqueName("Primary.json"),
   ...imageByUniqueName("Secondary.json"),
   ...imageByUniqueName("Melee.json"),
+  ...imageByUniqueName("SentinelWeapons.json"),
+]);
+const companionImages = new Map([
+  ...imageByUniqueName("Sentinels.json"),
+  ...imageByUniqueName("Pets.json"),
 ]);
 
 // Like the builder: a variant copy (Flawed, Conclave…) only shows when no standard mod
@@ -97,6 +102,18 @@ const jobs: Job[] = [
     id: a.id,
     imageName: arcanes.get(a.source.uniqueName),
     size: 160,
+  })),
+  ...catalog.companions.map((c) => ({
+    folder: "companions",
+    id: c.id,
+    imageName: companionImages.get(c.source.uniqueName),
+    size: 384,
+  })),
+  ...catalog.companionMods.map((m) => ({
+    folder: "companion-mods",
+    id: m.id,
+    imageName: mods.get(m.source.uniqueName),
+    size: 192,
   })),
   ...catalog.shards.map((s) => ({
     folder: "shards",

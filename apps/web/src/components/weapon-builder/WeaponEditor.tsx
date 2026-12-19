@@ -7,7 +7,7 @@ import type { Weapon, WeaponArcane, WeaponMod } from "@cephalon-forge/shared";
 import { GameArt } from "@/components/game/GameArt";
 import { CapacityPanel, IssuesPanel } from "@/components/builder/StatusPanels";
 import { CoveragePanel } from "@/components/builder/StatsPanel";
-import { SLOT_LABEL, TYPE_LABEL } from "@/components/weapons/labels";
+import { COMPANION_WEAPON_LABEL, SLOT_LABEL, TYPE_LABEL } from "@/components/weapons/labels";
 import { WeaponBuildLoader } from "./WeaponBuildLoader";
 import { WeaponRemixLoader } from "./WeaponRemixLoader";
 import { WeaponCollection } from "./WeaponCollection";
@@ -43,18 +43,35 @@ function Header() {
           </h1>
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <label className="reactor relative flex min-h-10 items-center gap-2 pr-3 pl-1 text-sm">
-            <input
-              type="checkbox"
-              checked={catalyst}
-              onChange={(e) => toggleCatalyst(e.target.checked)}
-              className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
-            />
-            <GameArt folder="items" id="orokin-catalyst" eager className="h-9 w-9 object-contain" />
-            <span>
-              Orokin Catalyst <span aria-hidden>{catalyst ? "· on" : "· off"}</span>
-            </span>
-          </label>
+          {weapon.companion === "beast" ? (
+            <p className="reactor relative flex min-h-10 items-center gap-2 pr-3 pl-1 text-sm">
+              <GameArt
+                folder="items"
+                id="orokin-catalyst"
+                eager
+                className="h-9 w-9 object-contain"
+              />
+              <span>Orokin Catalyst · built in</span>
+            </p>
+          ) : (
+            <label className="reactor relative flex min-h-10 items-center gap-2 pr-3 pl-1 text-sm">
+              <input
+                type="checkbox"
+                checked={catalyst}
+                onChange={(e) => toggleCatalyst(e.target.checked)}
+                className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+              />
+              <GameArt
+                folder="items"
+                id="orokin-catalyst"
+                eager
+                className="h-9 w-9 object-contain"
+              />
+              <span>
+                Orokin Catalyst <span aria-hidden>{catalyst ? "· on" : "· off"}</span>
+              </span>
+            </label>
+          )}
           <button
             type="button"
             onClick={() => {
@@ -93,16 +110,17 @@ function WeaponCard() {
         />
       </div>
       <p className="mt-2 text-center text-sm text-slate-400">
+        {weapon.companion ? `${COMPANION_WEAPON_LABEL[weapon.companion]} · ` : ""}
         {SLOT_LABEL[weapon.slot]} · {TYPE_LABEL[weapon.type]} · {weapon.trigger}
       </p>
     </div>
   );
 }
 
-/** Guns have no stance slot, so their capacity has no bonus row. */
-function shownCapacity({ equipment, capacity }: WeaponCalculationResult) {
+/** Guns and sentinel glaives have no stance slot, so their capacity has no bonus row. */
+function shownCapacity({ slots, capacity }: WeaponCalculationResult) {
   const { base, maximum, used, remaining } = capacity;
-  return equipment === "melee" ? capacity : { base, maximum, used, remaining };
+  return slots.some((s) => s.kind === "stance") ? capacity : { base, maximum, used, remaining };
 }
 
 function Panels({ column }: { column: "left" | "right" }) {

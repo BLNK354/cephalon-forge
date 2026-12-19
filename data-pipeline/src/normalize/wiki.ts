@@ -1,15 +1,23 @@
 import { z } from "zod";
 import type { IssueLog } from "../issues";
 import { parseLuaTable, type LuaValue } from "../lua-table";
-import { WikiModSchema, WikiWeaponSchema, type WikiMod, type WikiWeapon } from "../raw-schemas";
+import {
+  WikiCompanionSchema,
+  WikiModSchema,
+  WikiWeaponSchema,
+  type WikiCompanion,
+  type WikiMod,
+  type WikiWeapon,
+} from "../raw-schemas";
 
 /** The wiki's tables, indexed by DE's internal name (the source's `uniqueName`). */
 export interface WikiData {
   weapons: Map<string, WikiWeapon>;
   mods: Map<string, WikiMod>;
+  companions: Map<string, WikiCompanion>;
 }
 
-export const EMPTY_WIKI: WikiData = { weapons: new Map(), mods: new Map() };
+export const EMPTY_WIKI: WikiData = { weapons: new Map(), mods: new Map(), companions: new Map() };
 
 function entries(table: LuaValue, what: string): unknown[] {
   if (!table || typeof table !== "object" || Array.isArray(table)) {
@@ -38,9 +46,12 @@ function index<T extends { InternalName: string; Name: string }>(
   return out;
 }
 
-/** Parses the wiki's Lua modules. `weapons` are the three weapon tables' text, `mods` the mod table's. */
+/**
+ * Parses the wiki's Lua modules. `weapons` are the weapon tables' text (companion weapons
+ * included), `mods` the mod table's and `companions` the companion table's.
+ */
 export function readWiki(
-  sources: { weapons: string[]; mods: string | null },
+  sources: { weapons: string[]; mods: string | null; companions?: string | null },
   log: IssueLog,
 ): WikiData {
   const weapons = new Map<string, WikiWeapon>();
@@ -63,5 +74,18 @@ export function readWiki(
     if (modTable === undefined) throw new Error("wiki mods: no Mods table");
     mods = index(entries(modTable, "wiki mods"), WikiModSchema, "wiki mods", log);
   }
-  return { weapons, mods };
+  let companions = new Map<string, WikiCompanion>();
+  if (sources.companions) {
+    const table = parseLuaTable(sources.companions);
+    const list =
+      table && typeof table === "object" && !Array.isArray(table) ? table.Companions : undefined;
+    if (list === undefined) throw new Error("wiki companions: no Companions table");
+    companions = index(
+      entries(list, "wiki companions"),
+      WikiCompanionSchema,
+      "wiki companions",
+      log,
+    );
+  }
+  return { weapons, mods, companions };
 }

@@ -275,6 +275,12 @@ export const WeaponSchema = z.object({
     })
     .nullable(),
   attacks: z.array(WeaponAttackSchema),
+  /**
+   * A companion's weapon: "robotic" for sentinel weapons, modded like other weapons of their
+   * type; "beast" for a beast's claws, which take only beast claw mods and a posture.
+   * Null for the player's own weapons.
+   */
+  companion: z.enum(["robotic", "beast"]).nullable(),
   /** Riven disposition, 1 to 5. */
   disposition: z.number().int().min(1).max(5).nullable(),
   isPrime: z.boolean(),
@@ -328,6 +334,62 @@ export const WeaponArcaneSchema = z.object({
   source: SourceRefSchema,
 });
 
+/** Sentinels (robotic) and beasts (Kavats, Kubrows, Vulpaphylas, Predasites). */
+export const COMPANION_CLASSES = ["robotic", "beast"] as const;
+
+export const CompanionSchema = z.object({
+  id: Id,
+  name: z.string().min(1),
+  /** The wiki's companion type: Sentinel, Kavat, Kubrow, Vulpaphyla or Predasite. */
+  type: z.string().min(1),
+  class: z.enum(COMPANION_CLASSES),
+  /** DE's tags for which companion mods fit ("KAVAT_MOD", "SENTINEL_MOD"…), from the wiki. */
+  compatibilityTags: z.array(z.string().min(1)),
+  description: z.string(),
+  masteryRequirement: z.number().int().nonnegative(),
+  maxRank: z.number().int().positive(),
+  /** Pre-installed polarities, without positions (like a Warframe's). */
+  polarities: z.array(PolaritySchema),
+  /** As the source lists them: rank 0 for sentinels, the full values for beasts. */
+  stats: z.object({
+    health: z.number().nonnegative(),
+    shield: z.number().nonnegative(),
+    armor: z.number().nonnegative(),
+    energy: z.number().nonnegative(),
+  }),
+  /** Sentinels' health, shield and armor grow with rank; beasts have theirs from rank 0. */
+  statsGrowWithRank: z.boolean(),
+  /** A beast's own claws (a weapon id). Null for sentinels, which take any robotic weapon. */
+  weaponId: Id.nullable(),
+  isPrime: z.boolean(),
+  vaulted: z.boolean().nullable(),
+  releaseDate: z.string().nullable(),
+  introducedIn: z.string().nullable(),
+  wikiUrl: z.url().nullable(),
+  source: SourceRefSchema,
+});
+
+/**
+ * Which companions a companion mod fits: one of `companionIds` when listed, and one of
+ * `anyOfTags` when listed. Neither listed: every companion.
+ */
+export const CompanionModCompatibilitySchema = z.discriminatedUnion("kind", [
+  z.object({
+    kind: z.literal("rule"),
+    companionIds: z.array(Id).nullable(),
+    anyOfTags: z.array(z.string().min(1)),
+  }),
+  z.object({ kind: z.literal("unresolved"), sourceTarget: z.string() }),
+]);
+
+export const CompanionModSchema = ModSchema.omit({ compatibility: true }).extend({
+  compatibility: CompanionModCompatibilitySchema,
+  /** A behaviour the companion uses by slot priority (Vacuum, Charm, the Bond mods…). */
+  isPrecept: z.boolean(),
+  /** Mods that can't be equipped alongside this one (Link Vitality and Enhanced Vitality). */
+  incompatibleModIds: z.array(Id),
+});
+
 export type Polarity = z.infer<typeof PolaritySchema>;
 export type WarframeVariant = z.infer<typeof WarframeVariantSchema>;
 export type Warframe = z.infer<typeof WarframeSchema>;
@@ -348,6 +410,10 @@ export type Weapon = z.infer<typeof WeaponSchema>;
 export type WeaponModCompatibility = z.infer<typeof WeaponModCompatibilitySchema>;
 export type WeaponMod = z.infer<typeof WeaponModSchema>;
 export type WeaponArcane = z.infer<typeof WeaponArcaneSchema>;
+export type CompanionClass = (typeof COMPANION_CLASSES)[number];
+export type Companion = z.infer<typeof CompanionSchema>;
+export type CompanionModCompatibility = z.infer<typeof CompanionModCompatibilitySchema>;
+export type CompanionMod = z.infer<typeof CompanionModSchema>;
 
 /** Whether a weapon mod fits a weapon. Shared by the pipeline's checks, the catalog and the engine. */
 export function weaponModFits(mod: Pick<WeaponMod, "compatibility">, weapon: Weapon): boolean {
@@ -361,10 +427,24 @@ export function weaponModFits(mod: Pick<WeaponMod, "compatibility">, weapon: Wea
 }
 
 /** Whether a weapon arcane fits a weapon. */
+/** Companion weapons take no arcanes (https://wiki.warframe.com/w/Sentinel). */
 export function weaponArcaneFits(arcane: WeaponArcane, weapon: Weapon): boolean {
   return (
-    arcane.slot === weapon.slot && (!arcane.weaponTypes || arcane.weaponTypes.includes(weapon.type))
+    !weapon.companion &&
+    arcane.slot === weapon.slot &&
+    (!arcane.weaponTypes || arcane.weaponTypes.includes(weapon.type))
   );
+}
+
+/** Whether a companion mod fits a companion. Shared by the pipeline's checks and the engine. */
+export function companionModFits(
+  mod: Pick<CompanionMod, "compatibility">,
+  companion: Pick<Companion, "id" | "compatibilityTags">,
+): boolean {
+  const c = mod.compatibility;
+  if (c.kind !== "rule") return false;
+  if (c.companionIds && !c.companionIds.includes(companion.id)) return false;
+  return !c.anyOfTags.length || c.anyOfTags.some((t) => companion.compatibilityTags.includes(t));
 }
 
 export const WarframeListSchema = z.array(WarframeSchema);
@@ -375,3 +455,5 @@ export const ShardListSchema = z.array(ShardSchema);
 export const WeaponListSchema = z.array(WeaponSchema);
 export const WeaponModListSchema = z.array(WeaponModSchema);
 export const WeaponArcaneListSchema = z.array(WeaponArcaneSchema);
+export const CompanionListSchema = z.array(CompanionSchema);
+export const CompanionModListSchema = z.array(CompanionModSchema);

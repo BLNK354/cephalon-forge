@@ -262,6 +262,61 @@ export const RULES = {
     sources: [`${WIKI}/Orokin_Catalyst`],
     notes: "Catalyst page: a rank 30 weapon with a Catalyst has 60.",
   },
+  companionSlots: {
+    id: "companion-slots",
+    summary:
+      "Companions have 10 mod slots and 30 capacity at rank 30 (60 with an Orokin Reactor); no aura, Exilus, arcane or shard slots.",
+    status: "verified",
+    sources: [`${WIKI}/Companion`, `${WIKI}/Orokin_Reactor`],
+  },
+  companionStats: {
+    id: "companion-stats",
+    summary:
+      "A sentinel's Health, Shields and Armor at rank 30 are 3.5× its rank 0 values; beasts have their rank 30 values from rank 0. Mod bonuses add together and multiply them.",
+    status: "verified",
+    sources: [`${WIKI}/Sentinel`, `${WIKI}/Companion`],
+    notes:
+      "Sentinel page 'Max Stats': Helios Prime 700/300/100 → 2450/1050/350. Companion page (Update 37): 'simply given Companions what would end up being their Rank 30 values at Rank 0'.",
+  },
+  linkMods: {
+    id: "link-mods",
+    summary:
+      "Link mods (Link Vitality, Link Redirection, Link Fiber) add a share of your Warframe's stats, so they aren't counted on the companion alone.",
+    status: "verified",
+    sources: [`${WIKI}/Link_Vitality`],
+  },
+  preceptPriority: {
+    id: "precept-priority",
+    summary:
+      "Precepts are used by slot order: the top left slot has the highest priority, the bottom right the lowest.",
+    status: "verified",
+    sources: [`${WIKI}/Sentinel`],
+  },
+  companionIncompatibleMods: {
+    id: "companion-incompatible-mods",
+    summary:
+      "Some companion mods can't be equipped together, e.g. Link Vitality with Enhanced Vitality (wiki mod data).",
+    status: "verified",
+    sources: [`${WIKI}/Module:Mods/data`],
+  },
+  companionWeaponSlots: {
+    id: "companion-weapon-slots",
+    summary:
+      "Companion weapons have 8 mod slots and no Exilus or arcane slot. Sentinel weapons take the mods of their type; beast claws take beast claw mods and a posture.",
+    status: "verified",
+    sources: [`${WIKI}/Sentinel`, `${WIKI}/Beast_Claws_Mods`],
+    notes:
+      "Sentinel page: 'Robotic weapons do not possess an Exilus slot and cannot equip Arcane Enhancements.' Mods the wiki marks as not for SENTINEL_WEAPON are left out by the data.",
+  },
+  beastClawsCatalyst: {
+    id: "beast-claws-catalyst",
+    summary:
+      "Beast claws come with an Orokin Catalyst installed, so they always have 60 capacity at rank 30.",
+    status: "verified",
+    sources: [`${WIKI}/Kavat`],
+    notes:
+      "Kavat page: beast weapons 'have pre-installed Orokin Catalysts, have a \"Posture\" Mod slot similar to Aura and Stance Mods'.",
+  },
   overlevelCapacity: {
     id: "overlevel-capacity",
     summary:

@@ -8,7 +8,7 @@ import {
   type WeaponSlot,
 } from "@cephalon-forge/shared";
 import { PLAYER_BONUS, type WeaponGoalStats } from "./community";
-import { WEAPON_ARCANE_SLOTS } from "./equipment";
+import { weaponArcaneSlots } from "./equipment";
 import { modFamily } from "./families";
 import { playerMods } from "./variants";
 import { arrangeMods, drainIn, type ArrangePick } from "./generate";
@@ -410,7 +410,7 @@ function addArcane(
   goal: WeaponBuildGoal,
   players: WeaponGoalStats | undefined,
 ): { configuration: BuildConfiguration; added: string[]; popular: Record<string, number> } {
-  const free = WEAPON_ARCANE_SLOTS.filter(
+  const free = weaponArcaneSlots(weapon).filter(
     (slotId) => !configuration.arcanes.some((a) => a.slotId === slotId && a.arcaneId),
   );
   const added: string[] = [];

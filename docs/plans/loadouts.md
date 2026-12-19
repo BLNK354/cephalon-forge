@@ -1,6 +1,6 @@
 # Plan: all equipment and loadouts (V0.6)
 
-Status: planned (2026-12-17). Not started.
+Status: in progress. Phase A (weapons) done; Phase B step 8 (sentinels, beasts and their weapons) done.
 
 ## The idea
 
@@ -190,7 +190,7 @@ first and says which picks came from players.
 
 ### Phase B: companions
 
-**8. Sentinels, fixed-stat beasts and companion weapons**
+**8. Sentinels, fixed-stat beasts and companion weapons** (done)
 
 - Data:
   - `Sentinels.json`, `Pets.json` and `SentinelWeapons.json`;
@@ -198,6 +198,30 @@ first and says which picks came from players.
   - companion pictures.
 - Stats: health, shield and armour after mods, and precept slots.
 - Companion weapons are built like primary weapons.
+
+As built: data release v5 adds 32 companions (12 sentinels, 20 Kubrows, Kavats, Vulpaphylas,
+Predasites and the Helminth Charger) and 117 companion mods. Each companion's type and mod tags
+come from the wiki's companion table (Module:Companions/data); our own list in
+`authored/companion-mod-groups.ts` turns a mod's target ("Beast", "Robotic", "Kavat"…) into
+those tags. Link mods follow the wiki and don't go on sentinels. Precepts are the mods whose
+internal name says "Precept". Laika and Venari (part of a Warframe's ability), Hounds and MOAs
+(step 9) and companion weapon Rivens are left out.
+
+The 16 sentinel weapons come from `SentinelWeapons.json` with their wiki class (rifle, shotgun,
+pistol, glaive…), so they take the mods of their type. Beast claws are separate weapons since
+Update 37 and aren't in the WFCD files, so they come from the wiki's companion weapon table
+(Module:Weapons/data/companion): 15 claws with posture slots. Claw mods and postures fit only
+claws, and ordinary melee mods don't fit claws.
+
+The `/companions` page lists sentinels and beasts and opens `/builder/companion/[id]`: 10 mod
+slots, an Orokin Reactor, Forma, the capacity, Health, Shields and Armor at rank 30 (a sentinel's
+rank 0 stats × 3.5; beasts have their rank 30 stats from rank 0), precepts in the order the
+companion uses them, and links to build its weapons. Link mods are listed as not counted, since
+they depend on the Warframe. Companion weapons open in the weapon builder, listed under a new
+Companion filter on the Weapons page: no Exilus, arcane or Riven slot; claws have a posture slot
+and a built-in Catalyst. Companion builds save privately (kind `companion`) and show in My
+builds; companion weapons save as primary, secondary or melee builds. Sharing companion builds
+comes with loadouts; the build maker comes in step 10.
 
 **9. Hounds and MOAs**
 

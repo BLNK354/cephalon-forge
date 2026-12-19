@@ -13,11 +13,15 @@ export function builderPath(kind: BuildKind, itemId: string): string {
 
 /** The Warframe's or weapon's own page. */
 export function itemPagePath(kind: BuildKind, itemId: string): string {
-  return kind === "warframe" ? `/warframes/${itemId}` : `/weapons/${itemId}`;
+  if (kind === "warframe") return `/warframes/${itemId}`;
+  if (kind === "companion") return `/builder/companion/${itemId}`;
+  return `/weapons/${itemId}`;
 }
 
 export function artFolderFor(kind: BuildKind): ArtFolder {
-  return kind === "warframe" ? "warframes" : "weapons";
+  if (kind === "warframe") return "warframes";
+  if (kind === "companion") return "companions";
+  return "weapons";
 }
 
 export const KIND_LABEL: Record<BuildKind, string> = {
@@ -25,4 +29,5 @@ export const KIND_LABEL: Record<BuildKind, string> = {
   primary: "Primary",
   secondary: "Secondary",
   melee: "Melee",
+  companion: "Companion",
 };

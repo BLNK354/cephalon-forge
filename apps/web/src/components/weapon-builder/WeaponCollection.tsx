@@ -30,7 +30,8 @@ function RivenCard() {
   const openRivenEditor = useWeaponEditor((s) => s.openRivenEditor);
   const result = useWeaponCalculation();
   const slot = result.slots.find((s) => s.slotId === selectedSlotId);
-  if (!slot || slot.kind !== "normal") return null;
+  // Companion weapon Rivens aren't supported yet.
+  if (!slot || slot.kind !== "normal" || weapon.companion) return null;
   const name = rivenName(weapon);
   if (!riven) {
     return (
@@ -233,6 +234,7 @@ function ArcaneCards({ query }: { query: string }) {
 
 /** Everything that can go in the selected slot. Dropping an equipped item here removes it. */
 export function WeaponCollection() {
+  const weapon = useWeaponEditor((s) => s.weapon);
   const selectedSlotId = useWeaponEditor((s) => s.selectedSlotId);
   const selectSlot = useWeaponEditor((s) => s.selectSlot);
   const result = useWeaponCalculation();
@@ -247,9 +249,10 @@ export function WeaponCollection() {
   const tabs: Tab[] = [
     ...(result.slots.some((s) => s.kind === "stance") ? (["stance"] as const) : []),
     "mod",
-    "exilus",
-    "arcane",
+    ...(result.slots.some((s) => s.kind === "exilus") ? (["exilus"] as const) : []),
+    ...(result.arcanes.length ? (["arcane"] as const) : []),
   ];
+  const tabLabel = (t: Tab) => (t === "stance" && weapon.companion ? "Postures" : TAB_LABEL[t]);
 
   /** Opens a tab by selecting its first empty slot. */
   function openTab(next: Tab) {
@@ -280,7 +283,7 @@ export function WeaponCollection() {
               onClick={() => tab !== t && openTab(t)}
               className="hud-tab"
             >
-              {TAB_LABEL[t]}
+              {tabLabel(t)}
             </button>
           ))}
         </div>

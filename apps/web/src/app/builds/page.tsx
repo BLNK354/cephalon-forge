@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { manifest, warframes, weapons } from "@cephalon-forge/game-data";
+import { companions, manifest, warframes, weapons } from "@cephalon-forge/game-data";
 import { MyBuildsList } from "@/features/saved-builds/MyBuildsList";
 
 export const metadata: Metadata = {
@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 export default function MyBuildsPage() {
   const warframeNames = Object.fromEntries(warframes.map((w) => [w.id, w.name]));
   const weaponNames = Object.fromEntries(weapons.map((w) => [w.id, w.name]));
+  const companionNames = Object.fromEntries(companions.map((c) => [c.id, c.name]));
   return (
     <div className="mx-auto max-w-3xl px-6 py-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -31,6 +32,7 @@ export default function MyBuildsPage() {
         <MyBuildsList
           warframeNames={warframeNames}
           weaponNames={weaponNames}
+          companionNames={companionNames}
           currentDataVersion={manifest.version}
         />
       </div>

@@ -2,7 +2,8 @@
  * Reads the data tables the Warframe Wiki keeps as Lua modules
  * (Module:Weapons/data/…, Module:Mods/data). Only the subset those files use:
  * one table literal of strings, numbers, booleans, nil and nested tables, with
- * `Key = …`, `["Key"] = …` or keyless (list) entries and `--` comments.
+ * `Key = …`, `["Key"] = …` or keyless (list) entries and `--` comments. `math.huge`
+ * (unlimited ammo in Module:Weapons/data/companion) reads as null, like a missing value.
  * Code in the file is never run. A table with only keyless entries becomes an
  * array; any other table becomes an object.
  */
@@ -53,14 +54,14 @@ class Parser {
     const c = this.s[this.i];
     if (c === "{") return this.table();
     if (c === '"' || c === "'") return this.string();
-    const word = /^(?:-?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?|true|false|nil)/.exec(
+    const word = /^(?:-?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?|true|false|nil|math\.huge)/.exec(
       this.s.slice(this.i, this.i + 40),
     );
     if (!word) this.fail(`Unexpected "${c}"`);
     this.i += word[0].length;
     if (word[0] === "true") return true;
     if (word[0] === "false") return false;
-    if (word[0] === "nil") return null;
+    if (word[0] === "nil" || word[0] === "math.huge") return null;
     return Number(word[0]);
   }
 

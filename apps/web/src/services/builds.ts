@@ -16,17 +16,22 @@ import {
 import {
   blockingSaveErrors,
   CALCULATION_VERSION,
+  COMPANION_CALCULATION_VERSION,
   WEAPON_CALCULATION_VERSION,
   type BuildCalculationResult,
 } from "@cephalon-forge/build-engine";
 import {
   SaveBuildRequestSchema,
+  SaveCompanionBuildRequestSchema,
+  SavedCompanionBuildSchema,
   SavedWarframeBuildSchema,
   SavedWeaponBuildSchema,
   SaveWeaponBuildRequestSchema,
   SCHEMA_VERSION,
   type SaveBuildRequest,
+  type SaveCompanionBuildRequest,
   type SavedBuild,
+  type SavedCompanionBuild,
   type SavedWarframeBuild,
   type SavedWeaponBuild,
   type SaveWeaponBuildRequest,
@@ -157,6 +162,51 @@ export async function updateWeaponBuild(
   await updateDoc(doc(getFirebase().db, BUILDS, buildId), storedWeaponFields(checked, result));
 }
 
+function checkCompanionBeforeSave(request: SaveCompanionBuildRequest, result: SaveCheck) {
+  const parsed = SaveCompanionBuildRequestSchema.safeParse(request);
+  if (!parsed.success) throw new SaveRejected("The build data is malformed.");
+  if (!parsed.data.name.trim()) throw new SaveRejected("Give the build a name first.");
+  const blocking = blockingSaveErrors(result);
+  if (blocking.length > 0) throw new SaveRejected(blocking.map((e) => e.message).join(" "));
+  return parsed.data;
+}
+
+function storedCompanionFields(request: SaveCompanionBuildRequest, result: SaveCheck) {
+  return {
+    ...storedFields({ ...request, warframeId: request.itemId }, result),
+    calculationVersion: COMPANION_CALCULATION_VERSION,
+  };
+}
+
+/** Creates a new private companion build owned by `uid`. Returns its id. */
+export async function createCompanionBuild(
+  uid: string,
+  request: SaveCompanionBuildRequest,
+  result: SaveCheck,
+): Promise<string> {
+  const checked = checkCompanionBeforeSave(request, result);
+  const ref = doc(collection(getFirebase().db, BUILDS));
+  await setDoc(ref, {
+    ...storedCompanionFields(checked, result),
+    id: ref.id,
+    ownerId: uid,
+    kind: "companion",
+    itemId: checked.itemId,
+    createdAt: serverTimestamp(),
+  });
+  return ref.id;
+}
+
+/** Overwrites the editable fields of a companion build. Rules keep owner, id, kind and companion fixed. */
+export async function updateCompanionBuild(
+  buildId: string,
+  request: SaveCompanionBuildRequest,
+  result: SaveCheck,
+): Promise<void> {
+  const checked = checkCompanionBeforeSave(request, result);
+  await updateDoc(doc(getFirebase().db, BUILDS, buildId), storedCompanionFields(checked, result));
+}
+
 /** Deletes a build together with its public copy, if it was shared. */
 export async function deleteBuild(buildId: string): Promise<void> {
   const { db } = getFirebase();
@@ -182,7 +232,8 @@ function toModel(data: DocumentData): SavedWarframeBuild | null {
 /** Any kind of build, or null when the document doesn't match the schema. */
 function toAnyModel(data: DocumentData): SavedBuild | null {
   if (!("kind" in data)) return toModel(data);
-  const parsed = SavedWeaponBuildSchema.safeParse(withMillis(data));
+  const schema = data.kind === "companion" ? SavedCompanionBuildSchema : SavedWeaponBuildSchema;
+  const parsed = schema.safeParse(withMillis(data));
   return parsed.success ? parsed.data : null;
 }
 
@@ -230,7 +281,13 @@ export async function getMySavedBuild(buildId: string): Promise<SavedBuild | nul
 /** Null when the build is missing, isn't a weapon build or isn't the player's. */
 export async function getMyWeaponBuild(buildId: string): Promise<SavedWeaponBuild | null> {
   const build = await getMySavedBuild(buildId);
-  return build && "kind" in build ? build : null;
+  return build && "kind" in build && build.kind !== "companion" ? build : null;
+}
+
+/** Null when the build is missing, isn't a companion build or isn't the player's. */
+export async function getMyCompanionBuild(buildId: string): Promise<SavedCompanionBuild | null> {
+  const build = await getMySavedBuild(buildId);
+  return build && "kind" in build && build.kind === "companion" ? build : null;
 }
 
 /** A readable message for a failed save or delete. */

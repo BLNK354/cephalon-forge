@@ -17,3 +17,6 @@ export const CALCULATION_VERSION = "0.3.0";
  *        Weeping Wounds now count.
  */
 export const WEAPON_CALCULATION_VERSION = "0.2.0";
+
+/** Version of the companion calculation rules. 0.1.0: sentinels and beasts (V0.6). */
+export const COMPANION_CALCULATION_VERSION = "0.1.0";

@@ -11,16 +11,26 @@ export interface WeaponSummary {
   name: string;
   slot: WeaponSlot;
   className: string;
+  /** Sentinel weapons and beast claws. */
+  companion: boolean;
 }
 
-type SlotFilter = "all" | WeaponSlot;
+type SlotFilter = "all" | WeaponSlot | "companion";
 
 const FILTERS: { value: SlotFilter; label: string }[] = [
   { value: "all", label: "All" },
   { value: "primary", label: "Primary" },
   { value: "secondary", label: "Secondary" },
   { value: "melee", label: "Melee" },
+  { value: "companion", label: "Companion" },
 ];
+
+/** Companion weapons show only under their own filter, not as primaries or melee. */
+function inSlot(w: WeaponSummary, slot: SlotFilter): boolean {
+  if (slot === "all") return true;
+  if (slot === "companion") return w.companion;
+  return !w.companion && w.slot === slot;
+}
 
 /** Search, slot and class filters over the weapon list. */
 export function WeaponCatalog({ weapons }: { weapons: WeaponSummary[] }) {
@@ -30,11 +40,9 @@ export function WeaponCatalog({ weapons }: { weapons: WeaponSummary[] }) {
 
   const classes = useMemo(
     () =>
-      [
-        ...new Set(
-          weapons.filter((w) => slot === "all" || w.slot === slot).map((w) => w.className),
-        ),
-      ].sort((a, b) => a.localeCompare(b)),
+      [...new Set(weapons.filter((w) => inSlot(w, slot)).map((w) => w.className))].sort((a, b) =>
+        a.localeCompare(b),
+      ),
     [weapons, slot],
   );
   // A class from another slot no longer applies once the slot changes.
@@ -44,7 +52,7 @@ export function WeaponCatalog({ weapons }: { weapons: WeaponSummary[] }) {
     const q = query.trim().toLowerCase();
     return weapons.filter(
       (w) =>
-        (slot === "all" || w.slot === slot) &&
+        inSlot(w, slot) &&
         (!activeClass || w.className === activeClass) &&
         (!q || w.name.toLowerCase().includes(q) || w.className.toLowerCase().includes(q)),
     );
@@ -135,7 +143,7 @@ export function WeaponCatalog({ weapons }: { weapons: WeaponSummary[] }) {
                     {w.name}
                   </span>
                   <span className="block truncate text-xs text-slate-400">
-                    {SLOT_LABEL[w.slot]} · {w.className}
+                    {w.companion ? "Companion" : SLOT_LABEL[w.slot]} · {w.className}
                   </span>
                 </span>
               </Link>

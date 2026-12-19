@@ -6,6 +6,12 @@ export const SLOT_LABEL: Record<WeaponSlot, string> = {
   melee: "Melee",
 };
 
+/** Companion weapons: sentinels' robotic weapons and beasts' claws. */
+export const COMPANION_WEAPON_LABEL: Record<"robotic" | "beast", string> = {
+  robotic: "Sentinel weapon",
+  beast: "Beast claws",
+};
+
 export const TYPE_LABEL: Record<WeaponType, string> = {
   rifle: "Rifle",
   shotgun: "Shotgun",

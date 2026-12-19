@@ -10,7 +10,13 @@ import {
   type WeaponSlot,
 } from "@cephalon-forge/shared";
 import { isLikelySetMod } from "./effects";
-import { EQUIPMENT_KINDS, WEAPON_ARCANE_SLOTS } from "./equipment";
+import {
+  EQUIPMENT_KINDS,
+  hasBuiltInCatalyst,
+  hasExilusSlot,
+  hasStanceSlot,
+  weaponArcaneSlots,
+} from "./equipment";
 import { modFamily } from "./families";
 import { countForma, type FormaCount } from "./forma";
 import {
@@ -169,24 +175,27 @@ export interface WeaponCalculationResult {
 const SEMI_AUTO_CAP = 10;
 
 /**
- * Slot layout for a weapon: a melee stance slot, the Exilus slot, then 8 mod slots. Like
+ * Slot layout for a weapon: a melee stance slot (a beast's posture), the Exilus slot (not on
+ * companion weapons), then 8 mod slots. Like
  * Warframes, the source lists pre-installed polarities without positions, so they fill the
  * first mod slots in source order.
  */
 export function weaponSlotLayout(weapon: Weapon): WeaponSlotDefinition[] {
   const slots: WeaponSlotDefinition[] = [];
-  if (EQUIPMENT_KINDS[weapon.slot].specialSlot === "stance") {
+  if (hasStanceSlot(weapon)) {
     slots.push({
       slotId: "stance",
       kind: "stance",
       defaultPolarity: normalizeSlotPolarity(weapon.polarities.stance),
     });
   }
-  slots.push({
-    slotId: "exilus",
-    kind: "exilus",
-    defaultPolarity: normalizeSlotPolarity(weapon.polarities.exilus),
-  });
+  if (hasExilusSlot(weapon)) {
+    slots.push({
+      slotId: "exilus",
+      kind: "exilus",
+      defaultPolarity: normalizeSlotPolarity(weapon.polarities.exilus),
+    });
+  }
   for (let i = 0; i < EQUIPMENT_KINDS[weapon.slot].normalSlots; i++) {
     slots.push({
       slotId: `mod-${i + 1}`,
@@ -242,10 +251,10 @@ export function isWeaponModPickable(
 /** An empty configuration for a weapon: no mods, default polarities, no Catalyst. */
 export function createWeaponConfiguration(weapon: Weapon): BuildConfiguration {
   return {
-    orokinReactor: false,
+    orokinReactor: hasBuiltInCatalyst(weapon),
     slots: weaponSlotLayout(weapon).map((s) => ({ slotId: s.slotId, modId: null, rank: 0 })),
     shards: [],
-    arcanes: WEAPON_ARCANE_SLOTS.map((slotId) => ({ slotId, arcaneId: null, rank: 0 })),
+    arcanes: weaponArcaneSlots(weapon).map((slotId) => ({ slotId, arcaneId: null, rank: 0 })),
   };
 }
 
@@ -367,6 +376,14 @@ export function calculateWeaponBuild(
       }
       result.modId = RIVEN_MOD_ID;
       result.rank = riven.rank;
+      if (weapon.companion) {
+        errors.push({
+          code: "INCOMPATIBLE_SLOT",
+          message: "Companion weapon Rivens aren't supported yet.",
+          slotId: def.slotId,
+        });
+        continue;
+      }
       rulesUsed.add("rivenTraits").add("rivenValues");
       if (def.kind !== "normal") {
         errors.push({
@@ -488,7 +505,10 @@ export function calculateWeaponBuild(
 
   const arcanes = resolveWeaponArcane(config, weapon, catalog, errors, equipped);
 
-  const base = weapon.maxRank * (config.orokinReactor ? 2 : 1);
+  if (weapon.companion) rulesUsed.add("companionWeaponSlots");
+  const catalyst = config.orokinReactor || hasBuiltInCatalyst(weapon);
+  if (hasBuiltInCatalyst(weapon)) rulesUsed.add("beastClawsCatalyst");
+  const base = weapon.maxRank * (catalyst ? 2 : 1);
   if (weapon.maxRank > 30) rulesUsed.add("overlevelCapacity");
   const maximum = base + stance;
   const remaining = maximum - used;
@@ -565,8 +585,9 @@ function resolveWeaponArcane(
   equipped: EquippedEffects[],
 ): ArcaneSlotResult[] {
   const byId = new Map<string, BuildConfiguration["arcanes"][number]>();
+  const arcaneSlots = weaponArcaneSlots(weapon);
   for (const a of config.arcanes) {
-    if (!WEAPON_ARCANE_SLOTS.includes(a.slotId)) {
+    if (!arcaneSlots.includes(a.slotId)) {
       errors.push({
         code: "INVALID_SLOT",
         message: `Arcane slot "${a.slotId}" doesn't exist on ${weapon.name}.`,
@@ -582,7 +603,7 @@ function resolveWeaponArcane(
       byId.set(a.slotId, a);
     }
   }
-  return WEAPON_ARCANE_SLOTS.map((slotId): ArcaneSlotResult => {
+  return arcaneSlots.map((slotId): ArcaneSlotResult => {
     const cfg = byId.get(slotId);
     if (!cfg?.arcaneId) return { slotId, arcaneId: null, rank: 0 };
     const result = { slotId, arcaneId: cfg.arcaneId, rank: cfg.rank };
