@@ -308,6 +308,31 @@ export const RULES = {
     notes:
       "Sentinel page: 'Robotic weapons do not possess an Exilus slot and cannot equip Arcane Enhancements.' Mods the wiki marks as not for SENTINEL_WEAPON are left out by the data.",
   },
+  modularParts: {
+    id: "modular-parts",
+    summary:
+      "MOAs are built from a Model, Core, Gyro and Bracket; Hounds from a Model, Core, Bracket and Stabilizer. Cores and Gyros (and Hound Brackets) add percent bonuses to the base 350 health, shields and armour, which add to mod bonuses; a Hound's Core sets its base stats. A MOA's Bracket or a Hound's Stabilizer adds one polarity to the four Penjaga slots.",
+    status: "verified",
+    sources: [`${WIKI}/MOA_(Companion)`, `${WIKI}/Hound_(Companion)`],
+    notes:
+      "Part stats are written by hand in data-pipeline/src/authored/companion-parts.ts. Where the extra polarity sits among the slots isn't stated; we put it in the fifth slot.",
+  },
+  gilding: {
+    id: "gilding",
+    summary:
+      "Gilding a MOA or Hound doubles its parts' bonuses and lets it take Forma. Ungilded, it can still use an Orokin Reactor.",
+    status: "verified",
+    sources: [`${WIKI}/MOA_(Companion)`, `${WIKI}/Hound_(Companion)`],
+    notes:
+      "Hound page: Bracket modifiers 'are doubled once the Hound is Gilded'. The MOA page's crafting tables are twice its gallery values and match its gilded stat ranges. MOA page: 'A newly built MOA cannot be … Polarized … However, they can be equipped with an Orokin Reactor.'",
+  },
+  modularPreceptLimits: {
+    id: "modular-precept-limits",
+    summary:
+      "A MOA can equip at most 2 of the 8 MOA precepts; a Hound one Audit, one Denial and one Prospectus precept. Any MOA or Hound can use them, whichever part they came with.",
+    status: "verified",
+    sources: [`${WIKI}/MOA_(Companion)`, `${WIKI}/Hound_(Companion)`],
+  },
   beastClawsCatalyst: {
     id: "beast-claws-catalyst",
     summary:

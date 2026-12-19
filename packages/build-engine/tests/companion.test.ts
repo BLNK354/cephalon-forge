@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   companionMods,
+  companionParts,
   companions,
   weaponArcanes,
   weaponMods,
@@ -21,6 +22,7 @@ import {
 const catalog: CompanionCatalog = {
   companions: new Map(companions.map((c) => [c.id, c])),
   companionMods: new Map(companionMods.map((m) => [m.id, m])),
+  companionParts: new Map(companionParts.map((p) => [p.id, p])),
 };
 const weaponCatalog: WeaponCatalog = {
   weapons: new Map(weapons.map((w) => [w.id, w])),
@@ -34,7 +36,10 @@ function build(
   mods: (string | [string, number] | null)[],
   extra: Partial<BuildConfiguration> = {},
 ) {
-  const config = createCompanionConfiguration(catalog.companions.get(companionId)!);
+  const config = createCompanionConfiguration(
+    catalog.companions.get(companionId)!,
+    catalog.companionParts.values(),
+  );
   mods.forEach((entry, i) => {
     if (!entry) return;
     const [modId, rank] = typeof entry === "string" ? [entry, undefined] : entry;
@@ -166,7 +171,7 @@ describe("companion weapons", () => {
   });
 
   it("makes builds for companion weapons without arcanes or Exilus mods", () => {
-    for (const id of ["laser-rifle", "deconstructor-prime", "smeeta-claws"]) {
+    for (const id of ["laser-rifle", "deconstructor-prime", "smeeta-claws", "akaten", "vulcax"]) {
       const configuration = { ...createWeaponConfiguration(w(id)), orokinReactor: true };
       const [made] = makeWeaponBuilds(
         { weaponId: id, gameDataVersion: "test", configuration },
@@ -183,5 +188,167 @@ describe("companion weapons", () => {
       expect(made!.configuration.arcanes, id).toEqual([]);
       expect(made!.configuration.slots.filter((s) => s.modId).length, id).toBeGreaterThan(4);
     }
+  });
+});
+
+describe("MOAs and Hounds", () => {
+  const parts = (p: Record<string, string>, gilded = true) => ({ modular: { gilded, ...p } });
+
+  it("starts gilded with the first part of each kind", () => {
+    const config = createCompanionConfiguration(
+      catalog.companions.get("para-moa")!,
+      catalog.companionParts.values(),
+    );
+    expect(config.modular).toEqual({
+      gilded: true,
+      core: "alcrom-core",
+      gyro: "aegron-gyro",
+      bracket: "drimper-bracket",
+    });
+    expect(build("bhaira-hound", []).valid).toBe(true);
+  });
+
+  it("adds a MOA's Core and Gyro bonuses to its base 350, doubled when gilded", () => {
+    // The MOA page's highest health (473) and lowest shields (315).
+    const best = build(
+      "para-moa",
+      [],
+      parts({ core: "lehan-core", gyro: "atheca-gyro", bracket: "drimper-bracket" }),
+    );
+    expect(best.stats.health).toBe(472.5);
+    const low = build(
+      "para-moa",
+      [],
+      parts({ core: "lehan-core", gyro: "tyli-gyro", bracket: "drimper-bracket" }),
+    );
+    expect(low.stats.shield).toBe(315);
+    const ungilded = build(
+      "para-moa",
+      [],
+      parts({ core: "lehan-core", gyro: "atheca-gyro", bracket: "drimper-bracket" }, false),
+    );
+    expect(ungilded.stats.health).toBe(411.25);
+    expect(ungilded.statLines[0]).toMatchObject({ base: 350, partBonus: 0.175 });
+  });
+
+  it("adds part bonuses to mod bonuses", () => {
+    const r = build(
+      "para-moa",
+      ["enhanced-vitality"],
+      parts({ core: "lehan-core", gyro: "atheca-gyro", bracket: "drimper-bracket" }),
+    );
+    const line = r.statLines.find((l) => l.statId === "health")!;
+    expect(line.value).toBe(Math.round(350 * (1 + 0.35 + line.bonus) * 10000) / 10000);
+    expect(line.bonus).toBeGreaterThan(2);
+  });
+
+  it("takes a Hound's base stats from its Core and doubles its Bracket", () => {
+    const r = build(
+      "hec-hound",
+      [],
+      parts({ core: "raiju-core", bracket: "urga-bracket", stabilizer: "wanz-stabilizer" }),
+    );
+    expect(r.stats).toEqual({ health: 585, shield: 315, armor: 420 });
+  });
+
+  it("adds the Bracket's or Stabilizer's polarity after the four Penjaga slots", () => {
+    const moa = build(
+      "para-moa",
+      [],
+      parts({ core: "drex-core", gyro: "trux-gyro", bracket: "tian-bracket" }),
+    );
+    expect(moa.slots.map((s) => s.polarity).slice(0, 6)).toEqual([
+      "penjaga",
+      "penjaga",
+      "penjaga",
+      "penjaga",
+      "vazarin",
+      null,
+    ]);
+    const hound = build(
+      "hec-hound",
+      [],
+      parts({ core: "adlet-core", bracket: "cela-bracket", stabilizer: "hinta-stabilizer" }),
+    );
+    expect(hound.slots[4]!.polarity).toBe("madurai");
+  });
+
+  it("rejects missing, wrong and unknown parts", () => {
+    const codes = (r: ReturnType<typeof build>) => r.errors.map((e) => e.code);
+    expect(
+      codes(build("para-moa", [], parts({ core: "drex-core", bracket: "tian-bracket" }))),
+    ).toEqual(["MISSING_PART"]);
+    expect(
+      codes(
+        build(
+          "para-moa",
+          [],
+          parts({ core: "garmr-core", gyro: "trux-gyro", bracket: "tian-bracket" }),
+        ),
+      ),
+    ).toEqual(["WRONG_PART"]);
+    expect(
+      codes(
+        build(
+          "hec-hound",
+          [],
+          parts({
+            core: "adlet-core",
+            gyro: "trux-gyro",
+            bracket: "cela-bracket",
+            stabilizer: "frak-stabilizer",
+          }),
+        ),
+      ),
+    ).toEqual(["WRONG_PART"]);
+    expect(codes(build("helios-prime", [], parts({})))).toEqual(["NOT_MODULAR"]);
+    expect(
+      codes(
+        build("para-moa", [], parts({ core: "nope", gyro: "trux-gyro", bracket: "tian-bracket" })),
+      ),
+    ).toEqual(["UNKNOWN_PART"]);
+  });
+
+  it("allows Forma only once gilded", () => {
+    const config = createCompanionConfiguration(
+      catalog.companions.get("para-moa")!,
+      catalog.companionParts.values(),
+    );
+    config.slots[5]!.polarityOverride = "madurai";
+    const run = (gilded: boolean) =>
+      calculateCompanionBuild(
+        {
+          companionId: "para-moa",
+          gameDataVersion: "test",
+          configuration: { ...config, modular: { ...config.modular!, gilded } },
+        },
+        catalog,
+      );
+    expect(run(true).valid).toBe(true);
+    expect(run(false).errors.map((e) => e.code)).toEqual(["NOT_GILDED"]);
+  });
+
+  it("limits MOA precepts to 2 and Hound precepts to one of each kind", () => {
+    const moa = build("para-moa", ["whiplash-mine", "anti-grav-grenade", "stasis-field"]);
+    expect(moa.errors.map((e) => [e.code, e.slotId])).toEqual([["PRECEPT_LIMIT", "mod-3"]]);
+    const hound = build("hec-hound", [
+      "null-audit",
+      "reflex-denial",
+      "aerial-prospectus",
+      "repo-audit",
+    ]);
+    // The wiki lists each Hound group's precepts as incompatible with each other.
+    expect(hound.errors.map((e) => [e.code, e.slotId])).toEqual([["DUPLICATE_MOD", "mod-4"]]);
+    expect(hound.precepts.map((p) => p.modId)).toEqual([
+      "null-audit",
+      "reflex-denial",
+      "aerial-prospectus",
+    ]);
+  });
+
+  it("keeps MOA precepts off Hounds and sentinels", () => {
+    expect(build("hec-hound", ["whiplash-mine"]).errors[0]?.code).toBe("WRONG_COMPANION");
+    expect(build("helios-prime", ["null-audit"]).errors[0]?.code).toBe("WRONG_COMPANION");
+    expect(build("para-moa", ["vacuum", "link-vitality"]).valid).toBe(true);
   });
 });

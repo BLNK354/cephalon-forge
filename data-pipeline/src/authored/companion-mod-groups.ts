@@ -25,6 +25,3 @@ export const COMPANION_MOD_GROUPS: Record<string, string[]> = {
   Moa: ["MOA_MOD"],
   Hound: ["ZANUKA_MOD"],
 };
-
-/** Companion types we build in this release. Hounds and MOAs arrive with their parts. */
-export const LATER_COMPANION_TARGETS = new Set(["Moa", "Hound"]);

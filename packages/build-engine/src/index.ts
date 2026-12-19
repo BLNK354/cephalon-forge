@@ -6,10 +6,12 @@ export {
 } from "./version";
 export {
   calculateCompanionBuild,
+  chosenCompanionParts,
   companionRank30Stats,
   companionSlotLayout,
   companionSlotProblem,
   createCompanionConfiguration,
+  defaultModularConfiguration,
   SENTINEL_RANK_30_MULTIPLIER,
   type CompanionCalculationResult,
   type CompanionCatalog,
@@ -19,6 +21,7 @@ export {
   type CompanionSlotResult,
   type CompanionStatId,
   type CompanionStatLine,
+  type ModularConfiguration,
 } from "./companion";
 export {
   EQUIPMENT_KINDS,

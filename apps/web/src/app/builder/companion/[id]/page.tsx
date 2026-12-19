@@ -6,6 +6,7 @@ import {
   companions,
   getCompanion,
   getModsForCompanion,
+  getPartsForCompanion,
   getWeapon,
   manifest,
   weapons,
@@ -28,13 +29,27 @@ export async function generateMetadata(
   return { title: companion ? `${companion.name} build` : "Companion builder" };
 }
 
-/** A beast's own claws; for a sentinel, every robotic weapon it can carry. */
+const isHoundWeapon = (w: { compatibilityTags: string[] }) =>
+  w.compatibilityTags.includes("HOUND_WEAPON");
+
+/**
+ * A beast's own claws; for a Hound, every Hound weapon (its Model's first); for a sentinel
+ * or MOA, every other robotic weapon.
+ */
 function weaponsFor(companion: Companion): CompanionWeaponLink[] {
-  if (companion.weaponId) {
-    const claws = getWeapon(companion.weaponId);
-    return claws ? [{ id: claws.id, name: claws.name }] : [];
+  const link = (w: { id: string; name: string }) => ({ id: w.id, name: w.name });
+  if (companion.class === "beast") {
+    const claws = companion.weaponId ? getWeapon(companion.weaponId) : undefined;
+    return claws ? [link(claws)] : [];
   }
-  return weapons.filter((w) => w.companion === "robotic").map((w) => ({ id: w.id, name: w.name }));
+  const robotic = weapons.filter((w) => w.companion === "robotic");
+  if (companion.modular === "hound") {
+    return robotic
+      .filter(isHoundWeapon)
+      .sort((a, b) => Number(b.id === companion.weaponId) - Number(a.id === companion.weaponId))
+      .map(link);
+  }
+  return robotic.filter((w) => !isHoundWeapon(w)).map(link);
 }
 
 export default function CompanionBuilderPage(props: PageProps<"/builder/companion/[id]">) {
@@ -58,6 +73,7 @@ async function Editor({ params }: { params: Promise<{ id: string }> }) {
     <CompanionEditor
       companion={companion}
       mods={mods}
+      parts={getPartsForCompanion(companion)}
       weapons={weaponsFor(companion)}
       gameDataVersion={manifest.version}
     />

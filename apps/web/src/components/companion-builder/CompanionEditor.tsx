@@ -3,7 +3,13 @@
 import Link from "next/link";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { modDrain, modFamily, STANDARD_POLARITIES, UNIVERSAL } from "@cephalon-forge/build-engine";
-import type { Companion, CompanionMod } from "@cephalon-forge/shared";
+import {
+  MODULAR_COMPANION_PARTS,
+  type Companion,
+  type CompanionMod,
+  type CompanionPart,
+  type CompanionPartKind,
+} from "@cephalon-forge/shared";
 import { GameArt } from "@/components/game/GameArt";
 import { ModCardFace, rarityClass } from "@/components/game/ItemCards";
 import { PolarityGlyph } from "@/components/game/PolarityGlyph";
@@ -32,7 +38,33 @@ export interface CompanionWeaponLink {
 }
 
 const CLASS_LABEL = { robotic: "Sentinel", beast: "Beast" } as const;
+const PART_LABEL: Record<CompanionPartKind, string> = {
+  core: "Core",
+  gyro: "Gyro",
+  bracket: "Bracket",
+  stabilizer: "Stabilizer",
+};
+const STAT_NAMES = [
+  ["health", "Health"],
+  ["shield", "Shields"],
+  ["armor", "Armor"],
+] as const;
 
+/** "+10% Health, −5% Armor" (doubled when gilded), "450 base Health", "Vazarin slot". */
+function partSummary(part: CompanionPart, gilded: boolean, modName?: string): string {
+  const bits: string[] = [];
+  if (part.baseStats) {
+    bits.push(STAT_NAMES.map(([id, label]) => `${part.baseStats![id]} ${label}`).join(", "));
+  }
+  for (const [id, label] of STAT_NAMES) {
+    const v = part.statBonus[id] * (gilded ? 2 : 1);
+    if (v !== 0)
+      bits.push(`${v > 0 ? "+" : "−"}${Number((Math.abs(v) * 100).toFixed(1))}% ${label}`);
+  }
+  if (part.polarity) bits.push(`${polarityLabel(part.polarity)} slot`);
+  if (modName) bits.push(`comes with ${modName}`);
+  return bits.join(" · ") || "No stat changes";
+}
 function Header() {
   const companion = useCompanionEditor((s) => s.companion);
   const reactor = useCompanionEditor((s) => s.configuration.orokinReactor);
@@ -101,16 +133,95 @@ function CompanionCard() {
         />
       </div>
       <p className="mt-2 text-center text-sm text-slate-400">
-        {CLASS_LABEL[companion.class]} · {companion.type}
+        {companion.modular ? "Robotic" : CLASS_LABEL[companion.class]} · {companion.type}
       </p>
     </div>
+  );
+}
+
+/** A MOA's or Hound's parts, and whether it's gilded. */
+function PartsPanel() {
+  const companion = useCompanionEditor((s) => s.companion);
+  const modular = useCompanionEditor((s) => s.configuration.modular);
+  const choosePart = useCompanionEditor((s) => s.choosePart);
+  const toggleGilded = useCompanionEditor((s) => s.toggleGilded);
+  const { parts, modById } = useCompanionCatalog();
+  if (!companion.modular || !modular) return null;
+  const gilded = modular.gilded;
+  return (
+    <section aria-labelledby="parts-heading" className="hud p-4">
+      <h2 id="parts-heading" className="hud-title">
+        Parts
+      </h2>
+      <label className="mt-3 flex min-h-9 items-center gap-2 text-sm text-slate-200">
+        <input
+          type="checkbox"
+          checked={gilded}
+          onChange={(e) => toggleGilded(e.target.checked)}
+          className="h-4 w-4 accent-cyan-400"
+        />
+        Gilded
+      </label>
+      <p className="text-xs text-slate-500">
+        Gilding doubles the parts&apos; bonuses and allows Forma.
+      </p>
+      <div className="mt-3 space-y-3">
+        {MODULAR_COMPANION_PARTS[companion.modular].map((kind) => {
+          const options = parts.filter((p) => p.part === kind);
+          const chosen = options.find((p) => p.id === modular[kind]);
+          const precept = chosen?.preceptModId ? modById.get(chosen.preceptModId)?.name : undefined;
+          return (
+            <div key={kind} className="flex gap-3">
+              <GameArt
+                folder="companion-parts"
+                id={chosen?.id ?? ""}
+                className="h-12 w-12 shrink-0 object-contain"
+                fallback={<span className="h-12 w-12 shrink-0" />}
+              />
+              <div className="min-w-0 flex-1">
+                <label className="block text-xs text-slate-400" htmlFor={`part-${kind}`}>
+                  {PART_LABEL[kind]}
+                </label>
+                <select
+                  id={`part-${kind}`}
+                  value={modular[kind] ?? ""}
+                  onChange={(e) => choosePart(kind, e.target.value)}
+                  className="mt-1 w-full rounded-md border border-slate-700 bg-slate-900 px-2 py-1.5 text-sm text-slate-100 focus-visible:outline-2 focus-visible:outline-cyan-300"
+                >
+                  {!chosen && <option value="">Choose…</option>}
+                  {options.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.name}
+                    </option>
+                  ))}
+                </select>
+                {chosen && (
+                  <p className="mt-1 text-xs text-slate-400">
+                    {partSummary(chosen, gilded, precept)}
+                  </p>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
   );
 }
 
 /** Health, shields and armour at rank 30, after mods. */
 function CompanionStatsPanel() {
   const result = useCompanionCalculation();
-  const grows = useCompanionEditor((s) => s.companion.statsGrowWithRank);
+  const companion = useCompanionEditor((s) => s.companion);
+  const grows = companion.statsGrowWithRank;
+  const note =
+    companion.modular === "moa"
+      ? "A MOA has 350 of each to start with; its Core and Gyro add to that."
+      : companion.modular === "hound"
+        ? "A Hound's Core sets its base stats; its Bracket adds to them."
+        : grows
+          ? "A sentinel's stats grow to 3.5× by rank 30."
+          : "Beasts have their full stats from rank 0.";
   return (
     <section aria-labelledby="companion-stats-heading" className="hud p-4">
       <h2 id="companion-stats-heading" className="hud-title">
@@ -122,6 +233,15 @@ function CompanionStatsPanel() {
             <dt className="text-slate-400">{line.label}</dt>
             <dd className="font-mono text-slate-100">
               {Math.round(line.value)}
+              {line.partBonus !== 0 && (
+                <span
+                  className={`ml-2 text-xs ${line.partBonus > 0 ? "text-sky-300" : "text-rose-300"}`}
+                  title="From its parts"
+                >
+                  {line.partBonus > 0 ? "+" : "−"}
+                  {Number((Math.abs(line.partBonus) * 100).toFixed(1))}% parts
+                </span>
+              )}
               {line.bonus !== 0 && (
                 <span className="ml-2 text-xs text-emerald-300">
                   {line.bonus > 0 ? "+" : ""}
@@ -133,10 +253,8 @@ function CompanionStatsPanel() {
         ))}
       </dl>
       <p className="mt-3 text-xs text-slate-500">
-        {grows
-          ? "A sentinel's stats grow to 3.5× by rank 30."
-          : "Beasts have their full stats from rank 0."}{" "}
-        Link mods add a share of your Warframe&apos;s stats, so they aren&apos;t counted here.
+        {note} Link mods add a share of your Warframe&apos;s stats, so they aren&apos;t counted
+        here.
       </p>
     </section>
   );
@@ -176,16 +294,19 @@ function WeaponPanel({ weapons }: { weapons: CompanionWeaponLink[] }) {
   const companion = useCompanionEditor((s) => s.companion);
   if (weapons.length === 0) return null;
   const beast = companion.class === "beast";
+  const hound = companion.modular === "hound";
+  const heading = beast ? "Claws" : hound ? "Hound weapons" : "Robotic weapons";
+  const text = beast
+    ? "Its claws are built and saved on their own, like a melee weapon."
+    : hound
+      ? `This Model comes with ${weapons[0]?.name}, but any Hound can carry any of these. They're built and saved on their own.`
+      : "Any sentinel or MOA can carry any of these. They're built and saved on their own.";
   return (
     <section aria-labelledby="companion-weapon-heading" className="hud p-4">
       <h2 id="companion-weapon-heading" className="hud-title">
-        {beast ? "Claws" : "Sentinel weapons"}
+        {heading}
       </h2>
-      <p className="mt-2 text-sm text-slate-400">
-        {beast
-          ? "Its claws are built and saved on their own, like a melee weapon."
-          : "Any sentinel can carry any of these. They're built and saved on their own."}
-      </p>
+      <p className="mt-2 text-sm text-slate-400">{text}</p>
       <ul className="mt-2 flex flex-wrap gap-2">
         {weapons.map((w) => (
           <li key={w.id}>
@@ -495,6 +616,7 @@ function SidePanels({
   const result = useCompanionCalculation();
   return column === "left" ? (
     <>
+      <PartsPanel />
       <CapacityPanel result={result} />
       <CompanionStatsPanel />
       <WeaponPanel weapons={weapons} />
@@ -512,6 +634,7 @@ function SidePanels({
 export function CompanionEditor(props: {
   companion: Companion;
   mods: CompanionMod[];
+  parts: CompanionPart[];
   weapons: CompanionWeaponLink[];
   gameDataVersion: string;
 }) {
@@ -519,6 +642,7 @@ export function CompanionEditor(props: {
     <CompanionEditorProvider
       companion={props.companion}
       mods={props.mods}
+      parts={props.parts}
       gameDataVersion={props.gameDataVersion}
     >
       <UnsavedChangesGuard />

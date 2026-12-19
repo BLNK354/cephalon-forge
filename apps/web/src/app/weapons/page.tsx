@@ -26,8 +26,8 @@ export default function WeaponsPage() {
       </h1>
       <p className="mt-2 max-w-2xl text-slate-400">
         Every primary, secondary and melee weapon in the current data release, and the weapons of
-        sentinels and beasts. Pick one to see its stats, attacks, polarities and the mods made for
-        it. Kitguns and Zaws come later.
+        companions (sentinels, MOAs, Hounds and beasts). Pick one to see its stats, attacks,
+        polarities and the mods made for it. Kitguns and Zaws come later.
       </p>
       <div className="mt-8">
         <WeaponCatalog weapons={summaries} />

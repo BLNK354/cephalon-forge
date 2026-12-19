@@ -7,7 +7,7 @@ import type { Weapon, WeaponArcane, WeaponMod } from "@cephalon-forge/shared";
 import { GameArt } from "@/components/game/GameArt";
 import { CapacityPanel, IssuesPanel } from "@/components/builder/StatusPanels";
 import { CoveragePanel } from "@/components/builder/StatsPanel";
-import { COMPANION_WEAPON_LABEL, SLOT_LABEL, TYPE_LABEL } from "@/components/weapons/labels";
+import { companionWeaponLabel, SLOT_LABEL, TYPE_LABEL } from "@/components/weapons/labels";
 import { WeaponBuildLoader } from "./WeaponBuildLoader";
 import { WeaponRemixLoader } from "./WeaponRemixLoader";
 import { WeaponCollection } from "./WeaponCollection";
@@ -110,7 +110,7 @@ function WeaponCard() {
         />
       </div>
       <p className="mt-2 text-center text-sm text-slate-400">
-        {weapon.companion ? `${COMPANION_WEAPON_LABEL[weapon.companion]} · ` : ""}
+        {weapon.companion ? `${companionWeaponLabel(weapon)} · ` : ""}
         {SLOT_LABEL[weapon.slot]} · {TYPE_LABEL[weapon.type]} · {weapon.trigger}
       </p>
     </div>

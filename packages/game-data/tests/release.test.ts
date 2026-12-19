@@ -6,6 +6,7 @@ import {
   ArcaneListSchema,
   CompanionListSchema,
   CompanionModListSchema,
+  CompanionPartListSchema,
   GameDataManifestSchema,
   ModListSchema,
   SHARD_COLORS,
@@ -20,10 +21,12 @@ import {
   abilities,
   arcanes,
   companionMods,
+  companionParts,
   companions,
   getArcanesForWeapon,
   getCompanion,
   getModsForCompanion,
+  getPartsForCompanion,
   getModsForWeapon,
   getSpecificMods,
   getSpecificWeaponMods,
@@ -61,6 +64,7 @@ describe("current release", () => {
     expect(WeaponArcaneListSchema.safeParse(currentRelease.weaponArcanes).success).toBe(true);
     expect(CompanionListSchema.safeParse(currentRelease.companions).success).toBe(true);
     expect(CompanionModListSchema.safeParse(currentRelease.companionMods).success).toBe(true);
+    expect(CompanionPartListSchema.safeParse(currentRelease.companionParts).success).toBe(true);
   });
 
   it("has counts matching its manifest", () => {
@@ -75,6 +79,7 @@ describe("current release", () => {
       weaponArcanes: weaponArcanes.length,
       companions: companions.length,
       companionMods: companionMods.length,
+      companionParts: companionParts.length,
     });
   });
 
@@ -90,6 +95,7 @@ describe("current release", () => {
       weaponArcanes,
       companions,
       companionMods,
+      companionParts,
     ]) {
       expect(new Set(list.map((r) => r.id)).size).toBe(list.length);
     }
@@ -150,7 +156,7 @@ describe("companion facts", () => {
   const modIds = (id: string) => getModsForCompanion(getCompanion(id)!).map((m) => m.id);
   const weaponModIds = (id: string) => getModsForWeapon(getWeapon(id)!).map((m) => m.id);
 
-  it("has sentinels and fixed-stat beasts, but not Hounds or MOAs yet", () => {
+  it("has sentinels and fixed-stat beasts", () => {
     expect(getCompanion("helios-prime")).toMatchObject({
       class: "robotic",
       type: "Sentinel",
@@ -165,7 +171,6 @@ describe("companion facts", () => {
       weaponId: "smeeta-claws",
     });
     expect(getCompanion("wyrm-prime")).toBeDefined();
-    expect(companions.some((c) => /Hound|Moa/.test(c.name))).toBe(false);
     for (const c of companions.filter((c) => c.class === "beast")) {
       expect(getWeapon(c.weaponId!)?.companion, c.id).toBe("beast");
     }
@@ -203,6 +208,61 @@ describe("companion facts", () => {
     expect(weaponModIds("smeeta-claws")).not.toContain("organ-shatter");
     expect(weaponModIds("chesa-claws")).not.toContain("swipe");
     expect(weaponModIds("nikana-prime")).not.toContain("maul");
+  });
+
+  it("lists MOAs and Hounds by Model, with every part they're built from", () => {
+    expect(getCompanion("para-moa")).toMatchObject({
+      class: "robotic",
+      type: "MOA",
+      modular: "moa",
+      stats: { health: 350, shield: 350, armor: 350 },
+      polarities: ["penjaga", "penjaga", "penjaga", "penjaga"],
+      weaponId: null,
+    });
+    expect(getCompanion("bhaira-hound")).toMatchObject({ modular: "hound", weaponId: "lacerten" });
+    expect(companions.filter((c) => c.modular === "moa")).toHaveLength(4);
+    expect(companions.filter((c) => c.modular === "hound")).toHaveLength(3);
+    const kinds = (id: string) => getPartsForCompanion(getCompanion(id)!).map((p) => p.part);
+    expect(kinds("para-moa").filter((k) => k === "gyro")).toHaveLength(8);
+    expect(new Set(kinds("para-moa"))).toEqual(new Set(["core", "gyro", "bracket"]));
+    expect(new Set(kinds("hec-hound"))).toEqual(new Set(["core", "bracket", "stabilizer"]));
+    expect(companionParts).toHaveLength(26);
+    // The wiki's numbers (as built; gilding doubles them).
+    expect(companionParts.find((p) => p.id === "drex-core")?.statBonus).toEqual({
+      health: 0.05,
+      shield: 0.075,
+      armor: 0.025,
+    });
+    expect(companionParts.find((p) => p.id === "garmr-core")?.baseStats).toEqual({
+      health: 350,
+      shield: 350,
+      armor: 450,
+    });
+    expect(companionParts.find((p) => p.id === "tian-bracket")?.polarity).toBe("vazarin");
+    expect(companionParts.find((p) => p.id === "zubb-bracket")?.preceptModId).toBe(
+      "evasive-denial",
+    );
+  });
+
+  it("gives MOAs and Hounds their own precepts, and Hound weapons melee mods", () => {
+    expect(modIds("para-moa")).toEqual(
+      expect.arrayContaining(["whiplash-mine", "hard-engage", "vacuum", "link-vitality"]),
+    );
+    expect(modIds("para-moa")).not.toContain("null-audit");
+    expect(modIds("hec-hound")).toEqual(
+      expect.arrayContaining(["null-audit", "aerial-prospectus"]),
+    );
+    expect(modIds("hec-hound")).not.toContain("whiplash-mine");
+    expect(modIds("helios-prime")).not.toContain("whiplash-mine");
+    expect(companionMods.find((m) => m.id === "hard-engage")).toMatchObject({
+      isPrecept: true,
+      exclusiveGroup: "moa-precept",
+    });
+    expect(getWeapon("akaten")).toMatchObject({ slot: "melee", companion: "robotic" });
+    expect(getWeapon("akaten")?.compatibilityTags).toContain("HOUND_WEAPON");
+    expect(weaponModIds("akaten")).toContain("reach");
+    expect(weaponModIds("akaten")).not.toContain("blood-rush");
+    expect(getWeapon("vulcax")).toMatchObject({ slot: "primary", companion: "robotic" });
   });
 });
 

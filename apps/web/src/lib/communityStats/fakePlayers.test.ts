@@ -37,7 +37,10 @@ function random(seed: number) {
 }
 const rand = random(42);
 const shuffled = <T>(list: readonly T[]) =>
-  [...list].map((x) => ({ x, r: rand() })).sort((a, b) => a.r - b.r).map((p) => p.x);
+  [...list]
+    .map((x) => ({ x, r: rand() }))
+    .sort((a, b) => a.r - b.r)
+    .map((p) => p.x);
 
 /** How a made-up group of players builds one Warframe for one goal. */
 interface Taste {

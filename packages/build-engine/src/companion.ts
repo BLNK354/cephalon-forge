@@ -1,8 +1,13 @@
 import {
+  COMPANION_EXCLUSIVE_GROUP_LIMITS,
+  COMPANION_PART_KINDS,
   companionModFits,
+  MODULAR_COMPANION_PARTS,
   type BuildConfiguration,
   type Companion,
   type CompanionMod,
+  type CompanionPart,
+  type CompanionPartKind,
 } from "@cephalon-forge/shared";
 import { parseEffects } from "./effects";
 import { EQUIPMENT_KINDS } from "./equipment";
@@ -23,7 +28,12 @@ import { COMPANION_CALCULATION_VERSION } from "./version";
 export interface CompanionCatalog {
   companions: ReadonlyMap<string, Companion>;
   companionMods: ReadonlyMap<string, CompanionMod>;
+  /** MOA and Hound parts. */
+  companionParts: ReadonlyMap<string, CompanionPart>;
 }
+
+/** A MOA's or Hound's chosen parts and gilding, as saved in the configuration. */
+export type ModularConfiguration = NonNullable<BuildConfiguration["modular"]>;
 
 /**
  * Input for a companion calculation. The configuration is the same shape as a Warframe's:
@@ -55,9 +65,11 @@ export type CompanionStatId = "health" | "shield" | "armor";
 export interface CompanionStatLine {
   statId: CompanionStatId;
   label: string;
-  /** At rank 30. */
+  /** At rank 30 (a Hound's from its Core). */
   base: number;
-  /** Sum of percent bonuses (+2.5 = +250%). */
+  /** A MOA's or Hound's parts, doubled when gilded (+0.15 = +15%). 0 for others. */
+  partBonus: number;
+  /** Sum of mod percent bonuses (+2.5 = +250%). */
   bonus: number;
   value: number;
 }
@@ -97,23 +109,132 @@ const STAT_LABELS: Record<CompanionStatId, string> = {
   armor: "Armor",
 };
 
-/** The 10 mod slots, with the source's pre-installed polarities filling the first ones. */
-export function companionSlotLayout(companion: Companion): CompanionSlotDefinition[] {
+/**
+ * The 10 mod slots, with the pre-installed polarities filling the first ones. A MOA's
+ * Bracket or a Hound's Stabilizer adds one after its four Penjaga slots (pass the chosen
+ * parts).
+ */
+export function companionSlotLayout(
+  companion: Companion,
+  parts: readonly CompanionPart[] = [],
+): CompanionSlotDefinition[] {
+  const extra = parts.find((p) => p.polarity && p.modular === companion.modular)?.polarity;
+  const polarities = extra ? [...companion.polarities, extra] : companion.polarities;
   return Array.from({ length: EQUIPMENT_KINDS.companion.normalSlots }, (_, i) => ({
     slotId: `mod-${i + 1}`,
     priority: i + 1,
-    defaultPolarity: normalizeSlotPolarity(companion.polarities[i]),
+    defaultPolarity: normalizeSlotPolarity(polarities[i]),
   }));
 }
 
-/** An empty configuration for a companion: no mods, default polarities, no Reactor. */
-export function createCompanionConfiguration(companion: Companion): BuildConfiguration {
+/** The first part of each kind a MOA or Hound needs, gilded. Undefined for other companions. */
+export function defaultModularConfiguration(
+  companion: Companion,
+  parts: Iterable<CompanionPart>,
+): ModularConfiguration | undefined {
+  if (!companion.modular) return undefined;
+  const list = [...parts];
+  const config: ModularConfiguration = { gilded: true };
+  for (const kind of MODULAR_COMPANION_PARTS[companion.modular]) {
+    const first = list.find((p) => p.modular === companion.modular && p.part === kind);
+    if (first) config[kind] = first.id;
+  }
+  return config;
+}
+
+/** The chosen parts that exist, in part order (Core first). */
+export function chosenCompanionParts(
+  modular: ModularConfiguration | undefined,
+  parts: ReadonlyMap<string, CompanionPart>,
+): CompanionPart[] {
+  if (!modular) return [];
+  return COMPANION_PART_KINDS.flatMap((kind) => {
+    const part = modular[kind] ? parts.get(modular[kind]) : undefined;
+    return part ? [part] : [];
+  });
+}
+
+/**
+ * An empty configuration for a companion: no mods, default polarities, no Reactor. MOAs
+ * and Hounds start gilded, with the first part of each kind (pass the catalog's parts).
+ */
+export function createCompanionConfiguration(
+  companion: Companion,
+  parts: Iterable<CompanionPart> = [],
+): BuildConfiguration {
+  const modular = defaultModularConfiguration(companion, parts);
+  const chosen = modular
+    ? chosenCompanionParts(modular, new Map([...parts].map((p) => [p.id, p])))
+    : [];
   return {
     orokinReactor: false,
-    slots: companionSlotLayout(companion).map((s) => ({ slotId: s.slotId, modId: null, rank: 0 })),
+    slots: companionSlotLayout(companion, chosen).map((s) => ({
+      slotId: s.slotId,
+      modId: null,
+      rank: 0,
+    })),
     shards: [],
     arcanes: [],
+    ...(modular ? { modular } : {}),
   };
+}
+
+const PART_LABELS: Record<CompanionPartKind, string> = {
+  core: "Core",
+  gyro: "Gyro",
+  bracket: "Bracket",
+  stabilizer: "Stabilizer",
+};
+
+/** Checks a MOA's or Hound's parts; returns the ones that can be used. */
+function checkModularParts(
+  companion: Companion,
+  modular: ModularConfiguration | undefined,
+  catalog: CompanionCatalog,
+  errors: BuildIssue[],
+): CompanionPart[] {
+  if (!companion.modular) {
+    if (modular) {
+      errors.push({
+        code: "NOT_MODULAR",
+        message: `${companion.name} isn't built from parts.`,
+      });
+    }
+    return [];
+  }
+  const needed: readonly CompanionPartKind[] = MODULAR_COMPANION_PARTS[companion.modular];
+  const chosen: CompanionPart[] = [];
+  for (const kind of COMPANION_PART_KINDS) {
+    const id = modular?.[kind];
+    if (!needed.includes(kind)) {
+      if (id) {
+        errors.push({
+          code: "WRONG_PART",
+          message: `A ${companion.type} has no ${PART_LABELS[kind]}.`,
+        });
+      }
+      continue;
+    }
+    if (!id) {
+      errors.push({
+        code: "MISSING_PART",
+        message: `Choose ${companion.name}'s ${PART_LABELS[kind]}.`,
+      });
+      continue;
+    }
+    const part = catalog.companionParts.get(id);
+    if (!part) {
+      errors.push({ code: "UNKNOWN_PART", message: `Unknown part "${id}".` });
+    } else if (part.modular !== companion.modular || part.part !== kind) {
+      errors.push({
+        code: "WRONG_PART",
+        message: `${part.name} isn't a ${companion.type} ${PART_LABELS[kind]}.`,
+      });
+    } else {
+      chosen.push(part);
+    }
+  }
+  return chosen;
 }
 
 /** Why a mod can't go on this companion, or null when it fits. */
@@ -133,15 +254,30 @@ export function companionSlotProblem(mod: CompanionMod, companion: Companion): B
   return null;
 }
 
-/** A companion's health, shield and armour at rank 30, before mods. */
-export function companionRank30Stats(companion: Companion): Record<CompanionStatId, number> {
+/**
+ * A companion's health, shield and armour at rank 30, before mods and part bonuses. A
+ * Hound's come from its Core (pass the chosen parts).
+ */
+export function companionRank30Stats(
+  companion: Companion,
+  parts: readonly CompanionPart[] = [],
+): Record<CompanionStatId, number> {
+  const core = parts.find((p) => p.baseStats && p.modular === companion.modular)?.baseStats;
+  const base = core ?? companion.stats;
   const m = companion.statsGrowWithRank ? SENTINEL_RANK_30_MULTIPLIER : 1;
   return {
-    health: round(companion.stats.health * m),
-    shield: round(companion.stats.shield * m),
-    armor: round(companion.stats.armor * m),
+    health: round(base.health * m),
+    shield: round(base.shield * m),
+    armor: round(base.armor * m),
   };
 }
+
+const GROUP_LIMIT_TEXT: Record<string, string> = {
+  "moa-precept": "a MOA can equip only 2 of the MOA precepts",
+  "hound-audit": "a Hound can equip only one Audit precept",
+  "hound-denial": "a Hound can equip only one Denial precept",
+  "hound-prospectus": "a Hound can equip only one Prospectus precept",
+};
 
 /** "+125% of Warframe's Max Health": depends on the Warframe, so it isn't counted here. */
 const LINK_LINE = /of Warframe's/i;
@@ -163,7 +299,11 @@ export function calculateCompanionBuild(
   const companion = catalog.companions.get(input.companionId);
   if (!companion) return unknownCompanionResult(input.companionId);
   const config = input.configuration;
-  const layout = companionSlotLayout(companion);
+  const parts = checkModularParts(companion, config.modular, catalog, errors);
+  if (companion.modular) rulesUsed.add("modularParts");
+  // Gilding doubles the parts' bonuses and allows Forma. Only MOAs and Hounds are built ungilded.
+  const gilded = !companion.modular || config.modular?.gilded !== false;
+  const layout = companionSlotLayout(companion, parts);
   const layoutById = new Map(layout.map((s) => [s.slotId, s]));
   const configById = new Map<string, BuildConfiguration["slots"][number]>();
   for (const s of config.slots) {
@@ -194,6 +334,7 @@ export function calculateCompanionBuild(
   }
 
   const families = new Map<string, CompanionMod>();
+  const groupCounts = new Map<string, number>();
   const slots: CompanionSlotResult[] = [];
   const precepts: CompanionPrecept[] = [];
   const coverage: EffectCoverage[] = [];
@@ -215,6 +356,13 @@ export function calculateCompanionBuild(
               : `"${p}" isn't a polarity Forma can apply.`,
           slotId: def.slotId,
         });
+      } else if (!gilded) {
+        errors.push({
+          code: "NOT_GILDED",
+          message: `Gild ${companion.name} before adding Forma.`,
+          slotId: def.slotId,
+        });
+        rulesUsed.add("gilding");
       } else {
         polarity = p;
         rulesUsed.add("formaTypes");
@@ -275,6 +423,21 @@ export function calculateCompanionBuild(
       continue;
     }
     families.set(family, mod);
+
+    if (mod.exclusiveGroup) {
+      rulesUsed.add("modularPreceptLimits");
+      const count = (groupCounts.get(mod.exclusiveGroup) ?? 0) + 1;
+      groupCounts.set(mod.exclusiveGroup, count);
+      const limit = COMPANION_EXCLUSIVE_GROUP_LIMITS[mod.exclusiveGroup] ?? 1;
+      if (count > limit) {
+        errors.push({
+          code: "PRECEPT_LIMIT",
+          message: `${mod.name}: ${GROUP_LIMIT_TEXT[mod.exclusiveGroup] ?? `only ${limit} of these fit`}.`,
+          slotId: def.slotId,
+        });
+        continue;
+      }
+    }
 
     const drain = modDrain(mod, cfg.rank, polarity);
     drain.rules.forEach((r) => rulesUsed.add(r));
@@ -346,13 +509,20 @@ export function calculateCompanionBuild(
     });
   }
 
-  const rank30 = companionRank30Stats(companion);
+  if (parts.length) {
+    rulesUsed.add("gilding");
+  }
+  const rank30 = companionRank30Stats(companion, parts);
+  const partMultiplier = gilded ? 2 : 1;
   const stats = {} as Record<CompanionStatId, number>;
   const statLines: CompanionStatLine[] = (["health", "shield", "armor"] as const).map((id) => {
     const b = round(bonus[id]);
-    const value = round(rank30[id] * (1 + b));
+    // Part bonuses add to mod bonuses (Hound page: "additive with mods like Calculated
+    // Redirection").
+    const partBonus = round(parts.reduce((sum, p) => sum + p.statBonus[id], 0) * partMultiplier);
+    const value = round(rank30[id] * (1 + partBonus + b));
     stats[id] = value;
-    return { statId: id, label: STAT_LABELS[id], base: rank30[id], bonus: b, value };
+    return { statId: id, label: STAT_LABELS[id], base: rank30[id], partBonus, bonus: b, value };
   });
 
   return {

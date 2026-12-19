@@ -34,9 +34,7 @@ export const findWarframe = (name: string): Named | null => warframeIds.get(key(
 
 /** A weapon by its name. "Soma P" is read as "Soma Prime", as players write it. */
 export function findWeapon(name: string): Named | null {
-  return (
-    weaponIds.get(key(name)) ?? weaponIds.get(key(name.replace(/\s+p$/i, " prime"))) ?? null
-  );
+  return weaponIds.get(key(name)) ?? weaponIds.get(key(name.replace(/\s+p$/i, " prime"))) ?? null;
 }
 
 /** The mods the names match, and the names that match none. */

@@ -1,9 +1,5 @@
 import { getApp, getApps, initializeApp } from "firebase/app";
-import {
-  connectFirestoreEmulator,
-  getFirestore,
-  type Firestore,
-} from "firebase/firestore/lite";
+import { connectFirestoreEmulator, getFirestore, type Firestore } from "firebase/firestore/lite";
 import { EMULATOR_HOST, EMULATOR_PORTS, firebaseConfig, useEmulators } from "./config";
 
 let db: Firestore | undefined;

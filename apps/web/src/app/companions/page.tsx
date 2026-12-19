@@ -1,18 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { companions } from "@cephalon-forge/game-data";
+import type { Companion } from "@cephalon-forge/shared";
 import { GameArt } from "@/components/game/GameArt";
 import { DataSourceNote } from "@/components/shared/DataSourceNote";
 
 export const metadata: Metadata = {
   title: "Companions",
-  description: "Pick a sentinel or beast companion to build.",
+  description: "Pick a sentinel, MOA, Hound or beast companion to build.",
 };
 
 const GROUPS = [
-  { class: "robotic", title: "Sentinels" },
-  { class: "beast", title: "Beasts" },
-] as const;
+  { id: "sentinels", title: "Sentinels", match: (c: Companion) => c.type === "Sentinel" },
+  { id: "moas", title: "MOAs", match: (c: Companion) => c.modular === "moa" },
+  { id: "hounds", title: "Hounds", match: (c: Companion) => c.modular === "hound" },
+  { id: "beasts", title: "Beasts", match: (c: Companion) => c.class === "beast" },
+];
 
 export default function CompanionsPage() {
   return (
@@ -21,15 +24,16 @@ export default function CompanionsPage() {
         Companions
       </h1>
       <p className="mt-2 max-w-2xl text-slate-400">
-        Sentinels, Kubrows, Kavats, Vulpaphylas, Predasites and the Helminth Charger. Pick one to
-        build it. Hounds and MOAs, which are built from parts, come later.
+        Sentinels, MOAs, Hounds, Kubrows, Kavats, Vulpaphylas, Predasites and the Helminth Charger.
+        Pick one to build it. A MOA or Hound is listed by its Model; you pick its other parts in the
+        builder.
       </p>
       {GROUPS.map((g) => {
-        const list = companions.filter((c) => c.class === g.class);
+        const list = companions.filter(g.match);
         return (
-          <section key={g.class} aria-labelledby={`${g.class}-heading`} className="mt-8">
+          <section key={g.id} aria-labelledby={`${g.id}-heading`} className="mt-8">
             <h2
-              id={`${g.class}-heading`}
+              id={`${g.id}-heading`}
               className="font-display text-2xl font-semibold tracking-wide text-slate-100 uppercase"
             >
               {g.title}{" "}

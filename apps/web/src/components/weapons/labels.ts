@@ -1,4 +1,4 @@
-import type { DamageType, WeaponSlot, WeaponType } from "@cephalon-forge/shared";
+import type { DamageType, Weapon, WeaponSlot, WeaponType } from "@cephalon-forge/shared";
 
 export const SLOT_LABEL: Record<WeaponSlot, string> = {
   primary: "Primary",
@@ -6,11 +6,17 @@ export const SLOT_LABEL: Record<WeaponSlot, string> = {
   melee: "Melee",
 };
 
-/** Companion weapons: sentinels' robotic weapons and beasts' claws. */
-export const COMPANION_WEAPON_LABEL: Record<"robotic" | "beast", string> = {
-  robotic: "Sentinel weapon",
-  beast: "Beast claws",
-};
+/**
+ * What kind of companion weapon this is: a robotic weapon (sentinels and MOAs), a Hound
+ * weapon or beast claws. Null for the player's own weapons.
+ */
+export function companionWeaponLabel(
+  weapon: Pick<Weapon, "companion" | "compatibilityTags">,
+): string | null {
+  if (weapon.companion === "beast") return "Beast claws";
+  if (weapon.companion !== "robotic") return null;
+  return weapon.compatibilityTags.includes("HOUND_WEAPON") ? "Hound weapon" : "Robotic weapon";
+}
 
 export const TYPE_LABEL: Record<WeaponType, string> = {
   rifle: "Rifle",

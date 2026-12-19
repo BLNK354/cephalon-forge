@@ -81,3 +81,66 @@ test("a companion build saves, opens from My builds and deletes", async ({ page 
   await expect(page).toHaveURL("/builds");
   await expect(page.getByRole("listitem").filter({ hasText: "Smeeta test" })).toHaveCount(0);
 });
+
+test("a MOA is built from parts, and gilding doubles their bonuses", async ({ page }) => {
+  await page.goto("/companions");
+  await expect(page.getByRole("heading", { name: /^MOAs/ })).toBeVisible();
+  await page.goto("/builder/companion/para-moa");
+  await waitForEditor(page);
+  const parts = page.getByRole("region", { name: "Parts" });
+  const health = page
+    .getByRole("region", { name: "Stats at rank 30" })
+    .getByText("Health")
+    .locator("..");
+
+  // The MOA page's highest health: Lehan Core and Atheca Gyro, gilded (472.5).
+  await parts.getByLabel("Core").selectOption({ label: "Lehan Core" });
+  await parts.getByLabel("Gyro").selectOption({ label: "Atheca Gyro" });
+  await expect(health).toContainText("473");
+  await expect(parts).toContainText("+20% Health");
+  await parts.getByLabel("Gilded").uncheck();
+  await expect(health).toContainText("411");
+
+  // Its Bracket adds a polarity after the four Penjaga slots; Forma needs gilding.
+  await parts.getByLabel("Bracket").selectOption({ label: "Tian Bracket" });
+  await expect(slot(page, "Mod 5")).toHaveAccessibleName(/Vazarin/);
+  await slot(page, "Mod 6").click();
+  await panel(page).getByRole("button", { name: "Naramon" }).click();
+  const issues = page.getByRole("region", { name: "Validation" });
+  await expect(issues).toContainText("Gild Para Moa before adding Forma.");
+  await parts.getByLabel("Gilded").check();
+  await expect(issues).not.toContainText("Gild Para Moa");
+
+  // Two MOA precepts at most.
+  await equipMod(page, "Mod 1", "Whiplash Mine");
+  await equipMod(page, "Mod 2", "Anti-Grav Grenade");
+  await equipMod(page, "Mod 3", "Stasis Field");
+  await expect(issues).toContainText("a MOA can equip only 2 of the MOA precepts");
+
+  await expect(page.getByRole("region", { name: "Robotic weapons" })).toContainText("Build Vulcax");
+});
+
+test("a Hound build keeps its parts when saved", async ({ page }) => {
+  await signUp(page);
+  await page.goto("/builder/companion/hec-hound");
+  await waitForEditor(page);
+  await expect(page.getByRole("region", { name: "Hound weapons" })).toContainText(
+    "This Model comes with Akaten",
+  );
+  const parts = page.getByRole("region", { name: "Parts" });
+  await parts.getByLabel("Core").selectOption({ label: "Raiju Core" });
+  await parts.getByLabel("Bracket").selectOption({ label: "Urga Bracket" });
+  await expect(parts).toContainText("comes with Diversified Denial");
+  const health = page
+    .getByRole("region", { name: "Stats at rank 30" })
+    .getByText("Health")
+    .locator("..");
+  // Raiju's 450 base Health, +30% from a gilded Urga Bracket.
+  await expect(health).toContainText("585");
+  await page.getByLabel("Build name").fill("Hec test");
+  await save(page);
+
+  await page.reload();
+  await expect(parts.getByLabel("Core")).toHaveValue("raiju-core");
+  await expect(health).toContainText("585");
+});

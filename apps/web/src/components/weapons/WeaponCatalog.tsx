@@ -11,7 +11,7 @@ export interface WeaponSummary {
   name: string;
   slot: WeaponSlot;
   className: string;
-  /** Sentinel weapons and beast claws. */
+  /** Robotic weapons, Hound weapons and beast claws. */
   companion: boolean;
 }
 

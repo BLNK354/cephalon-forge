@@ -14,7 +14,8 @@ import { getAdminApp } from "./firebase/admin";
 
 const MAX_PER_DAY = 3;
 
-const answer = (status: number, error?: string) => Response.json(error ? { error } : {}, { status });
+const answer = (status: number, error?: string) =>
+  Response.json(error ? { error } : {}, { status });
 
 async function readBody(request: Request): Promise<Record<string, unknown>> {
   const body: unknown = await request.json().catch(() => null);

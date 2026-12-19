@@ -48,11 +48,13 @@ service cloud.firestore {
         && shortString(d.warframeId, 128)
         && (!('basedOn' in d) || shortString(d.basedOn, 128))
         && (!('remix' in d) || (d.remix == true && 'basedOn' in d))
-        && !('riven' in d.configuration);
+        && !('riven' in d.configuration)
+        && !('modular' in d.configuration);
     }
 
     // Weapons and companions have no Archon Shard slots. Credit works as for Warframe builds.
     // Companions (V0.6) also have no arcanes or Riven, and can't be shared or copied yet.
+    // Only companion builds carry `modular` (a MOA's or Hound's parts).
     function weaponBuild(d) {
       return d.keys().hasOnly(buildFields().concat(['kind', 'itemId', 'basedOn', 'remix']))
         && d.keys().hasAll(buildFields().concat(['kind', 'itemId']))
@@ -61,6 +63,7 @@ service cloud.firestore {
         && (!('basedOn' in d) || shortString(d.basedOn, 128))
         && (!('remix' in d) || (d.remix == true && 'basedOn' in d))
         && d.configuration.shards.size() == 0
+        && (d.kind == 'companion' || !('modular' in d.configuration))
         && (d.kind != 'companion'
           || (d.configuration.arcanes.size() == 0
             && !('riven' in d.configuration)
@@ -82,10 +85,23 @@ service cloud.firestore {
         && r.stats is list && r.stats.size() >= 1 && r.stats.size() <= 4;
     }
 
+    // A MOA's or Hound's parts (part ids) and whether it's gilded.
+    function validModular(m) {
+      return m is map
+        && m.keys().hasOnly(['gilded', 'core', 'gyro', 'bracket', 'stabilizer'])
+        && m.keys().hasAll(['gilded'])
+        && m.gilded is bool
+        && (!('core' in m) || shortString(m.core, 128))
+        && (!('gyro' in m) || shortString(m.gyro, 128))
+        && (!('bracket' in m) || shortString(m.bracket, 128))
+        && (!('stabilizer' in m) || shortString(m.stabilizer, 128));
+    }
+
     function validConfiguration(c) {
       return c is map
-        && c.keys().hasOnly(['orokinReactor', 'slots', 'shards', 'arcanes', 'riven'])
+        && c.keys().hasOnly(['orokinReactor', 'slots', 'shards', 'arcanes', 'riven', 'modular'])
         && (!('riven' in c) || validRiven(c.riven))
+        && (!('modular' in c) || validModular(c.modular))
         && c.keys().hasAll(['orokinReactor', 'slots', 'shards', 'arcanes'])
         && c.orokinReactor is bool
         && c.slots is list && c.slots.size() <= 32

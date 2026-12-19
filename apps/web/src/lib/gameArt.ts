@@ -10,7 +10,8 @@ export type ArtFolder =
   | "weapon-mods"
   | "weapon-arcanes"
   | "companions"
-  | "companion-mods";
+  | "companion-mods"
+  | "companion-parts";
 
 /**
  * Set NEXT_PUBLIC_GAME_ART=off to run the site without any of Digital Extremes' art.

@@ -97,6 +97,25 @@ them.
   page); claws have a pre-installed Catalyst and a posture slot (Kavat page); companions have 10
   mod slots and 30 capacity.
 
+**MOAs and Hounds** (from release v6):
+
+- The Models ("Para Moa", "Bhaira Hound") and parts ("Drex Core", "Frak Stabilizer") come from
+  `Pets.json`, which has no stats for them. Their stats, the base 350 health, shields and armour,
+  the four Penjaga slots, each part's extra polarity and precept, and each Hound Model's weapon
+  are written by hand in `data-pipeline/src/authored/companion-parts.ts` from
+  [MOA (Companion)](<https://wiki.warframe.com/w/MOA_(Companion)>) rev 2822726 and
+  [Hound (Companion)](<https://wiki.warframe.com/w/Hound_(Companion)>) rev 2833726, read
+  2026-12-19. The build fails when a part in the source has no entry there, or the other way
+  round. Recheck them when those pages change.
+- Bonuses are stored as built. The MOA page's gallery gives those, and its crafting tables give
+  the gilded values (twice as much), which match its stat ranges; the Hound page says Bracket
+  bonuses double once gilded.
+- Which MOA and Hound precepts limit each other is written by hand too (`EXCLUSIVE_PRECEPTS`).
+  Hard Engage counts as a precept although its path doesn't say so.
+- Hound weapons and the five MOA-era robotic rifles come from `SentinelWeapons.json` and the
+  wiki's companion weapon table like sentinel weapons. Hound weapons (class "Melee") take the
+  melee mods the wiki doesn't mark as not for `HOUND_WEAPON`.
+
 Recheck the revisions when a game update adds weapons, classes or companions: update them in
 `data-pipeline/src/config.ts`, fetch again and read the build report.
 
@@ -115,7 +134,7 @@ Recheck this file by hand when a game update changes shards; the importer can't 
 
 ## Images
 
-Frame portraits, weapon and companion pictures, mod art, arcane, shard, Forma and Reactor icons come from the `data/img` folder of
+Frame portraits, weapon, companion and MOA and Hound part pictures, mod art, arcane, shard, Forma and Reactor icons come from the `data/img` folder of
 the same pinned warframe-items tag. `pnpm data:images` downloads, shrinks and saves them in
 `apps/web/public/game`, named by our own ids. Run it again after publishing a data release. Beast
 claws have no picture in the source, so they show their name instead.

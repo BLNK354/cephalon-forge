@@ -109,6 +109,12 @@ const jobs: Job[] = [
     imageName: companionImages.get(c.source.uniqueName),
     size: 384,
   })),
+  ...catalog.companionParts.map((p) => ({
+    folder: "companion-parts",
+    id: p.id,
+    imageName: companionImages.get(p.source.uniqueName),
+    size: 160,
+  })),
   ...catalog.companionMods.map((m) => ({
     folder: "companion-mods",
     id: m.id,

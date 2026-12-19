@@ -16,6 +16,7 @@ export const CATALOG_FILES = {
   weaponArcanes: "weapon-arcanes.json",
   companions: "companions.json",
   companionMods: "companion-mods.json",
+  companionParts: "companion-parts.json",
 } as const satisfies Record<keyof Catalog, string>;
 
 export function sha256(data: string | Buffer): string {

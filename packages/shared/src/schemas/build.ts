@@ -61,6 +61,16 @@ export const BuildConfigurationSchema = z.object({
   arcanes: z.array(ArcaneSlotSchema).max(8),
   /** Weapon builds only. */
   riven: RivenSchema.optional(),
+  /** MOA and Hound builds only: the chosen parts (part ids) and whether it's gilded. */
+  modular: z
+    .object({
+      gilded: z.boolean(),
+      core: Id.optional(),
+      gyro: Id.optional(),
+      bracket: Id.optional(),
+      stabilizer: Id.optional(),
+    })
+    .optional(),
 });
 
 export type RivenStat = z.infer<typeof RivenStatSchema>;

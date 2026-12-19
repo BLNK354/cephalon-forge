@@ -3,7 +3,11 @@ import { checkCatalog, type Catalog } from "./checks";
 import type { IssueLog } from "./issues";
 import { ARCHON_SHARDS } from "./authored/shards";
 import { normalizeArcanes, normalizeWeaponArcanes } from "./normalize/arcanes";
-import { normalizeCompanionMods, normalizeCompanions } from "./normalize/companions";
+import {
+  normalizeCompanionMods,
+  normalizeCompanionParts,
+  normalizeCompanions,
+} from "./normalize/companions";
 import { normalizeMods } from "./normalize/mods";
 import { normalizeWarframes } from "./normalize/warframes";
 import { normalizeWeaponMods } from "./normalize/weapon-mods";
@@ -50,6 +54,7 @@ export function buildCatalog(
   const weaponArcanes = normalizeWeaponArcanes(rawArcanes, dataset, log);
   const companions = normalizeCompanions(rawCompanions, weapons.weapons, wiki, dataset, log);
   const companionMods = normalizeCompanionMods(rawMods, companions.companions, wiki, dataset, log);
+  const companionParts = normalizeCompanionParts(rawCompanions, companionMods.mods, dataset, log);
 
   const byId = <T extends { id: string }>(list: T[]) =>
     [...list].sort((a, b) => a.id.localeCompare(b.id));
@@ -64,6 +69,7 @@ export function buildCatalog(
     weaponArcanes: byId(weaponArcanes.arcanes),
     companions: [...companions.companions].sort((a, b) => a.name.localeCompare(b.name)),
     companionMods: byId(companionMods.mods),
+    companionParts: byId(companionParts),
   };
   checkCatalog(catalog, log);
   return {

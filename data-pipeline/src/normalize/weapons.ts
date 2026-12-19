@@ -39,7 +39,6 @@ const EXCLUDED_TYPES: Record<string, string> = {
 };
 
 const COMPANION_WEAPON_CATEGORY = "SentinelWeapons";
-const LATER_COMPANION_WEAPONS = "MOA or Hound weapon (planned with Hounds and MOAs)";
 
 /**
  * Robotic weapons by the wiki's class: each takes the mods of its type (Sentinel page,
@@ -52,6 +51,8 @@ const ROBOTIC_BY_CLASS: Record<string, { slot: WeaponSlot; type: WeaponType }> =
   Shotgun: { slot: "primary", type: "shotgun" },
   Pistol: { slot: "secondary", type: "pistol" },
   Glaive: { slot: "melee", type: "melee" },
+  /** Hound weapons: "Hound weapons use Melee Mods" (Hound (Companion) page). */
+  Melee: { slot: "melee", type: "melee" },
 };
 
 /** Beasts whose claws aren't built yet: Venari belongs to Khora's ability. */
@@ -231,10 +232,6 @@ function roboticWeapon(
   excluded: { name: string; reason: string }[],
 ): Weapon | null {
   const info = wiki.weapons.get(raw.uniqueName);
-  if (/\/MoaPets\/|\/ZanukaPets\//.test(raw.uniqueName) || info?.Slot === "Hound") {
-    excluded.push({ name: raw.name, reason: LATER_COMPANION_WEAPONS });
-    return null;
-  }
   if (!info) {
     log.warn("NOT_ON_WIKI", `${raw.name} (${raw.uniqueName}) has no wiki entry, so no class`);
     excluded.push({ name: raw.name, reason: `no wiki entry for ${raw.uniqueName}` });

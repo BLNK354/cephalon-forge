@@ -1,6 +1,6 @@
 # Plan: all equipment and loadouts (V0.6)
 
-Status: in progress. Phase A (weapons) done; Phase B step 8 (sentinels, beasts and their weapons) done.
+Status: in progress. Phase A (weapons) done; Phase B steps 8 (sentinels, beasts and their weapons) and 9 (MOAs and Hounds) done.
 
 ## The idea
 
@@ -223,10 +223,27 @@ and a built-in Catalyst. Companion builds save privately (kind `companion`) and 
 builds; companion weapons save as primary, secondary or melee builds. Sharing companion builds
 comes with loadouts; the build maker comes in step 10.
 
-**9. Hounds and MOAs**
+**9. Hounds and MOAs** (done)
 
 They're built from parts. We write the part stats by hand from the wiki, with credit, and check
 that every part has stats.
+
+As built: data release v6 lists the 4 MOA and 3 Hound Models as companions (`modular: "moa"` or
+`"hound"`) and their 26 parts in `companion-parts.json`. The source names the parts but has no
+stats, so `authored/companion-parts.ts` holds them, from the MOA and Hound wiki pages with their
+revisions; the build fails when a part in the source has no stats or the other way round. Their
+17 precepts (Hard Engage included, which lives outside the precept folders), the 3 Hound weapons
+and 5 more robotic rifles (Cryotra, Helstrum, Multron, Tazicor, Vulcax) are now in the data too.
+
+The companion builder shows a Parts panel for MOAs and Hounds: a Core, Gyro and Bracket for a
+MOA, a Core, Bracket and Stabilizer for a Hound, and Gilded. A MOA starts from 350 of each stat; a
+Hound's Core sets its base. Part bonuses add to mod bonuses and double when gilded (the wiki's
+gilded tables and stat ranges agree); Forma needs gilding. A MOA's Bracket or a Hound's
+Stabilizer adds a polarity to the fifth slot, after the four Penjaga (the wiki doesn't say which
+slot). A MOA takes at most 2 MOA precepts; a Hound one Audit, one Denial and one Prospectus (the
+wiki's incompatible pairs already say so). Hounds list the 3 Hound weapons, their Model's first;
+sentinels and MOAs every other robotic weapon. Saved builds keep the parts in
+`configuration.modular`, which only companion builds may carry.
 
 **10. Companion build maker**
 

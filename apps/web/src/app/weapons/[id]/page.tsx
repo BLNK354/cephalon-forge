@@ -14,7 +14,7 @@ import {
 import { GameArt } from "@/components/game/GameArt";
 import { DataSourceNote } from "@/components/shared/DataSourceNote";
 import {
-  COMPANION_WEAPON_LABEL,
+  companionWeaponLabel,
   DAMAGE_LABEL,
   SLOT_LABEL,
   TYPE_LABEL,
@@ -209,9 +209,7 @@ async function WeaponDetail({ params }: { params: Promise<{ id: string }> }) {
               {weapon.name}
             </h1>
             <span className="rounded border border-cyan-400/40 px-2 py-0.5 text-xs text-cyan-200">
-              {weapon.companion
-                ? COMPANION_WEAPON_LABEL[weapon.companion]
-                : SLOT_LABEL[weapon.slot]}
+              {companionWeaponLabel(weapon) ?? SLOT_LABEL[weapon.slot]}
             </span>
             <span className="rounded border border-slate-600 px-2 py-0.5 text-xs text-slate-300">
               {weapon.className}

@@ -54,6 +54,7 @@ export async function callWorkersAi(request: {
   const choice = reply.choices?.[0];
   const content = choice?.message?.content ?? "";
   const json = content.slice(content.indexOf("{"), content.lastIndexOf("}") + 1);
-  if (!json) throw new AiUnavailable(`Workers AI sent no JSON (${choice?.finish_reason ?? "no reason"})`);
+  if (!json)
+    throw new AiUnavailable(`Workers AI sent no JSON (${choice?.finish_reason ?? "no reason"})`);
   return JSON.parse(json);
 }

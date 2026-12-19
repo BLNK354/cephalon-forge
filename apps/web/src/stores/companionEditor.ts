@@ -1,5 +1,11 @@
 import { createStore } from "zustand/vanilla";
-import type { BuildConfiguration, Companion, SavedCompanionBuild } from "@cephalon-forge/shared";
+import type {
+  BuildConfiguration,
+  Companion,
+  CompanionPart,
+  CompanionPartKind,
+  SavedCompanionBuild,
+} from "@cephalon-forge/shared";
 import {
   createCompanionConfiguration,
   setMod,
@@ -35,6 +41,10 @@ export interface CompanionEditorState {
   changeRank: (slotId: string, rank: number) => void;
   changePolarity: (slotId: string, polarity: string | null) => void;
   toggleReactor: (installed: boolean) => void;
+  /** MOAs and Hounds: swaps one part. */
+  choosePart: (kind: CompanionPartKind, partId: string) => void;
+  /** MOAs and Hounds: gilded or not. */
+  toggleGilded: (gilded: boolean) => void;
   rename: (name: string) => void;
   reset: () => void;
   startNew: () => void;
@@ -44,12 +54,19 @@ export interface CompanionEditorState {
 
 export type CompanionEditorStore = ReturnType<typeof createCompanionEditorStore>;
 
-export function createCompanionEditorStore(companion: Companion) {
+/** `parts`: the MOA or Hound parts to start with (the first of each kind). */
+export function createCompanionEditorStore(
+  companion: Companion,
+  parts: readonly CompanionPart[] = [],
+) {
   return createStore<CompanionEditorState>()((set) => {
     const edit = (change: (c: BuildConfiguration) => BuildConfiguration) =>
       set((s) => ({ configuration: change(s.configuration), dirty: true }));
+    const editModular = (
+      change: (m: NonNullable<BuildConfiguration["modular"]>) => BuildConfiguration["modular"],
+    ) => edit((c) => (c.modular ? { ...c, modular: change(c.modular) } : c));
     const fresh = () => ({
-      configuration: createCompanionConfiguration(companion),
+      configuration: createCompanionConfiguration(companion, parts),
       name: `${companion.name} build`,
       saved: null,
       selectedSlotId: "mod-1",
@@ -69,8 +86,18 @@ export function createCompanionEditorStore(companion: Companion) {
       changeRank: (slotId, rank) => edit((c) => setRank(c, slotId, rank)),
       changePolarity: (slotId, polarity) => edit((c) => setPolarity(c, slotId, polarity)),
       toggleReactor: (installed) => edit((c) => setReactor(c, installed)),
+      choosePart: (kind, partId) => editModular((m) => ({ ...m, [kind]: partId })),
+      toggleGilded: (gilded) => editModular((m) => ({ ...m, gilded })),
       rename: (name) => set({ name, dirty: true }),
-      reset: () => set({ configuration: createCompanionConfiguration(companion), dirty: true }),
+      // Clears mods and Forma; a MOA or Hound keeps its parts.
+      reset: () =>
+        set((s) => ({
+          configuration: {
+            ...createCompanionConfiguration(companion, parts),
+            ...(s.configuration.modular ? { modular: s.configuration.modular } : {}),
+          },
+          dirty: true,
+        })),
       startNew: () => set(fresh()),
       load: (build) =>
         set({

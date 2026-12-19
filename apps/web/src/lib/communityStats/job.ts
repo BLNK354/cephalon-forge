@@ -148,11 +148,7 @@ export async function runCommunityStats(db: Firestore): Promise<JobReport> {
   }
 
   const stats = countPlayerBuilds(builds, engineCatalog, manifest.version);
-  const weaponStats = countPlayerWeaponBuilds(
-    weaponBuilds,
-    weaponEngineCatalog,
-    manifest.version,
-  );
+  const weaponStats = countPlayerWeaponBuilds(weaponBuilds, weaponEngineCatalog, manifest.version);
   const col = db.collection(STATS_COLLECTION);
   const summaries = [
     ...stats.map((s) => ({ id: s.warframeId, data: s })),

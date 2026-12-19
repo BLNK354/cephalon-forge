@@ -336,6 +336,17 @@ export const WeaponArcaneSchema = z.object({
 
 /** Sentinels (robotic) and beasts (Kavats, Kubrows, Vulpaphylas, Predasites). */
 export const COMPANION_CLASSES = ["robotic", "beast"] as const;
+/** Companions built from parts at Fortuna: the companion is the Model, the rest is chosen. */
+export const MODULAR_COMPANIONS = ["moa", "hound"] as const;
+export const COMPANION_PART_KINDS = ["core", "gyro", "bracket", "stabilizer"] as const;
+/** The parts each modular companion is built from, besides its Model. */
+export const MODULAR_COMPANION_PARTS = {
+  moa: ["core", "gyro", "bracket"],
+  hound: ["core", "bracket", "stabilizer"],
+} as const satisfies Record<
+  (typeof MODULAR_COMPANIONS)[number],
+  readonly (typeof COMPANION_PART_KINDS)[number][]
+>;
 
 export const CompanionSchema = z.object({
   id: Id,
@@ -359,8 +370,13 @@ export const CompanionSchema = z.object({
   }),
   /** Sentinels' health, shield and armor grow with rank; beasts have theirs from rank 0. */
   statsGrowWithRank: z.boolean(),
-  /** A beast's own claws (a weapon id). Null for sentinels, which take any robotic weapon. */
+  /**
+   * A beast's own claws, or the weapon a Hound's Model comes with (a weapon id). Null for
+   * sentinels and MOAs, which take any robotic weapon.
+   */
   weaponId: Id.nullable(),
+  /** MOAs and Hounds: this is the Model, and the build picks the other parts. */
+  modular: z.enum(MODULAR_COMPANIONS).nullable(),
   isPrime: z.boolean(),
   vaulted: z.boolean().nullable(),
   releaseDate: z.string().nullable(),
@@ -388,6 +404,44 @@ export const CompanionModSchema = ModSchema.omit({ compatibility: true }).extend
   isPrecept: z.boolean(),
   /** Mods that can't be equipped alongside this one (Link Vitality and Enhanced Vitality). */
   incompatibleModIds: z.array(Id),
+  /**
+   * MOA and Hound precepts that limit each other: a MOA takes 2 "moa-precept" mods, a Hound
+   * one "hound-audit", one "hound-denial" and one "hound-prospectus".
+   */
+  exclusiveGroup: z.string().min(1).nullable(),
+});
+
+/** How many mods of one exclusive group a companion can equip (MOA and Hound pages). */
+export const COMPANION_EXCLUSIVE_GROUP_LIMITS: Record<string, number> = {
+  "moa-precept": 2,
+  "hound-audit": 1,
+  "hound-denial": 1,
+  "hound-prospectus": 1,
+};
+
+const PartStatsSchema = z.object({
+  health: z.number(),
+  shield: z.number(),
+  armor: z.number(),
+});
+
+/** A MOA or Hound part, written by hand from the wiki (the source has no part stats). */
+export const CompanionPartSchema = z.object({
+  id: Id,
+  name: z.string().min(1),
+  modular: z.enum(MODULAR_COMPANIONS),
+  part: z.enum(COMPANION_PART_KINDS),
+  description: z.string(),
+  /** A Hound's Core sets its base health, shield and armour. Null for other parts. */
+  baseStats: PartStatsSchema.nullable(),
+  /** Percent bonus as built, as fractions (0.05 = +5%). Gilding doubles it. */
+  statBonus: PartStatsSchema,
+  /** The polarity a MOA Bracket or Hound Stabilizer adds to the four Penjaga slots. */
+  polarity: PolaritySchema.nullable(),
+  /** The precept a Hound Bracket or Stabilizer comes with. */
+  preceptModId: Id.nullable(),
+  wikiUrl: z.url().nullable(),
+  source: SourceRefSchema,
 });
 
 export type Polarity = z.infer<typeof PolaritySchema>;
@@ -414,6 +468,9 @@ export type CompanionClass = (typeof COMPANION_CLASSES)[number];
 export type Companion = z.infer<typeof CompanionSchema>;
 export type CompanionModCompatibility = z.infer<typeof CompanionModCompatibilitySchema>;
 export type CompanionMod = z.infer<typeof CompanionModSchema>;
+export type ModularCompanion = (typeof MODULAR_COMPANIONS)[number];
+export type CompanionPartKind = (typeof COMPANION_PART_KINDS)[number];
+export type CompanionPart = z.infer<typeof CompanionPartSchema>;
 
 /** Whether a weapon mod fits a weapon. Shared by the pipeline's checks, the catalog and the engine. */
 export function weaponModFits(mod: Pick<WeaponMod, "compatibility">, weapon: Weapon): boolean {
@@ -457,3 +514,4 @@ export const WeaponModListSchema = z.array(WeaponModSchema);
 export const WeaponArcaneListSchema = z.array(WeaponArcaneSchema);
 export const CompanionListSchema = z.array(CompanionSchema);
 export const CompanionModListSchema = z.array(CompanionModSchema);
+export const CompanionPartListSchema = z.array(CompanionPartSchema);

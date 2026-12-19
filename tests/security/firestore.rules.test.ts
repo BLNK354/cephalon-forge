@@ -379,6 +379,50 @@ describe("companion builds", () => {
     );
     await assertFails(setDoc(ref, companionBuild("alice", "helios", { basedOn: "shared-1" })));
   });
+
+  it("saves a MOA's parts and gilding, and refuses malformed ones", async () => {
+    const ref = doc(db("alice"), "builds/moa");
+    const modular = {
+      gilded: true,
+      core: "lehan-core",
+      gyro: "atheca-gyro",
+      bracket: "tian-bracket",
+    };
+    const moa = (m: unknown) =>
+      companionBuild("alice", "moa", { itemId: "para-moa", configuration: config({ modular: m }) });
+    await assertSucceeds(setDoc(ref, moa(modular)));
+    await assertSucceeds(
+      updateDoc(ref, {
+        "configuration.modular.gilded": false,
+        updatedAt: serverTimestamp(),
+      }),
+    );
+    await assertFails(setDoc(ref, moa({ core: "lehan-core" })));
+    await assertFails(setDoc(ref, moa({ ...modular, gilded: "yes" })));
+    await assertFails(setDoc(ref, moa({ ...modular, model: "para-moa" })));
+    await assertFails(setDoc(ref, moa({ ...modular, core: "x".repeat(129) })));
+  });
+
+  it("keeps parts off Warframe and weapon builds", async () => {
+    const modular = { gilded: true, core: "lehan-core" };
+    const frame = build("alice", "frame");
+    await assertFails(
+      setDoc(doc(db("alice"), "builds/frame"), {
+        ...frame,
+        configuration: { ...frame.configuration, modular },
+      }),
+    );
+    const rest: Record<string, unknown> = { ...build("alice", "soma") };
+    delete rest.warframeId;
+    await assertFails(
+      setDoc(doc(db("alice"), "builds/soma"), {
+        ...rest,
+        kind: "primary",
+        itemId: "soma-prime",
+        configuration: { ...frame.configuration, modular },
+      }),
+    );
+  });
 });
 
 describe("deleting builds", () => {

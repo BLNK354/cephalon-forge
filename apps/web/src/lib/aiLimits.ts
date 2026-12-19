@@ -66,7 +66,10 @@ function reserve(db: Firestore, uid: string, feature: AiFeature): Promise<Refusa
 export async function spendAi(request: Request, feature: AiFeature): Promise<Refusal | Spend> {
   const app = getAdminApp();
   if (!app || !aiReady()) {
-    return { status: 503, error: `${FEATURES[feature].plural} aren't set up yet.`.replace(/^./, (c) => c.toUpperCase()) };
+    return {
+      status: 503,
+      error: `${FEATURES[feature].plural} aren't set up yet.`.replace(/^./, (c) => c.toUpperCase()),
+    };
   }
   const token = /^Bearer (.+)$/.exec(request.headers.get("authorization") ?? "")?.[1];
   let uid: string;

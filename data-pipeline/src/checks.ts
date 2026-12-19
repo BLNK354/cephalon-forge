@@ -3,6 +3,8 @@ import {
   ArcaneListSchema,
   CompanionListSchema,
   CompanionModListSchema,
+  CompanionPartListSchema,
+  MODULAR_COMPANION_PARTS,
   companionModFits,
   KNOWN_POLARITIES,
   ModListSchema,
@@ -17,6 +19,7 @@ import {
   type Arcane,
   type Companion,
   type CompanionMod,
+  type CompanionPart,
   type Mod,
   type Shard,
   type Warframe,
@@ -37,6 +40,7 @@ export interface Catalog {
   weaponArcanes: WeaponArcane[];
   companions: Companion[];
   companionMods: CompanionMod[];
+  companionParts: CompanionPart[];
 }
 
 /** Schema, duplicate, reference and vocabulary checks on a normalized catalog. */
@@ -52,6 +56,7 @@ export function checkCatalog(catalog: Catalog, log: IssueLog): void {
     ["weaponArcanes", WeaponArcaneListSchema.safeParse(catalog.weaponArcanes)],
     ["companions", CompanionListSchema.safeParse(catalog.companions)],
     ["companionMods", CompanionModListSchema.safeParse(catalog.companionMods)],
+    ["companionParts", CompanionPartListSchema.safeParse(catalog.companionParts)],
   ] as const;
   for (const [name, result] of schemaChecks) {
     if (!result.success) {
@@ -198,11 +203,35 @@ function checkCompanions(catalog: Catalog, log: IssueLog): void {
         log.error("MISSING_REFERENCE", `Beast ${c.name}: claws "${c.weaponId}" not in catalog`);
       }
     }
+    if (c.modular) {
+      for (const kind of MODULAR_COMPANION_PARTS[c.modular]) {
+        if (!catalog.companionParts.some((p) => p.modular === c.modular && p.part === kind)) {
+          log.error("MISSING_REFERENCE", `${c.name}: no ${kind} parts to build it with`);
+        }
+      }
+      if (
+        c.modular === "hound" &&
+        !weapons.get(c.weaponId ?? "")?.compatibilityTags.includes("HOUND_WEAPON")
+      ) {
+        log.error(
+          "MISSING_REFERENCE",
+          `Hound ${c.name}: weapon "${c.weaponId}" isn't a Hound weapon`,
+        );
+      }
+    }
     const fits = catalog.companionMods.filter(
       (m) => m.sourceVariant !== "pvp" && companionModFits(m, c),
     );
     if (fits.length < 15) log.warn("FEW_MODS", `${c.name} fits only ${fits.length} mods`);
     if (!fits.some((m) => m.isPrecept)) log.warn("NO_PRECEPTS", `${c.name} has no precepts`);
+  }
+  for (const p of catalog.companionParts) {
+    if (p.preceptModId && !modIds.has(p.preceptModId)) {
+      log.error("MISSING_REFERENCE", `Part ${p.name}: precept "${p.preceptModId}" not in catalog`);
+    }
+    if (MODULAR_COMPANION_PARTS[p.modular].every((k) => k !== p.part)) {
+      log.error("INVALID_PART", `Part ${p.name}: a ${p.modular} has no ${p.part}`);
+    }
   }
   for (const m of catalog.companionMods) {
     for (const id of m.incompatibleModIds) {

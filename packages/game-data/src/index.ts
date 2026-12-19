@@ -6,6 +6,7 @@ import {
   type Arcane,
   type Companion,
   type CompanionMod,
+  type CompanionPart,
   type GameDataManifest,
   type Mod,
   type Shard,
@@ -32,6 +33,7 @@ export const weaponMods = currentRelease.weaponMods as unknown as WeaponMod[];
 export const weaponArcanes = currentRelease.weaponArcanes as unknown as WeaponArcane[];
 export const companions = currentRelease.companions as unknown as Companion[];
 export const companionMods = currentRelease.companionMods as unknown as CompanionMod[];
+export const companionParts = currentRelease.companionParts as unknown as CompanionPart[];
 
 const warframeById = new Map(warframes.map((w) => [w.id, w]));
 const abilityById = new Map(abilities.map((a) => [a.id, a]));
@@ -95,4 +97,9 @@ export function getCompanion(id: string): Companion | undefined {
 /** Every mod that fits this companion, precepts included. Its claws' mods are weapon mods. */
 export function getModsForCompanion(companion: Companion): CompanionMod[] {
   return companionMods.filter((m) => companionModFits(m, companion));
+}
+
+/** The parts a MOA or Hound is built from (none for other companions), in catalog order. */
+export function getPartsForCompanion(companion: Companion): CompanionPart[] {
+  return companion.modular ? companionParts.filter((p) => p.modular === companion.modular) : [];
 }

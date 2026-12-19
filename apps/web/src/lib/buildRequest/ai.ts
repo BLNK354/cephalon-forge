@@ -8,7 +8,10 @@ import { WARFRAME_NAMES, WEAPON_NAMES } from "./names";
  * schema below is enforced both by the model and here. Server only: the token is a secret.
  */
 
-const GOALS = Object.keys(BUILD_GOALS) as [keyof typeof BUILD_GOALS, ...(keyof typeof BUILD_GOALS)[]];
+const GOALS = Object.keys(BUILD_GOALS) as [
+  keyof typeof BUILD_GOALS,
+  ...(keyof typeof BUILD_GOALS)[],
+];
 const WEAPON_GOAL_IDS = Object.keys(WEAPON_GOALS) as [
   keyof typeof WEAPON_GOALS,
   ...(keyof typeof WEAPON_GOALS)[],
@@ -45,7 +48,9 @@ export function checkReading(v: unknown): AiReading | null {
     (r.weaponGoal === null || WEAPON_GOAL_IDS.includes(r.weaponGoal as never)) &&
     typeof r.noPrimed === "boolean" &&
     (r.maxForma === null ||
-      (Number.isInteger(r.maxForma) && (r.maxForma as number) >= 0 && (r.maxForma as number) <= 100)) &&
+      (Number.isInteger(r.maxForma) &&
+        (r.maxForma as number) >= 0 &&
+        (r.maxForma as number) <= 100)) &&
     typeof r.offTopic === "boolean" &&
     includeMods &&
     excludeMods;

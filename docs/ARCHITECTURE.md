@@ -235,6 +235,22 @@ excludedTags}` or `{kind: "unresolved"}`. `weaponModFits` and `weaponArcaneFits`
   `firestore.rules` accepts them with no shards, arcanes, Riven or `basedOn`, and the published
   rules don't take the kind, so they can't be shared yet.
 
+## MOAs and Hounds (V0.6, step 9)
+
+- Data release v6 adds `companion-parts.json`. A MOA or Hound is a companion whose `modular` is
+  `"moa"` or `"hound"`: its entry is the Model, and `MODULAR_COMPANION_PARTS` in shared says which
+  other parts it needs. A part has a `statBonus` (as built), a Hound Core's `baseStats`, an extra
+  `polarity` and the `preceptModId` it comes with. Precepts that limit each other share an
+  `exclusiveGroup`, with limits in `COMPANION_EXCLUSIVE_GROUP_LIMITS`.
+- A companion configuration may carry `modular: {gilded, core, gyro, bracket, stabilizer}` (part
+  ids). `calculateCompanionBuild` checks the parts (`MISSING_PART`, `WRONG_PART`, `UNKNOWN_PART`,
+  `NOT_MODULAR`), takes a Hound's base from its Core, adds part bonuses (doubled when gilded) to
+  mod bonuses, puts the extra polarity in the fifth slot, refuses Forma when ungilded
+  (`NOT_GILDED`) and counts exclusive precepts (`PRECEPT_LIMIT`). `CompanionCatalog` now includes
+  `companionParts`; `COMPANION_CALCULATION_VERSION` is 0.2.0. Unknown or wrong parts block saving.
+- `firestore.rules` checks `configuration.modular`'s shape and keeps it off Warframe and weapon
+  builds.
+
 ## Engine coverage
 
 Effect coverage is reported on two axes instead of one: `implementation`

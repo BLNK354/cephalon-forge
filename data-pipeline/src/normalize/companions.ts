@@ -2,9 +2,20 @@ import type {
   Companion,
   CompanionMod,
   CompanionModCompatibility,
+  CompanionPart,
+  ModularCompanion,
   Weapon,
 } from "@cephalon-forge/shared";
-import { COMPANION_MOD_GROUPS, LATER_COMPANION_TARGETS } from "../authored/companion-mod-groups";
+import { COMPANION_MOD_GROUPS } from "../authored/companion-mod-groups";
+import {
+  COMPANION_PARTS,
+  EXCLUSIVE_PRECEPTS,
+  HOUND_BASE_STATS,
+  HOUND_MODEL_WEAPONS,
+  MOA_BASE_STATS,
+  MODULAR_BASE_POLARITIES,
+  wikiUrlFor,
+} from "../authored/companion-parts";
 import type { IssueLog } from "../issues";
 import type { RawCompanion, RawMod, WikiMod } from "../raw-schemas";
 import { slugify, stripGameMarkup, uniqueNameTail } from "../text";
@@ -17,6 +28,8 @@ const SENTINEL_TYPE = "Sentinel";
 const BEAST_TYPE = "Pets";
 const BEAST_CATEGORY = "KubrowPets";
 const COMPANION_MOD_TYPE = "Companion Mod";
+/** Pets.json files MOA and Hound parts as "Pet Resource"; their Models are "Pets". */
+const PART_TYPE = "Pet Resource";
 const CLAW_TARGETS = new Set(["Claws", "Kavat Claws", "Kubrow Claws", "Helminth Claws"]);
 
 type Excluded = { name: string; reason: string }[];
@@ -28,7 +41,26 @@ function familyOf(name: string): string {
 
 const looseKey = (name: string) => name.toLowerCase().replace(/[^a-z]/g, "");
 
-/** Sentinels and beasts with fixed stats. Hounds and MOAs are built from parts (step 9). */
+/** A MOA or Hound Model ("Para Moa", "Bhaira Hound"), by its path. */
+function modularModelOf(raw: RawCompanion): ModularCompanion | null {
+  if (raw.type !== BEAST_TYPE) return null;
+  if (/\/MoaPets\/MoaPetParts\/MoaPetHead/.test(raw.uniqueName)) return "moa";
+  if (/\/ZanukaPets\/ZanukaPetParts\/ZanukaPetPartHead/.test(raw.uniqueName)) return "hound";
+  return null;
+}
+
+/** A MOA or Hound part, by its path. */
+function modularPartOf(raw: RawCompanion): ModularCompanion | null {
+  if (raw.type !== PART_TYPE) return null;
+  if (raw.uniqueName.includes("/MoaPets/")) return "moa";
+  if (raw.uniqueName.includes("/ZanukaPets/")) return "hound";
+  return null;
+}
+
+/**
+ * Sentinels and beasts with fixed stats, and MOA and Hound Models, whose other parts the
+ * build picks (`normalizeCompanionParts`).
+ */
 export function normalizeCompanions(
   raws: RawCompanion[],
   weapons: Weapon[],
@@ -46,13 +78,18 @@ export function normalizeCompanions(
     const category = (raw as { productCategory?: string }).productCategory;
     const isSentinel = raw.type === SENTINEL_TYPE;
     const isBeast = raw.type === BEAST_TYPE && category === BEAST_CATEGORY;
+    const modular = modularModelOf(raw);
+    if (modular) {
+      companions.push(modularModel(raw, modular, weapons, wiki, dataset, log));
+      continue;
+    }
     if (!isSentinel && !isBeast) {
-      if (raw.type === "Pets") {
-        excluded.push({ name: raw.name, reason: "Hound or MOA (planned with Hounds and MOAs)" });
-      } else if (raw.type === "Warframe") {
+      if (raw.type === "Warframe") {
         excluded.push({ name: raw.name, reason: "part of a Warframe's ability" });
+      } else if (raw.type === "Pets") {
+        excluded.push({ name: raw.name, reason: "not a sentinel, beast, MOA or Hound" });
       }
-      // Hound and MOA parts ("Pet Parts", "Pet Resource") aren't companions.
+      // MOA and Hound parts ("Pet Resource") are listed with `normalizeCompanionParts`.
       continue;
     }
 
@@ -109,6 +146,7 @@ export function normalizeCompanions(
       // still grow (https://wiki.warframe.com/w/Sentinel, read 2026-12-18).
       statsGrowWithRank: isSentinel,
       weaponId,
+      modular: null,
       isPrime: raw.isPrime ?? false,
       vaulted: raw.vaulted ?? null,
       releaseDate: raw.releaseDate ?? null,
@@ -118,6 +156,127 @@ export function normalizeCompanions(
     });
   }
   return { companions, excluded };
+}
+
+const MODULAR_TYPE: Record<ModularCompanion, string> = { moa: "MOA", hound: "Hound" };
+const MODULAR_TAGS: Record<ModularCompanion, string[]> = {
+  moa: COMPANION_MOD_GROUPS.Moa!,
+  hound: COMPANION_MOD_GROUPS.Hound!,
+};
+const MODULAR_DESCRIPTION: Record<ModularCompanion, string> = {
+  moa: "A MOA Model, built at Fortuna with a Core, a Gyro and a Bracket.",
+  hound: "A Hound Model, built at Fortuna with a Core, a Bracket and a Stabilizer.",
+};
+
+/**
+ * A MOA or Hound Model. Base stats and polarities are written by hand from the wiki
+ * (`authored/companion-parts.ts`); the parts change them in the build.
+ */
+function modularModel(
+  raw: RawCompanion,
+  modular: ModularCompanion,
+  weapons: Weapon[],
+  wiki: WikiData,
+  dataset: string,
+  log: IssueLog,
+): Companion {
+  const info = wiki.companions.get(raw.uniqueName);
+  if (!info) log.warn("NOT_ON_WIKI", `${raw.name} (${raw.uniqueName}) has no wiki entry`);
+  const wikiTags = (info?.CompatibilityTags ?? []).map(normalizeTag).filter(Boolean);
+
+  let weaponId: string | null = null;
+  if (modular === "hound") {
+    const name = HOUND_MODEL_WEAPONS[raw.name];
+    const weapon = weapons.find((w) => w.name === name && w.companion === "robotic");
+    if (!weapon) {
+      log.error("MISSING_REFERENCE", `${raw.name}: its weapon "${name}" isn't in the catalog`);
+    } else {
+      weaponId = weapon.id;
+    }
+  }
+  const stats = modular === "moa" ? MOA_BASE_STATS : HOUND_BASE_STATS;
+  return {
+    id: slugify(raw.name),
+    name: raw.name,
+    type: info?.Type ?? MODULAR_TYPE[modular],
+    class: "robotic",
+    compatibilityTags: [...new Set(wikiTags.length ? wikiTags : MODULAR_TAGS[modular])].sort(),
+    description: MODULAR_DESCRIPTION[modular],
+    masteryRequirement: raw.masteryReq ?? 0,
+    maxRank: 30,
+    polarities: [...MODULAR_BASE_POLARITIES],
+    stats: { ...stats, energy: 0 },
+    statsGrowWithRank: false,
+    weaponId,
+    modular,
+    isPrime: false,
+    vaulted: null,
+    releaseDate: raw.releaseDate ?? null,
+    introducedIn: raw.introduced?.name ?? null,
+    wikiUrl: raw.wikiaUrl ?? null,
+    source: { dataset, uniqueName: raw.uniqueName },
+  };
+}
+
+/**
+ * MOA Cores, Gyros and Brackets, and Hound Cores, Brackets and Stabilizers. The source
+ * names them; their stats come from `authored/companion-parts.ts`, matched by name. A part
+ * on either side without the other is an error.
+ */
+export function normalizeCompanionParts(
+  raws: RawCompanion[],
+  companionMods: CompanionMod[],
+  dataset: string,
+  log: IssueLog,
+): CompanionPart[] {
+  const authored = new Map(COMPANION_PARTS.map((p) => [p.name, p]));
+  const modIds = new Map(companionMods.map((m) => [m.name, m.id]));
+  const parts: CompanionPart[] = [];
+  const seen = new Set<string>();
+  for (const raw of raws) {
+    const modular = modularPartOf(raw);
+    if (!modular) continue;
+    const entry = authored.get(raw.name);
+    if (!entry || entry.modular !== modular) {
+      log.error(
+        "UNAUTHORED_PART",
+        `${raw.name} (${raw.uniqueName}) has no stats in companion-parts.ts`,
+      );
+      continue;
+    }
+    seen.add(raw.name);
+    let preceptModId: string | null = null;
+    if (entry.precept) {
+      preceptModId = modIds.get(entry.precept) ?? null;
+      if (!preceptModId) {
+        log.error("MISSING_REFERENCE", `${raw.name}: precept "${entry.precept}" not in catalog`);
+      }
+    }
+    parts.push({
+      id: slugify(raw.name),
+      name: raw.name,
+      modular,
+      part: entry.part,
+      description: stripGameMarkup(raw.description ?? ""),
+      baseStats: entry.baseStats ?? null,
+      statBonus: entry.statBonus,
+      polarity: entry.polarity ?? null,
+      preceptModId,
+      wikiUrl: wikiUrlFor(entry.wikiPage),
+      source: { dataset, uniqueName: raw.uniqueName },
+    });
+  }
+  // Only when the source lists parts at all (small test sources don't).
+  const sourceHasParts = raws.some((r) => modularPartOf(r));
+  for (const name of authored.keys()) {
+    if (sourceHasParts && !seen.has(name)) {
+      log.error(
+        "UNAUTHORED_PART",
+        `companion-parts.ts lists ${name}, which the source doesn't have`,
+      );
+    }
+  }
+  return parts;
 }
 
 /**
@@ -136,10 +295,6 @@ export function normalizeCompanionMods(
     if (m.type !== COMPANION_MOD_TYPE || CLAW_TARGETS.has(m.compatName ?? "")) return false;
     if (m.compatName === "ANY") {
       excluded.push({ name: m.name, reason: "companion weapon Riven (not supported yet)" });
-      return false;
-    }
-    if (LATER_COMPANION_TARGETS.has(m.compatName ?? "")) {
-      excluded.push({ name: m.name, reason: "Hound or MOA mod (planned with Hounds and MOAs)" });
       return false;
     }
     return true;
@@ -199,8 +354,10 @@ export function normalizeCompanionMods(
       baseDrain: raw.baseDrain ?? 0,
       maxRank: raw.fusionLimit ?? 0,
       compatibility,
-      isPrecept: /Precept/.test(raw.uniqueName),
+      // Hard Engage, a MOA precept, lives outside the precept folders.
+      isPrecept: /Precept/.test(raw.uniqueName) || raw.name in EXCLUSIVE_PRECEPTS,
       incompatibleModIds: [],
+      exclusiveGroup: EXCLUSIVE_PRECEPTS[raw.name] ?? null,
       sourceVariant: weaponSourceVariantOf(raw.uniqueName),
       rankDescriptions: raw.levelStats?.map((l) => l.stats.map(stripGameMarkup)) ?? null,
       sourceFlags: {
