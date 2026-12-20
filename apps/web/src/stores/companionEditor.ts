@@ -45,6 +45,8 @@ export interface CompanionEditorState {
   choosePart: (kind: CompanionPartKind, partId: string) => void;
   /** MOAs and Hounds: gilded or not. */
   toggleGilded: (gilded: boolean) => void;
+  /** Replaces the whole configuration, as a made build does. */
+  applyConfiguration: (configuration: BuildConfiguration) => void;
   rename: (name: string) => void;
   reset: () => void;
   startNew: () => void;
@@ -88,6 +90,7 @@ export function createCompanionEditorStore(
       toggleReactor: (installed) => edit((c) => setReactor(c, installed)),
       choosePart: (kind, partId) => editModular((m) => ({ ...m, [kind]: partId })),
       toggleGilded: (gilded) => editModular((m) => ({ ...m, gilded })),
+      applyConfiguration: (configuration) => set({ configuration, dirty: true }),
       rename: (name) => set({ name, dirty: true }),
       // Clears mods and Forma; a MOA or Hound keeps its parts.
       reset: () =>

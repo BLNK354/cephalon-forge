@@ -1,6 +1,6 @@
 # Plan: all equipment and loadouts (V0.6)
 
-Status: in progress. Phase A (weapons) done; Phase B steps 8 (sentinels, beasts and their weapons) and 9 (MOAs and Hounds) done.
+Status: in progress. Phase A (weapons) and Phase B (companions) done; Phase C (loadouts) next.
 
 ## The idea
 
@@ -245,10 +245,22 @@ wiki's incompatible pairs already say so). Hounds list the 3 Hound weapons, thei
 sentinels and MOAs every other robotic weapon. Saved builds keep the parts in
 `configuration.modular`, which only companion builds may carry.
 
-**10. Companion build maker**
+**10. Companion build maker** (done)
 
 - Goals: survival, and support (precepts and auras such as Vacuum).
 - Companion weapons use the weapon goals.
+
+As built: the companion builder has a Goal score panel with Survival and Support, and a "Make a
+whole build" maker like the weapon one (Forma limit, keep my mods; for MOAs and Hounds, choose
+the parts too). Toughness is calculated as effective health, Health × (1 + Armor ÷ 300) plus
+Shields (the wiki's Warframe armour formula; it doesn't say what companions use), against the same companion with no mods or parts: survival gives it 80 points (all at
+7×, which Enhanced Vitality, Calculated Redirection and Metal Fiber together reach), support 30
+(at 3×). The rest come from this site's own picks with points, `COMPANION_PICKS` (Regen, Medi-Pet
+Kit, Tek Assault for survival; Vacuum, Fetch, Charm, Guardian, Medi-Ray for support), which
+mods that only fit some companions are part of. The maker puts the precepts that score first,
+since companions use them top left first, and fills slots the goal has no use for with the
+other goal's picks. Ungilded MOAs and Hounds get no Forma. Companion weapons already use the
+weapon goals and maker in the weapon builder; the companion page says so.
 
 ### Phase C: loadouts
 

@@ -251,6 +251,22 @@ excludedTags}` or `{kind: "unresolved"}`. `weaponModFits` and `weaponArcaneFits`
 - `firestore.rules` checks `configuration.modular`'s shape and keeps it off Warframe and weapon
   builds.
 
+## Companion build maker (V0.6, step 10)
+
+- `companion-generate.ts` in the engine. `scoreCompanionResult` scores a calculated companion
+  build for `survival` or `support`: effective health (Health × (1 + Armor ÷ 300) + Shields)
+  as a multiple of the companion with no mods or parts, plus points for the mods in
+  `COMPANION_PICKS`, this site's own table of what precepts and other uncounted mods are worth
+  for each goal.
+- `makeCompanionBuilds` works like `makeWeaponBuilds`: it adds and swaps mods while the score
+  rises, fills spare slots with effective health and then the other goal's picks, arranges them
+  with the shared `arrangeMods` (Forma only when gilded), and tries three Forma limits. With
+  `chooseParts` it tries every MOA or Hound part combination with the chosen mods. It then moves
+  the scoring precepts to the first precept slots. Every build is checked with
+  `calculateCompanionBuild`.
+- The web app's `CompanionScorePanel` shows the score and the maker; `applyConfiguration` in the
+  companion store puts a made build in, and Undo puts the old one back.
+
 ## Engine coverage
 
 Effect coverage is reported on two axes instead of one: `implementation`

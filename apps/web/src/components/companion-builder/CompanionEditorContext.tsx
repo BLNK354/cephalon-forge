@@ -5,8 +5,14 @@ import { useStore } from "zustand";
 import type { Companion, CompanionMod, CompanionPart } from "@cephalon-forge/shared";
 import {
   calculateCompanionBuild,
+  makeCompanionBuilds,
+  scoreCompanionGoals,
+  type CompanionBuildGoal,
   type CompanionCalculationResult,
   type CompanionCatalog,
+  type CompanionGoalScores,
+  type MadeCompanionBuild,
+  type MakeCompanionBuildsOptions,
 } from "@cephalon-forge/build-engine";
 import {
   createCompanionEditorStore,
@@ -81,4 +87,25 @@ export function useCompanionCalculation(): CompanionCalculationResult {
     () => calculateCompanionBuild({ companionId, gameDataVersion, configuration }, catalog),
     [catalog, configuration, gameDataVersion, companionId],
   );
+}
+
+/** Every goal's score for the current build. */
+export function useCompanionScores(): CompanionGoalScores {
+  const result = useCompanionCalculation();
+  const companion = useCompanionEditor((s) => s.companion);
+  return useMemo(() => scoreCompanionGoals(result, companion), [result, companion]);
+}
+
+/** Makes whole builds from the current one (its parts, Reactor and, if kept, mods). */
+export function useCompanionBuildMaker() {
+  const { catalog, gameDataVersion, store } = useCompanionContext();
+  return (goal: CompanionBuildGoal, options: MakeCompanionBuildsOptions): MadeCompanionBuild[] => {
+    const { companion, configuration } = store.getState();
+    return makeCompanionBuilds(
+      { companionId: companion.id, gameDataVersion, configuration },
+      catalog,
+      goal,
+      options,
+    );
+  };
 }

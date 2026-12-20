@@ -144,3 +144,21 @@ test("a Hound build keeps its parts when saved", async ({ page }) => {
   await expect(parts.getByLabel("Core")).toHaveValue("raiju-core");
   await expect(health).toContainText("585");
 });
+
+test("the build maker makes a support build, and it can be undone", async ({ page }) => {
+  await page.goto("/builder/companion/helios-prime");
+  await waitForEditor(page);
+  const score = page.getByRole("region", { name: "Goal score" });
+  await score.getByLabel("Goal").selectOption("support");
+  await expect(score).toContainText("0 / 100");
+  await score.getByRole("button", { name: "Make builds" }).click();
+  await score.getByRole("button", { name: "Use build 1" }).click();
+  await expect(score).toContainText("Your build now uses build 1.");
+  // Vacuum is the precept the companion uses first.
+  const precepts = page.getByRole("region", { name: "Precepts" });
+  await expect(precepts.getByRole("listitem").first()).toContainText("Vacuum");
+  await expect(score).toContainText("Counted: Vacuum (25)");
+
+  await score.getByRole("button", { name: "Undo" }).click();
+  await expect(precepts).toContainText("No precepts yet.");
+});

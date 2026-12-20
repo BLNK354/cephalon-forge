@@ -116,6 +116,12 @@ them.
   wiki's companion weapon table like sentinel weapons. Hound weapons (class "Melee") take the
   melee mods the wiki doesn't mark as not for `HOUND_WEAPON`.
 
+The companion goal scores' points for precepts and other mods (`COMPANION_PICKS` in
+`packages/build-engine/src/companion-generate.ts`) are this site's opinion, not game data, like
+the weapon maker's arcane picks. Armour's damage reduction, armour ÷ (armour + 300), is the Warframe formula from the
+wiki's [Armor](https://wiki.warframe.com/w/Armor) page, read 2026-12-20; the page doesn't say
+what companions use, so using it for them is an assumption.
+
 Recheck the revisions when a game update adds weapons, classes or companions: update them in
 `data-pipeline/src/config.ts`, fetch again and read the build report.
 

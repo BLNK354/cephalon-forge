@@ -193,3 +193,18 @@ export {
   type RivenStatDefinition,
   type RivenUnit,
 } from "./riven";
+export {
+  COMPANION_GOALS,
+  COMPANION_PICKS,
+  companionEffectiveHealth,
+  makeCompanionBuilds,
+  scoreCompanionGoals,
+  scoreCompanionResult,
+  type CompanionBuildGoal,
+  type CompanionGoalScore,
+  type CompanionGoalScores,
+  type CompanionPick,
+  type CompanionScorePart,
+  type MadeCompanionBuild,
+  type MakeCompanionBuildsOptions,
+} from "./companion-generate";

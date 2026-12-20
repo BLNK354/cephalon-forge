@@ -24,6 +24,7 @@ import {
   slotLabel,
 } from "@/components/builder/labels";
 import { CompanionBuildLoader, CompanionSaveControls } from "./CompanionSaveControls";
+import { CompanionScorePanel } from "./CompanionScorePanel";
 import {
   CompanionEditorProvider,
   useCompanionCalculation,
@@ -306,7 +307,9 @@ function WeaponPanel({ weapons }: { weapons: CompanionWeaponLink[] }) {
       <h2 id="companion-weapon-heading" className="hud-title">
         {heading}
       </h2>
-      <p className="mt-2 text-sm text-slate-400">{text}</p>
+      <p className="mt-2 text-sm text-slate-400">
+        {text} The weapon builder can make whole builds for the weapon goals.
+      </p>
       <ul className="mt-2 flex flex-wrap gap-2">
         {weapons.map((w) => (
           <li key={w.id}>
@@ -625,6 +628,7 @@ function SidePanels({
     <>
       <SlotPanel />
       <PreceptsPanel />
+      <CompanionScorePanel />
       <IssuesPanel result={result} />
       <CoveragePanel result={result} />
     </>
