@@ -77,3 +77,36 @@ export const PublishedLoadoutSchema = z.object({
 });
 
 export type PublishedLoadout = z.infer<typeof PublishedLoadoutSchema>;
+
+/** What the loadout summary route takes: each piece's kind, item and mods. */
+export const LoadoutSummaryRequestSchema = z.object({
+  pieces: z.partialRecord(
+    z.enum(LOADOUT_SLOTS),
+    z.object({ kind: BuildKindSchema, itemId: Id, configuration: BuildConfigurationSchema }),
+  ),
+});
+
+/*
+ * Making a whole loadout for one goal (V0.6, step 12). Each goal stands for one goal per
+ * piece; the build engine's loadout-generate.ts says which, and why.
+ */
+export const LOADOUT_GOALS = {
+  general: "All-round",
+  survival: "Survival",
+  "weapon-damage": "Weapon damage",
+  "ability-damage": "Ability damage",
+  farming: "Farming",
+  speed: "Speed",
+  endurance: "Long missions",
+} as const;
+
+export type LoadoutGoal = keyof typeof LOADOUT_GOALS;
+
+/** What the loadout maker takes: the item for each slot to fill, the goal and the Forma limit. */
+export const MakeLoadoutRequestSchema = z.object({
+  goal: z.enum(Object.keys(LOADOUT_GOALS) as [LoadoutGoal, ...LoadoutGoal[]]),
+  items: z.partialRecord(z.enum(LOADOUT_SLOTS), Id),
+  maxForma: z.number().int().min(0).max(10),
+});
+
+export type MakeLoadoutRequest = z.infer<typeof MakeLoadoutRequestSchema>;

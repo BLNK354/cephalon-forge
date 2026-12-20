@@ -376,6 +376,22 @@ export const RULES = {
     sources: [`${WIKI}/Critical_Delay`, `${WIKI}/Amalgam_Serration`],
     notes: "Lists come from the wiki's mod data (Module:Mods/data, field Incompatible).",
   },
+  auraWeaponBonus: {
+    id: "aura-weapon-bonus",
+    summary:
+      "Weapon auras add to the matching mods: Rifle, Pistol, Shotgun Amp, Dead Eye and Steel Charge to base damage (like Serration), Elemental Focus to status chance.",
+    status: "verified",
+    sources: [
+      `${WIKI}/Rifle_Amp`,
+      `${WIKI}/Pistol_Amp`,
+      `${WIKI}/Shotgun_Amp`,
+      `${WIKI}/Dead_Eye`,
+      `${WIKI}/Steel_Charge`,
+      `${WIKI}/Elemental_Focus`,
+    ],
+    notes:
+      "Rifle Amp: 'Base Damage × (1 + Serration + Heavy Caliber + Rifle Amp)', also bows, sniper rifles and launchers, not shotguns. Pistol Amp: all secondaries. Dead Eye: sniper rifles only. Steel Charge: melee, additive with Pressure Point. Elemental Focus: all weapons, additive with status chance mods. Read 2026-12-20. Companion weapons are left out: no page says auras reach them.",
+  },
   weaponModEffectText: {
     id: "weapon-mod-effect-text",
     summary:

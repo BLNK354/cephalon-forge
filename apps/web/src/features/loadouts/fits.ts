@@ -18,14 +18,14 @@ export interface ItemNames {
 /** Whether a saved build can go in a loadout slot. */
 export function fitsSlot(build: SavedBuild, slot: LoadoutSlot, companionWeapons: Set<string>) {
   const kind = buildKind(build);
-  // Companion weapons are saved as primary or melee builds; they go in their own slot.
+  // Companion weapons are saved as primary, secondary or melee builds; they go in their own slot.
   const companionWeapon = companionWeapons.has(buildItemId(build));
   switch (slot) {
     case "warframe":
     case "companion":
-    case "secondary":
       return kind === slot;
     case "primary":
+    case "secondary":
     case "melee":
       return kind === slot && !companionWeapon;
     case "companionWeapon":

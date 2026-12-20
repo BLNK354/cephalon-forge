@@ -25,6 +25,8 @@ import {
   SharedWeaponSlots,
 } from "@/features/community/SharedLoadout";
 import { companionEngineCatalog, engineCatalog, weaponEngineCatalog } from "@/lib/engineCatalog";
+import { LoadoutSummaryPanel } from "@/features/loadouts/LoadoutSummaryPanel";
+import { loadoutSummary } from "@/lib/loadoutSummary";
 import { getSharedLoadout } from "@/services/publishedLoadout";
 
 export async function generateMetadata(
@@ -102,6 +104,7 @@ async function SharedLoadoutView({ params }: { params: Promise<{ id: string }> }
         release, {manifest.version}.
       </p>
       <div className="mt-6 space-y-6">
+        <LoadoutSummaryPanel summary={loadoutSummary(loadout.pieces)} />
         {slots.map((slot) => (
           <Piece key={slot} slot={slot} piece={loadout.pieces[slot]!} />
         ))}

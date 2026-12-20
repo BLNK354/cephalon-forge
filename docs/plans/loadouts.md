@@ -1,7 +1,7 @@
 # Plan: all equipment and loadouts (V0.6)
 
-Status: in progress. Phase A (weapons) and Phase B (companions) done; in Phase C, step 11 (loadouts) is
-done and step 12 is next.
+Status: in progress. Phases A (weapons), B (companions) and C (loadouts) done; Phase D (step 13,
+Archwing) is next.
 
 ## The idea
 
@@ -277,8 +277,8 @@ weapon goals and maker in the weapon builder; the companion page says so.
 - New Firestore collections `loadouts` and `publishedLoadouts`, with rules and rules tests.
 
 Done. The companion weapon slot takes weapon builds whose weapon only companions use (sentinel
-weapons and beast claws, saved as primary or melee builds); the primary and melee slots leave
-them out. A loadout can be shared only when each of its builds exists and has no problems. Shared
+weapons and beast claws, saved as primary, secondary or melee builds); the other weapon slots
+leave them out. A loadout can be shared only when each of its builds exists and has no problems. Shared
 loadouts are unlisted (by link only), and a shared loadout includes companion builds, which
 can't yet be shared on their own. The rules compare each copy with the saved build, which is six
 reads at most; with the profile, block and activity checks that's the ten one write may use, so
@@ -300,6 +300,22 @@ filled.
 - **Making a whole loadout:** the build maker makes each piece for one shared goal ("Steel Path
   survival loadout"). It's one typed request, with an explanation per piece.
 - **Comparing two loadouts** slot by slot.
+
+Done. Rifle Amp, Pistol Amp, Shotgun Amp, Dead Eye and Steel Charge add to base damage like
+Serration on the weapons their wiki pages name, and Elemental Focus adds status chance to every
+weapon; companion weapons get nothing, since no page says auras reach them. The numbers are worked
+out on the server (`/api/loadout-summary`), because the game data is too big to send. The notes
+are: which weapons lean on critical hits or status (this site counts 25% chance or more), damage
+types no weapon deals (a type under 5% of a hit doesn't count), an aura that helps none of the
+loadout's weapons, companion weapons that companion can't carry, mods that need a weapon the
+companion hasn't got, and a sentinel weapon without Assault Mode, which the wiki says doesn't
+attack. Making a whole loadout maps one of seven loadout goals to a goal per piece (this site's own
+table, `LOADOUT_GOAL_PLANS`), makes each piece with its own maker on the server
+(`/api/make-loadout`, about a second for six pieces), and shows each piece with why before saving
+the builds and the loadout. A typed loadout request (`/api/loadout-request`) counts as one typed
+request; the AI only names the items and the goal, and the game data decides which slot each
+weapon goes in. Comparing shows each slot, each weapon's damage with its own loadout's aura, and
+both loadouts' notes.
 
 ### Phase D: Archwing and Necramechs
 

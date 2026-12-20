@@ -282,10 +282,37 @@ excludedTags}` or `{kind: "unresolved"}`. `weaponModFits` and `weaponArcaneFits`
   ten document reads in one write: six builds, the profile, the player's block and the activity
   document. A loadout's own block doesn't fit, so moderators block the player.
 - `features/loadouts/fits.ts` decides which builds fit a slot. Weapons only companions use
-  (`weapon.companion` set) go in the companion weapon slot, never primary or melee.
+  (`weapon.companion` set) go in the companion weapon slot, never the primary, secondary or melee slot.
 - `/community/loadouts/[id]` reads the shared copy as a signed-out visitor
   (`services/publishedLoadout.ts`) and recalculates each piece with the current data, like a shared
   build. It's never indexed.
+
+## Loadouts working together (V0.6, step 12)
+
+- `packages/build-engine/src/loadout.ts` `summarizeLoadout` recalculates each weapon with and
+  without the Warframe's aura (`WeaponEngineInput.aura`, rule `auraWeaponBonus`;
+  `auraWeaponEffects` narrows an aura to what it does for one weapon) and writes notes. Each note
+  has an id, a sentence and its reason; they're notes, not scores. The thresholds are this site's
+  own: `LEAN_THRESHOLD` (25%) and `DAMAGE_SHARE` (5%).
+- The game data is too big for the browser, so the summary is worked out on the server:
+  `POST /api/loadout-summary` takes each piece's kind, item and mods (`LoadoutSummaryRequestSchema`)
+  and calls `lib/loadoutSummary.ts`. The editor (`LoadoutTogether.tsx`, `useLoadoutSummary`) sends
+  the chosen builds 300 ms after the last change; the shared page calls it directly. Both show
+  `LoadoutSummaryPanel.tsx`.
+- `packages/build-engine/src/loadout-generate.ts` `makeLoadout` maps a loadout goal
+  (`LOADOUT_GOALS` in shared) to a Warframe, weapon and companion goal (`LOADOUT_GOAL_PLANS`, with a
+  reason per piece) and runs `makeBuilds`, `makeWeaponBuilds` and `makeCompanionBuilds` once each,
+  keeping each maker's best build within the Forma limit. Arcanes are filled, Archon Shards left
+  empty. `POST /api/make-loadout` (`lib/makeLoadout.ts`) runs it and adds mod names; nothing is
+  saved there. `/loadouts/make` (`MakeLoadout.tsx`) shows the pieces, then saves each build with the
+  usual `createBuild` services and a loadout pointing at them.
+- `POST /api/loadout-request` (`lib/buildRequest/loadoutRequest.ts`) reads a typed loadout request
+  with Workers AI into names and a goal, under the same sign-in and limits as typed build requests
+  (`spendAi(request, "request")`). Names are matched to the game data; each weapon goes in the slot
+  its data says, not where the AI put it. Tests use the word-matching stand-in (`AI_FAKE=1`).
+- `/loadouts/compare?a=…&b=…` (`CompareLoadouts.tsx`) reads two of the player's loadouts in the
+  browser, shows each slot side by side, each weapon's damage with its own loadout's aura, and both
+  loadouts' notes.
 
 ## Engine coverage
 

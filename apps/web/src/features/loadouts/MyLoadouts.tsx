@@ -118,6 +118,16 @@ function AccountLoadouts() {
       {state.kind === "ready" && state.loadouts.length === 0 && (
         <p className="mt-6 text-slate-300">No loadouts yet. Name one above to start.</p>
       )}
+      <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        <Link href="/loadouts/make" className="text-cyan-300 hover:underline">
+          Make a loadout for a goal
+        </Link>
+        {state.kind === "ready" && state.loadouts.length > 1 && (
+          <Link href="/loadouts/compare" className="text-cyan-300 hover:underline">
+            Compare two loadouts
+          </Link>
+        )}
+      </p>
       {state.kind === "ready" && state.loadouts.length > 0 && (
         <ul className="mt-6 space-y-3">
           {state.loadouts.map((l) => {

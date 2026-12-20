@@ -1,5 +1,5 @@
 import { playerMods } from "@cephalon-forge/build-engine";
-import { mods, warframes, weaponMods, weapons } from "@cephalon-forge/game-data";
+import { companions, mods, warframes, weaponMods, weapons } from "@cephalon-forge/game-data";
 
 /*
  * Turning the names the AI wrote back into game ids. The AI only ever returns names;
@@ -27,7 +27,12 @@ const modIds = {
   weapon: byName(playerMods(weaponMods).map((m) => ({ id: m.id, name: m.name }))),
 };
 
+const companionIds = byName(companions.map((c) => ({ id: c.id, name: c.name })));
+
 export const WARFRAME_NAMES = warframes.map((w) => w.name);
+export const COMPANION_NAMES = companions.map((c) => c.name);
+
+export const findCompanion = (name: string): Named | null => companionIds.get(key(name)) ?? null;
 export const WEAPON_NAMES = weapons.map((w) => w.name);
 
 export const findWarframe = (name: string): Named | null => warframeIds.get(key(name)) ?? null;

@@ -30,6 +30,7 @@ import {
   updateLoadout,
 } from "@/services/loadouts";
 import { fitsSlot, itemName, type ItemNames } from "./fits";
+import { LoadoutTogether } from "./LoadoutTogether";
 
 type State =
   | { kind: "loading" }
@@ -307,6 +308,10 @@ function Editor(props: {
           );
         })}
       </ul>
+
+      <div className="mt-6">
+        <LoadoutTogether builds={builds} byId={byId} />
+      </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <button

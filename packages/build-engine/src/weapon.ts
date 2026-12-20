@@ -41,6 +41,7 @@ import {
   type CombinedElement,
   type PhysicalType,
   type PrimaryElement,
+  type WeaponEffect,
   type WeaponStatId,
   type WeaponTextEffects,
 } from "./weapon-effects";
@@ -62,6 +63,15 @@ export interface WeaponEngineInput {
   configuration: BuildConfiguration;
   /** Melee combo multiplier, 1 to 12, for heavy attacks, Blood Rush and Weeping Wounds. Default 1. */
   comboMultiplier?: number;
+  /** The loadout's Warframe aura, already narrowed to what it does for this weapon (loadout.ts). */
+  aura?: AuraWeaponEffects;
+}
+
+/** What a Warframe aura adds to one weapon, such as Rifle Amp's damage on a rifle. */
+export interface AuraWeaponEffects {
+  id: string;
+  name: string;
+  effects: WeaponEffect[];
 }
 
 export const MAX_COMBO_MULTIPLIER = 12;
@@ -259,7 +269,7 @@ export function createWeaponConfiguration(weapon: Weapon): BuildConfiguration {
 }
 
 interface EquippedEffects extends WeaponTextEffects {
-  kind: "mod" | "arcane";
+  kind: "mod" | "arcane" | "aura";
   id: string;
   name: string;
   slotId: string;
@@ -504,6 +514,17 @@ export function calculateWeaponBuild(
   }
 
   const arcanes = resolveWeaponArcane(config, weapon, catalog, errors, equipped);
+  if (input.aura && input.aura.effects.length > 0) {
+    rulesUsed.add("auraWeaponBonus");
+    equipped.push({
+      kind: "aura",
+      id: input.aura.id,
+      name: input.aura.name,
+      slotId: "aura",
+      effects: input.aura.effects,
+      notCounted: [],
+    });
+  }
 
   if (weapon.companion) rulesUsed.add("companionWeaponSlots");
   const catalyst = config.orokinReactor || hasBuiltInCatalyst(weapon);

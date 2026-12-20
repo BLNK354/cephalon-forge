@@ -246,8 +246,8 @@ Remixing shared builds ([plan](docs/plans/remix.md)):
 
 ## V0.6 milestones
 
-More equipment ([plan](docs/plans/loadouts.md)). Phases A (weapons) and B (companions) are done;
-Phase C, loadouts, has begun:
+More equipment ([plan](docs/plans/loadouts.md)). Phases A (weapons), B (companions) and C
+(loadouts) are done:
 
 - [x] **Weapon builder:** primary, secondary and melee weapons, with arsenal stats, damage
       numbers, heavy attacks and the combo multiplier
@@ -262,7 +262,9 @@ Phase C, loadouts, has begun:
 - [x] **Companion build maker:** survival and support goal scores, and whole builds for them
 - [x] **Loadouts:** a Warframe, its weapons, a companion and its weapon from your saved builds,
       shared by link as a copy
-- [ ] Loadouts working together (auras on weapons, notes, whole loadouts, comparing them)
+- [x] **Loadouts working together:** the Warframe's aura on the weapons' numbers, notes with
+      their reasons, making a whole loadout for one goal from settings or a typed request, and
+      comparing two loadouts slot by slot
 - [ ] Phases D to F: Archwing and Necramech, Kitguns and Zaws, K-Drive, amps and Railjack
 
 How to become a moderator and handle reports: [docs/MODERATION.md](docs/MODERATION.md).

@@ -42,6 +42,7 @@ export {
   weaponSlotProblem,
   DAMAGE_CONDITIONS,
   MAX_COMBO_MULTIPLIER,
+  type AuraWeaponEffects,
   type MeleeNumbers,
   type WeaponCatalog,
   type WeaponEngineInput,
@@ -208,3 +209,24 @@ export {
   type MadeCompanionBuild,
   type MakeCompanionBuildsOptions,
 } from "./companion-generate";
+export {
+  auraWeaponEffects,
+  companionCanCarry,
+  summarizeLoadout,
+  DAMAGE_SHARE,
+  LEAN_THRESHOLD,
+  type LoadoutCatalogs,
+  type LoadoutInput,
+  type LoadoutNote,
+  type LoadoutSummary,
+  type LoadoutWeaponSlot,
+  type LoadoutWeaponSummary,
+  type WeaponLean,
+} from "./loadout";
+export {
+  LOADOUT_GOAL_PLANS,
+  makeLoadout,
+  type MadeLoadout,
+  type MadeLoadoutPiece,
+  type MakeLoadoutOptions,
+} from "./loadout-generate";

@@ -125,6 +125,18 @@ what companions use, so using it for them is an assumption.
 Recheck the revisions when a game update adds weapons, classes or companions: update them in
 `data-pipeline/src/config.ts`, fetch again and read the build report.
 
+**Loadouts (V0.6, step 12):** which weapons each aura reaches comes from the wiki pages
+[Rifle Amp](https://wiki.warframe.com/w/Rifle_Amp), [Pistol Amp](https://wiki.warframe.com/w/Pistol_Amp),
+[Shotgun Amp](https://wiki.warframe.com/w/Shotgun_Amp), [Dead Eye](https://wiki.warframe.com/w/Dead_Eye),
+[Steel Charge](https://wiki.warframe.com/w/Steel_Charge) and
+[Elemental Focus](https://wiki.warframe.com/w/Elemental_Focus), read 2026-12-20 (rule
+`auraWeaponBonus`). The aura's amount itself is read from the mod's text in the WFCD data. No page
+says auras reach companion weapons, so they're left out; that's an assumption. The note that a
+sentinel's weapon doesn't attack without Assault Mode (or its own attack precept) comes from the
+[Assault Mode](https://wiki.warframe.com/w/Assault_Mode) page, read the same day. The thresholds
+for the notes (25% chance to lean on critical hits or status, 5% of a hit to count a damage type)
+and the goal each piece gets when making a whole loadout are this site's own choices, not game data.
+
 ## Archon Shards (authored)
 
 `data-pipeline/src/authored/shards.ts` is written by hand from the

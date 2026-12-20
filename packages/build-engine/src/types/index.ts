@@ -36,7 +36,7 @@ export interface EffectCoverage {
   implementation: ImplementationStatus;
   verification: VerificationStatus;
   /** Where the effect comes from. */
-  sourceKind: "mod" | "arcane" | "shard";
+  sourceKind: "mod" | "arcane" | "shard" | "aura";
   sourceId: string;
   sourceName: string;
   slotId?: string;

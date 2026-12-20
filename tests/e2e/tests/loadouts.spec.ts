@@ -108,3 +108,76 @@ test("a loadout is made from saved builds, shared as a copy, and shows a deleted
   await page.goto("/builds");
   await expect(page.getByRole("button", { name: "Delete Spores" })).toBeVisible();
 });
+
+test("a typed request makes a whole loadout for one goal, which shows notes and can be compared", async ({
+  page,
+}) => {
+  test.setTimeout(150_000);
+  await signUp(page, newAccount(uniqueName("Rhino")));
+
+  await page.goto("/loadouts");
+  await page.getByRole("link", { name: "Make a loadout for a goal" }).click();
+  await expect(page).toHaveURL(/\/loadouts\/make$/);
+
+  // The AI (a word-matching stand-in in tests) only fills in the choices.
+  await page
+    .getByLabel("Describe the loadout")
+    .fill("Steel Path loadout for Saryn Prime with Braton Prime and Orthos Prime, 2 forma");
+  await page.getByRole("button", { name: "Read my request" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Read." })).toBeVisible();
+  await expect(page.getByLabel("Goal")).toHaveValue("survival");
+  await expect(page.getByLabel("Most Forma per build")).toHaveValue("2");
+  await expect(page.getByLabel("Warframe", { exact: true })).toHaveValue("saryn-prime");
+  await expect(page.getByLabel("Primary", { exact: true })).toHaveValue("braton-prime");
+  await expect(page.getByLabel("Melee", { exact: true })).toHaveValue("orthos-prime");
+  await expect(page.getByLabel("Secondary", { exact: true })).toHaveValue("");
+
+  // Each piece is made for its own goal, with why.
+  await page.getByRole("button", { name: "Make loadout" }).click();
+  const made = page.getByRole("region", { name: "The made loadout" });
+  await expect(made.getByRole("listitem")).toHaveCount(3, { timeout: 30_000 });
+  await expect(made.getByRole("heading", { name: /Warframe: Saryn Prime · Tank/ })).toBeVisible();
+  await expect(made.getByText("Tank: the most Health", { exact: false })).toBeVisible();
+  await expect(
+    made.getByRole("heading", { name: /Primary: Braton Prime · Sustained damage/ }),
+  ).toBeVisible();
+
+  // Saving keeps each build and the loadout, which shows how they work together.
+  await expect(page.getByRole("textbox", { name: "Loadout name" })).toHaveValue(
+    "Saryn Prime Survival loadout",
+  );
+  await page.getByRole("button", { name: "Save the builds and loadout" }).click();
+  await expect(page).toHaveURL(/\/loadouts\/[^/]+$/);
+  await expect(page.getByRole("heading", { name: "Saryn Prime Survival loadout" })).toBeVisible();
+  await expect(page.getByRole("combobox", { name: "Primary", exact: true })).toHaveValue(/.+/);
+  const together = page.getByRole("region", { name: "How the pieces work together" });
+  await expect(together.getByRole("rowheader", { name: "Primary Braton Prime" })).toBeVisible({
+    timeout: 30_000,
+  });
+  await expect(together.getByText("Aura:", { exact: false })).toBeVisible();
+  await expect(together.getByText("Notes, not scores", { exact: false })).toBeVisible();
+  // Each weapon's lean is a note with its reason.
+  await expect(
+    together
+      .getByRole("list", { name: "Loadout notes" })
+      .getByText("Braton Prime leans on", { exact: false }),
+  ).toBeVisible();
+
+  // Comparing it with a second, empty loadout.
+  await page.goto("/loadouts");
+  await page.getByLabel("New loadout name").fill("Bare");
+  await page.getByRole("button", { name: "Create loadout" }).click();
+  await expect(page).toHaveURL(/\/loadouts\/[^/]+$/);
+  await page.goto("/loadouts");
+  await page.getByRole("link", { name: "Compare two loadouts" }).click();
+  await expect(page).toHaveURL(/\/loadouts\/compare/);
+  await page.getByLabel("Loadout A").selectOption({ label: "Saryn Prime Survival loadout" });
+  await page.getByLabel("Loadout B").selectOption({ label: "Bare" });
+  const table = page.getByRole("table");
+  const warframeRow = table.getByRole("row", { name: /^Warframe/ });
+  await expect(warframeRow.getByText("Saryn Prime", { exact: true })).toBeVisible();
+  await expect(warframeRow.getByText("None")).toBeVisible();
+  await expect(
+    page.getByRole("region", { name: "Notes for Bare" }).getByText("No builds chosen yet."),
+  ).toBeVisible();
+});
