@@ -1,0 +1,12 @@
+import { companions, warframes, weapons } from "@cephalon-forge/game-data";
+import type { ItemNames } from "./fits";
+
+/** Server only: the names the loadout editor shows builds with. */
+export function loadoutItemNames(): ItemNames {
+  return {
+    warframe: Object.fromEntries(warframes.map((w) => [w.id, w.name])),
+    weapon: Object.fromEntries(weapons.map((w) => [w.id, w.name])),
+    companion: Object.fromEntries(companions.map((c) => [c.id, c.name])),
+    companionWeaponIds: weapons.filter((w) => w.companion).map((w) => w.id),
+  };
+}

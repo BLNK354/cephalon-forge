@@ -1,6 +1,7 @@
 # Plan: all equipment and loadouts (V0.6)
 
-Status: in progress. Phase A (weapons) and Phase B (companions) done; Phase C (loadouts) next.
+Status: in progress. Phase A (weapons) and Phase B (companions) done; in Phase C, step 11 (loadouts) is
+done and step 12 is next.
 
 ## The idea
 
@@ -274,6 +275,16 @@ weapon goals and maker in the weapon builder; the companion page says so.
   was shared.
 - Pages: `/loadouts`, `/loadouts/[id]` and `/community/loadouts/[id]`.
 - New Firestore collections `loadouts` and `publishedLoadouts`, with rules and rules tests.
+
+Done. The companion weapon slot takes weapon builds whose weapon only companions use (sentinel
+weapons and beast claws, saved as primary or melee builds); the primary and melee slots leave
+them out. A loadout can be shared only when each of its builds exists and has no problems. Shared
+loadouts are unlisted (by link only), and a shared loadout includes companion builds, which
+can't yet be shared on their own. The rules compare each copy with the saved build, which is six
+reads at most; with the profile, block and activity checks that's the ten one write may use, so
+moderators block players from sharing loadouts, not single loadouts. Each copy's check is kept
+short, because rules stop after a set number of steps: a test shares six builds with every slot
+filled.
 
 **12. How the pieces work together, and comparing loadouts**
 

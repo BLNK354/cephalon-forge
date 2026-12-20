@@ -154,6 +154,55 @@ service cloud.firestore {
       allow delete: if signedIn() && resource.data.ownerId == request.auth.uid;
     }
 
+    // ── Loadouts ──────────────────────────────────────────────────────────
+    // Private, like saved builds: a name and a saved build id for each piece. Sharing one
+    // makes a copy in /publishedLoadouts. The piece names match packages/shared/src/schemas/loadout.ts.
+
+    function loadoutSlots() {
+      return ['warframe', 'primary', 'secondary', 'melee', 'companion', 'companionWeapon'];
+    }
+
+    function optionalId(m, key) {
+      return !(key in m) || shortString(m[key], 128);
+    }
+
+    function validLoadoutBuilds(b) {
+      return b is map
+        && b.keys().hasOnly(loadoutSlots())
+        && optionalId(b, 'warframe')
+        && optionalId(b, 'primary')
+        && optionalId(b, 'secondary')
+        && optionalId(b, 'melee')
+        && optionalId(b, 'companion')
+        && optionalId(b, 'companionWeapon');
+    }
+
+    function validLoadout(d) {
+      return d.keys().hasOnly(['id', 'ownerId', 'name', 'builds', 'createdAt', 'updatedAt'])
+        && d.keys().hasAll(['id', 'ownerId', 'name', 'builds', 'createdAt', 'updatedAt'])
+        && d.ownerId == request.auth.uid
+        && shortString(d.name, 80) && d.name.matches('.*[^ ].*')
+        && validLoadoutBuilds(d.builds)
+        && d.updatedAt == request.time;
+    }
+
+    match /loadouts/{loadoutId} {
+      allow read: if signedIn() && resource.data.ownerId == request.auth.uid;
+
+      allow create: if signedIn()
+        && validLoadout(request.resource.data)
+        && request.resource.data.id == loadoutId
+        && request.resource.data.createdAt == request.time;
+
+      allow update: if signedIn()
+        && resource.data.ownerId == request.auth.uid
+        && validLoadout(request.resource.data)
+        && request.resource.data.id == resource.data.id
+        && request.resource.data.createdAt == resource.data.createdAt;
+
+      allow delete: if signedIn() && resource.data.ownerId == request.auth.uid;
+    }
+
     // ── Community ─────────────────────────────────────────────────────────
     // The id lists and limits here match packages/shared/src/schemas/community.ts.
 
@@ -424,6 +473,76 @@ service cloud.firestore {
               || get(/databases/$(database)/documents/published/$(buildId)).data.authorId
                    == request.auth.uid);
       }
+    }
+
+    // ── Shared loadouts ───────────────────────────────────────────────────
+    // A copy of each piece's saved build, as it was when shared. Anyone with the link can
+    // read one; only the author's own are listed. Each piece must be the author's own saved
+    // build, unchanged and problem-free. That's up to six reads; with the profile, block and
+    // activity checks it's ten, the most rules allow in one write.
+
+    // Kept short: rules stop after a set number of steps, and this runs up to six times.
+    function copiesLoadoutPiece(p) {
+      let saved = get(/databases/$(database)/documents/builds/$(p.buildId)).data;
+      return p.keys().size() == 8
+        && p.keys().hasOnly(['buildId', 'kind', 'itemId', 'name', 'gameDataVersion',
+                             'schemaVersion', 'calculationVersion', 'configuration'])
+        && saved.ownerId == request.auth.uid
+        && saved.validation.valid == true
+        && p.kind == saved.get('kind', 'warframe')
+        && p.itemId == saved.get('itemId', saved.get('warframeId', null))
+        && p.name == saved.name
+        && p.configuration == saved.configuration
+        && p.gameDataVersion == saved.gameDataVersion
+        && p.schemaVersion == saved.schemaVersion
+        && p.calculationVersion == saved.calculationVersion;
+    }
+
+    function optionalPiece(pieces, slot) {
+      return !(slot in pieces) || copiesLoadoutPiece(pieces[slot]);
+    }
+
+    function validPublishedLoadout(d, loadoutId) {
+      return d.keys().hasOnly(['id', 'authorId', 'name', 'pieces', 'createdAt', 'updatedAt'])
+        && d.keys().hasAll(['id', 'authorId', 'name', 'pieces', 'createdAt', 'updatedAt'])
+        && d.id == loadoutId
+        && d.authorId == request.auth.uid
+        && shortString(d.name, 80) && d.name.matches('.*[^ ].*')
+        && d.pieces is map
+        && d.pieces.size() > 0
+        && d.pieces.keys().hasOnly(loadoutSlots())
+        && optionalPiece(d.pieces, 'warframe')
+        && optionalPiece(d.pieces, 'primary')
+        && optionalPiece(d.pieces, 'secondary')
+        && optionalPiece(d.pieces, 'melee')
+        && optionalPiece(d.pieces, 'companion')
+        && optionalPiece(d.pieces, 'companionWeapon')
+        && d.updatedAt == request.time;
+    }
+
+    // Moderators block players here, not single loadouts: one more read would go past the
+    // limit with six pieces.
+    function canPublishLoadout(loadoutId) {
+      return verified()
+        && !blocked(request.auth.uid)
+        && exists(/databases/$(database)/documents/profiles/$(request.auth.uid))
+        && activityNow('publishedAt')
+        && validPublishedLoadout(request.resource.data, loadoutId);
+    }
+
+    match /publishedLoadouts/{loadoutId} {
+      allow get: if true;
+      allow list: if (signedIn() && resource.data.authorId == request.auth.uid) || moderator();
+
+      allow create: if canPublishLoadout(loadoutId)
+        && request.resource.data.createdAt == request.time;
+      allow update: if resource.data.authorId == request.auth.uid
+        && canPublishLoadout(loadoutId)
+        && request.resource.data.createdAt == resource.data.createdAt;
+
+      // `resource == null`: deleting a loadout also deletes its shared copy, if any.
+      allow delete: if signedIn()
+        && (resource == null || resource.data.authorId == request.auth.uid || moderator());
     }
 
     // For moderators: every comment by a player, also under builds no longer shared.

@@ -246,7 +246,8 @@ Remixing shared builds ([plan](docs/plans/remix.md)):
 
 ## V0.6 milestones
 
-More equipment ([plan](docs/plans/loadouts.md)). Phase A, weapons, is done; Phase B, companions, has begun:
+More equipment ([plan](docs/plans/loadouts.md)). Phases A (weapons) and B (companions) are done;
+Phase C, loadouts, has begun:
 
 - [x] **Weapon builder:** primary, secondary and melee weapons, with arsenal stats, damage
       numbers, heavy attacks and the combo multiplier
@@ -259,8 +260,10 @@ More equipment ([plan](docs/plans/loadouts.md)). Phase A, weapons, is done; Phas
       weapons and beast claws in the weapon builder
 - [x] **MOAs and Hounds:** built from parts, gilded or not, with their precepts and weapons
 - [x] **Companion build maker:** survival and support goal scores, and whole builds for them
-- [ ] Phases C to F: loadouts, Archwing and Necramech, Kitguns and Zaws, K-Drive, amps and
-      Railjack
+- [x] **Loadouts:** a Warframe, its weapons, a companion and its weapon from your saved builds,
+      shared by link as a copy
+- [ ] Loadouts working together (auras on weapons, notes, whole loadouts, comparing them)
+- [ ] Phases D to F: Archwing and Necramech, Kitguns and Zaws, K-Drive, amps and Railjack
 
 How to become a moderator and handle reports: [docs/MODERATION.md](docs/MODERATION.md).
 
@@ -273,7 +276,7 @@ to build, and lists that need them fail until then. The emulators don't check in
 - Catalog covers Warframes, abilities, Warframe mods, Warframe arcanes, Archon Shards, primary,
   secondary and melee weapons with their mods and arcanes, and sentinels, MOAs, Hounds and beasts
   with their mods and weapons. No Archwing or companion weapon Rivens yet; companion builds can't
-  be shared yet. MOA and Hound part stats are written by hand from the wiki. Companion goal scores
+  be shared on their own yet, only inside a shared loadout. MOA and Hound part stats are written by hand from the wiki. Companion goal scores
   count what precepts do only as this site's own points (Vacuum, Regen…), not as calculated
   effects.
 - Calculated stats: Ability Strength, Duration, Efficiency (and energy cost), Range, Sprint Speed,
@@ -296,6 +299,8 @@ to build, and lists that need them fail until then. The emulators don't check in
 - The Exilus slot is assumed unlocked (Exilus Adapter installed).
 - Builds with problems can be saved as drafts, but not shared.
 - Shared builds can only be opened by link; there's no page that lists them yet.
+- Shared loadouts are by link only, never listed. Moderators can stop a player sharing them, but
+  not block a single loadout.
 - With no backend functions, the build engine's checks run in the browser before saving; the
   database rules check ownership, shape and sizes, but can't re-run the engine. A user tampering
   with their own private builds can only affect themselves. Shared builds are

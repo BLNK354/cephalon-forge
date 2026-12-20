@@ -267,6 +267,26 @@ excludedTags}` or `{kind: "unresolved"}`. `weaponModFits` and `weaponArcaneFits`
 - The web app's `CompanionScorePanel` shows the score and the maker; `applyConfiguration` in the
   companion store puts a made build in, and Undo puts the old one back.
 
+## Loadouts (V0.6, step 11)
+
+- `packages/shared/src/schemas/loadout.ts`: `LOADOUT_SLOTS` (warframe, primary, secondary, melee,
+  companion, companionWeapon), `LoadoutSchema` (a name and a saved build id per slot) and
+  `PublishedLoadoutSchema` (a name and a copy of each build: kind, item, name, versions,
+  configuration).
+- `/loadouts/{id}` is private like `/builds`. Loadouts point at builds, so a build's changes show
+  in every loadout; a slot whose build was deleted shows "Missing". Deleting a loadout keeps its
+  builds and deletes its shared copy in the same batch.
+- Sharing (`services/loadouts.ts` `shareLoadout`) reads each build back, refuses missing builds
+  and drafts, and writes `/publishedLoadouts/{loadoutId}` together with `activity.publishedAt`, as
+  publishing a build does. The rules check each copy against the saved build. They allow at most
+  ten document reads in one write: six builds, the profile, the player's block and the activity
+  document. A loadout's own block doesn't fit, so moderators block the player.
+- `features/loadouts/fits.ts` decides which builds fit a slot. Weapons only companions use
+  (`weapon.companion` set) go in the companion weapon slot, never primary or melee.
+- `/community/loadouts/[id]` reads the shared copy as a signed-out visitor
+  (`services/publishedLoadout.ts`) and recalculates each piece with the current data, like a shared
+  build. It's never indexed.
+
 ## Engine coverage
 
 Effect coverage is reported on two axes instead of one: `implementation`
@@ -578,19 +598,21 @@ works like the sign-up codes, except that the caller isn't signed in:
 
 ## Security rules
 
-| Path                     | Read                                       | Write                                         |
-| ------------------------ | ------------------------------------------ | --------------------------------------------- |
-| `system/gameDataCurrent` | anyone                                     | nobody                                        |
-| `users/{uid}`            | that user                                  | nobody (reserved)                             |
-| `builds/{id}`            | owner (`ownerId`) only                     | owner only, strictly validated (see above)    |
-| `published/{id}`         | anyone with the id; lists only public ones | author; likes by one; moderators pick/remove  |
-| `profiles`, `usernames`  | anyone, by id                              | that user, verified, both together            |
-| `activity/{uid}`         | that user                                  | that user, timestamps only                    |
-| `reports/{id}`           | the reporter, moderators                   | create, verified; moderators close            |
-| `published/*/comments`   | anyone, while the build is shared          | create, verified; writer, author, mods delete |
-| `likes/{id}`             | that player                                | that player, together with the count          |
-| `moderators/{uid}`       | that user                                  | nobody (Firebase console)                     |
-| `publishBlocks/{id}`     | moderators                                 | moderators                                    |
-| `emailCodes/{uid}`       | nobody (server only)                       | nobody (server only)                          |
-| `resetCodes/{uid}`       | nobody (server only)                       | nobody (server only)                          |
-| anything else            | denied                                     | denied                                        |
+| Path                     | Read                                        | Write                                           |
+| ------------------------ | ------------------------------------------- | ----------------------------------------------- |
+| `system/gameDataCurrent` | anyone                                      | nobody                                          |
+| `users/{uid}`            | that user                                   | nobody (reserved)                               |
+| `builds/{id}`            | owner (`ownerId`) only                      | owner only, strictly validated (see above)      |
+| `published/{id}`         | anyone with the id; lists only public ones  | author; likes by one; moderators pick/remove    |
+| `loadouts/{id}`          | owner (`ownerId`) only                      | owner only, strictly validated                  |
+| `publishedLoadouts/{id}` | anyone with the id; lists only the author's | author, copies of own valid builds; mods delete |
+| `profiles`, `usernames`  | anyone, by id                               | that user, verified, both together              |
+| `activity/{uid}`         | that user                                   | that user, timestamps only                      |
+| `reports/{id}`           | the reporter, moderators                    | create, verified; moderators close              |
+| `published/*/comments`   | anyone, while the build is shared           | create, verified; writer, author, mods delete   |
+| `likes/{id}`             | that player                                 | that player, together with the count            |
+| `moderators/{uid}`       | that user                                   | nobody (Firebase console)                       |
+| `publishBlocks/{id}`     | moderators                                  | moderators                                      |
+| `emailCodes/{uid}`       | nobody (server only)                        | nobody (server only)                            |
+| `resetCodes/{uid}`       | nobody (server only)                        | nobody (server only)                            |
+| anything else            | denied                                      | denied                                          |

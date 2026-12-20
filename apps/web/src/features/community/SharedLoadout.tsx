@@ -1,5 +1,7 @@
 import type {
   BuildCalculationResult,
+  CompanionCalculationResult,
+  CompanionCatalog,
   EngineCatalog,
   WeaponCalculationResult,
   WeaponCatalog,
@@ -202,6 +204,27 @@ export function SharedShards(props: { result: BuildCalculationResult; catalog: E
               <span className="block text-xs text-slate-300">{effect.text}</span>
             </span>
           </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** A companion build's mod slots, for reading only. */
+export function SharedCompanionSlots(props: {
+  result: CompanionCalculationResult;
+  catalog: CompanionCatalog;
+}) {
+  return (
+    <section aria-label="Mods" className="space-y-3">
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {props.result.slots.map((s) => (
+          <ModCard
+            key={s.slotId}
+            slot={s}
+            mod={s.modId ? props.catalog.companionMods.get(s.modId) : undefined}
+            folder="companion-mods"
+          />
         ))}
       </ul>
     </section>

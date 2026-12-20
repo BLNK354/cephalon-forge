@@ -1,6 +1,9 @@
-import type { EngineCatalog, WeaponCatalog } from "@cephalon-forge/build-engine";
+import type { CompanionCatalog, EngineCatalog, WeaponCatalog } from "@cephalon-forge/build-engine";
 import {
   arcanes,
+  companionMods,
+  companionParts,
+  companions,
   mods,
   shards,
   warframes,
@@ -22,4 +25,11 @@ export const weaponEngineCatalog: WeaponCatalog = {
   weapons: new Map(weapons.map((w) => [w.id, w])),
   weaponMods: new Map(weaponMods.map((m) => [m.id, m])),
   weaponArcanes: new Map(weaponArcanes.map((a) => [a.id, a])),
+};
+
+/** Every companion, companion mod and MOA or Hound part. Server only, like `engineCatalog`. */
+export const companionEngineCatalog: CompanionCatalog = {
+  companions: new Map(companions.map((c) => [c.id, c])),
+  companionMods: new Map(companionMods.map((m) => [m.id, m])),
+  companionParts: new Map(companionParts.map((p) => [p.id, p])),
 };
