@@ -1,4 +1,5 @@
 import {
+  isMeleeSlot,
   RIVEN_MOD_ID,
   weaponArcaneFits,
   type BuildConfiguration,
@@ -132,6 +133,9 @@ export const WEAPON_ARCANE_PICKS: Record<WeaponSlot, Record<WeaponBuildGoal, Arc
       { id: "melee-fortification", why: "+210 Armor from melee kills" },
     ],
   },
+  // Arch weapons' arcane slots aren't built yet.
+  "arch-gun": { sustained: [], burst: [], critical: [], status: [], comfort: [] },
+  "arch-melee": { sustained: [], burst: [], critical: [], status: [], comfort: [] },
 };
 
 /** A mod the maker can place: a weapon mod, or the player's Riven. */
@@ -179,7 +183,7 @@ function judge(
 
 /** Raw damage per second, to choose mods for slots the score has no more use for. */
 function damagePerSecond(result: WeaponCalculationResult): number {
-  if (result.equipment === "melee") return result.numbers.averageShot * result.stats.fireRate;
+  if (isMeleeSlot(result.equipment)) return result.numbers.averageShot * result.stats.fireRate;
   return result.numbers.sustainedDps ?? result.numbers.burstDps ?? 0;
 }
 

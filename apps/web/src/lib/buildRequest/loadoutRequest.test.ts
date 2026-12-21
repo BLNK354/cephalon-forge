@@ -5,6 +5,7 @@ const reading = {
   warframe: "Saryn Prime",
   weapons: ["Braton Prime", "Lex Prime"],
   companion: "Carrier Prime",
+  archwing: null,
   goal: "survival",
   maxForma: 3,
   offTopic: false,
@@ -34,6 +35,29 @@ describe("typed loadout requests", () => {
     });
     expect(placed.unknown).toEqual(["Nope Gun"]);
     expect(placed.maxForma).toBe(10);
+  });
+
+  it("puts an arch-gun in the heavy weapon slot, or the Archwing's with an Archwing", () => {
+    const ids = (r: ReturnType<typeof placeReading>) =>
+      Object.fromEntries(Object.entries(r.items).map(([k, v]) => [k, v.id]));
+    const base = { ...checkLoadoutReading(reading)!, companion: null };
+    expect(ids(placeReading({ ...base, weapons: ["Kuva Ayanga", "Braton Prime"] }))).toEqual({
+      warframe: "saryn-prime",
+      heavyWeapon: "kuva-ayanga",
+      primary: "braton-prime",
+    });
+    expect(
+      ids(placeReading({ ...base, archwing: "Odonata Prime", weapons: ["Imperator", "Kaszas"] })),
+    ).toEqual({
+      warframe: "saryn-prime",
+      archwing: "odonata-prime",
+      archGun: "imperator",
+      archMelee: "kaszas",
+    });
+    expect(ids(placeReading({ ...base, weapons: ["Fluctus", "Veritux"] }))).toMatchObject({
+      archGun: "fluctus",
+      archMelee: "veritux",
+    });
   });
 
   it("the test stand-in reads names and a goal", () => {

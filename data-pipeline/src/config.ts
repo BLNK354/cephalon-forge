@@ -32,6 +32,9 @@ export const WFCD_SOURCE = {
     "Sentinels.json",
     "Pets.json",
     "SentinelWeapons.json",
+    "Archwing.json",
+    "Arch-Gun.json",
+    "Arch-Melee.json",
   ] as const,
   fileUrl: (version: string, file: string) =>
     `https://raw.githubusercontent.com/WFCD/warframe-items/${version}/data/json/${file}`,
@@ -52,13 +55,14 @@ export const SHARD_ATTRIBUTION =
  * each weapon's class and compatibility tags, and each mod's compatibility
  * tags, matched by DE's internal name. Read 2026-12-17. Companions (types and
  * mod tags) and companion weapons (classes, and beast claws, which the source
- * doesn't list) added 2026-12-18.
+ * doesn't list) added 2026-12-18. Arch-guns and arch-melee (classes, and arch-guns' stats as
+ * heavy weapons, which the source doesn't have) added 2026-12-21.
  */
 export const WIKI_SOURCE = {
   dataset: "warframe-wiki",
   license: "CC BY-NC-SA 3.0 (Warframe Wiki). Game data © Digital Extremes Ltd.",
   attribution:
-    "Weapon classes, companion types, beast claws and compatibility tags from the Warframe Wiki (https://wiki.warframe.com), CC BY-NC-SA 3.0.",
+    "Weapon classes, companion types, beast claws, arch-gun heavy weapon stats and compatibility tags from the Warframe Wiki (https://wiki.warframe.com), CC BY-NC-SA 3.0.",
   modules: [
     { file: "wiki-weapons-primary.lua", title: "Module:Weapons/data/primary", revision: 2830076 },
     {
@@ -74,6 +78,11 @@ export const WIKI_SOURCE = {
       revision: 2830824,
     },
     { file: "wiki-companions.lua", title: "Module:Companions/data", revision: 2830662 },
+    {
+      file: "wiki-weapons-archwing.lua",
+      title: "Module:Weapons/data/archwing",
+      revision: 2822807,
+    },
   ] as const,
   fileUrl: (title: string, revision: number) =>
     `https://wiki.warframe.com/index.php?title=${encodeURIComponent(title)}&oldid=${revision}&action=raw`,

@@ -1,6 +1,14 @@
-import type { CompanionCatalog, EngineCatalog, WeaponCatalog } from "@cephalon-forge/build-engine";
+import type {
+  ArchwingCatalog,
+  CompanionCatalog,
+  EngineCatalog,
+  LoadoutCatalogs,
+  WeaponCatalog,
+} from "@cephalon-forge/build-engine";
 import {
   arcanes,
+  archwingMods,
+  archwings,
   companionMods,
   companionParts,
   companions,
@@ -32,4 +40,18 @@ export const companionEngineCatalog: CompanionCatalog = {
   companions: new Map(companions.map((c) => [c.id, c])),
   companionMods: new Map(companionMods.map((m) => [m.id, m])),
   companionParts: new Map(companionParts.map((p) => [p.id, p])),
+};
+
+/** Every Archwing and Archwing mod. Server only, like `engineCatalog`. */
+export const archwingEngineCatalog: ArchwingCatalog = {
+  archwings: new Map(archwings.map((a) => [a.id, a])),
+  archwingMods: new Map(archwingMods.map((m) => [m.id, m])),
+};
+
+/** Everything a loadout can hold. Server only. */
+export const loadoutCatalogs: LoadoutCatalogs = {
+  engine: engineCatalog,
+  weapon: weaponEngineCatalog,
+  companion: companionEngineCatalog,
+  archwing: archwingEngineCatalog,
 };

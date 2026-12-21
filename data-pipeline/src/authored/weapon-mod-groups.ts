@@ -37,6 +37,10 @@ export const WEAPON_MOD_GROUPS: Record<string, WeaponModGroup> = {
   Melee: { slot: "melee", weaponTypes: null },
   /** Glaives and other thrown melee weapons. */
   "Thrown Melee": { slot: "melee", weaponTypes: null, anyOfTags: ["THROWN"] },
+  /** Every arch-gun, also as a heavy weapon (https://wiki.warframe.com/w/Archgun_Mods). */
+  Archgun: { slot: "arch-gun", weaponTypes: null },
+  /** Every arch-melee weapon (https://wiki.warframe.com/w/Archmelee_Mods). */
+  Archmelee: { slot: "arch-melee", weaponTypes: null },
 };
 
 /** Targets that name a weapon differently from the weapon's own name. */

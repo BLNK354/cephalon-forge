@@ -4,6 +4,8 @@ export const SLOT_LABEL: Record<WeaponSlot, string> = {
   primary: "Primary",
   secondary: "Secondary",
   melee: "Melee",
+  "arch-gun": "Arch-gun",
+  "arch-melee": "Arch-melee",
 };
 
 /**
@@ -28,6 +30,8 @@ export const TYPE_LABEL: Record<WeaponType, string> = {
   "dual-pistols": "Dual pistols",
   throwing: "Thrown",
   melee: "Melee",
+  "arch-gun": "Arch-gun",
+  "arch-melee": "Arch-melee",
 };
 
 export const DAMAGE_LABEL: Record<DamageType, string> = {

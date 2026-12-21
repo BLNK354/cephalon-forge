@@ -6,11 +6,12 @@ import {
   type SavedBuild,
 } from "@cephalon-forge/shared";
 
-/** Names of every Warframe, weapon and companion, by id, for showing builds. */
+/** Names of every Warframe, weapon, companion and Archwing, by id, for showing builds. */
 export interface ItemNames {
   warframe: Record<string, string>;
   weapon: Record<string, string>;
   companion: Record<string, string>;
+  archwing: Record<string, string>;
   /** Weapons only companions use (sentinel and beast weapons). */
   companionWeaponIds: string[];
 }
@@ -23,7 +24,14 @@ export function fitsSlot(build: SavedBuild, slot: LoadoutSlot, companionWeapons:
   switch (slot) {
     case "warframe":
     case "companion":
+    case "archwing":
       return kind === slot;
+    // The same arch-gun build works in either slot; the heavy weapon counts its heavy weapon stats.
+    case "heavyWeapon":
+    case "archGun":
+      return kind === "arch-gun";
+    case "archMelee":
+      return kind === "arch-melee";
     case "primary":
     case "secondary":
     case "melee":
@@ -35,6 +43,12 @@ export function fitsSlot(build: SavedBuild, slot: LoadoutSlot, companionWeapons:
 
 export function itemName(names: ItemNames, kind: BuildKind, itemId: string): string {
   const map =
-    kind === "warframe" ? names.warframe : kind === "companion" ? names.companion : names.weapon;
+    kind === "warframe"
+      ? names.warframe
+      : kind === "companion"
+        ? names.companion
+        : kind === "archwing"
+          ? names.archwing
+          : names.weapon;
   return map[itemId] ?? itemId;
 }

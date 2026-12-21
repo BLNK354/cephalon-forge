@@ -1,0 +1,278 @@
+[
+  {
+    "id": "amesha",
+    "name": "Amesha",
+    "description": "Transform into a winged guardian.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "baseStats": {
+      "health": 650,
+      "shield": 220,
+      "armor": 195,
+      "energy": 220,
+      "sprintSpeed": 1.1
+    },
+    "rank30Stats": {
+      "health": 900,
+      "shield": 420,
+      "energy": 270
+    },
+    "polarities": [
+      "naramon",
+      "vazarin",
+      "madurai"
+    ],
+    "abilities": [
+      {
+        "id": "watchful-swarm",
+        "name": "Watchful Swarm",
+        "description": "Tiny drones orbit the Warframe or an ally, and intercept enemy fire."
+      },
+      {
+        "id": "benevolent-decoy",
+        "name": "Benevolent Decoy",
+        "description": "Creates beacons that draw enemy fire, converting the damage into healing pulses."
+      },
+      {
+        "id": "warding-grace",
+        "name": "Warding Grace",
+        "description": "Renders the Warframe and nearby allies immune to Status Effects, while slowing nearby enemies."
+      },
+      {
+        "id": "vengeful-rush",
+        "name": "Vengeful Rush",
+        "description": "All damage taken is transformed into Energy, while abilities gain enhanced Range, Duration and Power. Affects the Warframe and nearby allies."
+      }
+    ],
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2016-07-08",
+    "introducedIn": "Update: Specters of the Rail 0.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Amesha",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Archwing/SupportJetPack/SupportJetPack"
+    }
+  },
+  {
+    "id": "elytron",
+    "name": "Elytron",
+    "description": "This heavy duty Archwing was designed for one purpose, destruction.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "baseStats": {
+      "health": 765,
+      "shield": 745,
+      "armor": 145,
+      "energy": 120,
+      "sprintSpeed": 0.9
+    },
+    "rank30Stats": {
+      "health": 1015,
+      "shield": 945,
+      "energy": 170
+    },
+    "polarities": [
+      "madurai",
+      "vazarin",
+      "naramon"
+    ],
+    "abilities": [
+      {
+        "id": "bloomer",
+        "name": "Bloomer",
+        "description": "Fires a high-yield, remotely detonated explosive projectile capable of latching onto targets."
+      },
+      {
+        "id": "core-vent",
+        "name": "Core Vent",
+        "description": "Vents out the Archwing's propulsion core, confusing enemy projectiles and causing them to detonate."
+      },
+      {
+        "id": "thumper",
+        "name": "Thumper",
+        "description": "Creates a localized storm of punishing explosions."
+      },
+      {
+        "id": "warhead",
+        "name": "Warhead",
+        "description": "Launches a plodding missile capable of unleashing a massive explosion."
+      }
+    ],
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2014-10-24",
+    "introducedIn": "Update 15.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Elytron",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Archwing/DemolitionJetPack/DemolitionJetPack"
+    }
+  },
+  {
+    "id": "itzal",
+    "name": "Itzal",
+    "description": "Designed for quick clandestine attacks, the Itzal Archwing excels at striking from the darkness of space.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "baseStats": {
+      "health": 200,
+      "shield": 220,
+      "armor": 50,
+      "energy": 220,
+      "sprintSpeed": 1.2
+    },
+    "rank30Stats": {
+      "health": 450,
+      "shield": 420,
+      "energy": 270
+    },
+    "polarities": [
+      "madurai",
+      "vazarin",
+      "naramon"
+    ],
+    "abilities": [
+      {
+        "id": "arch-line",
+        "name": "Arch Line",
+        "description": "Launch a tethered hook that either pulls enemies close, or pulls the Warframe toward any stationary objects it hooks onto."
+      },
+      {
+        "id": "penumbra",
+        "name": "Penumbra",
+        "description": "Activates a cloaking field that hides the Warframe and any nearby allies who remain stationary."
+      },
+      {
+        "id": "cosmic-crush",
+        "name": "Cosmic Crush",
+        "description": "Forms a miniature black hole that sucks in all nearby objects before rupturing in a massive shock wave."
+      },
+      {
+        "id": "fighter-escort",
+        "name": "Fighter Escort",
+        "description": "Deploys drones that fight alongside the Warframe, each detonating in a destructive blast when killed."
+      }
+    ],
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2014-12-19",
+    "introducedIn": "Hotfix 15.7.2",
+    "wikiUrl": "https://wiki.warframe.com/w/Itzal",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Archwing/StealthJetPack/StealthJetPack"
+    }
+  },
+  {
+    "id": "odonata",
+    "name": "Odonata",
+    "description": "The systems built into this Archwing balance offensive capabilities with defensive countermeasures.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "baseStats": {
+      "health": 425,
+      "shield": 430,
+      "armor": 100,
+      "energy": 85,
+      "sprintSpeed": 1
+    },
+    "rank30Stats": {
+      "health": 675,
+      "shield": 630,
+      "energy": 135
+    },
+    "polarities": [
+      "madurai",
+      "vazarin",
+      "naramon"
+    ],
+    "abilities": [
+      {
+        "id": "energy-shell",
+        "name": "Energy Shell",
+        "description": "Forms a protective energy shell around the Warframe"
+      },
+      {
+        "id": "disarray",
+        "name": "Disarray",
+        "description": "Drops flare beacons confusing incoming guided missiles."
+      },
+      {
+        "id": "seeking-fire",
+        "name": "Seeking Fire",
+        "description": "Fires a large volley of homing missiles."
+      },
+      {
+        "id": "repel",
+        "name": "Repel",
+        "description": "The Warframe emits a massive pulse of energy, stunning nearby enemies and sending them flying."
+      }
+    ],
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2014-10-24",
+    "introducedIn": "Update 15.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Odonata",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Archwing/StandardJetPack/StandardJetPack"
+    }
+  },
+  {
+    "id": "odonata-prime",
+    "name": "Odonata Prime",
+    "description": "This enhanced version of the first Archwing prototype takes the design to its theoretical limits.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "baseStats": {
+      "health": 650,
+      "shield": 640,
+      "armor": 100,
+      "energy": 85,
+      "sprintSpeed": 1.05
+    },
+    "rank30Stats": {
+      "health": 900,
+      "shield": 840,
+      "energy": 135
+    },
+    "polarities": [
+      "madurai",
+      "vazarin",
+      "naramon",
+      "naramon"
+    ],
+    "abilities": [
+      {
+        "id": "energy-shell",
+        "name": "Energy Shell",
+        "description": "Forms a protective energy shell around the Warframe"
+      },
+      {
+        "id": "disarray",
+        "name": "Disarray",
+        "description": "Drops flare beacons confusing incoming guided missiles."
+      },
+      {
+        "id": "seeking-fire",
+        "name": "Seeking Fire",
+        "description": "Fires a large volley of homing missiles."
+      },
+      {
+        "id": "repel",
+        "name": "Repel",
+        "description": "The Warframe emits a massive pulse of energy, stunning nearby enemies and sending them flying."
+      }
+    ],
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2015-03-25",
+    "introducedIn": "Update 16.1",
+    "wikiUrl": "https://wiki.warframe.com/w/Odonata%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Archwing/PrimeJetPack/PrimeJetPack"
+    }
+  }
+]

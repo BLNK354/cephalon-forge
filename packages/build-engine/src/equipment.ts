@@ -1,9 +1,9 @@
-import type { Weapon, WeaponSlot } from "@cephalon-forge/shared";
+import { isArchSlot, type Weapon, type WeaponSlot } from "@cephalon-forge/shared";
 import { ARCANE_SLOTS, SHARD_SLOTS } from "./extras";
 import { NORMAL_SLOT_COUNT } from "./slots";
 
-/** Kinds of equipment the engine can build. More arrive with Archwing and others. */
-export type EquipmentKind = "warframe" | WeaponSlot | "companion";
+/** Kinds of equipment the engine can build. More arrive with Necramechs and others. */
+export type EquipmentKind = "warframe" | WeaponSlot | "companion" | "archwing";
 
 export interface EquipmentKindInfo {
   label: string;
@@ -40,6 +40,35 @@ export const EQUIPMENT_KINDS: Record<EquipmentKind, EquipmentKindInfo> = {
   primary: { label: "Primary weapon", specialSlot: null, ...WEAPON_BASE },
   secondary: { label: "Secondary weapon", specialSlot: null, ...WEAPON_BASE },
   melee: { label: "Melee weapon", specialSlot: "stance", ...WEAPON_BASE },
+  /**
+   * Arch-guns and arch-melee: 8 mod slots, no Exilus or stance
+   * (https://wiki.warframe.com/w/Archgun, https://wiki.warframe.com/w/Archmelee). Arch-guns'
+   * two arcane slots, which take a primary and a secondary arcane, aren't built yet.
+   */
+  "arch-gun": {
+    ...WEAPON_BASE,
+    label: "Arch-gun",
+    specialSlot: null,
+    exilusSlot: false,
+    arcaneSlots: [],
+  },
+  "arch-melee": {
+    ...WEAPON_BASE,
+    label: "Arch-melee",
+    specialSlot: null,
+    exilusSlot: false,
+    arcaneSlots: [],
+  },
+  /** 8 mod slots and a Reactor; no aura, Exilus, arcanes or shards (https://wiki.warframe.com/w/Archwing). */
+  archwing: {
+    label: "Archwing",
+    specialSlot: null,
+    normalSlots: NORMAL_SLOT_COUNT,
+    exilusSlot: false,
+    arcaneSlots: [],
+    shardSlots: [],
+    capacityDoubler: "Orokin Reactor",
+  },
   /** Sentinels and beasts: 10 mod slots, no aura, Exilus or arcanes (Companions page). */
   companion: {
     label: "Companion",
@@ -54,9 +83,9 @@ export const EQUIPMENT_KINDS: Record<EquipmentKind, EquipmentKindInfo> = {
 
 type CompanionWeaponInfo = Pick<Weapon, "slot" | "companion">;
 
-/** Companion weapons have no Exilus slot (https://wiki.warframe.com/w/Sentinel). */
+/** Companion weapons and arch weapons have no Exilus slot (https://wiki.warframe.com/w/Sentinel). */
 export function hasExilusSlot(weapon: CompanionWeaponInfo): boolean {
-  return !weapon.companion;
+  return !weapon.companion && !isArchSlot(weapon.slot);
 }
 
 /** Melee weapons take a stance; beast claws a posture there; sentinels' glaives neither. */
@@ -64,9 +93,23 @@ export function hasStanceSlot(weapon: CompanionWeaponInfo): boolean {
   return weapon.slot === "melee" && weapon.companion !== "robotic";
 }
 
-/** Companion weapons can't equip arcanes. */
+/** Companion weapons can't equip arcanes; arch-guns' arcane slots aren't built yet. */
 export function weaponArcaneSlots(weapon: CompanionWeaponInfo): readonly string[] {
-  return weapon.companion ? [] : WEAPON_ARCANE_SLOTS;
+  return weapon.companion || isArchSlot(weapon.slot) ? [] : WEAPON_ARCANE_SLOTS;
+}
+
+/**
+ * An arch-gun as a heavy weapon in normal missions: the same mods, with its "atmosphere" class
+ * and stats (https://wiki.warframe.com/w/Archgun, "Atmospheric"). Other weapons stay as they are.
+ */
+export function asHeavyWeapon(weapon: Weapon): Weapon {
+  if (!weapon.atmosphere) return weapon;
+  return {
+    ...weapon,
+    className: weapon.atmosphere.className,
+    stats: weapon.atmosphere.stats,
+    attacks: weapon.atmosphere.attacks,
+  };
 }
 
 /** Beast claws come with an Orokin Catalyst installed (https://wiki.warframe.com/w/Kavat). */

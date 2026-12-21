@@ -1,0 +1,428 @@
+[
+  {
+    "id": "crimson-archon-shard",
+    "name": "Crimson Archon Shard",
+    "color": "crimson",
+    "tauforged": false,
+    "effects": [
+      {
+        "id": "ability-strength",
+        "text": "+10% Ability Strength",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeAbilityStrength"
+      },
+      {
+        "id": "ability-duration",
+        "text": "+10% Ability Duration",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeAbilityDuration"
+      },
+      {
+        "id": "melee-critical-damage",
+        "text": "+25% Melee Critical Damage",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeMeleeCritDamage"
+      },
+      {
+        "id": "primary-status-chance",
+        "text": "+25% Primary Status Chance",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradePrimaryStatusChance"
+      },
+      {
+        "id": "secondary-critical-chance",
+        "text": "+25% Secondary Critical Chance",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeSecondaryCritChance"
+      }
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Archon_Shard",
+    "source": {
+      "dataset": "cephalon-forge-authored",
+      "uniqueName": "ACC_RED"
+    }
+  },
+  {
+    "id": "tauforged-crimson-archon-shard",
+    "name": "Tauforged Crimson Archon Shard",
+    "color": "crimson",
+    "tauforged": true,
+    "effects": [
+      {
+        "id": "ability-strength",
+        "text": "+15% Ability Strength",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeAbilityStrengthMythic"
+      },
+      {
+        "id": "ability-duration",
+        "text": "+15% Ability Duration",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeAbilityDurationMythic"
+      },
+      {
+        "id": "melee-critical-damage",
+        "text": "+37.5% Melee Critical Damage",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeMeleeCritDamageMythic"
+      },
+      {
+        "id": "primary-status-chance",
+        "text": "+37.5% Primary Status Chance",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradePrimaryStatusChanceMythic"
+      },
+      {
+        "id": "secondary-critical-chance",
+        "text": "+37.5% Secondary Critical Chance",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeSecondaryCritChanceMythic"
+      }
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Archon_Shard",
+    "source": {
+      "dataset": "cephalon-forge-authored",
+      "uniqueName": "ACC_RED_MYTHIC"
+    }
+  },
+  {
+    "id": "amber-archon-shard",
+    "name": "Amber Archon Shard",
+    "color": "amber",
+    "tauforged": false,
+    "effects": [
+      {
+        "id": "casting-speed",
+        "text": "+25% Casting Speed",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeCastingSpeed"
+      },
+      {
+        "id": "energy-orbs",
+        "text": "+50% Effectiveness on Energy Orbs",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeGlobeEffectEnergy"
+      },
+      {
+        "id": "health-orbs",
+        "text": "+100% Effectiveness on Health Orbs",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeGlobeEffectHealth"
+      },
+      {
+        "id": "starting-energy",
+        "text": "+30% of maximum Energy filled on spawn",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeStartingEnergy"
+      },
+      {
+        "id": "parkour-velocity",
+        "text": "+15% Parkour Velocity",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeParkourVelocity"
+      }
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Archon_Shard",
+    "source": {
+      "dataset": "cephalon-forge-authored",
+      "uniqueName": "ACC_YELLOW"
+    }
+  },
+  {
+    "id": "tauforged-amber-archon-shard",
+    "name": "Tauforged Amber Archon Shard",
+    "color": "amber",
+    "tauforged": true,
+    "effects": [
+      {
+        "id": "casting-speed",
+        "text": "+37.5% Casting Speed",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeCastingSpeedMythic"
+      },
+      {
+        "id": "energy-orbs",
+        "text": "+75% Effectiveness on Energy Orbs",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeGlobeEffectEnergyMythic"
+      },
+      {
+        "id": "health-orbs",
+        "text": "+150% Effectiveness on Health Orbs",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeGlobeEffectHealthMythic"
+      },
+      {
+        "id": "starting-energy",
+        "text": "+45% of maximum Energy filled on spawn",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeStartingEnergyMythic"
+      },
+      {
+        "id": "parkour-velocity",
+        "text": "+22.5% Parkour Velocity",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeParkourVelocityMythic"
+      }
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Archon_Shard",
+    "source": {
+      "dataset": "cephalon-forge-authored",
+      "uniqueName": "ACC_YELLOW_MYTHIC"
+    }
+  },
+  {
+    "id": "azure-archon-shard",
+    "name": "Azure Archon Shard",
+    "color": "azure",
+    "tauforged": false,
+    "effects": [
+      {
+        "id": "health",
+        "text": "+150 Health",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeHealthMax"
+      },
+      {
+        "id": "shields",
+        "text": "+150 Shield Capacity",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeShieldMax"
+      },
+      {
+        "id": "energy",
+        "text": "+50 Energy Max",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeEnergyMax"
+      },
+      {
+        "id": "armor",
+        "text": "+150 Armor",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeArmourMax"
+      },
+      {
+        "id": "health-regen",
+        "text": "+5 Health Regeneration/s",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeRegen"
+      }
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Archon_Shard",
+    "source": {
+      "dataset": "cephalon-forge-authored",
+      "uniqueName": "ACC_BLUE"
+    }
+  },
+  {
+    "id": "tauforged-azure-archon-shard",
+    "name": "Tauforged Azure Archon Shard",
+    "color": "azure",
+    "tauforged": true,
+    "effects": [
+      {
+        "id": "health",
+        "text": "+225 Health",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeHealthMaxMythic"
+      },
+      {
+        "id": "shields",
+        "text": "+225 Shield Capacity",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeShieldMaxMythic"
+      },
+      {
+        "id": "energy",
+        "text": "+75 Energy Max",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeEnergyMaxMythic"
+      },
+      {
+        "id": "armor",
+        "text": "+225 Armor",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeArmourMaxMythic"
+      },
+      {
+        "id": "health-regen",
+        "text": "+7.5 Health Regeneration/s",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeRegenMythic"
+      }
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Archon_Shard",
+    "source": {
+      "dataset": "cephalon-forge-authored",
+      "uniqueName": "ACC_BLUE_MYTHIC"
+    }
+  },
+  {
+    "id": "topaz-archon-shard",
+    "name": "Topaz Archon Shard",
+    "color": "topaz",
+    "tauforged": false,
+    "effects": [
+      {
+        "id": "health-on-blast-kill",
+        "text": "+1 Max Health per enemy killed with Blast Damage, up to 300",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeHPBoostFromImpact"
+      },
+      {
+        "id": "shields-on-blast-kill",
+        "text": "Regenerate 5 Shields per enemy killed with Blast Damage",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeBlastProc"
+      },
+      {
+        "id": "secondary-critical-on-heat-kill",
+        "text": "+1% Secondary Critical Chance per kill on enemies affected by Heat Status, up to 50%",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWeaponCritBoostFromHeat"
+      },
+      {
+        "id": "ability-damage-radiation",
+        "text": "+10% Ability Damage on enemies affected by Radiation Status",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeRadiationDamageBoost"
+      }
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Archon_Shard",
+    "source": {
+      "dataset": "cephalon-forge-authored",
+      "uniqueName": "ACC_ORANGE"
+    }
+  },
+  {
+    "id": "tauforged-topaz-archon-shard",
+    "name": "Tauforged Topaz Archon Shard",
+    "color": "topaz",
+    "tauforged": true,
+    "effects": [
+      {
+        "id": "health-on-blast-kill",
+        "text": "+2 Max Health per enemy killed with Blast Damage, up to 450",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeHPBoostFromImpactMythic"
+      },
+      {
+        "id": "shields-on-blast-kill",
+        "text": "Regenerate 7.5 Shields per enemy killed with Blast Damage",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeBlastProcMythic"
+      },
+      {
+        "id": "secondary-critical-on-heat-kill",
+        "text": "+1.5% Secondary Critical Chance per kill on enemies affected by Heat Status, up to 75%",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWeaponCritBoostFromHeatMythic"
+      },
+      {
+        "id": "ability-damage-radiation",
+        "text": "+15% Ability Damage on enemies affected by Radiation Status",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeRadiationDamageBoostMythic"
+      }
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Archon_Shard",
+    "source": {
+      "dataset": "cephalon-forge-authored",
+      "uniqueName": "ACC_ORANGE_MYTHIC"
+    }
+  },
+  {
+    "id": "violet-archon-shard",
+    "name": "Violet Archon Shard",
+    "color": "violet",
+    "tauforged": false,
+    "effects": [
+      {
+        "id": "ability-damage-electricity",
+        "text": "+10% Ability Damage on enemies affected by Electricity Status",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeElectricDamageBoost"
+      },
+      {
+        "id": "primary-electricity-damage",
+        "text": "+30% Primary Electricity Damage, plus 10% per Crimson, Azure or Violet Shard equipped",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeElectricDamage"
+      },
+      {
+        "id": "melee-critical-damage",
+        "text": "+25% Melee Critical Damage, doubled when Max Energy is over 500",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeCritDamageBoost"
+      },
+      {
+        "id": "orb-conversion",
+        "text": "Health pickups give 20% Energy, and Energy pickups give 20% Health",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeEquilibrium"
+      }
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Archon_Shard",
+    "source": {
+      "dataset": "cephalon-forge-authored",
+      "uniqueName": "ACC_PURPLE"
+    }
+  },
+  {
+    "id": "tauforged-violet-archon-shard",
+    "name": "Tauforged Violet Archon Shard",
+    "color": "violet",
+    "tauforged": true,
+    "effects": [
+      {
+        "id": "ability-damage-electricity",
+        "text": "+15% Ability Damage on enemies affected by Electricity Status",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeElectricDamageBoostMythic"
+      },
+      {
+        "id": "primary-electricity-damage",
+        "text": "+45% Primary Electricity Damage, plus 15% per Crimson, Azure or Violet Shard equipped",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeElectricDamageMythic"
+      },
+      {
+        "id": "melee-critical-damage",
+        "text": "+37.5% Melee Critical Damage, doubled when Max Energy is over 500",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeCritDamageBoostMythic"
+      },
+      {
+        "id": "orb-conversion",
+        "text": "Health pickups give 30% Energy, and Energy pickups give 30% Health",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeEquilibriumMythic"
+      }
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Archon_Shard",
+    "source": {
+      "dataset": "cephalon-forge-authored",
+      "uniqueName": "ACC_PURPLE_MYTHIC"
+    }
+  },
+  {
+    "id": "emerald-archon-shard",
+    "name": "Emerald Archon Shard",
+    "color": "emerald",
+    "tauforged": false,
+    "effects": [
+      {
+        "id": "toxin-status-damage",
+        "text": "+30% damage from Toxin Status Effects",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeToxinDamage"
+      },
+      {
+        "id": "health-on-toxin",
+        "text": "Recover 2 Health each time a Toxin Status Effect damages an enemy",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeToxinHeal"
+      },
+      {
+        "id": "ability-damage-corrosion",
+        "text": "+10% Ability Damage on enemies affected by Corrosive Status",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeCorrosiveDamageBoost"
+      },
+      {
+        "id": "corrosive-stacks",
+        "text": "+2 max stacks of Corrosive Status",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeCorrosiveStack"
+      }
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Archon_Shard",
+    "source": {
+      "dataset": "cephalon-forge-authored",
+      "uniqueName": "ACC_GREEN"
+    }
+  },
+  {
+    "id": "tauforged-emerald-archon-shard",
+    "name": "Tauforged Emerald Archon Shard",
+    "color": "emerald",
+    "tauforged": true,
+    "effects": [
+      {
+        "id": "toxin-status-damage",
+        "text": "+45% damage from Toxin Status Effects",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeToxinDamageMythic"
+      },
+      {
+        "id": "health-on-toxin",
+        "text": "Recover 3 Health each time a Toxin Status Effect damages an enemy",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeToxinHealMythic"
+      },
+      {
+        "id": "ability-damage-corrosion",
+        "text": "+15% Ability Damage on enemies affected by Corrosive Status",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeCorrosiveDamageBoostMythic"
+      },
+      {
+        "id": "corrosive-stacks",
+        "text": "+3 max stacks of Corrosive Status",
+        "uniqueName": "/Lotus/Upgrades/Invigorations/ArchonCrystalUpgrades/ArchonCrystalUpgradeWarframeCorrosiveStackMythic"
+      }
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Archon_Shard",
+    "source": {
+      "dataset": "cephalon-forge-authored",
+      "uniqueName": "ACC_GREEN_MYTHIC"
+    }
+  }
+]

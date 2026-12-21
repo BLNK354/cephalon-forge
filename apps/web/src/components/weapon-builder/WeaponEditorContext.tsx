@@ -86,10 +86,14 @@ export function useWeaponCalculation(): WeaponCalculationResult {
   const weaponId = useWeaponEditor((s) => s.weapon.id);
   const configuration = useWeaponEditor((s) => s.configuration);
   const comboMultiplier = useWeaponEditor((s) => s.comboMultiplier);
+  const heavyWeapon = useWeaponEditor((s) => s.heavyWeapon);
   return useMemo(
     () =>
-      calculateWeaponBuild({ weaponId, gameDataVersion, configuration, comboMultiplier }, catalog),
-    [catalog, configuration, gameDataVersion, weaponId, comboMultiplier],
+      calculateWeaponBuild(
+        { weaponId, gameDataVersion, configuration, comboMultiplier, heavyWeapon },
+        catalog,
+      ),
+    [catalog, configuration, gameDataVersion, weaponId, comboMultiplier, heavyWeapon],
   );
 }
 
@@ -98,9 +102,10 @@ export function useWeaponScores(): WeaponGoalScores | null {
   const { catalog, gameDataVersion } = useWeaponContext();
   const weaponId = useWeaponEditor((s) => s.weapon.id);
   const configuration = useWeaponEditor((s) => s.configuration);
+  const heavyWeapon = useWeaponEditor((s) => s.heavyWeapon);
   return useMemo(
-    () => scoreWeaponGoals({ weaponId, gameDataVersion, configuration }, catalog),
-    [catalog, configuration, gameDataVersion, weaponId],
+    () => scoreWeaponGoals({ weaponId, gameDataVersion, configuration, heavyWeapon }, catalog),
+    [catalog, configuration, gameDataVersion, weaponId, heavyWeapon],
   );
 }
 
@@ -108,9 +113,9 @@ export function useWeaponScores(): WeaponGoalScores | null {
 export function useWeaponBuildMaker() {
   const { catalog, gameDataVersion, store } = useWeaponContext();
   return (goal: WeaponBuildGoal, options: MakeWeaponBuildsOptions): MadeWeaponBuild[] => {
-    const { weapon, configuration } = store.getState();
+    const { weapon, configuration, heavyWeapon } = store.getState();
     return makeWeaponBuilds(
-      { weaponId: weapon.id, gameDataVersion, configuration },
+      { weaponId: weapon.id, gameDataVersion, configuration, heavyWeapon },
       catalog,
       goal,
       options,

@@ -15,6 +15,7 @@ export type StatId =
   | "energy"
   | "armor"
   | "sprintSpeed"
+  | "flightSpeed"
   | "arcaneRevives";
 
 const NUMBER = String.raw`([+-]?\d+(?:\.\d+)?)`;
@@ -29,6 +30,8 @@ const PATTERNS: { stat: StatId; kind?: "flat"; regex: RegExp }[] = [
   { stat: "energy", regex: new RegExp(`^${NUMBER}% Energy Max$`) },
   { stat: "armor", regex: new RegExp(`^${NUMBER}% Armor$`) },
   { stat: "sprintSpeed", regex: new RegExp(`^${NUMBER}% Sprint Speed$`) },
+  // Archwings (Hyperion Thrusters).
+  { stat: "flightSpeed", regex: new RegExp(`^${NUMBER}% Flight Speed$`) },
   // Flat amounts (Archon Shards and arcanes).
   { stat: "health", kind: "flat", regex: new RegExp(`^${NUMBER} Health$`) },
   { stat: "shields", kind: "flat", regex: new RegExp(`^${NUMBER} Shield Capacity$`) },

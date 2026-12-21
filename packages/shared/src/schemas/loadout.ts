@@ -9,8 +9,29 @@ import { BuildConfigurationSchema, BuildKindSchema } from "./build";
 
 const Id = z.string().min(1).max(128);
 
-/** A loadout's pieces, in the order they're shown. Later phases add Archwing and more. */
+/**
+ * A loadout's pieces, in the order they're shown. The heavy weapon is an arch-gun used in
+ * normal missions; the Archwing carries its own arch-gun and arch-melee (V0.6, step 13).
+ */
 export const LOADOUT_SLOTS = [
+  "warframe",
+  "primary",
+  "secondary",
+  "melee",
+  "heavyWeapon",
+  "companion",
+  "companionWeapon",
+  "archwing",
+  "archGun",
+  "archMelee",
+] as const;
+
+/**
+ * A shared loadout keeps these pieces in its own document and the rest in a second one
+ * (`publishedLoadouts/{id}/more/pieces`): the rules read each piece's saved build, and one
+ * write may read only ten documents.
+ */
+export const LOADOUT_MAIN_SLOTS = [
   "warframe",
   "primary",
   "secondary",
@@ -18,6 +39,7 @@ export const LOADOUT_SLOTS = [
   "companion",
   "companionWeapon",
 ] as const;
+export const LOADOUT_MORE_SLOTS = ["heavyWeapon", "archwing", "archGun", "archMelee"] as const;
 
 export type LoadoutSlot = (typeof LOADOUT_SLOTS)[number];
 
@@ -26,8 +48,12 @@ export const LOADOUT_SLOT_LABELS: Record<LoadoutSlot, string> = {
   primary: "Primary",
   secondary: "Secondary",
   melee: "Melee",
+  heavyWeapon: "Heavy weapon",
   companion: "Companion",
   companionWeapon: "Companion weapon",
+  archwing: "Archwing",
+  archGun: "Arch-gun",
+  archMelee: "Arch-melee",
 };
 
 /** Saved build id for each piece. Pieces left out are empty. */

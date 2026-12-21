@@ -1,6 +1,9 @@
 import {
   AbilityListSchema,
   ArcaneListSchema,
+  ArchwingListSchema,
+  ArchwingModListSchema,
+  archwingModFits,
   CompanionListSchema,
   CompanionModListSchema,
   CompanionPartListSchema,
@@ -17,6 +20,8 @@ import {
   weaponModFits,
   type Ability,
   type Arcane,
+  type Archwing,
+  type ArchwingMod,
   type Companion,
   type CompanionMod,
   type CompanionPart,
@@ -41,6 +46,8 @@ export interface Catalog {
   companions: Companion[];
   companionMods: CompanionMod[];
   companionParts: CompanionPart[];
+  archwings: Archwing[];
+  archwingMods: ArchwingMod[];
 }
 
 /** Schema, duplicate, reference and vocabulary checks on a normalized catalog. */
@@ -57,6 +64,8 @@ export function checkCatalog(catalog: Catalog, log: IssueLog): void {
     ["companions", CompanionListSchema.safeParse(catalog.companions)],
     ["companionMods", CompanionModListSchema.safeParse(catalog.companionMods)],
     ["companionParts", CompanionPartListSchema.safeParse(catalog.companionParts)],
+    ["archwings", ArchwingListSchema.safeParse(catalog.archwings)],
+    ["archwingMods", ArchwingModListSchema.safeParse(catalog.archwingMods)],
   ] as const;
   for (const [name, result] of schemaChecks) {
     if (!result.success) {
@@ -109,6 +118,7 @@ export function checkCatalog(catalog: Catalog, log: IssueLog): void {
 
   checkWeapons(catalog, log);
   checkCompanions(catalog, log);
+  checkArchwings(catalog, log);
 
   for (const s of catalog.shards) {
     if (new Set(s.effects.map((e) => e.id)).size !== s.effects.length) {
@@ -132,6 +142,8 @@ export function checkCatalog(catalog: Catalog, log: IssueLog): void {
   catalog.weaponMods.forEach((m) => note(m.polarity));
   catalog.companions.forEach((c) => c.polarities.forEach(note));
   catalog.companionMods.forEach((m) => note(m.polarity));
+  catalog.archwings.forEach((a) => a.polarities.forEach(note));
+  catalog.archwingMods.forEach((m) => note(m.polarity));
   for (const [p, count] of seenPolarities) {
     if (!known.has(p))
       log.warn("UNKNOWN_POLARITY", `Polarity "${p}" used ${count}× is not recognised`);
@@ -187,6 +199,32 @@ function checkWeapons(catalog: Catalog, log: IssueLog): void {
     }
     if (w.slot !== "melee" && !w.attacks.length) {
       log.warn("NO_ATTACKS", `${w.name} lists no attacks`);
+    }
+    if (w.slot === "arch-gun" && !w.atmosphere) {
+      log.warn("NO_HEAVY_WEAPON_STATS", `${w.name} has no heavy weapon stats`);
+    }
+    if (w.slot !== "arch-gun" && w.atmosphere) {
+      log.error("HEAVY_WEAPON_STATS", `${w.name} isn't an arch-gun but has heavy weapon stats`);
+    }
+  }
+}
+
+/** Every Archwing gets mods, every Archwing mod fits one, rank 30 isn't below rank 0. */
+function checkArchwings(catalog: Catalog, log: IssueLog): void {
+  for (const a of catalog.archwings) {
+    const fits = catalog.archwingMods.filter(
+      (m) => m.sourceVariant !== "pvp" && archwingModFits(m, a),
+    );
+    if (fits.length < 8) log.warn("FEW_MODS", `${a.name} fits only ${fits.length} mods`);
+    for (const stat of ["health", "shield", "energy"] as const) {
+      if (a.rank30Stats[stat] < a.baseStats[stat]) {
+        log.error("RANK_30_BELOW_BASE", `${a.name}: rank 30 ${stat} is below rank 0`);
+      }
+    }
+  }
+  for (const m of catalog.archwingMods) {
+    if (m.compatibility.kind === "rule" && !catalog.archwings.some((a) => archwingModFits(m, a))) {
+      log.warn("MOD_FITS_NOTHING", `Archwing mod ${m.name} (${m.id}) fits no Archwing`);
     }
   }
 }

@@ -1,4 +1,6 @@
 import {
+  isArchSlot,
+  isMeleeSlot,
   RIVEN_MOD_ID,
   weaponArcaneFits,
   weaponModFits,
@@ -11,6 +13,7 @@ import {
 } from "@cephalon-forge/shared";
 import { isLikelySetMod } from "./effects";
 import {
+  asHeavyWeapon,
   EQUIPMENT_KINDS,
   hasBuiltInCatalyst,
   hasExilusSlot,
@@ -65,6 +68,8 @@ export interface WeaponEngineInput {
   comboMultiplier?: number;
   /** The loadout's Warframe aura, already narrowed to what it does for this weapon (loadout.ts). */
   aura?: AuraWeaponEffects;
+  /** An arch-gun used as a heavy weapon in normal missions: counts its heavy weapon stats. */
+  heavyWeapon?: boolean;
 }
 
 /** What a Warframe aura adds to one weapon, such as Rifle Amp's damage on a rifle. */
@@ -302,8 +307,10 @@ export function calculateWeaponBuild(
     "weaponModEffectText",
   ]);
 
-  const weapon = catalog.weapons.get(input.weaponId);
-  if (!weapon) return unknownWeaponResult(input.weaponId);
+  const found = catalog.weapons.get(input.weaponId);
+  if (!found) return unknownWeaponResult(input.weaponId);
+  const weapon = input.heavyWeapon ? asHeavyWeapon(found) : found;
+  if (input.heavyWeapon) rulesUsed.add("heavyWeaponStats");
   const config = input.configuration;
   const layout = weaponSlotLayout(weapon);
   const layoutById = new Map(layout.map((s) => [s.slotId, s]));
@@ -348,11 +355,14 @@ export function calculateWeaponBuild(
           message: `"${p}" isn't a polarity Forma can apply.`,
           slotId: def.slotId,
         });
-      } else if (p === UMBRA && (def.kind !== "normal" || weapon.slot === "primary")) {
+      } else if (
+        p === UMBRA &&
+        (def.kind !== "normal" || weapon.slot === "primary" || isArchSlot(weapon.slot))
+      ) {
         errors.push({
           code: "INVALID_POLARITY",
           message:
-            weapon.slot === "primary"
+            weapon.slot === "primary" || isArchSlot(weapon.slot)
               ? "Umbra Forma only goes on Warframes, secondary and melee weapons."
               : "Umbra Forma can't be applied to stance or Exilus slots.",
           slotId: def.slotId,
@@ -386,10 +396,14 @@ export function calculateWeaponBuild(
       }
       result.modId = RIVEN_MOD_ID;
       result.rank = riven.rank;
-      if (weapon.companion) {
+      if (weapon.companion || isArchSlot(weapon.slot)) {
         errors.push({
           code: "INCOMPATIBLE_SLOT",
-          message: "Companion weapon Rivens aren't supported yet.",
+          message: weapon.companion
+            ? "Companion weapon Rivens aren't supported yet."
+            : weapon.slot === "arch-gun"
+              ? "Arch-gun Rivens aren't supported yet."
+              : "Arch-melee weapons don't take Rivens.",
           slotId: def.slotId,
         });
         continue;
@@ -746,7 +760,7 @@ function calculateWeaponStats(
   rules.add("damageQuantization").add("weaponStatScaling").add("averageCritical");
 
   const base = weapon.stats;
-  const melee = weapon.slot === "melee";
+  const melee = isMeleeSlot(weapon.slot);
   const modded = modDamage(base.damage, damageBonuses);
   const scale = (value: number, stat: WeaponStatId) => value * Math.max(0, 1 + b(stat));
 
@@ -795,7 +809,9 @@ function calculateWeaponStats(
   let meleeNumbers: MeleeNumbers | null = null;
   if (melee) {
     notes.push(
-      "Melee damage per second depends on the stance's combos, which aren't in the data yet.",
+      weapon.slot === "arch-melee"
+        ? "Arch-melee has no stances; damage per second depends on its attack chain, which isn't in the data."
+        : "Melee damage per second depends on the stance's combos, which aren't in the data yet.",
     );
     rules.add("comboNormalAttacks");
     meleeNumbers = calculateMelee(weapon, {

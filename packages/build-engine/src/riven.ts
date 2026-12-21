@@ -294,7 +294,7 @@ export function rivenStat(id: string): RivenStatDefinition | undefined {
 
 /** Rifle Rivens fit non-shotgun primaries, shotgun Rivens shotguns, pistol Rivens secondaries. */
 export function rivenClass(weapon: Pick<Weapon, "slot" | "type">): RivenClass {
-  if (weapon.slot === "melee") return "melee";
+  if (weapon.slot === "melee" || weapon.slot === "arch-melee") return "melee";
   if (weapon.slot === "secondary") return "pistol";
   return weapon.type === "shotgun" ? "shotgun" : "rifle";
 }

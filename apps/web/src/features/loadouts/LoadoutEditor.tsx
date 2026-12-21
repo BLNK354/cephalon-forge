@@ -17,6 +17,7 @@ import {
 import { GameArt } from "@/components/game/GameArt";
 import { useAuth } from "@/features/authentication/AuthProvider";
 import { CopyLinkButton } from "@/features/community/CopyLinkButton";
+import { artFolderFor } from "@/features/community/items";
 import { dangerButton, fieldClass, plainButton, primaryButton } from "@/features/community/styles";
 import { builderHref } from "@/features/saved-builds/builderHref";
 import { buildErrorMessage, listAllMyBuilds } from "@/services/builds";
@@ -37,8 +38,6 @@ type State =
   | { kind: "missing" }
   | { kind: "error"; message: string }
   | { kind: "ready"; loadout: Loadout; builds: SavedBuild[]; sharedAt: number | null };
-
-const ART = { warframe: "warframes", companion: "companions" } as const;
 
 /** Keyed by account and loadout, so nothing carries over from one to the next. */
 export function LoadoutEditor(props: { loadoutId: string; names: ItemNames }) {
@@ -251,11 +250,7 @@ function Editor(props: {
               <div className="h-14 w-14 shrink-0">
                 {chosen && (
                   <GameArt
-                    folder={
-                      buildKind(chosen) === "warframe" || buildKind(chosen) === "companion"
-                        ? ART[buildKind(chosen) as "warframe" | "companion"]
-                        : "weapons"
-                    }
+                    folder={artFolderFor(buildKind(chosen))}
                     id={buildItemId(chosen)}
                     className="h-14 w-14 object-contain object-bottom"
                   />

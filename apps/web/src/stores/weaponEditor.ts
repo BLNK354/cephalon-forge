@@ -55,6 +55,8 @@ export interface WeaponEditorState {
   dirty: boolean;
   /** Melee combo multiplier for the numbers (1 to 12). A view setting: not saved. */
   comboMultiplier: number;
+  /** An arch-gun's numbers as a heavy weapon in normal missions. A view setting: not saved. */
+  heavyWeapon: boolean;
 
   selectSlot: (slotId: string) => void;
   equip: (slotId: string, modId: string, rank: number) => void;
@@ -75,6 +77,7 @@ export interface WeaponEditorState {
   /** Forgets the Riven and takes it off the weapon. */
   deleteRiven: () => void;
   setComboMultiplier: (combo: number) => void;
+  setHeavyWeapon: (heavyWeapon: boolean) => void;
   rename: (name: string) => void;
   /** Replaces the mods, Forma, Catalyst and arcanes with a made build. */
   applyConfiguration: (configuration: BuildConfiguration) => void;
@@ -120,6 +123,7 @@ export function createWeaponEditorStore(weapon: Weapon) {
       moveArcane: (from, to) => edit((c) => moveArcane(c, from, to)),
       toggleCatalyst: (installed) => edit((c) => setReactor(c, installed)),
       comboMultiplier: 1,
+      heavyWeapon: false,
       rivenEditorOpen: false,
       openRivenEditor: (open) => set({ rivenEditorOpen: open }),
       saveRiven: (riven) =>
@@ -164,6 +168,8 @@ export function createWeaponEditorStore(weapon: Weapon) {
         }),
       setComboMultiplier: (combo) =>
         set({ comboMultiplier: Math.min(12, Math.max(1, Math.round(combo) || 1)) }),
+      setHeavyWeapon: (heavyWeapon) =>
+        set({ heavyWeapon: heavyWeapon && weapon.atmosphere !== null }),
       rename: (name) => set({ name, dirty: true }),
       applyConfiguration: (configuration) => set({ configuration, dirty: true }),
       reset: () => set({ configuration: createWeaponConfiguration(weapon), dirty: true }),

@@ -27,6 +27,8 @@ const CATEGORY_BY_TYPE: Record<string, Category> = {
   "Stance Mod": "stance",
   /** A beast's claws take a posture in their stance slot. */
   "Posture Mod": "stance",
+  "Arch-Gun Mod": "arch-gun",
+  "Arch-Melee Mod": "arch-melee",
 };
 
 /**

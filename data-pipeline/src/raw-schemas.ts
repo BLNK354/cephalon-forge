@@ -139,6 +139,26 @@ export const RawCompanionSchema = z.looseObject({
   wikiaUrl: z.string().optional(),
 });
 
+/** A record from Archwing.json. */
+export const RawArchwingSchema = z.looseObject({
+  uniqueName: z.string().min(1),
+  name: z.string().min(1),
+  description: z.string().optional(),
+  health: z.number(),
+  shield: z.number(),
+  armor: z.number(),
+  power: z.number(),
+  sprintSpeed: z.number(),
+  masteryReq: z.number().optional(),
+  polarities: z.array(z.string()).optional(),
+  abilities: z.array(RawAbilitySchema),
+  isPrime: z.boolean().optional(),
+  vaulted: z.boolean().optional(),
+  releaseDate: z.string().optional(),
+  introduced: z.looseObject({ name: z.string() }).optional(),
+  wikiaUrl: z.string().optional(),
+});
+
 /** An attack as the wiki's companion weapon table writes it (beast claws). */
 export const WikiAttackSchema = z.looseObject({
   AttackName: z.string().min(1),
@@ -146,6 +166,8 @@ export const WikiAttackSchema = z.looseObject({
   CritMultiplier: z.number().optional(),
   StatusChance: z.number().optional(),
   FireRate: z.number().optional(),
+  Multishot: z.number().optional(),
+  ShotType: z.string().optional(),
   Damage: z.record(z.string(), z.number()),
 });
 
@@ -167,6 +189,9 @@ export const WikiWeaponSchema = z.looseObject({
   Attacks: z.array(WikiAttackSchema).optional(),
   Mastery: z.number().optional(),
   Introduced: z.string().optional(),
+  /** Arch-guns as heavy weapons: "Archgun (Atmosphere)". */
+  Magazine: z.number().optional(),
+  Reload: z.number().optional(),
 });
 
 /** The fields we read from the wiki's companion table. */
@@ -197,6 +222,7 @@ export type WikiAttack = z.infer<typeof WikiAttackSchema>;
 export type WikiCompanion = z.infer<typeof WikiCompanionSchema>;
 export type RawCompanion = z.infer<typeof RawCompanionSchema>;
 export type RawArcane = z.infer<typeof RawArcaneSchema>;
+export type RawArchwing = z.infer<typeof RawArchwingSchema>;
 export type RawWarframe = z.infer<typeof RawWarframeSchema>;
 export type RawAbility = z.infer<typeof RawAbilitySchema>;
 export type RawMod = z.infer<typeof RawModSchema>;

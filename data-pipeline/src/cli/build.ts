@@ -74,11 +74,14 @@ const { catalog, excluded } = buildCatalog(
       ...((rawFiles["Secondary.json"] as unknown[] | undefined) ?? []),
       ...((rawFiles["Melee.json"] as unknown[] | undefined) ?? []),
       ...((rawFiles["SentinelWeapons.json"] as unknown[] | undefined) ?? []),
+      ...((rawFiles["Arch-Gun.json"] as unknown[] | undefined) ?? []),
+      ...((rawFiles["Arch-Melee.json"] as unknown[] | undefined) ?? []),
     ],
     companions: [
       ...((rawFiles["Sentinels.json"] as unknown[] | undefined) ?? []),
       ...((rawFiles["Pets.json"] as unknown[] | undefined) ?? []),
     ],
+    archwings: (rawFiles["Archwing.json"] as unknown[] | undefined) ?? [],
     wiki: {
       weapons: WIKI_SOURCE.modules
         .filter((m) => m.file.startsWith("wiki-weapons-"))
@@ -114,7 +117,7 @@ const manifest = {
   source: {
     dataset: WFCD_SOURCE.dataset,
     sourceVersion,
-    license: `${WFCD_SOURCE.license} Weapon classes, companion types, beast claws and tags: ${WIKI_SOURCE.license}`,
+    license: `${WFCD_SOURCE.license} Weapon classes, companion types, beast claws, heavy weapon stats and tags: ${WIKI_SOURCE.license}`,
     attribution: `${WFCD_SOURCE.attribution} ${SHARD_ATTRIBUTION} ${WIKI_SOURCE.attribution}`,
   },
   files: { ...CATALOG_FILES },

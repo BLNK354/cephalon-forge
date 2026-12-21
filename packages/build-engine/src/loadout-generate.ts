@@ -4,7 +4,14 @@ import type {
   LoadoutGoal,
   LoadoutSlot,
   WeaponBuildGoal,
+  WeaponSlot,
 } from "@cephalon-forge/shared";
+import {
+  calculateArchwingBuild,
+  createArchwingConfiguration,
+  type ArchwingCatalog,
+} from "./archwing";
+import { makeArchwingBuilds, type ArchwingBuildGoal } from "./archwing-generate";
 import { calculateBuild } from "./calculate";
 import {
   calculateCompanionBuild,
@@ -14,7 +21,7 @@ import {
 import { makeCompanionBuilds, type CompanionBuildGoal } from "./companion-generate";
 import { createConfiguration } from "./configuration";
 import { makeBuilds } from "./generate";
-import type { LoadoutCatalogs } from "./loadout";
+import { loadoutSlotTakes, type LoadoutCatalogs } from "./loadout";
 import type { BuildIssue } from "./types";
 import { calculateWeaponBuild, createWeaponConfiguration } from "./weapon";
 import { makeWeaponBuilds } from "./weapon-generate";
@@ -30,7 +37,8 @@ interface GoalPlan {
   warframe: BuildGoal;
   weapons: WeaponBuildGoal;
   companion: CompanionBuildGoal;
-  why: { warframe: string; weapons: string; companion: string };
+  archwing: ArchwingBuildGoal;
+  why: { warframe: string; weapons: string; companion: string; archwing: string };
 }
 
 /** This site's own table: which goal each piece gets for a loadout goal, and why. */
@@ -39,77 +47,91 @@ export const LOADOUT_GOAL_PLANS: Record<LoadoutGoal, GoalPlan> = {
     warframe: "general",
     weapons: "sustained",
     companion: "survival",
+    archwing: "survival",
     why: {
       warframe: "All-round: a bit of everything the Warframe does.",
       weapons: "Sustained damage: steady damage over a fight, counting reloads.",
       companion: "Survival: a companion that stays up keeps helping.",
+      archwing: "Survival: an Archwing that stays up through the mission.",
     },
   },
   survival: {
     warframe: "tank",
     weapons: "sustained",
     companion: "survival",
+    archwing: "survival",
     why: {
       warframe: "Tank: the most Health, Shields, Armor and damage reduction it can get.",
       weapons: "Sustained damage: long fights need damage that keeps going through reloads.",
       companion: "Survival: a companion that doesn't go down keeps its help coming.",
+      archwing: "Survival: the most Health, Shields and Armor it can get.",
     },
   },
   "weapon-damage": {
     warframe: "weapon-platform",
     weapons: "sustained",
     companion: "survival",
+    archwing: "survival",
     why: {
       warframe: "Weapon platform: the Warframe's buffs go to the weapons.",
       weapons: "Sustained damage: the most damage over a fight, counting reloads.",
       companion: "Survival: the companion stays up and out of the way.",
+      archwing: "Survival: the arch weapons do the work while the Archwing stays up.",
     },
   },
   "ability-damage": {
     warframe: "nuke",
     weapons: "comfort",
     companion: "support",
+    archwing: "abilities",
     why: {
       warframe: "Nuke: abilities do the killing.",
       weapons: "Comfort: the weapons back the abilities up, so they're made easy to use.",
       companion: "Support: help such as picking up loot while abilities do the work.",
+      archwing: "Abilities: Strength, Range, Duration and Efficiency for its abilities.",
     },
   },
   farming: {
     warframe: "farming",
     weapons: "comfort",
     companion: "support",
+    archwing: "abilities",
     why: {
       warframe: "Farming: more loot from what it kills.",
       weapons: "Comfort: easy weapons for clearing rooms quickly.",
       companion: "Support: help such as Vacuum, which picks up the loot.",
+      archwing: "Abilities: its abilities clear groups of enemies.",
     },
   },
   speed: {
     warframe: "speed",
     weapons: "burst",
     companion: "support",
+    archwing: "speed",
     why: {
       warframe: "Speed: moving through the mission fast.",
       weapons: "Burst damage: kill quickly and move on.",
       companion: "Support: help such as picking up loot on the way.",
+      archwing: "Speed: flying through the mission fast.",
     },
   },
   endurance: {
     warframe: "endurance",
     weapons: "sustained",
     companion: "survival",
+    archwing: "survival",
     why: {
       warframe: "Endurance: built to last through long missions.",
       weapons: "Sustained damage: damage that keeps up over a long run.",
       companion: "Survival: a companion that lasts the whole run.",
+      archwing: "Survival: an Archwing that lasts the whole run.",
     },
   },
 };
 
 export interface MadeLoadoutPiece {
   slot: LoadoutSlot;
-  kind: "warframe" | "primary" | "secondary" | "melee" | "companion";
+  kind: "warframe" | WeaponSlot | "companion" | "archwing";
   itemId: string;
   /** The goal this piece was made for (a Warframe, weapon or companion goal). */
   goal: string;
@@ -177,17 +199,28 @@ export function makeLoadout(
     } else skipped.push({ slot: "warframe", itemId: warframeId, reason: "Not a Warframe." });
   }
 
-  for (const slot of ["primary", "secondary", "melee", "companionWeapon"] as const) {
+  for (const slot of [
+    "primary",
+    "secondary",
+    "melee",
+    "heavyWeapon",
+    "companionWeapon",
+    "archGun",
+    "archMelee",
+  ] as const) {
     const weaponId = items[slot];
     if (!weaponId) continue;
     const weapon = catalogs.weapon.weapons.get(weaponId);
-    // Companion weapons are saved as primary, secondary or melee builds; they have their own slot.
-    const companionOnly = Boolean(weapon?.companion);
-    if (!weapon || companionOnly !== (slot === "companionWeapon")) {
+    if (!weapon || !loadoutSlotTakes(slot, weapon)) {
       skipped.push({ slot, itemId: weaponId, reason: "That weapon doesn't go in this slot." });
       continue;
     }
-    const input = { weaponId, gameDataVersion, configuration: createWeaponConfiguration(weapon) };
+    const input = {
+      weaponId,
+      gameDataVersion,
+      configuration: createWeaponConfiguration(weapon),
+      ...(slot === "heavyWeapon" ? { heavyWeapon: true } : {}),
+    };
     const made = makeWeaponBuilds(input, catalogs.weapon, plan.weapons, {
       maxForma,
       arcanes: true,
@@ -235,7 +268,53 @@ export function makeLoadout(
     } else skipped.push({ slot: "companion", itemId: companionId, reason: "Not a companion." });
   }
 
+  const archwingId = items.archwing;
+  if (archwingId) {
+    const piece = catalogs.archwing.archwings.has(archwingId)
+      ? makeArchwingPiece(archwingId, catalogs.archwing, plan, gameDataVersion, maxForma)
+      : null;
+    if (piece) pieces.push(piece);
+    else
+      skipped.push({
+        slot: "archwing",
+        itemId: archwingId,
+        reason: catalogs.archwing.archwings.has(archwingId)
+          ? "No build could be made for it."
+          : "Not an Archwing.",
+      });
+  }
+
   return { pieces, skipped };
+}
+
+function makeArchwingPiece(
+  archwingId: string,
+  catalog: ArchwingCatalog,
+  plan: GoalPlan,
+  gameDataVersion: string,
+  maxForma: number,
+): MadeLoadoutPiece | null {
+  const archwing = catalog.archwings.get(archwingId)!;
+  const input = {
+    archwingId,
+    gameDataVersion,
+    configuration: createArchwingConfiguration(archwing),
+  };
+  const made = makeArchwingBuilds(input, catalog, plan.archwing, { maxForma })[0];
+  if (!made) return null;
+  const result = calculateArchwingBuild({ ...input, configuration: made.configuration }, catalog);
+  return {
+    slot: "archwing",
+    kind: "archwing",
+    itemId: archwingId,
+    goal: plan.archwing,
+    why: plan.why.archwing,
+    configuration: made.configuration,
+    forma: made.forma,
+    valid: result.valid,
+    errors: result.errors,
+    warnings: result.warnings,
+  };
 }
 
 function makeCompanionPiece(

@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   arcanes,
+  archwingMods,
+  archwings,
   companionMods,
   companionParts,
   companions,
@@ -17,6 +19,7 @@ import {
   auraWeaponEffects,
   calculateWeaponBuild,
   companionCanCarry,
+  createArchwingConfiguration,
   createCompanionConfiguration,
   createConfiguration,
   createWeaponConfiguration,
@@ -25,6 +28,7 @@ import {
   summarizeLoadout,
   type LoadoutCatalogs,
   type LoadoutInput,
+  type LoadoutWeaponSlot,
 } from "../src";
 
 const catalogs: LoadoutCatalogs = {
@@ -33,6 +37,10 @@ const catalogs: LoadoutCatalogs = {
     mods: new Map(mods.map((m) => [m.id, m])),
     arcanes: new Map(arcanes.map((a) => [a.id, a])),
     shards: new Map(shards.map((s) => [s.id, s])),
+  },
+  archwing: {
+    archwings: new Map(archwings.map((a) => [a.id, a])),
+    archwingMods: new Map(archwingMods.map((m) => [m.id, m])),
   },
   weapon: {
     weapons: new Map(weapons.map((w) => [w.id, w])),
@@ -67,7 +75,7 @@ const saryn = (aura: string | null) => {
   };
 };
 
-const gun = (slot: "primary" | "secondary" | "melee" | "companionWeapon", id: string) => ({
+const gun = (slot: LoadoutWeaponSlot, id: string) => ({
   slot,
   weaponId: id,
   configuration: createWeaponConfiguration(weapon(id)),
@@ -239,5 +247,92 @@ describe("makeLoadout", () => {
     );
     expect(made.pieces).toEqual([]);
     expect(made.skipped.map((s) => s.slot)).toEqual(["warframe", "primary", "companionWeapon"]);
+  });
+
+  it("makes the Archwing, its arch weapons and the heavy weapon", () => {
+    const made = makeLoadout(
+      {
+        heavyWeapon: "kuva-ayanga",
+        archwing: "amesha",
+        archGun: "imperator-vandal",
+        archMelee: "kaszas",
+      },
+      catalogs,
+      "ability-damage",
+      v,
+      { maxForma: 2 },
+    );
+    expect(made.skipped).toEqual([]);
+    expect(made.pieces.map((p) => [p.slot, p.kind, p.goal])).toEqual([
+      ["heavyWeapon", "arch-gun", "comfort"],
+      ["archGun", "arch-gun", "comfort"],
+      ["archMelee", "arch-melee", "comfort"],
+      ["archwing", "archwing", "abilities"],
+    ]);
+    for (const p of made.pieces) {
+      expect(p.valid, p.slot).toBe(true);
+      expect(p.forma).toBeLessThanOrEqual(2);
+    }
+    const archwing = made.pieces.find((p) => p.slot === "archwing")!;
+    const mods = archwing.configuration.slots.map((s) => s.modId);
+    expect(mods).toContain("primed-morphic-transformer");
+    expect(mods).toContain("system-reroute");
+  });
+
+  it("puts arch-guns only in arch-gun slots, and arch-melee only in its own", () => {
+    const made = makeLoadout(
+      {
+        primary: "imperator",
+        heavyWeapon: "braton-prime",
+        archMelee: "imperator",
+        archwing: "nope",
+      },
+      catalogs,
+      "general",
+      v,
+      { maxForma: 0 },
+    );
+    expect(made.pieces).toEqual([]);
+    expect(made.skipped.map((s) => s.slot)).toEqual([
+      "primary",
+      "heavyWeapon",
+      "archMelee",
+      "archwing",
+    ]);
+  });
+});
+
+describe("arch weapons in loadout summaries", () => {
+  it("counts an arch-gun's heavy weapon stats in the heavy weapon slot only", () => {
+    const summary = summarizeLoadout(
+      {
+        gameDataVersion: v,
+        weapons: [gun("heavyWeapon", "imperator"), gun("archGun", "imperator")],
+      },
+      catalogs,
+    );
+    const [heavy, space] = summary.weapons;
+    const w = weapon("imperator");
+    expect(heavy!.without.averageShot).not.toBe(space!.without.averageShot);
+    expect(space!.without.averageShot).toBeGreaterThan(0);
+    expect(w.atmosphere).not.toBeNull();
+    // Arch weapons don't count toward the damage types the main weapons deal.
+    expect(summary.notes.find((n) => n.id === "damage-types")).toBeUndefined();
+    expect(summary.notes.map((n) => n.id)).toContain("arch-weapons-without-archwing");
+  });
+
+  it("notes an Archwing with no arch weapons", () => {
+    const summary = summarizeLoadout(
+      {
+        gameDataVersion: v,
+        weapons: [],
+        archwing: {
+          archwingId: "odonata",
+          configuration: createArchwingConfiguration(archwings.find((a) => a.id === "odonata")!),
+        },
+      },
+      catalogs,
+    );
+    expect(summary.notes.map((n) => n.id)).toEqual(["archwing-without-weapons"]);
   });
 });

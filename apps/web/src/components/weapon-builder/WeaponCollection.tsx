@@ -17,7 +17,7 @@ import { tiltHandlers } from "@/components/game/tilt";
 import { COLLECTION_DROP_ID, type DragItem } from "@/components/builder/drag";
 import { useDragItem } from "@/components/builder/DragLayer";
 import { polarityLabel, slotLabel } from "@/components/builder/labels";
-import { RIVEN_MOD_ID } from "@cephalon-forge/shared";
+import { isArchSlot, RIVEN_MOD_ID } from "@cephalon-forge/shared";
 import { RivenCardFace, rivenLines, rivenName } from "./RivenEditor";
 import { useWeaponCalculation, useWeaponCatalog, useWeaponEditor } from "./WeaponEditorContext";
 
@@ -30,8 +30,8 @@ function RivenCard() {
   const openRivenEditor = useWeaponEditor((s) => s.openRivenEditor);
   const result = useWeaponCalculation();
   const slot = result.slots.find((s) => s.slotId === selectedSlotId);
-  // Companion weapon Rivens aren't supported yet.
-  if (!slot || slot.kind !== "normal" || weapon.companion) return null;
+  // Companion weapon and arch weapon Rivens aren't supported yet.
+  if (!slot || slot.kind !== "normal" || weapon.companion || isArchSlot(weapon.slot)) return null;
   const name = rivenName(weapon);
   if (!riven) {
     return (

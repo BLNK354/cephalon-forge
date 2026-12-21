@@ -11,7 +11,9 @@ export type ArtFolder =
   | "weapon-arcanes"
   | "companions"
   | "companion-mods"
-  | "companion-parts";
+  | "companion-parts"
+  | "archwings"
+  | "archwing-mods";
 
 /**
  * Set NEXT_PUBLIC_GAME_ART=off to run the site without any of Digital Extremes' art.

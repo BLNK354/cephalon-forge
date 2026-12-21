@@ -169,8 +169,16 @@ export const ShardSchema = z.object({
   source: SourceRefSchema,
 });
 
-/** The three weapon slots of a loadout. */
-export const WEAPON_SLOTS = ["primary", "secondary", "melee"] as const;
+/**
+ * Weapon slots: the three a Warframe carries, and an Archwing's arch-gun and arch-melee. An
+ * arch-gun is also the heavy weapon used in normal missions (its "atmosphere" stats).
+ */
+export const WEAPON_SLOTS = ["primary", "secondary", "melee", "arch-gun", "arch-melee"] as const;
+
+/** Slots whose weapons swing rather than shoot. */
+export const MELEE_WEAPON_SLOTS = ["melee", "arch-melee"] as const;
+/** An Archwing's weapons. */
+export const ARCH_WEAPON_SLOTS = ["arch-gun", "arch-melee"] as const;
 
 /**
  * The game's own weapon types, as DE's data reports them (via the source's `type`).
@@ -187,6 +195,8 @@ export const WEAPON_TYPES = [
   "dual-pistols",
   "throwing",
   "melee",
+  "arch-gun",
+  "arch-melee",
 ] as const;
 
 export const DAMAGE_TYPES = [
@@ -223,6 +233,20 @@ export const WeaponAttackSchema = z.object({
   chargeTime: z.number().nonnegative().nullable(),
 });
 
+/** A weapon's main attack as the arsenal shows it at rank 0 with no mods. */
+export const WeaponStatsSchema = z.object({
+  damage: DamageSchema,
+  totalDamage: z.number().nonnegative(),
+  criticalChance: z.number().nonnegative(),
+  criticalMultiplier: z.number().nonnegative(),
+  statusChance: z.number().nonnegative(),
+  /** Attack speed for melee. */
+  fireRate: z.number().nonnegative(),
+  multishot: z.number().positive().nullable(),
+  magazineSize: z.number().int().nonnegative().nullable(),
+  reloadTime: z.number().nonnegative().nullable(),
+});
+
 export const WeaponSchema = z.object({
   id: Id,
   name: z.string().min(1),
@@ -249,18 +273,7 @@ export const WeaponSchema = z.object({
   compatibilityTags: z.array(z.string().min(1)),
   trigger: z.string().nullable(),
   /** The main attack, as the arsenal shows it at rank 0 with no mods. */
-  stats: z.object({
-    damage: DamageSchema,
-    totalDamage: z.number().nonnegative(),
-    criticalChance: z.number().nonnegative(),
-    criticalMultiplier: z.number().nonnegative(),
-    statusChance: z.number().nonnegative(),
-    /** Attack speed for melee. */
-    fireRate: z.number().nonnegative(),
-    multishot: z.number().positive().nullable(),
-    magazineSize: z.number().int().nonnegative().nullable(),
-    reloadTime: z.number().nonnegative().nullable(),
-  }),
+  stats: WeaponStatsSchema,
   melee: z
     .object({
       range: z.number().nonnegative(),
@@ -275,6 +288,17 @@ export const WeaponSchema = z.object({
     })
     .nullable(),
   attacks: z.array(WeaponAttackSchema),
+  /**
+   * An arch-gun used as a heavy weapon in normal missions ("atmosphere" on the wiki), with its
+   * own class and stats. Null for every other weapon.
+   */
+  atmosphere: z
+    .object({
+      className: z.string().min(1),
+      stats: WeaponStatsSchema,
+      attacks: z.array(WeaponAttackSchema),
+    })
+    .nullable(),
   /**
    * A companion's weapon: "robotic" for sentinel weapons, modded like other weapons of their
    * type; "beast" for a beast's claws, which take only beast claw mods and a posture.
@@ -311,7 +335,7 @@ export const WeaponModCompatibilitySchema = z.discriminatedUnion("kind", [
 
 export const WeaponModSchema = ModSchema.omit({ compatibility: true }).extend({
   /** Stances go in the melee stance slot; the rest in normal or Exilus slots. */
-  category: z.enum(["primary", "secondary", "melee", "stance"]),
+  category: z.enum(["primary", "secondary", "melee", "stance", "arch-gun", "arch-melee"]),
   compatibility: WeaponModCompatibilitySchema,
   /**
    * Mods that can't be equipped alongside this one, beyond the same name with a Primed or
@@ -444,6 +468,56 @@ export const CompanionPartSchema = z.object({
   source: SourceRefSchema,
 });
 
+/** One of an Archwing's four abilities. */
+export const ArchwingAbilitySchema = z.object({
+  id: Id,
+  name: z.string().min(1),
+  description: z.string(),
+});
+
+/** An Archwing (Odonata, Amesha, Elytron, Itzal…). Built like a Warframe, without aura or Exilus. */
+export const ArchwingSchema = z.object({
+  id: Id,
+  name: z.string().min(1),
+  description: z.string(),
+  masteryRequirement: z.number().int().nonnegative(),
+  maxRank: z.number().int().positive(),
+  /** At rank 0, as the source lists them. */
+  baseStats: z.object({
+    health: z.number().nonnegative(),
+    shield: z.number().nonnegative(),
+    armor: z.number().nonnegative(),
+    energy: z.number().nonnegative(),
+    /** Flight speed. */
+    sprintSpeed: z.number().positive(),
+  }),
+  /** At rank 30, from the gains the wiki's Archwing page lists (Update 34). */
+  rank30Stats: z.object({
+    health: z.number().nonnegative(),
+    shield: z.number().nonnegative(),
+    energy: z.number().nonnegative(),
+  }),
+  /** Pre-installed polarities, without positions. */
+  polarities: z.array(PolaritySchema),
+  abilities: z.array(ArchwingAbilitySchema).min(1),
+  isPrime: z.boolean(),
+  vaulted: z.boolean().nullable(),
+  releaseDate: z.string().nullable(),
+  introducedIn: z.string().nullable(),
+  wikiUrl: z.url().nullable(),
+  source: SourceRefSchema,
+});
+
+/** Which Archwings an Archwing mod fits: every one, or the named ones (augments). */
+export const ArchwingModCompatibilitySchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("rule"), archwingIds: z.array(Id).nullable() }),
+  z.object({ kind: z.literal("unresolved"), sourceTarget: z.string() }),
+]);
+
+export const ArchwingModSchema = ModSchema.omit({ compatibility: true }).extend({
+  compatibility: ArchwingModCompatibilitySchema,
+});
+
 export type Polarity = z.infer<typeof PolaritySchema>;
 export type WarframeVariant = z.infer<typeof WarframeVariantSchema>;
 export type Warframe = z.infer<typeof WarframeSchema>;
@@ -471,6 +545,30 @@ export type CompanionMod = z.infer<typeof CompanionModSchema>;
 export type ModularCompanion = (typeof MODULAR_COMPANIONS)[number];
 export type CompanionPartKind = (typeof COMPANION_PART_KINDS)[number];
 export type CompanionPart = z.infer<typeof CompanionPartSchema>;
+export type WeaponStats = z.infer<typeof WeaponStatsSchema>;
+export type ArchwingAbility = z.infer<typeof ArchwingAbilitySchema>;
+export type Archwing = z.infer<typeof ArchwingSchema>;
+export type ArchwingModCompatibility = z.infer<typeof ArchwingModCompatibilitySchema>;
+export type ArchwingMod = z.infer<typeof ArchwingModSchema>;
+
+/** Whether a weapon swings (melee, arch-melee) rather than shoots. */
+export function isMeleeSlot(slot: WeaponSlot): boolean {
+  return (MELEE_WEAPON_SLOTS as readonly string[]).includes(slot);
+}
+
+/** Whether a weapon belongs to an Archwing (arch-gun, arch-melee). */
+export function isArchSlot(slot: WeaponSlot): boolean {
+  return (ARCH_WEAPON_SLOTS as readonly string[]).includes(slot);
+}
+
+/** Whether an Archwing mod fits an Archwing. */
+export function archwingModFits(
+  mod: Pick<ArchwingMod, "compatibility">,
+  archwing: Pick<Archwing, "id">,
+): boolean {
+  const c = mod.compatibility;
+  return c.kind === "rule" && (!c.archwingIds || c.archwingIds.includes(archwing.id));
+}
 
 /** Whether a weapon mod fits a weapon. Shared by the pipeline's checks, the catalog and the engine. */
 export function weaponModFits(mod: Pick<WeaponMod, "compatibility">, weapon: Weapon): boolean {
@@ -515,3 +613,5 @@ export const WeaponArcaneListSchema = z.array(WeaponArcaneSchema);
 export const CompanionListSchema = z.array(CompanionSchema);
 export const CompanionModListSchema = z.array(CompanionModSchema);
 export const CompanionPartListSchema = z.array(CompanionPartSchema);
+export const ArchwingListSchema = z.array(ArchwingSchema);
+export const ArchwingModListSchema = z.array(ArchwingModSchema);

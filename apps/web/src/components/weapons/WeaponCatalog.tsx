@@ -23,6 +23,8 @@ const FILTERS: { value: SlotFilter; label: string }[] = [
   { value: "secondary", label: "Secondary" },
   { value: "melee", label: "Melee" },
   { value: "companion", label: "Companion" },
+  { value: "arch-gun", label: "Arch-gun" },
+  { value: "arch-melee", label: "Arch-melee" },
 ];
 
 /** Companion weapons show only under their own filter, not as primaries or melee. */

@@ -5,8 +5,13 @@ import {
   type LoadoutWeaponSlot,
 } from "@cephalon-forge/build-engine";
 import { manifest } from "@cephalon-forge/game-data";
-import type { BuildConfiguration, BuildKind, LoadoutSlot } from "@cephalon-forge/shared";
-import { companionEngineCatalog, engineCatalog, weaponEngineCatalog } from "./engineCatalog";
+import {
+  isWeaponBuildKind,
+  type BuildConfiguration,
+  type BuildKind,
+  type LoadoutSlot,
+} from "@cephalon-forge/shared";
+import { loadoutCatalogs } from "./engineCatalog";
 
 /** One piece of a loadout: what it is and its mods. */
 export interface LoadoutPieceInput {
@@ -15,29 +20,36 @@ export interface LoadoutPieceInput {
   configuration: BuildConfiguration;
 }
 
-const WEAPON_SLOTS: LoadoutWeaponSlot[] = ["primary", "secondary", "melee", "companionWeapon"];
+const WEAPON_SLOTS: LoadoutWeaponSlot[] = [
+  "primary",
+  "secondary",
+  "melee",
+  "heavyWeapon",
+  "companionWeapon",
+  "archGun",
+  "archMelee",
+];
 
 /** Server only: how a loadout's pieces work together, with the current game data. */
 export function loadoutSummary(
   pieces: Partial<Record<LoadoutSlot, LoadoutPieceInput>>,
 ): LoadoutSummary {
   const input: LoadoutInput = { gameDataVersion: manifest.version, weapons: [] };
-  const { warframe, companion } = pieces;
+  const { warframe, companion, archwing } = pieces;
   if (warframe?.kind === "warframe") {
     input.warframe = { warframeId: warframe.itemId, configuration: warframe.configuration };
   }
   if (companion?.kind === "companion") {
     input.companion = { companionId: companion.itemId, configuration: companion.configuration };
   }
+  if (archwing?.kind === "archwing") {
+    input.archwing = { archwingId: archwing.itemId, configuration: archwing.configuration };
+  }
   for (const slot of WEAPON_SLOTS) {
     const piece = pieces[slot];
-    if (piece && piece.kind !== "warframe" && piece.kind !== "companion") {
+    if (piece && isWeaponBuildKind(piece.kind)) {
       input.weapons.push({ slot, weaponId: piece.itemId, configuration: piece.configuration });
     }
   }
-  return summarizeLoadout(input, {
-    engine: engineCatalog,
-    weapon: weaponEngineCatalog,
-    companion: companionEngineCatalog,
-  });
+  return summarizeLoadout(input, loadoutCatalogs);
 }

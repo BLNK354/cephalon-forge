@@ -1,4 +1,4 @@
-import type { Weapon, WeaponBuildGoal } from "@cephalon-forge/shared";
+import { isMeleeSlot, type Weapon, type WeaponBuildGoal } from "@cephalon-forge/shared";
 import {
   calculateWeaponBuild,
   createWeaponConfiguration,
@@ -197,7 +197,7 @@ export interface WeaponGoalScore {
 /** A measure's raw value; null when the weapon doesn't have it (melee magazine). */
 function raw(result: WeaponCalculationResult, id: WeaponScoreMeasure): number | null {
   const { stats, numbers, melee } = result;
-  const isMelee = result.equipment === "melee";
+  const isMelee = isMeleeSlot(result.equipment);
   switch (id) {
     case "damagePerSecond":
       return isMelee
@@ -238,7 +238,7 @@ export function scoreWeaponResult(
   baseline: WeaponCalculationResult,
   goal: WeaponBuildGoal,
 ): WeaponGoalScore {
-  const melee = result.equipment === "melee";
+  const melee = isMeleeSlot(result.equipment);
   let exact = 0;
   const rule = WEAPON_GOAL_RULES[goal][melee ? "melee" : "gun"];
   const parts = (Object.keys(rule.measures) as WeaponScoreMeasure[]).map((id): WeaponScorePart => {
@@ -284,13 +284,14 @@ export function scoreWeaponResult(
 /** The weapon with no mods, Forma or arcanes, as the scores compare against. */
 export function weaponBaseline(
   weapon: Weapon,
-  input: Pick<WeaponEngineInput, "gameDataVersion">,
+  input: Pick<WeaponEngineInput, "gameDataVersion" | "heavyWeapon">,
   catalog: WeaponCatalog,
 ): WeaponCalculationResult {
   return calculateWeaponBuild(
     {
       weaponId: weapon.id,
       gameDataVersion: input.gameDataVersion,
+      ...(input.heavyWeapon ? { heavyWeapon: true } : {}),
       configuration: createWeaponConfiguration(weapon),
       comboMultiplier: SCORE_COMBO,
     },
@@ -322,6 +323,6 @@ export function scoreWeaponGoals(
     ),
     uncounted: result.coverage.filter((c) => c.implementation !== "implemented").length,
     valid: result.valid,
-    combo: weapon.slot === "melee" ? SCORE_COMBO : null,
+    combo: weapon.slot === "melee" ? SCORE_COMBO : null, // arch-melee has no combo counter
   };
 }

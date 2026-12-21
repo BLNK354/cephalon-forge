@@ -1,4 +1,4 @@
-import { companions, warframes, weapons } from "@cephalon-forge/game-data";
+import { archwings, companions, warframes, weapons } from "@cephalon-forge/game-data";
 import type { LoadoutSlot } from "@cephalon-forge/shared";
 
 export interface MakerItem {
@@ -19,7 +19,11 @@ export function makerItems(): MakerItems {
     primary: sorted(forSlot("primary").map(pick)),
     secondary: sorted(forSlot("secondary").map(pick)),
     melee: sorted(forSlot("melee").map(pick)),
+    heavyWeapon: sorted(forSlot("arch-gun").map(pick)),
     companion: sorted(companions.map(pick)),
     companionWeapon: sorted(weapons.filter((w) => w.companion).map(pick)),
+    archwing: sorted(archwings.map(pick)),
+    archGun: sorted(forSlot("arch-gun").map(pick)),
+    archMelee: sorted(forSlot("arch-melee").map(pick)),
   };
 }

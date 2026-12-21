@@ -1,5 +1,6 @@
 import {
   DAMAGE_TYPES,
+  isMeleeSlot,
   type Damage,
   type DamageType,
   type Weapon,
@@ -11,12 +12,14 @@ import { derivedWeaponTags, normalizeTag } from "../authored/weapon-mod-groups";
 import type { IssueLog } from "../issues";
 import type { RawAttack, RawWeapon, WikiAttack } from "../raw-schemas";
 import { slugify, stripGameMarkup } from "../text";
-import type { WikiData } from "./wiki";
+import { wikiEntry, type WikiData } from "./wiki";
 
 const SLOT_BY_CATEGORY: Record<string, WeaponSlot> = {
   LongGuns: "primary",
   Pistols: "secondary",
   Melee: "melee",
+  SpaceGuns: "arch-gun",
+  SpaceMelee: "arch-melee",
 };
 
 const TYPE_BY_SOURCE: Record<string, WeaponType> = {
@@ -126,14 +129,24 @@ export function normalizeWeapons(
       log.error("UNKNOWN_WEAPON_CATEGORY", `${raw.name}: product category "${category}"`);
       continue;
     }
-    // A few melee weapons carry a gun type in the source; the slot decides.
-    const type = slot === "melee" ? "melee" : TYPE_BY_SOURCE[raw.type];
+    // A few melee weapons carry a gun type in the source; the slot decides. Arch-guns and
+    // arch-melee are their own type: only arch-gun and arch-melee mods fit them.
+    const type =
+      slot === "melee" || slot === "arch-gun" || slot === "arch-melee"
+        ? slot
+        : TYPE_BY_SOURCE[raw.type];
     if (!type) {
       log.error("UNKNOWN_WEAPON_TYPE", `${raw.name}: type "${raw.type}"`);
       continue;
     }
 
-    const info = wiki.weapons.get(raw.uniqueName);
+    const info = wikiEntry(
+      wiki.weapons,
+      wiki.weaponsByName,
+      raw.uniqueName,
+      raw.name,
+      slot === "arch-gun" || slot === "arch-melee",
+    );
     if (!info) {
       log.warn("NOT_ON_WIKI", `${raw.name} (${raw.uniqueName}) has no wiki entry, so no class`);
       excluded.push({ name: raw.name, reason: `no wiki entry for ${raw.uniqueName}` });
@@ -153,7 +166,8 @@ export function normalizeWeapons(
       if (raw[field] === undefined)
         log.error("MISSING_FIELD", `Weapon ${raw.name}: ${field} missing`);
     }
-    if (slot !== "melee" && raw.magazineSize === undefined) {
+    const melee = isMeleeSlot(slot);
+    if (!melee && raw.magazineSize === undefined) {
       log.info("NO_MAGAZINE", `Weapon ${raw.name}: no magazine size (beam, charge or similar)`);
     }
 
@@ -187,25 +201,25 @@ export function normalizeWeapons(
         criticalMultiplier: clean(raw.criticalMultiplier ?? 0),
         statusChance: clean(raw.procChance ?? 0),
         fireRate: clean(raw.fireRate ?? 0),
-        multishot: slot === "melee" ? null : clean(raw.multishot ?? 1),
+        multishot: melee ? null : clean(raw.multishot ?? 1),
         magazineSize: raw.magazineSize === undefined ? null : Math.round(raw.magazineSize),
         reloadTime: optional(raw.reloadTime),
       },
-      melee:
-        slot === "melee"
-          ? {
-              range: clean(raw.range ?? 0),
-              followThrough: optional(raw.followThrough),
-              blockingAngle: optional(raw.blockingAngle),
-              comboDuration: optional(raw.comboDuration),
-              heavyAttackDamage: optional(raw.heavyAttackDamage),
-              windUp: optional(raw.windUp),
-              slamAttack: optional(raw.slamAttack),
-              heavySlamAttack: optional(raw.heavySlamAttack),
-              slideAttack: optional(raw.slideAttack),
-            }
-          : null,
+      melee: melee
+        ? {
+            range: clean(raw.range ?? 0),
+            followThrough: optional(raw.followThrough),
+            blockingAngle: optional(raw.blockingAngle),
+            comboDuration: optional(raw.comboDuration),
+            heavyAttackDamage: optional(raw.heavyAttackDamage),
+            windUp: optional(raw.windUp),
+            slamAttack: optional(raw.slamAttack),
+            heavySlamAttack: optional(raw.heavySlamAttack),
+            slideAttack: optional(raw.slideAttack),
+          }
+        : null,
       attacks: (raw.attacks ?? []).map((a) => attackOf(a, raw.name, log)),
+      atmosphere: slot === "arch-gun" ? heavyWeaponStats(raw, wiki, log) : null,
       companion: null,
       disposition:
         raw.disposition && raw.disposition >= 1 && raw.disposition <= 5
@@ -287,6 +301,7 @@ function roboticWeapon(
         }
       : null,
     attacks: (raw.attacks ?? []).map((a) => attackOf(a, raw.name, log)),
+    atmosphere: null,
     companion: "robotic",
     disposition:
       raw.disposition && raw.disposition >= 1 && raw.disposition <= 5
@@ -301,6 +316,65 @@ function roboticWeapon(
   };
 }
 
+/**
+ * An arch-gun's stats as a heavy weapon in normal missions, from the wiki's "Archgun
+ * (Atmosphere)" entry: its main attack together with that attack's radial part, as the source
+ * counts an arch-gun's own (https://wiki.warframe.com/w/Archgun, "Atmospheric").
+ */
+function heavyWeaponStats(raw: RawWeapon, wiki: WikiData, log: IssueLog): Weapon["atmosphere"] {
+  const info = wikiEntry(
+    wiki.atmosphere,
+    wiki.atmosphereByName,
+    raw.uniqueName,
+    `${raw.name} (Atmosphere)`,
+    true,
+  );
+  if (!info) {
+    log.warn(
+      "NO_HEAVY_WEAPON_STATS",
+      `${raw.name}: the wiki has no heavy weapon (atmosphere) entry`,
+    );
+    return null;
+  }
+  const wikiAttacks = info.Attacks ?? [];
+  const attacks = wikiAttacks.map((a) => wikiAttackOf(a, info.Name, log));
+  const main = wikiAttacks[0];
+  if (!main || !attacks[0]) {
+    log.error("MISSING_FIELD", `${info.Name}: no attacks`);
+    return null;
+  }
+  // The main attack and its radial part ("Normal Attack" and "Radial Attack", or "Charged
+  // Shot" and "Charged Shot Radial Attack").
+  const parts = [attacks[0]];
+  for (const attack of attacks.slice(1)) {
+    if (!/Radial Attack$/.test(attack.name)) break;
+    parts.push(attack);
+  }
+  const damage: Damage = {};
+  for (const part of parts) {
+    for (const [type, amount] of Object.entries(part.damage)) {
+      const key = type as DamageType;
+      damage[key] = clean((damage[key] ?? 0) + (amount ?? 0));
+    }
+  }
+  const total = Object.values(damage).reduce((sum, v) => sum + (v ?? 0), 0);
+  return {
+    className: info.Class,
+    stats: {
+      damage,
+      totalDamage: clean(total),
+      criticalChance: attacks[0].criticalChance,
+      criticalMultiplier: attacks[0].criticalMultiplier,
+      statusChance: attacks[0].statusChance,
+      fireRate: attacks[0].fireRate,
+      multishot: clean(main.Multishot ?? 1),
+      magazineSize: info.Magazine === undefined ? null : Math.round(info.Magazine),
+      reloadTime: info.Reload === undefined ? null : clean(info.Reload),
+    },
+    attacks,
+  };
+}
+
 function wikiAttackOf(raw: WikiAttack, weapon: string, log: IssueLog): WeaponAttack {
   const damage = Object.fromEntries(
     Object.entries(raw.Damage).map(([type, amount]) => [type.toLowerCase(), amount]),
@@ -312,7 +386,7 @@ function wikiAttackOf(raw: WikiAttack, weapon: string, log: IssueLog): WeaponAtt
     criticalMultiplier: clean(raw.CritMultiplier ?? 0),
     statusChance: clean(raw.StatusChance ?? 0),
     fireRate: clean(raw.FireRate ?? 1),
-    shotType: null,
+    shotType: raw.ShotType ?? null,
     chargeTime: null,
   };
 }
@@ -385,6 +459,7 @@ function beastClaws(
         slideAttack: null,
       },
       attacks,
+      atmosphere: null,
       companion: "beast",
       disposition: null,
       isPrime: false,

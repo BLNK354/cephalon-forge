@@ -2,8 +2,36 @@ export * from "./types";
 export {
   CALCULATION_VERSION,
   COMPANION_CALCULATION_VERSION,
+  ARCHWING_CALCULATION_VERSION,
   WEAPON_CALCULATION_VERSION,
 } from "./version";
+export {
+  archwingSlotLayout,
+  archwingSlotProblem,
+  calculateArchwingBuild,
+  createArchwingConfiguration,
+  type ArchwingCalculationResult,
+  type ArchwingCatalog,
+  type ArchwingEngineInput,
+  type ArchwingSlotDefinition,
+  type ArchwingSlotResult,
+  type ArchwingStatId,
+  type ArchwingStatLine,
+} from "./archwing";
+export {
+  ARCHWING_GOALS,
+  ARCHWING_GOAL_RULES,
+  archwingEffectiveHealth,
+  makeArchwingBuilds,
+  scoreArchwingGoals,
+  scoreArchwingResult,
+  type ArchwingBuildGoal,
+  type ArchwingGoalScore,
+  type ArchwingGoalScores,
+  type ArchwingScorePart,
+  type MadeArchwingBuild,
+  type MakeArchwingBuildsOptions,
+} from "./archwing-generate";
 export {
   calculateCompanionBuild,
   chosenCompanionParts,
@@ -24,6 +52,7 @@ export {
   type ModularConfiguration,
 } from "./companion";
 export {
+  asHeavyWeapon,
   EQUIPMENT_KINDS,
   WEAPON_ARCANE_SLOTS,
   equipmentKindOf,
@@ -212,6 +241,7 @@ export {
 export {
   auraWeaponEffects,
   companionCanCarry,
+  loadoutSlotTakes,
   summarizeLoadout,
   DAMAGE_SHARE,
   LEAN_THRESHOLD,

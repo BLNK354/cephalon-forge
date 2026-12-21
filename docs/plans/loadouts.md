@@ -1,7 +1,7 @@
 # Plan: all equipment and loadouts (V0.6)
 
-Status: in progress. Phases A (weapons), B (companions) and C (loadouts) done; Phase D (step 13,
-Archwing) is next.
+Status: in progress. Phases A (weapons), B (companions) and C (loadouts) done, and step 13
+(Archwing) of Phase D; step 14 (Necramechs) is next.
 
 ## The idea
 
@@ -327,6 +327,22 @@ both loadouts' notes.
 - Arch-guns are also the heavy weapon used in normal missions, so they appear in both kinds of
   loadout.
 - The build maker covers all three.
+
+Done. Release v7 adds the 5 Archwings, 15 Archwing mods, 20 arch-guns and 8 arch-melee. The
+source's Archwing health, shield and energy are rank 0 values; the rank 30 values add the gains
+the wiki's Archwing page lists for Update 34 (250 health, 200 shields, 50 energy), written by hand
+in the pipeline. Arch-gun heavy weapon stats come from the wiki weapon module's Atmosphere entry.
+The Archwing builder shows the rank 30 stats with mods (health, shields, armour, energy, flight
+speed and the four ability stats) and has survival, abilities and speed goals for its scores and
+build maker. Arch-guns and arch-melee use the weapon builder, without Exilus or arcane slots;
+arch-guns switch between their space and heavy weapon numbers. Loadouts gain four pieces: the
+heavy weapon (an arch-gun build, counted with its heavy weapon stats), the Archwing, its arch-gun
+and its arch-melee. A typed loadout request puts a named arch-gun in the Archwing's slot when the
+request also names an Archwing or arch-melee, and in the heavy weapon slot otherwise. Shared
+loadouts keep those four pieces in a second document (`publishedLoadouts/{id}/more/pieces`),
+written in the same batch, so no write reads more than ten documents. Not done yet: arch-gun
+arcanes and Rivens, and sharing Archwing or arch weapon builds on their own outside a loadout
+(arch weapon builds can be published like other weapon builds).
 
 **14. Necramechs**
 

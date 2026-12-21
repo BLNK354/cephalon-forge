@@ -14,6 +14,7 @@ import {
   type DocumentData,
 } from "firebase/firestore";
 import {
+  ARCHWING_CALCULATION_VERSION,
   blockingSaveErrors,
   CALCULATION_VERSION,
   COMPANION_CALCULATION_VERSION,
@@ -21,6 +22,9 @@ import {
   type BuildCalculationResult,
 } from "@cephalon-forge/build-engine";
 import {
+  isWeaponBuildKind,
+  SaveArchwingBuildRequestSchema,
+  SavedArchwingBuildSchema,
   SaveBuildRequestSchema,
   SaveCompanionBuildRequestSchema,
   SavedCompanionBuildSchema,
@@ -28,7 +32,9 @@ import {
   SavedWeaponBuildSchema,
   SaveWeaponBuildRequestSchema,
   SCHEMA_VERSION,
+  type SaveArchwingBuildRequest,
   type SaveBuildRequest,
+  type SavedArchwingBuild,
   type SaveCompanionBuildRequest,
   type SavedBuild,
   type SavedCompanionBuild,
@@ -207,6 +213,51 @@ export async function updateCompanionBuild(
   await updateDoc(doc(getFirebase().db, BUILDS, buildId), storedCompanionFields(checked, result));
 }
 
+function checkArchwingBeforeSave(request: SaveArchwingBuildRequest, result: SaveCheck) {
+  const parsed = SaveArchwingBuildRequestSchema.safeParse(request);
+  if (!parsed.success) throw new SaveRejected("The build data is malformed.");
+  if (!parsed.data.name.trim()) throw new SaveRejected("Give the build a name first.");
+  const blocking = blockingSaveErrors(result);
+  if (blocking.length > 0) throw new SaveRejected(blocking.map((e) => e.message).join(" "));
+  return parsed.data;
+}
+
+function storedArchwingFields(request: SaveArchwingBuildRequest, result: SaveCheck) {
+  return {
+    ...storedFields({ ...request, warframeId: request.itemId }, result),
+    calculationVersion: ARCHWING_CALCULATION_VERSION,
+  };
+}
+
+/** Creates a new private Archwing build owned by `uid`. Returns its id. */
+export async function createArchwingBuild(
+  uid: string,
+  request: SaveArchwingBuildRequest,
+  result: SaveCheck,
+): Promise<string> {
+  const checked = checkArchwingBeforeSave(request, result);
+  const ref = doc(collection(getFirebase().db, BUILDS));
+  await setDoc(ref, {
+    ...storedArchwingFields(checked, result),
+    id: ref.id,
+    ownerId: uid,
+    kind: "archwing",
+    itemId: checked.itemId,
+    createdAt: serverTimestamp(),
+  });
+  return ref.id;
+}
+
+/** Overwrites the editable fields of an Archwing build. Rules keep owner, id, kind and Archwing fixed. */
+export async function updateArchwingBuild(
+  buildId: string,
+  request: SaveArchwingBuildRequest,
+  result: SaveCheck,
+): Promise<void> {
+  const checked = checkArchwingBeforeSave(request, result);
+  await updateDoc(doc(getFirebase().db, BUILDS, buildId), storedArchwingFields(checked, result));
+}
+
 /** Deletes a build together with its public copy, if it was shared. */
 export async function deleteBuild(buildId: string): Promise<void> {
   const { db } = getFirebase();
@@ -232,7 +283,12 @@ function toModel(data: DocumentData): SavedWarframeBuild | null {
 /** Any kind of build, or null when the document doesn't match the schema. */
 function toAnyModel(data: DocumentData): SavedBuild | null {
   if (!("kind" in data)) return toModel(data);
-  const schema = data.kind === "companion" ? SavedCompanionBuildSchema : SavedWeaponBuildSchema;
+  const schema =
+    data.kind === "companion"
+      ? SavedCompanionBuildSchema
+      : data.kind === "archwing"
+        ? SavedArchwingBuildSchema
+        : SavedWeaponBuildSchema;
   const parsed = schema.safeParse(withMillis(data));
   return parsed.success ? parsed.data : null;
 }
@@ -281,13 +337,21 @@ export async function getMySavedBuild(buildId: string): Promise<SavedBuild | nul
 /** Null when the build is missing, isn't a weapon build or isn't the player's. */
 export async function getMyWeaponBuild(buildId: string): Promise<SavedWeaponBuild | null> {
   const build = await getMySavedBuild(buildId);
-  return build && "kind" in build && build.kind !== "companion" ? build : null;
+  return build && "kind" in build && isWeaponBuildKind(build.kind)
+    ? (build as SavedWeaponBuild)
+    : null;
 }
 
 /** Null when the build is missing, isn't a companion build or isn't the player's. */
 export async function getMyCompanionBuild(buildId: string): Promise<SavedCompanionBuild | null> {
   const build = await getMySavedBuild(buildId);
   return build && "kind" in build && build.kind === "companion" ? build : null;
+}
+
+/** Null when the build is missing, isn't an Archwing build or isn't the player's. */
+export async function getMyArchwingBuild(buildId: string): Promise<SavedArchwingBuild | null> {
+  const build = await getMySavedBuild(buildId);
+  return build && "kind" in build && build.kind === "archwing" ? build : null;
 }
 
 /** A readable message for a failed save or delete. */

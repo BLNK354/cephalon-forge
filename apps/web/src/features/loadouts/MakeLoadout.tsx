@@ -18,6 +18,7 @@ import type { LoadoutRequestReply } from "@/lib/buildRequest/loadoutRequest";
 import type { MadeLoadoutPieceReply, MakeLoadoutReply } from "@/lib/makeLoadout";
 import {
   buildErrorMessage,
+  createArchwingBuild,
   createBuild,
   createCompanionBuild,
   createWeaponBuild,
@@ -151,6 +152,9 @@ export function MakeLoadout({ items }: { items: MakerItems }) {
         check,
       );
     }
+    if (piece.kind === "archwing") {
+      return createArchwingBuild(uid, { ...common, kind: "archwing", itemId: piece.itemId }, check);
+    }
     return createWeaponBuild(uid, { ...common, kind: piece.kind, itemId: piece.itemId }, check);
   }
 
@@ -176,7 +180,7 @@ export function MakeLoadout({ items }: { items: MakerItems }) {
             onChange={(e) => setText(e.target.value)}
             maxLength={MAX_TEXT}
             rows={2}
-            placeholder="Steel Path survival loadout for Saryn Prime with Kuva Nukor and Carrier Prime"
+            placeholder="Steel Path survival loadout for Saryn Prime with Kuva Nukor, Carrier Prime and Kuva Ayanga"
             className={fieldClass}
           />
         </label>

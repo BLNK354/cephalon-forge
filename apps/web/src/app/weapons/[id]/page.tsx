@@ -88,8 +88,10 @@ function StatList({ rows }: { rows: { label: string; value: string }[] }) {
   );
 }
 
-function mainStats(weapon: Weapon): { label: string; value: string }[] {
-  const s = weapon.stats;
+function mainStats(
+  weapon: Weapon,
+  s: Weapon["stats"] = weapon.stats,
+): { label: string; value: string }[] {
   const rows = [
     ...damageEntries(s.damage).map(([type, value]) => ({
       label: DAMAGE_LABEL[type],
@@ -99,7 +101,10 @@ function mainStats(weapon: Weapon): { label: string; value: string }[] {
     { label: "Critical chance", value: percent(s.criticalChance) },
     { label: "Critical multiplier", value: `${short(s.criticalMultiplier)}×` },
     { label: "Status chance", value: percent(s.statusChance) },
-    { label: weapon.slot === "melee" ? "Attack speed" : "Fire rate", value: short(s.fireRate) },
+    {
+      label: weapon.slot === "melee" || weapon.slot === "arch-melee" ? "Attack speed" : "Fire rate",
+      value: short(s.fireRate),
+    },
   ];
   if (s.multishot !== null && s.multishot !== 1) {
     rows.push({ label: "Multishot", value: short(s.multishot) });
@@ -262,6 +267,16 @@ async function WeaponDetail({ params }: { params: Promise<{ id: string }> }) {
               Values as reported by the data source, at rank 0 with no mods.
             </p>
           </div>
+          {weapon.atmosphere && (
+            <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-5">
+              <h2 className="text-sm font-semibold text-slate-200">As a heavy weapon, unmodded</h2>
+              <StatList rows={mainStats(weapon, weapon.atmosphere.stats)} />
+              <p className="mt-3 text-xs text-slate-500">
+                In normal missions an arch-gun is the heavy weapon, with these stats. The numbers
+                above are for space, with an Archwing.
+              </p>
+            </div>
+          )}
 
           <div className="rounded-lg border border-slate-800 bg-slate-900/60 p-5">
             <h2 className="text-sm font-semibold text-slate-200">Pre-installed polarities</h2>

@@ -115,9 +115,20 @@ export const SavedWarframeBuildSchema = z.object({
 export type SavedWarframeBuild = z.infer<typeof SavedWarframeBuildSchema>;
 
 /** Kinds of saved build. Warframe builds have no `kind` field, so builds saved before V0.6 keep working. */
-export const WEAPON_BUILD_KINDS = ["primary", "secondary", "melee"] as const;
-export const BuildKindSchema = z.enum(["warframe", ...WEAPON_BUILD_KINDS, "companion"]);
+export const WEAPON_BUILD_KINDS = [
+  "primary",
+  "secondary",
+  "melee",
+  "arch-gun",
+  "arch-melee",
+] as const;
+export const BuildKindSchema = z.enum(["warframe", ...WEAPON_BUILD_KINDS, "companion", "archwing"]);
 export type BuildKind = z.infer<typeof BuildKindSchema>;
+export type WeaponBuildKind = (typeof WEAPON_BUILD_KINDS)[number];
+
+export function isWeaponBuildKind(kind: string): kind is WeaponBuildKind {
+  return (WEAPON_BUILD_KINDS as readonly string[]).includes(kind);
+}
 
 /**
  * A saved weapon build. Same as a Warframe build, but with `kind` and `itemId` (the weapon)
@@ -142,8 +153,16 @@ export const SavedCompanionBuildSchema = SavedWeaponBuildSchema.extend({
 
 export type SavedCompanionBuild = z.infer<typeof SavedCompanionBuildSchema>;
 
+/** A saved Archwing build (V0.6): like a companion build, with `itemId` the Archwing. */
+export const SavedArchwingBuildSchema = SavedWeaponBuildSchema.extend({
+  kind: z.literal("archwing"),
+});
+
+export type SavedArchwingBuild = z.infer<typeof SavedArchwingBuildSchema>;
+
 /** Any saved build. Use `buildKind` to tell them apart. */
-export type SavedBuild = SavedWarframeBuild | SavedWeaponBuild | SavedCompanionBuild;
+export type SavedBuild =
+  SavedWarframeBuild | SavedWeaponBuild | SavedCompanionBuild | SavedArchwingBuild;
 
 export function buildKind(build: SavedBuild): BuildKind {
   return "kind" in build ? build.kind : "warframe";
@@ -186,3 +205,13 @@ export const SaveCompanionBuildRequestSchema = SavedCompanionBuildSchema.pick({
 }).strict();
 
 export type SaveCompanionBuildRequest = z.infer<typeof SaveCompanionBuildRequestSchema>;
+
+export const SaveArchwingBuildRequestSchema = SavedArchwingBuildSchema.pick({
+  name: true,
+  kind: true,
+  itemId: true,
+  gameDataVersion: true,
+  configuration: true,
+}).strict();
+
+export type SaveArchwingBuildRequest = z.infer<typeof SaveArchwingBuildRequestSchema>;

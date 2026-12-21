@@ -278,6 +278,40 @@ export const RULES = {
     notes:
       "Sentinel page 'Max Stats': Helios Prime 700/300/100 → 2450/1050/350. Companion page (Update 37): 'simply given Companions what would end up being their Rank 30 values at Rank 0'.",
   },
+  archwingSlots: {
+    id: "archwing-slots",
+    summary:
+      "Archwings have 8 mod slots and 30 capacity at rank 30 (60 with an Orokin Reactor); no aura, Exilus, arcane or shard slots.",
+    status: "verified",
+    sources: [`${WIKI}/Archwing`, `${WIKI}/Orokin_Reactor`],
+  },
+  archwingStats: {
+    id: "archwing-stats",
+    summary:
+      "An Archwing gains 250 Health, 200 Shields and 50 Energy from rank 0 to 30; Armor doesn't grow. Since Update 34, Health, Shield, Energy and Armor mods multiply the rank 30 values.",
+    status: "verified",
+    sources: [`${WIKI}/Archwing`],
+    notes:
+      "Archwing page, Update 34 notes: 'Archwings have also been updated to apply Health / Shield / Energy / Armor values to Max Rank stats', with every Archwing's base and max rank values (Amesha Health 650 → 900, Shields 220 → 420, Energy 220 → 270). Read 2026-12-21.",
+  },
+  archwingAbilityStats: {
+    id: "archwing-ability-stats",
+    summary:
+      "Archwing ability mods (Morphic Transformer, System Reroute, Energy Amplifier, Efficient Transferral) add to 100% Ability Strength, Efficiency, Range and Duration like Warframe mods; Flight Speed mods multiply the Archwing's flight speed.",
+    status: "verified",
+    sources: [`${WIKI}/Archwing_Mods`, `${WIKI}/Ability_Efficiency`],
+    notes:
+      "Ability Efficiency is capped at 175% as for Warframes; the Archwing pages don't give a different cap.",
+  },
+  heavyWeaponStats: {
+    id: "heavy-weapon-stats",
+    summary:
+      "An arch-gun used as a heavy weapon in normal missions has its own class and stats (the wiki's 'Atmosphere' entry); its mods are the same.",
+    status: "verified",
+    sources: [`${WIKI}/Archgun`, `${WIKI}/Module:Weapons/data/archwing`],
+    notes:
+      "Archgun page, 'Atmospheric': a Gravimag-enabled arch-gun is called down with the Archgun Deployer as a heavy weapon; atmospheric arch-guns lack damage falloff. Update 33's notes: arch-guns were rebalanced 'in Archwing mode only'.",
+  },
   linkMods: {
     id: "link-mods",
     summary:

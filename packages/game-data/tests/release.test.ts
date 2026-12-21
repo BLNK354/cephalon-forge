@@ -4,6 +4,8 @@ import { describe, expect, it } from "vitest";
 import {
   AbilityListSchema,
   ArcaneListSchema,
+  ArchwingListSchema,
+  ArchwingModListSchema,
   CompanionListSchema,
   CompanionModListSchema,
   CompanionPartListSchema,
@@ -20,6 +22,10 @@ import { currentRelease } from "../src/current.generated";
 import {
   abilities,
   arcanes,
+  archwingMods,
+  archwings,
+  getArchwing,
+  getModsForArchwing,
   companionMods,
   companionParts,
   companions,
@@ -65,6 +71,8 @@ describe("current release", () => {
     expect(CompanionListSchema.safeParse(currentRelease.companions).success).toBe(true);
     expect(CompanionModListSchema.safeParse(currentRelease.companionMods).success).toBe(true);
     expect(CompanionPartListSchema.safeParse(currentRelease.companionParts).success).toBe(true);
+    expect(ArchwingListSchema.safeParse(currentRelease.archwings).success).toBe(true);
+    expect(ArchwingModListSchema.safeParse(currentRelease.archwingMods).success).toBe(true);
   });
 
   it("has counts matching its manifest", () => {
@@ -80,6 +88,8 @@ describe("current release", () => {
       companions: companions.length,
       companionMods: companionMods.length,
       companionParts: companionParts.length,
+      archwings: archwings.length,
+      archwingMods: archwingMods.length,
     });
   });
 
@@ -96,6 +106,8 @@ describe("current release", () => {
       companions,
       companionMods,
       companionParts,
+      archwings,
+      archwingMods,
     ]) {
       expect(new Set(list.map((r) => r.id)).size).toBe(list.length);
     }
@@ -152,6 +164,64 @@ describe("current release", () => {
 });
 
 // Known facts, checked on the wiki (Sentinel, Kavat and Beast Claws Mods pages, 2026-12-18).
+describe("Archwing facts", () => {
+  it("has the five Archwings with their rank 30 values from the wiki's Update 34 notes", () => {
+    expect(archwings.map((a) => a.id).sort()).toEqual([
+      "amesha",
+      "elytron",
+      "itzal",
+      "odonata",
+      "odonata-prime",
+    ]);
+    // https://wiki.warframe.com/w/Archwing, Update 34: base and max rank values.
+    expect(getArchwing("amesha")).toMatchObject({
+      baseStats: { health: 650, shield: 220, armor: 195, energy: 220 },
+      rank30Stats: { health: 900, shield: 420, energy: 270 },
+    });
+    expect(getArchwing("elytron")?.rank30Stats).toEqual({ health: 1015, shield: 945, energy: 170 });
+    expect(getArchwing("itzal")?.rank30Stats).toEqual({ health: 450, shield: 420, energy: 270 });
+    expect(getArchwing("odonata")?.rank30Stats).toEqual({ health: 675, shield: 630, energy: 135 });
+    expect(getArchwing("odonata-prime")?.rank30Stats).toEqual({
+      health: 900,
+      shield: 840,
+      energy: 135,
+    });
+    expect(getArchwing("odonata")?.abilities.map((a) => a.name)).toEqual([
+      "Energy Shell",
+      "Disarray",
+      "Seeking Fire",
+      "Repel",
+    ]);
+  });
+
+  it("gives every Archwing the shared mods and only its own augments", () => {
+    const ids = (id: string) => getModsForArchwing(getArchwing(id)!).map((m) => m.id);
+    for (const a of archwings) expect(ids(a.id)).toContain("morphic-transformer");
+    expect(ids("odonata")).toContain("energy-field");
+    expect(ids("odonata-prime")).toContain("energy-field");
+    expect(ids("amesha")).not.toContain("energy-field");
+    expect(ids("elytron")).toContain("afterburner");
+  });
+
+  it("has arch-guns with their heavy weapon stats, and arch-melee", () => {
+    const archGuns = weapons.filter((w) => w.slot === "arch-gun");
+    expect(archGuns).toHaveLength(20);
+    expect(weapons.filter((w) => w.slot === "arch-melee")).toHaveLength(8);
+    for (const w of archGuns) expect(w.atmosphere, w.id).not.toBeNull();
+    for (const w of weapons.filter((w) => w.slot !== "arch-gun")) expect(w.atmosphere).toBeNull();
+    // The wiki gives Corvas Prime the Corvas's internal name; the name match keeps them apart.
+    expect(getWeapon("corvas-prime")?.polarities.normal).toEqual(["madurai", "madurai", "naramon"]);
+    expect(getWeapon("imperator")?.atmosphere).toMatchObject({ className: "Rifle" });
+    expect(getModsForWeapon(getWeapon("imperator")!).map((m) => m.id)).toContain(
+      "rubedo-lined-barrel",
+    );
+    expect(getModsForWeapon(getWeapon("veritux")!).map((m) => m.id)).toContain("cutting-edge");
+    expect(getModsForWeapon(getWeapon("veritux")!).map((m) => m.id)).not.toContain(
+      "rubedo-lined-barrel",
+    );
+  });
+});
+
 describe("companion facts", () => {
   const modIds = (id: string) => getModsForCompanion(getCompanion(id)!).map((m) => m.id);
   const weaponModIds = (id: string) => getModsForWeapon(getWeapon(id)!).map((m) => m.id);

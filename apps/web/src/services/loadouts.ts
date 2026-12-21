@@ -1,6 +1,5 @@
 import {
   collection,
-  deleteDoc,
   doc,
   getDoc,
   getDocs,
@@ -17,6 +16,8 @@ import {
 import {
   buildItemId,
   buildKind,
+  LOADOUT_MAIN_SLOTS,
+  LOADOUT_MORE_SLOTS,
   LOADOUT_SLOT_LABELS,
   LOADOUT_SLOTS,
   LoadoutSchema,
@@ -39,6 +40,9 @@ import { getMySavedBuild, SaveRejected } from "./builds";
 
 const LOADOUTS = "loadouts";
 const SHARED = "publishedLoadouts";
+/** The heavy weapon and Archwing pieces of a shared loadout: `${SHARED}/{id}/more/pieces`. */
+const morePieces = (loadoutId: string) =>
+  doc(getFirebase().db, SHARED, loadoutId, "more", "pieces");
 
 function toLoadout(data: DocumentData | undefined): Loadout | null {
   if (!data) return null;
@@ -112,6 +116,7 @@ export async function deleteLoadout(loadoutId: string) {
   const batch = writeBatch(db);
   batch.delete(doc(db, LOADOUTS, loadoutId));
   batch.delete(doc(db, SHARED, loadoutId));
+  batch.delete(morePieces(loadoutId));
   await batch.commit();
 }
 
@@ -161,15 +166,25 @@ export async function shareLoadout(uid: string, loadoutId: string): Promise<void
     throw new CommunityError(`It can't be shared yet: ${problems.join(", ")}.`);
   }
 
+  // Rules read each piece's saved build: the heavy weapon and Archwing pieces go in a second
+  // document so neither write reads more than ten documents.
+  const pick = (list: readonly LoadoutSlot[]) =>
+    Object.fromEntries(list.flatMap((slot) => (pieces[slot] ? [[slot, pieces[slot]]] : [])));
+  const more = pick(LOADOUT_MORE_SLOTS);
   const batch = writeBatch(db);
   batch.set(ref, {
     id: loadoutId,
     authorId: uid,
     name: loadout.name,
-    pieces,
+    pieces: pick(LOADOUT_MAIN_SLOTS),
     createdAt: existing.data()?.createdAt ?? serverTimestamp(),
     updatedAt: serverTimestamp(),
   });
+  if (Object.keys(more).length > 0) {
+    batch.set(morePieces(loadoutId), { authorId: uid, pieces: more, updatedAt: serverTimestamp() });
+  } else {
+    batch.delete(morePieces(loadoutId));
+  }
   batch.set(doc(db, "activity", uid), { publishedAt: serverTimestamp() }, { merge: true });
   try {
     await batch.commit();
@@ -182,5 +197,9 @@ export async function shareLoadout(uid: string, loadoutId: string): Promise<void
 }
 
 export async function unshareLoadout(loadoutId: string): Promise<void> {
-  await deleteDoc(doc(getFirebase().db, SHARED, loadoutId));
+  const { db } = getFirebase();
+  const batch = writeBatch(db);
+  batch.delete(doc(db, SHARED, loadoutId));
+  batch.delete(morePieces(loadoutId));
+  await batch.commit();
 }

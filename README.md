@@ -247,7 +247,7 @@ Remixing shared builds ([plan](docs/plans/remix.md)):
 ## V0.6 milestones
 
 More equipment ([plan](docs/plans/loadouts.md)). Phases A (weapons), B (companions) and C
-(loadouts) are done:
+(loadouts) are done, and the Archwing half of Phase D:
 
 - [x] **Weapon builder:** primary, secondary and melee weapons, with arsenal stats, damage
       numbers, heavy attacks and the combo multiplier
@@ -265,7 +265,10 @@ More equipment ([plan](docs/plans/loadouts.md)). Phases A (weapons), B (companio
 - [x] **Loadouts working together:** the Warframe's aura on the weapons' numbers, notes with
       their reasons, making a whole loadout for one goal from settings or a typed request, and
       comparing two loadouts slot by slot
-- [ ] Phases D to F: Archwing and Necramech, Kitguns and Zaws, K-Drive, amps and Railjack
+- [x] **Archwing:** Archwings with rank 30 stats, survival, abilities and speed goals and a build
+      maker; arch-guns and arch-melee in the weapon builder, with arch-guns' heavy weapon numbers;
+      the heavy weapon, Archwing, arch-gun and arch-melee in loadouts
+- [ ] Phases D to F: Necramechs, Kitguns and Zaws, K-Drive, amps and Railjack
 
 How to become a moderator and handle reports: [docs/MODERATION.md](docs/MODERATION.md).
 
@@ -277,8 +280,9 @@ to build, and lists that need them fail until then. The emulators don't check in
 
 - Catalog covers Warframes, abilities, Warframe mods, Warframe arcanes, Archon Shards, primary,
   secondary and melee weapons with their mods and arcanes, and sentinels, MOAs, Hounds and beasts
-  with their mods and weapons. No Archwing or companion weapon Rivens yet; companion builds can't
-  be shared on their own yet, only inside a shared loadout. MOA and Hound part stats are written by hand from the wiki. Companion goal scores
+  with their mods and weapons, and Archwings with arch-guns and arch-melee. No arch weapon or
+  companion weapon Rivens, and no arch-gun arcanes, yet; companion and Archwing builds
+  can't be shared on their own yet, only inside a shared loadout. MOA and Hound part stats are written by hand from the wiki. Companion goal scores
   count what precepts do only as this site's own points (Vacuum, Regen…), not as calculated
   effects.
 - Calculated stats: Ability Strength, Duration, Efficiency (and energy cost), Range, Sprint Speed,

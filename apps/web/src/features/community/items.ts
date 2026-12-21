@@ -8,19 +8,24 @@ import type { ArtFolder } from "@/lib/gameArt";
 
 /** Opens a build of this kind in its builder. */
 export function builderPath(kind: BuildKind, itemId: string): string {
-  return kind === "warframe" ? `/builder/${itemId}` : `/builder/weapon/${itemId}`;
+  if (kind === "warframe") return `/builder/${itemId}`;
+  if (kind === "companion") return `/builder/companion/${itemId}`;
+  if (kind === "archwing") return `/builder/archwing/${itemId}`;
+  return `/builder/weapon/${itemId}`;
 }
 
 /** The Warframe's or weapon's own page. */
 export function itemPagePath(kind: BuildKind, itemId: string): string {
   if (kind === "warframe") return `/warframes/${itemId}`;
   if (kind === "companion") return `/builder/companion/${itemId}`;
+  if (kind === "archwing") return `/builder/archwing/${itemId}`;
   return `/weapons/${itemId}`;
 }
 
 export function artFolderFor(kind: BuildKind): ArtFolder {
   if (kind === "warframe") return "warframes";
   if (kind === "companion") return "companions";
+  if (kind === "archwing") return "archwings";
   return "weapons";
 }
 
@@ -29,5 +34,8 @@ export const KIND_LABEL: Record<BuildKind, string> = {
   primary: "Primary",
   secondary: "Secondary",
   melee: "Melee",
+  "arch-gun": "Arch-gun",
+  "arch-melee": "Arch-melee",
   companion: "Companion",
+  archwing: "Archwing",
 };

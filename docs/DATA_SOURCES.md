@@ -55,7 +55,8 @@ Extremes' own public export data, MIT licensed, and widely used by Warframe comm
 | Reviewed         | 2026-12-17                                                                      |
 | Pages used       | `Module:Weapons/data/primary` rev 2830076, `…/secondary` rev 2830876,           |
 |                  | `…/melee` rev 2832340, `…/companion` rev 2830824, `Module:Mods/data` rev        |
-|                  | 2830235, `Module:Companions/data` rev 2830662                                   |
+|                  | 2830235, `Module:Companions/data` rev 2830662, `Module:Weapons/data/archwing`   |
+|                  | rev 2822807                                                                     |
 | How it's fetched | `action=raw` of each pinned revision; SHA-256 recorded in each release manifest |
 | Attribution      | Shown on every catalog page and stored in each manifest                         |
 
@@ -136,6 +137,17 @@ sentinel's weapon doesn't attack without Assault Mode (or its own attack precept
 [Assault Mode](https://wiki.warframe.com/w/Assault_Mode) page, read the same day. The thresholds
 for the notes (25% chance to lean on critical hits or status, 5% of a hit to count a damage type)
 and the goal each piece gets when making a whole loadout are this site's own choices, not game data.
+
+**Archwing (V0.6, step 13):** arch-gun and arch-melee classes and compatibility tags come from
+`Module:Weapons/data/archwing`, and each arch-gun's heavy weapon stats from its `Atmosphere` entry
+there. Wiki entries without an `InternalName` (Mandonel) are matched by name. The WFCD files give
+an Archwing's health, shields and energy at rank 0 only; the rank 30 values add the gains the
+wiki's [Archwing](https://wiki.warframe.com/w/Archwing) page lists for Update 34 (+250 health,
++200 shields, +50 energy), written in `data-pipeline/src/normalize/archwings.ts` and checked
+against the wiki's numbers for each Archwing on 2026-12-21. The page also says Health, Shield,
+Energy and Armor mods multiply the rank 30 values (rule `archwingStats`). The Archwing goals and
+their targets (`ARCHWING_GOAL_RULES`) are this site's own choices. Arch-gun arcanes and arch weapon
+Rivens aren't modelled yet.
 
 ## Archon Shards (authored)
 

@@ -1,4 +1,5 @@
 import type {
+  Archwing,
   BuildConfiguration,
   Companion,
   DamageType,
@@ -6,6 +7,7 @@ import type {
   Weapon,
 } from "@cephalon-forge/shared";
 import { calculateBuild } from "./calculate";
+import type { ArchwingCatalog } from "./archwing";
 import { calculateCompanionBuild, type CompanionCatalog } from "./companion";
 import type { EngineCatalog } from "./types";
 import {
@@ -21,7 +23,23 @@ import type { WeaponEffect } from "./weapon-effects";
  * weapon, and notes about the whole loadout. Notes are facts with their reason, not scores.
  */
 
-export type LoadoutWeaponSlot = "primary" | "secondary" | "melee" | "companionWeapon";
+export type LoadoutWeaponSlot =
+  "primary" | "secondary" | "melee" | "companionWeapon" | "heavyWeapon" | "archGun" | "archMelee";
+
+/** Which kind of weapon each loadout weapon slot takes. */
+export function loadoutSlotTakes(slot: LoadoutWeaponSlot, weapon: Weapon): boolean {
+  switch (slot) {
+    case "heavyWeapon":
+    case "archGun":
+      return weapon.slot === "arch-gun";
+    case "archMelee":
+      return weapon.slot === "arch-melee";
+    case "companionWeapon":
+      return Boolean(weapon.companion);
+    default:
+      return !weapon.companion && weapon.slot === slot;
+  }
+}
 
 const NUMBER = String.raw`\+?(\d+(?:\.\d+)?)`;
 const AURA_DAMAGE = new RegExp(
@@ -90,12 +108,14 @@ export interface LoadoutInput {
   warframe?: { warframeId: string; configuration: BuildConfiguration };
   weapons: { slot: LoadoutWeaponSlot; weaponId: string; configuration: BuildConfiguration }[];
   companion?: { companionId: string; configuration: BuildConfiguration };
+  archwing?: { archwingId: string; configuration: BuildConfiguration };
 }
 
 export interface LoadoutCatalogs {
   engine: EngineCatalog;
   weapon: WeaponCatalog;
   companion: CompanionCatalog;
+  archwing: ArchwingCatalog;
 }
 
 export type WeaponLean = "critical" | "status" | "both" | "neither";
@@ -190,7 +210,13 @@ export function summarizeLoadout(input: LoadoutInput, catalogs: LoadoutCatalogs)
     const weapon = catalogs.weapon.weapons.get(w.weaponId);
     if (!weapon) continue;
     carried.push(weapon);
-    const base = { weaponId: weapon.id, gameDataVersion: version, configuration: w.configuration };
+    // In the heavy weapon slot an arch-gun counts its heavy weapon stats (rule heavyWeaponStats).
+    const base = {
+      weaponId: weapon.id,
+      gameDataVersion: version,
+      configuration: w.configuration,
+      ...(w.slot === "heavyWeapon" ? { heavyWeapon: true } : {}),
+    };
     const effects = auras.flatMap((a) => auraWeaponEffects(a.mod, a.rank, weapon).effects);
     const aura: AuraWeaponEffects | undefined =
       effects.length > 0
@@ -229,7 +255,9 @@ export function summarizeLoadout(input: LoadoutInput, catalogs: LoadoutCatalogs)
   }
 
   // Damage types no weapon deals.
-  const normalWeapons = weapons.filter((w) => w.slot !== "companionWeapon");
+  const normalWeapons = weapons.filter((w) =>
+    (["primary", "secondary", "melee"] as LoadoutWeaponSlot[]).includes(w.slot),
+  );
   if (normalWeapons.length > 0) {
     const dealt = new Set(normalWeapons.flatMap((w) => w.damageTypes));
     const missing = Object.keys(DAMAGE_TYPE_NAMES).filter((t) => !dealt.has(t as DamageType));
@@ -324,6 +352,29 @@ export function summarizeLoadout(input: LoadoutInput, catalogs: LoadoutCatalogs)
           "Without Assault Mode (or its own attack precept), a sentinel's weapon doesn't attack.",
       });
     }
+  }
+
+  // Archwing missions: the Archwing and the arch weapons it carries.
+  const archwing: Archwing | undefined = input.archwing
+    ? catalogs.archwing.archwings.get(input.archwing.archwingId)
+    : undefined;
+  const archWeapons = input.weapons
+    .filter((w) => w.slot === "archGun" || w.slot === "archMelee")
+    .flatMap((w) => catalogs.weapon.weapons.get(w.weaponId) ?? []);
+  if (!archwing && archWeapons.length > 0) {
+    notes.push({
+      id: "arch-weapons-without-archwing",
+      text: `${archWeapons.map((w) => w.name).join(" and ")} ${archWeapons.length === 1 ? "is" : "are"} only used with an Archwing, and the loadout has none.`,
+      reason:
+        "The Archwing slot is empty. An arch-gun used in normal missions goes in the heavy weapon slot.",
+    });
+  }
+  if (archwing && archWeapons.length === 0) {
+    notes.push({
+      id: "archwing-without-weapons",
+      text: `${archwing.name} has no arch-gun or arch-melee in the loadout.`,
+      reason: "The arch-gun and arch-melee slots are empty.",
+    });
   }
 
   return {

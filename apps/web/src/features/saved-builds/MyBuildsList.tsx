@@ -9,6 +9,7 @@ import { PublicName } from "@/features/community/PublicName";
 import { compareHref, myBuildRef } from "@/features/compare/compareLink";
 import { listMyPublished } from "@/services/community";
 import { buildErrorMessage, deleteBuild, listAllMyBuilds } from "@/services/builds";
+import { artFolderFor } from "@/features/community/items";
 import { builderHref } from "./builderHref";
 
 type State =
@@ -27,6 +28,7 @@ interface Props {
   warframeNames: Record<string, string>;
   weaponNames: Record<string, string>;
   companionNames: Record<string, string>;
+  archwingNames: Record<string, string>;
   currentDataVersion: string;
 }
 
@@ -35,10 +37,11 @@ const KIND_LABELS: Record<BuildKind, string> = {
   primary: "Primary",
   secondary: "Secondary",
   melee: "Melee",
+  "arch-gun": "Arch-guns",
+  "arch-melee": "Arch-melee",
   companion: "Companions",
+  archwing: "Archwings",
 };
-
-const ART_FOLDER = { warframe: "warframes", companion: "companions" } as const;
 
 /** Keyed by account, so one account's list is never shown to the next. */
 export function MyBuildsList(props: Props) {
@@ -155,12 +158,14 @@ function AccountBuilds(props: Props) {
               ? props.warframeNames
               : kind === "companion"
                 ? props.companionNames
-                : props.weaponNames;
+                : kind === "archwing"
+                  ? props.archwingNames
+                  : props.weaponNames;
           const itemName = names[itemId] ?? itemId;
           return (
             <li key={b.id} className="hud flex flex-wrap items-center justify-between gap-3 p-3">
               <GameArt
-                folder={kind === "warframe" || kind === "companion" ? ART_FOLDER[kind] : "weapons"}
+                folder={artFolderFor(kind)}
                 id={itemId}
                 className="h-16 w-16 object-contain object-bottom"
               />
@@ -173,8 +178,8 @@ function AccountBuilds(props: Props) {
                 </span>
                 <span className="mt-0.5 block text-xs text-slate-400">
                   {itemName}
-                  {kind === "companion"
-                    ? " (companion)"
+                  {kind === "companion" || kind === "archwing"
+                    ? ` (${kind})`
                     : kind !== "warframe" && ` (${KIND_LABELS[kind].toLowerCase()})`}{" "}
                   · updated {dateFormat.format(b.updatedAt)}
                 </span>

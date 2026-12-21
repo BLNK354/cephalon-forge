@@ -3,6 +3,7 @@ import { checkCatalog, type Catalog } from "./checks";
 import type { IssueLog } from "./issues";
 import { ARCHON_SHARDS } from "./authored/shards";
 import { normalizeArcanes, normalizeWeaponArcanes } from "./normalize/arcanes";
+import { normalizeArchwingMods, normalizeArchwings } from "./normalize/archwings";
 import {
   normalizeCompanionMods,
   normalizeCompanionParts,
@@ -15,6 +16,7 @@ import { normalizeWeapons } from "./normalize/weapons";
 import { EMPTY_WIKI, readWiki } from "./normalize/wiki";
 import {
   RawArcaneSchema,
+  RawArchwingSchema,
   RawCompanionSchema,
   RawModSchema,
   RawWarframeSchema,
@@ -29,8 +31,14 @@ export interface RawSources {
   weapons?: unknown;
   /** Sentinels.json and Pets.json records together. */
   companions?: unknown;
+  /** Archwing.json. Arch-guns and arch-melee come with the weapons. */
+  archwings?: unknown;
   /** The wiki's Lua tables, as text. */
-  wiki?: { weapons: string[]; mods: string | null; companions?: string | null };
+  wiki?: {
+    weapons: string[];
+    mods: string | null;
+    companions?: string | null;
+  };
 }
 
 /** Raw source JSON → normalized, checked catalog. Pure: no file access. */
@@ -44,6 +52,7 @@ export function buildCatalog(
   const rawArcanes = z.array(RawArcaneSchema).parse(raw.arcanes);
   const rawWeapons = z.array(RawWeaponSchema).parse(raw.weapons ?? []);
   const rawCompanions = z.array(RawCompanionSchema).parse(raw.companions ?? []);
+  const rawArchwings = z.array(RawArchwingSchema).parse(raw.archwings ?? []);
   const wiki = raw.wiki ? readWiki(raw.wiki, log) : EMPTY_WIKI;
 
   const { warframes, abilities, excluded } = normalizeWarframes(rawWarframes, dataset, log);
@@ -55,6 +64,8 @@ export function buildCatalog(
   const companions = normalizeCompanions(rawCompanions, weapons.weapons, wiki, dataset, log);
   const companionMods = normalizeCompanionMods(rawMods, companions.companions, wiki, dataset, log);
   const companionParts = normalizeCompanionParts(rawCompanions, companionMods.mods, dataset, log);
+  const archwings = normalizeArchwings(rawArchwings, dataset, log);
+  const archwingMods = normalizeArchwingMods(rawMods, archwings, dataset, log);
 
   const byId = <T extends { id: string }>(list: T[]) =>
     [...list].sort((a, b) => a.id.localeCompare(b.id));
@@ -70,6 +81,8 @@ export function buildCatalog(
     companions: [...companions.companions].sort((a, b) => a.name.localeCompare(b.name)),
     companionMods: byId(companionMods.mods),
     companionParts: byId(companionParts),
+    archwings: [...archwings].sort((a, b) => a.name.localeCompare(b.name)),
+    archwingMods: byId(archwingMods),
   };
   checkCatalog(catalog, log);
   return {

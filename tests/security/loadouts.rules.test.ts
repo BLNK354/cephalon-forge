@@ -6,7 +6,7 @@ import {
   initializeTestEnvironment,
   type RulesTestEnvironment,
 } from "@firebase/rules-unit-testing";
-import { LOADOUT_SLOTS } from "@cephalon-forge/shared";
+import { LOADOUT_MAIN_SLOTS, LOADOUT_MORE_SLOTS, LOADOUT_SLOTS } from "@cephalon-forge/shared";
 import {
   collection,
   deleteDoc,
@@ -81,6 +81,10 @@ const ALICE_BUILDS = {
   melee: saved("a-mel", "alice", "melee", "orthos-prime"),
   companion: saved("a-com", "alice", "companion", "carrier-prime"),
   companionWeapon: saved("a-cw", "alice", "primary", "vulcax"),
+  heavyWeapon: saved("a-hw", "alice", "arch-gun", "kuva-ayanga"),
+  archwing: saved("a-aw", "alice", "archwing", "amesha"),
+  archGun: saved("a-ag", "alice", "arch-gun", "imperator"),
+  archMelee: saved("a-am", "alice", "arch-melee", "kaszas"),
 };
 
 const piece = (b: ReturnType<typeof saved>) => ({
@@ -110,8 +114,16 @@ function share(
   uid: string,
   overrides: Record<string, unknown> = {},
   stamp = true,
+  more?: Record<string, unknown>,
 ) {
   const batch = writeBatch(store);
+  if (more) {
+    batch.set(doc(store, "publishedLoadouts", id, "more", "pieces"), {
+      authorId: uid,
+      updatedAt: now(),
+      ...more,
+    });
+  }
   batch.set(doc(store, "publishedLoadouts", id), {
     id,
     authorId: uid,
@@ -166,7 +178,7 @@ describe("loadouts", () => {
     await assertFails(getDocs(collection(db("bob"), "loadouts")));
   });
 
-  it("are created with a name and a build id for any of the six pieces", async () => {
+  it("are created with a name and a build id for any of the ten pieces", async () => {
     const builds = Object.fromEntries(LOADOUT_SLOTS.map((s) => [s, ALICE_BUILDS[s].id]));
     await assertSucceeds(setDoc(doc(db("alice"), "loadouts/l1"), loadout("l1", "alice")));
     await assertSucceeds(
@@ -183,7 +195,7 @@ describe("loadouts", () => {
       ["x2", loadout("other", "alice")],
       ["x3", loadout("x3", "alice", { name: "   " })],
       ["x4", loadout("x4", "alice", { name: "x".repeat(81) })],
-      ["x5", loadout("x5", "alice", { builds: { archwing: "a-wf" } })],
+      ["x5", loadout("x5", "alice", { builds: { necramech: "a-wf" } })],
       ["x6", loadout("x6", "alice", { builds: { warframe: "" } })],
       ["x7", loadout("x7", "alice", { builds: { warframe: 5 } })],
       ["x8", loadout("x8", "alice", { builds: "a-wf" })],
@@ -255,10 +267,18 @@ describe("shared loadouts", () => {
         await updateDoc(doc(store, "builds", b.id), { configuration: full });
       }
     });
-    const pieces = Object.fromEntries(
-      LOADOUT_SLOTS.map((slot) => [slot, { ...piece(ALICE_BUILDS[slot]), configuration: full }]),
+    const pieces = (slots: readonly (keyof typeof ALICE_BUILDS)[]) =>
+      Object.fromEntries(
+        slots.map((slot) => [slot, { ...piece(ALICE_BUILDS[slot]), configuration: full }]),
+      );
+    // All ten: six in the loadout, the heavy weapon and Archwing pieces in more/pieces.
+    await assertSucceeds(
+      share(db("alice"), "a-old", "alice", { pieces: pieces(LOADOUT_MAIN_SLOTS) }, true, {
+        pieces: pieces(LOADOUT_MORE_SLOTS),
+      }),
     );
-    await assertSucceeds(share(db("alice"), "a-old", "alice", { pieces }));
+    const more = await getDoc(doc(db(null), "publishedLoadouts/a-old/more/pieces"));
+    expect(Object.keys(more.data()?.pieces).sort()).toEqual([...LOADOUT_MORE_SLOTS].sort());
   });
 
   it("need a verified email, a public name and the wait between publishes", async () => {
@@ -283,7 +303,7 @@ describe("shared loadouts", () => {
       { warframe: { ...wf, buildId: "nope" } },
       { warframe: piece(saved("b-wf", "bob", "warframe", "mesa")) },
       { archwing: wf },
-      {},
+      { heavyWeapon: piece(ALICE_BUILDS.heavyWeapon) },
     ]) {
       await assertFails(share(db("alice"), "a-old", "alice", { pieces }));
     }
@@ -317,5 +337,60 @@ describe("shared loadouts", () => {
       ),
     );
     await assertFails(getDocs(collection(db("bob"), "publishedLoadouts")));
+  });
+
+  it("keep the heavy weapon and Archwing pieces in more/pieces, shared in the same batch", async () => {
+    const more = (overrides: Record<string, unknown> = {}) => ({
+      pieces: {
+        archwing: piece(ALICE_BUILDS.archwing),
+        heavyWeapon: piece(ALICE_BUILDS.heavyWeapon),
+      },
+      ...overrides,
+    });
+    // With no main pieces at all.
+    await assertSucceeds(share(db("alice"), "a-old", "alice", { pieces: {} }, true, more()));
+    await admin((store) => updateDoc(doc(store, "activity/alice"), { publishedAt: LONG_AGO }));
+
+    for (const bad of [
+      more({ pieces: { warframe: piece(ALICE_BUILDS.warframe) } }),
+      more({ pieces: { archwing: { ...piece(ALICE_BUILDS.archwing), name: "Renamed" } } }),
+      more({ pieces: { archGun: piece(saved("b-wf", "bob", "warframe", "mesa")) } }),
+      more({ pieces: {} }),
+      more({ authorId: "bob" }),
+      more({ extra: true }),
+    ]) {
+      await assertFails(share(db("alice"), "a-old", "alice", {}, true, bad));
+    }
+
+    // Not on its own: the loadout must be shared in the same write.
+    await assertFails(
+      setDoc(doc(db("alice"), "publishedLoadouts/a-old/more/pieces"), {
+        authorId: "alice",
+        updatedAt: now(),
+        ...more(),
+      }),
+    );
+    await assertFails(
+      setDoc(doc(db("alice"), "publishedLoadouts/a-old/more/other"), {
+        authorId: "alice",
+        updatedAt: now(),
+        ...more(),
+      }),
+    );
+  });
+
+  it("let anyone read more/pieces, and only the author delete it", async () => {
+    await assertSucceeds(
+      share(db("alice"), "a-old", "alice", {}, true, {
+        pieces: { archMelee: piece(ALICE_BUILDS.archMelee) },
+      }),
+    );
+    await assertSucceeds(getDoc(doc(db(null), "publishedLoadouts/a-old/more/pieces")));
+    await assertFails(deleteDoc(doc(db("bob"), "publishedLoadouts/a-old/more/pieces")));
+    const store = db("alice");
+    const batch = writeBatch(store);
+    batch.delete(doc(store, "publishedLoadouts/a-old"));
+    batch.delete(doc(store, "publishedLoadouts/a-old/more/pieces"));
+    await assertSucceeds(batch.commit());
   });
 });

@@ -1,7 +1,18 @@
-import { COMPANION_GOALS, makeLoadout, type MadeLoadoutPiece } from "@cephalon-forge/build-engine";
+import {
+  ARCHWING_GOALS,
+  COMPANION_GOALS,
+  makeLoadout,
+  type MadeLoadoutPiece,
+} from "@cephalon-forge/build-engine";
 import { manifest } from "@cephalon-forge/game-data";
 import { GOAL_LABELS, type LoadoutSlot, type MakeLoadoutRequest } from "@cephalon-forge/shared";
-import { companionEngineCatalog, engineCatalog, weaponEngineCatalog } from "./engineCatalog";
+import {
+  archwingEngineCatalog,
+  companionEngineCatalog,
+  engineCatalog,
+  loadoutCatalogs,
+  weaponEngineCatalog,
+} from "./engineCatalog";
 
 /** A made piece, with its mods' names for the player to check before saving. */
 export interface MadeLoadoutPieceReply extends MadeLoadoutPiece {
@@ -19,7 +30,7 @@ export interface MakeLoadoutReply {
 export function makeLoadoutReply(request: MakeLoadoutRequest): MakeLoadoutReply {
   const made = makeLoadout(
     request.items,
-    { engine: engineCatalog, weapon: weaponEngineCatalog, companion: companionEngineCatalog },
+    loadoutCatalogs,
     request.goal,
     manifest.version,
     { maxForma: request.maxForma },
@@ -29,7 +40,9 @@ export function makeLoadoutReply(request: MakeLoadoutRequest): MakeLoadoutReply 
       ? engineCatalog.mods.get(id)?.name
       : piece.kind === "companion"
         ? companionEngineCatalog.companionMods.get(id)?.name
-        : weaponEngineCatalog.weaponMods.get(id)?.name) ?? id;
+        : piece.kind === "archwing"
+          ? archwingEngineCatalog.archwingMods.get(id)?.name
+          : weaponEngineCatalog.weaponMods.get(id)?.name) ?? id;
   return {
     skipped: made.skipped,
     pieces: made.pieces.map((p) => ({
@@ -38,7 +51,9 @@ export function makeLoadoutReply(request: MakeLoadoutRequest): MakeLoadoutReply 
       goalLabel:
         (p.kind === "companion"
           ? COMPANION_GOALS[p.goal as keyof typeof COMPANION_GOALS]
-          : GOAL_LABELS[p.goal as keyof typeof GOAL_LABELS]) ?? p.goal,
+          : p.kind === "archwing"
+            ? ARCHWING_GOALS[p.goal as keyof typeof ARCHWING_GOALS]
+            : GOAL_LABELS[p.goal as keyof typeof GOAL_LABELS]) ?? p.goal,
       modNames: p.configuration.slots.flatMap((s) => (s.modId ? [modName(p, s.modId)] : [])),
     })),
   };

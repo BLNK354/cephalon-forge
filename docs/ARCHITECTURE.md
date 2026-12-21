@@ -314,6 +314,34 @@ excludedTags}` or `{kind: "unresolved"}`. `weaponModFits` and `weaponArcaneFits`
   browser, shows each slot side by side, each weapon's damage with its own loadout's aura, and both
   loadouts' notes.
 
+## Archwing (V0.6, step 13)
+
+- Data release v7 adds `archwings.json` (5) and `archwing-mods.json` (15). An Archwing has
+  `baseStats` (rank 0, from WFCD), `rank30Stats` (health, shield and energy: rank 0 plus the
+  Update 34 gains written in `normalize/archwings.ts`), polarities and abilities. An Archwing
+  mod's `compatibility` is `{kind: "rule", archwingIds}` (null for every Archwing);
+  `archwingModFits` in shared decides.
+- Arch-guns and arch-melee are weapons with `slot: "arch-gun" | "arch-melee"`. An arch-gun's
+  `atmosphere` holds its heavy weapon class, stats and attacks; `asHeavyWeapon` in the engine
+  swaps them in when `WeaponEngineInput.heavyWeapon` is set (rule `heavyWeaponStats`). Arch slots
+  have 8 mod slots, no Exilus, no arcanes and no Riven (`isArchSlot`, `isMeleeSlot` in shared).
+- `calculateArchwingBuild(input, ArchwingCatalog)` in `packages/build-engine/src/archwing.ts`:
+  8 slots, capacity 30 (60 with the Reactor), duplicates by mod family, and the stats health,
+  shields, armour, energy, flight speed and the four ability stats as base × (1 + bonus). Effects
+  it can't count are listed as not calculated. `archwing-generate.ts` scores survival, abilities
+  and speed and makes builds like the companion maker. `ARCHWING_CALCULATION_VERSION` is 0.1.0;
+  `WEAPON_CALCULATION_VERSION` became 0.3.0 for the arch slots.
+- `/archwings` lists Archwings, arch-guns and arch-melee; `/builder/archwing/[id]` is a click-to-
+  equip editor like the companion one, with its own store, `stores/archwingEditor.ts`. Saved
+  Archwing builds are `{kind: "archwing", itemId}` (`SavedArchwingBuildSchema`). The weapon
+  builder's "Numbers for" choice (a view setting, not saved) shows an arch-gun as a heavy weapon.
+- Loadouts gain `heavyWeapon`, `archwing`, `archGun` and `archMelee` (`LOADOUT_MORE_SLOTS`). The
+  heavy weapon slot takes an arch-gun build and calculates it with `heavyWeapon: true`. A shared
+  loadout keeps the first six pieces (`LOADOUT_MAIN_SLOTS`) in `publishedLoadouts/{id}` and the
+  other four in `publishedLoadouts/{id}/more/pieces`, written in the same batch; the rules check
+  that one with `getAfter` on the loadout, so each write reads at most ten documents.
+  `getSharedLoadout` merges the two.
+
 ## Engine coverage
 
 Effect coverage is reported on two axes instead of one: `implementation`
@@ -625,21 +653,22 @@ works like the sign-up codes, except that the caller isn't signed in:
 
 ## Security rules
 
-| Path                     | Read                                        | Write                                           |
-| ------------------------ | ------------------------------------------- | ----------------------------------------------- |
-| `system/gameDataCurrent` | anyone                                      | nobody                                          |
-| `users/{uid}`            | that user                                   | nobody (reserved)                               |
-| `builds/{id}`            | owner (`ownerId`) only                      | owner only, strictly validated (see above)      |
-| `published/{id}`         | anyone with the id; lists only public ones  | author; likes by one; moderators pick/remove    |
-| `loadouts/{id}`          | owner (`ownerId`) only                      | owner only, strictly validated                  |
-| `publishedLoadouts/{id}` | anyone with the id; lists only the author's | author, copies of own valid builds; mods delete |
-| `profiles`, `usernames`  | anyone, by id                               | that user, verified, both together              |
-| `activity/{uid}`         | that user                                   | that user, timestamps only                      |
-| `reports/{id}`           | the reporter, moderators                    | create, verified; moderators close              |
-| `published/*/comments`   | anyone, while the build is shared           | create, verified; writer, author, mods delete   |
-| `likes/{id}`             | that player                                 | that player, together with the count            |
-| `moderators/{uid}`       | that user                                   | nobody (Firebase console)                       |
-| `publishBlocks/{id}`     | moderators                                  | moderators                                      |
-| `emailCodes/{uid}`       | nobody (server only)                        | nobody (server only)                            |
-| `resetCodes/{uid}`       | nobody (server only)                        | nobody (server only)                            |
-| anything else            | denied                                      | denied                                          |
+| Path                              | Read                                        | Write                                           |
+| --------------------------------- | ------------------------------------------- | ----------------------------------------------- |
+| `system/gameDataCurrent`          | anyone                                      | nobody                                          |
+| `users/{uid}`                     | that user                                   | nobody (reserved)                               |
+| `builds/{id}`                     | owner (`ownerId`) only                      | owner only, strictly validated (see above)      |
+| `published/{id}`                  | anyone with the id; lists only public ones  | author; likes by one; moderators pick/remove    |
+| `loadouts/{id}`                   | owner (`ownerId`) only                      | owner only, strictly validated                  |
+| `publishedLoadouts/{id}`          | anyone with the id; lists only the author's | author, copies of own valid builds; mods delete |
+| `publishedLoadouts/*/more/pieces` | anyone with the id                          | author, with the loadout in one batch           |
+| `profiles`, `usernames`           | anyone, by id                               | that user, verified, both together              |
+| `activity/{uid}`                  | that user                                   | that user, timestamps only                      |
+| `reports/{id}`                    | the reporter, moderators                    | create, verified; moderators close              |
+| `published/*/comments`            | anyone, while the build is shared           | create, verified; writer, author, mods delete   |
+| `likes/{id}`                      | that player                                 | that player, together with the count            |
+| `moderators/{uid}`                | that user                                   | nobody (Firebase console)                       |
+| `publishBlocks/{id}`              | moderators                                  | moderators                                      |
+| `emailCodes/{uid}`                | nobody (server only)                        | nobody (server only)                            |
+| `resetCodes/{uid}`                | nobody (server only)                        | nobody (server only)                            |
+| anything else                     | denied                                      | denied                                          |

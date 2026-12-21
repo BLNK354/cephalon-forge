@@ -362,3 +362,55 @@ describe("melee numbers", () => {
     expect(melee("skana", [], 0).melee?.comboMultiplier).toBe(1);
   });
 });
+
+describe("arch weapons", () => {
+  const archCatalog = catalog;
+  const make = (id: string) => archCatalog.weapons.get(id)!;
+
+  it("have 8 mod slots, no Exilus, stance or arcane slots", () => {
+    for (const id of ["imperator", "veritux"]) {
+      const layout = weaponSlotLayout(make(id));
+      expect(layout.map((s) => s.kind)).toEqual(Array(8).fill("normal"));
+      expect(createWeaponConfiguration(make(id)).arcanes).toEqual([]);
+    }
+  });
+
+  it("use their heavy weapon stats only as a heavy weapon", () => {
+    const w = make("imperator");
+    const input = {
+      weaponId: w.id,
+      gameDataVersion: "test",
+      configuration: createWeaponConfiguration(w),
+    };
+    const space = calculateWeaponBuild(input, archCatalog);
+    const heavy = calculateWeaponBuild({ ...input, heavyWeapon: true }, archCatalog);
+    expect(space.valid && heavy.valid).toBe(true);
+    expect(space.stats.arsenalTotalDamage).toBe(w.stats.totalDamage);
+    expect(heavy.stats.arsenalTotalDamage).toBe(w.atmosphere!.stats.totalDamage);
+    expect(heavy.rules.map((r) => r.ruleId)).toContain("heavy-weapon-stats");
+  });
+
+  it("take no Riven, and arch-melee has no stance", () => {
+    const w = make("veritux");
+    const config = createWeaponConfiguration(w);
+    const r = calculateWeaponBuild(
+      {
+        weaponId: w.id,
+        gameDataVersion: "test",
+        configuration: {
+          ...config,
+          slots: config.slots.map((s, i) => (i === 0 ? { ...s, modId: "riven", rank: 8 } : s)),
+          riven: {
+            polarity: "madurai",
+            drain: 18,
+            rank: 8,
+            stats: [{ statId: "damage", value: 100 }],
+          },
+        },
+      },
+      archCatalog,
+    );
+    expect(r.errors.map((e) => e.message)).toContain("Arch-melee weapons don't take Rivens.");
+    expect(r.melee).not.toBeNull();
+  });
+});

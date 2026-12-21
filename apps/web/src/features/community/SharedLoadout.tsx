@@ -1,4 +1,6 @@
 import type {
+  ArchwingCalculationResult,
+  ArchwingCatalog,
   BuildCalculationResult,
   CompanionCalculationResult,
   CompanionCatalog,
@@ -224,6 +226,26 @@ export function SharedCompanionSlots(props: {
             slot={s}
             mod={s.modId ? props.catalog.companionMods.get(s.modId) : undefined}
             folder="companion-mods"
+          />
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+export function SharedArchwingSlots(props: {
+  result: ArchwingCalculationResult;
+  catalog: ArchwingCatalog;
+}) {
+  return (
+    <section aria-label="Mods" className="space-y-3">
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {props.result.slots.map((s) => (
+          <ModCard
+            key={s.slotId}
+            slot={s}
+            mod={s.modId ? props.catalog.archwingMods.get(s.modId) : undefined}
+            folder="archwing-mods"
           />
         ))}
       </ul>

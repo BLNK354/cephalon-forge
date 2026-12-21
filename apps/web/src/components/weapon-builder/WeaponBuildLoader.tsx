@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useLayoutEffect, useState } from "react";
 import { WEAPON_CALCULATION_VERSION } from "@cephalon-forge/build-engine";
+import { isWeaponBuildKind, type SavedWeaponBuild } from "@cephalon-forge/shared";
 import { useAuth } from "@/features/authentication/AuthProvider";
 import { builderHref } from "@/features/saved-builds/builderHref";
 import { getMySavedBuild } from "@/services/builds";
@@ -55,12 +56,12 @@ export function WeaponBuildLoader() {
       .then((build) => {
         if (cancelled) return;
         if (!build) return setFailure({ buildId, outcome: "not-found" });
-        // A Warframe or companion build, or one for another weapon: open it where it belongs.
-        if (!("kind" in build) || build.kind === "companion" || build.itemId !== weaponId) {
+        // A Warframe, companion or Archwing build, or one for another weapon: open it where it belongs.
+        if (!("kind" in build) || !isWeaponBuildKind(build.kind) || build.itemId !== weaponId) {
           router.replace(builderHref(build));
           return;
         }
-        store.getState().load(build);
+        store.getState().load(build as SavedWeaponBuild);
       })
       .catch(() => !cancelled && setFailure({ buildId, outcome: "error" }));
     return () => {

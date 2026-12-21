@@ -200,7 +200,15 @@ function WeaponNumbers({ a, b }: { a: SummaryState; b: SummaryState }) {
     }
     return null;
   }
-  const slots = ["primary", "secondary", "melee", "companionWeapon"] as const;
+  const slots = [
+    "primary",
+    "secondary",
+    "melee",
+    "heavyWeapon",
+    "companionWeapon",
+    "archGun",
+    "archMelee",
+  ] as const;
   const of = (s: LoadoutSummary, slot: string) => s.weapons.find((w) => w.slot === slot);
   const cell = (w: LoadoutWeaponSummary | undefined, other: LoadoutWeaponSummary | undefined) => {
     if (!w) return <span className="text-slate-500">—</span>;

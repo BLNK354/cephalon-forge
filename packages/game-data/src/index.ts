@@ -1,9 +1,12 @@
 import {
+  archwingModFits,
   companionModFits,
   weaponArcaneFits,
   weaponModFits,
   type Ability,
   type Arcane,
+  type Archwing,
+  type ArchwingMod,
   type Companion,
   type CompanionMod,
   type CompanionPart,
@@ -34,11 +37,14 @@ export const weaponArcanes = currentRelease.weaponArcanes as unknown as WeaponAr
 export const companions = currentRelease.companions as unknown as Companion[];
 export const companionMods = currentRelease.companionMods as unknown as CompanionMod[];
 export const companionParts = currentRelease.companionParts as unknown as CompanionPart[];
+export const archwings = currentRelease.archwings as unknown as Archwing[];
+export const archwingMods = currentRelease.archwingMods as unknown as ArchwingMod[];
 
 const warframeById = new Map(warframes.map((w) => [w.id, w]));
 const abilityById = new Map(abilities.map((a) => [a.id, a]));
 const weaponById = new Map(weapons.map((w) => [w.id, w]));
 const companionById = new Map(companions.map((c) => [c.id, c]));
+const archwingById = new Map(archwings.map((a) => [a.id, a]));
 
 export function getWarframe(id: string): Warframe | undefined {
   return warframeById.get(id);
@@ -102,4 +108,13 @@ export function getModsForCompanion(companion: Companion): CompanionMod[] {
 /** The parts a MOA or Hound is built from (none for other companions), in catalog order. */
 export function getPartsForCompanion(companion: Companion): CompanionPart[] {
   return companion.modular ? companionParts.filter((p) => p.modular === companion.modular) : [];
+}
+
+export function getArchwing(id: string): Archwing | undefined {
+  return archwingById.get(id);
+}
+
+/** Every mod that fits this Archwing, augments included. */
+export function getModsForArchwing(archwing: Archwing): ArchwingMod[] {
+  return archwingMods.filter((m) => archwingModFits(m, archwing));
 }

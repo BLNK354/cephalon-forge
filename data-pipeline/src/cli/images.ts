@@ -47,7 +47,10 @@ const weaponImages = new Map([
   ...imageByUniqueName("Secondary.json"),
   ...imageByUniqueName("Melee.json"),
   ...imageByUniqueName("SentinelWeapons.json"),
+  ...imageByUniqueName("Arch-Gun.json"),
+  ...imageByUniqueName("Arch-Melee.json"),
 ]);
+const archwingImages = imageByUniqueName("Archwing.json");
 const companionImages = new Map([
   ...imageByUniqueName("Sentinels.json"),
   ...imageByUniqueName("Pets.json"),
@@ -117,6 +120,18 @@ const jobs: Job[] = [
   })),
   ...catalog.companionMods.map((m) => ({
     folder: "companion-mods",
+    id: m.id,
+    imageName: mods.get(m.source.uniqueName),
+    size: 192,
+  })),
+  ...catalog.archwings.map((a) => ({
+    folder: "archwings",
+    id: a.id,
+    imageName: archwingImages.get(a.source.uniqueName),
+    size: 384,
+  })),
+  ...catalog.archwingMods.map((m) => ({
+    folder: "archwing-mods",
     id: m.id,
     imageName: mods.get(m.source.uniqueName),
     size: 192,

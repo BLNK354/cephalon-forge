@@ -72,6 +72,7 @@ function Header() {
               </span>
             </label>
           )}
+          <HeavyWeaponChoice />
           <button
             type="button"
             onClick={() => {
@@ -93,6 +94,31 @@ function Header() {
         <WeaponRemixLoader />
       </Suspense>
     </header>
+  );
+}
+
+/**
+ * An arch-gun is used in space with an Archwing, or as the heavy weapon in normal missions,
+ * where it has other stats. Only the numbers change: the mods are the same build.
+ */
+function HeavyWeaponChoice() {
+  const weapon = useWeaponEditor((s) => s.weapon);
+  const heavyWeapon = useWeaponEditor((s) => s.heavyWeapon);
+  const setHeavyWeapon = useWeaponEditor((s) => s.setHeavyWeapon);
+  if (weapon.slot !== "arch-gun" || !weapon.atmosphere) return null;
+  return (
+    <label className="flex items-center gap-2 text-sm text-slate-300">
+      Numbers for
+      <select
+        aria-label="Numbers for"
+        value={heavyWeapon ? "heavy" : "space"}
+        onChange={(e) => setHeavyWeapon(e.target.value === "heavy")}
+        className="min-h-10 rounded-md border border-slate-700 bg-slate-950 px-2 text-slate-100 focus-visible:outline-2 focus-visible:outline-cyan-300"
+      >
+        <option value="space">In space, with an Archwing</option>
+        <option value="heavy">As a heavy weapon</option>
+      </select>
+    </label>
   );
 }
 

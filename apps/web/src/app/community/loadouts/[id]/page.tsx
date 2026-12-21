@@ -3,11 +3,18 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import {
+  calculateArchwingBuild,
   calculateBuild,
   calculateCompanionBuild,
   calculateWeaponBuild,
 } from "@cephalon-forge/build-engine";
-import { getCompanion, getWarframe, getWeapon, manifest } from "@cephalon-forge/game-data";
+import {
+  getArchwing,
+  getCompanion,
+  getWarframe,
+  getWeapon,
+  manifest,
+} from "@cephalon-forge/game-data";
 import {
   LOADOUT_SLOT_LABELS,
   LOADOUT_SLOTS,
@@ -19,12 +26,18 @@ import { AuthorLink } from "@/features/community/AuthorLink";
 import { CopyLinkButton } from "@/features/community/CopyLinkButton";
 import { formatDate } from "@/features/community/dates";
 import {
+  SharedArchwingSlots,
   SharedCompanionSlots,
   SharedShards,
   SharedSlots,
   SharedWeaponSlots,
 } from "@/features/community/SharedLoadout";
-import { companionEngineCatalog, engineCatalog, weaponEngineCatalog } from "@/lib/engineCatalog";
+import {
+  archwingEngineCatalog,
+  companionEngineCatalog,
+  engineCatalog,
+  weaponEngineCatalog,
+} from "@/lib/engineCatalog";
 import { LoadoutSummaryPanel } from "@/features/loadouts/LoadoutSummaryPanel";
 import { loadoutSummary } from "@/lib/loadoutSummary";
 import { getSharedLoadout } from "@/services/publishedLoadout";
@@ -115,7 +128,7 @@ async function SharedLoadoutView({ params }: { params: Promise<{ id: string }> }
 
 /** One build of the loadout, recalculated here so nothing the author's browser claimed is shown. */
 function Piece({ slot, piece }: { slot: LoadoutSlot; piece: PublishedLoadoutPiece }) {
-  const view = pieceView(piece);
+  const view = pieceView(slot, piece);
   const headingId = `piece-${slot}`;
   return (
     <section aria-labelledby={headingId} className="hud p-4">
@@ -146,8 +159,11 @@ function Piece({ slot, piece }: { slot: LoadoutSlot; piece: PublishedLoadoutPiec
   );
 }
 
-function pieceView(piece: PublishedLoadoutPiece): {
-  folder: "warframes" | "weapons" | "companions";
+function pieceView(
+  slot: LoadoutSlot,
+  piece: PublishedLoadoutPiece,
+): {
+  folder: "warframes" | "weapons" | "companions" | "archwings";
   itemName: string | undefined;
   forma: number | null;
   body: React.ReactNode;
@@ -183,9 +199,27 @@ function pieceView(piece: PublishedLoadoutPiece): {
       body: <SharedCompanionSlots result={result} catalog={companionEngineCatalog} />,
     };
   }
+  if (piece.kind === "archwing") {
+    const archwing = getArchwing(piece.itemId);
+    if (!archwing) return { folder: "archwings", itemName: undefined, forma: null, body: null };
+    const result = calculateArchwingBuild(
+      { archwingId: archwing.id, ...base },
+      archwingEngineCatalog,
+    );
+    return {
+      folder: "archwings",
+      itemName: archwing.name,
+      forma: result.forma.total,
+      body: <SharedArchwingSlots result={result} catalog={archwingEngineCatalog} />,
+    };
+  }
   const weapon = getWeapon(piece.itemId);
   if (!weapon) return { folder: "weapons", itemName: undefined, forma: null, body: null };
-  const result = calculateWeaponBuild({ weaponId: weapon.id, ...base }, weaponEngineCatalog);
+  // An arch-gun in the heavy weapon slot uses its heavy weapon stats.
+  const result = calculateWeaponBuild(
+    { weaponId: weapon.id, ...base, heavyWeapon: slot === "heavyWeapon" },
+    weaponEngineCatalog,
+  );
   return {
     folder: "weapons",
     itemName: weapon.name,

@@ -52,22 +52,23 @@ service cloud.firestore {
         && !('modular' in d.configuration);
     }
 
-    // Weapons and companions have no Archon Shard slots. Credit works as for Warframe builds.
-    // Companions (V0.6) also have no arcanes or Riven, and can't be shared or copied yet.
+    // Weapons, companions and Archwings have no Archon Shard slots. Credit works as for
+    // Warframe builds. Companions and Archwings (V0.6) also have no arcanes or Riven, and can't
+    // be shared alone or copied. Arch-guns and arch-melee (V0.6) have no arcanes or Riven yet.
     // Only companion builds carry `modular` (a MOA's or Hound's parts).
     function weaponBuild(d) {
       return d.keys().hasOnly(buildFields().concat(['kind', 'itemId', 'basedOn', 'remix']))
         && d.keys().hasAll(buildFields().concat(['kind', 'itemId']))
-        && d.kind in ['primary', 'secondary', 'melee', 'companion']
+        && d.kind in ['primary', 'secondary', 'melee', 'arch-gun', 'arch-melee', 'companion',
+                      'archwing']
         && shortString(d.itemId, 128)
         && (!('basedOn' in d) || shortString(d.basedOn, 128))
         && (!('remix' in d) || (d.remix == true && 'basedOn' in d))
         && d.configuration.shards.size() == 0
         && (d.kind == 'companion' || !('modular' in d.configuration))
-        && (d.kind != 'companion'
-          || (d.configuration.arcanes.size() == 0
-            && !('riven' in d.configuration)
-            && !('basedOn' in d)));
+        && (!(d.kind in ['companion', 'archwing', 'arch-gun', 'arch-melee'])
+          || (d.configuration.arcanes.size() == 0 && !('riven' in d.configuration)))
+        && (!(d.kind in ['companion', 'archwing']) || !('basedOn' in d));
     }
 
     function shortString(value, max) {
@@ -159,7 +160,17 @@ service cloud.firestore {
     // makes a copy in /publishedLoadouts. The piece names match packages/shared/src/schemas/loadout.ts.
 
     function loadoutSlots() {
+      return loadoutMainSlots().concat(loadoutMoreSlots());
+    }
+
+    // A shared loadout keeps these in its own document, and the rest in more/pieces, so no
+    // single write reads more than ten documents.
+    function loadoutMainSlots() {
       return ['warframe', 'primary', 'secondary', 'melee', 'companion', 'companionWeapon'];
+    }
+
+    function loadoutMoreSlots() {
+      return ['heavyWeapon', 'archwing', 'archGun', 'archMelee'];
     }
 
     function optionalId(m, key) {
@@ -174,7 +185,11 @@ service cloud.firestore {
         && optionalId(b, 'secondary')
         && optionalId(b, 'melee')
         && optionalId(b, 'companion')
-        && optionalId(b, 'companionWeapon');
+        && optionalId(b, 'companionWeapon')
+        && optionalId(b, 'heavyWeapon')
+        && optionalId(b, 'archwing')
+        && optionalId(b, 'archGun')
+        && optionalId(b, 'archMelee');
     }
 
     function validLoadout(d) {
@@ -330,7 +345,7 @@ service cloud.firestore {
           && d.keys().hasAll(publishedFields().concat(['warframeId']))
           && d.goal in ['general', 'nuke', 'tank', 'ability-spam', 'weapon-platform', 'support',
                         'farming', 'speed', 'endurance']
-        : d.kind in ['primary', 'secondary', 'melee']
+        : d.kind in ['primary', 'secondary', 'melee', 'arch-gun', 'arch-melee']
           && d.keys().hasOnly(publishedFields().concat(optionalPublished()).concat(['itemId']))
           && d.keys().hasAll(publishedFields().concat(['itemId']))
           && d.goal in ['sustained', 'burst', 'critical', 'status', 'comfort'];
@@ -479,7 +494,9 @@ service cloud.firestore {
     // A copy of each piece's saved build, as it was when shared. Anyone with the link can
     // read one; only the author's own are listed. Each piece must be the author's own saved
     // build, unchanged and problem-free. That's up to six reads; with the profile, block and
-    // activity checks it's ten, the most rules allow in one write.
+    // activity checks it's ten, the most rules allow in one write. The heavy weapon and the
+    // Archwing pieces (V0.6) go in more/pieces, written in the same batch: up to four reads
+    // and the shared loadout itself, five.
 
     // Kept short: rules stop after a set number of steps, and this runs up to six times.
     function copiesLoadoutPiece(p) {
@@ -509,8 +526,7 @@ service cloud.firestore {
         && d.authorId == request.auth.uid
         && shortString(d.name, 80) && d.name.matches('.*[^ ].*')
         && d.pieces is map
-        && d.pieces.size() > 0
-        && d.pieces.keys().hasOnly(loadoutSlots())
+        && d.pieces.keys().hasOnly(loadoutMainSlots())
         && optionalPiece(d.pieces, 'warframe')
         && optionalPiece(d.pieces, 'primary')
         && optionalPiece(d.pieces, 'secondary')
@@ -543,6 +559,36 @@ service cloud.firestore {
       // `resource == null`: deleting a loadout also deletes its shared copy, if any.
       allow delete: if signedIn()
         && (resource == null || resource.data.authorId == request.auth.uid || moderator());
+
+      // The heavy weapon and Archwing pieces, shared with the loadout in one batch.
+      match /more/{doc} {
+        allow get: if true;
+
+        allow create, update: if doc == 'pieces'
+          && validMoreLoadoutPieces(request.resource.data, loadoutId);
+
+        allow delete: if signedIn()
+          && (resource == null || resource.data.authorId == request.auth.uid || moderator());
+      }
+    }
+
+    // Shared in the same batch as the loadout: it must be the author's, written now.
+    function validMoreLoadoutPieces(d, loadoutId) {
+      let parent = getAfter(/databases/$(database)/documents/publishedLoadouts/$(loadoutId)).data;
+      return signedIn()
+        && d.keys().hasOnly(['authorId', 'pieces', 'updatedAt'])
+        && d.keys().hasAll(['authorId', 'pieces', 'updatedAt'])
+        && d.authorId == request.auth.uid
+        && parent.authorId == request.auth.uid
+        && parent.updatedAt == request.time
+        && d.updatedAt == request.time
+        && d.pieces is map
+        && d.pieces.size() > 0
+        && d.pieces.keys().hasOnly(loadoutMoreSlots())
+        && optionalPiece(d.pieces, 'heavyWeapon')
+        && optionalPiece(d.pieces, 'archwing')
+        && optionalPiece(d.pieces, 'archGun')
+        && optionalPiece(d.pieces, 'archMelee');
     }
 
     // For moderators: every comment by a player, also under builds no longer shared.
