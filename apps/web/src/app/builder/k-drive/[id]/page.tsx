@@ -1,3 +1,4 @@
+import { BuilderSkeleton } from "@/components/builder/BuilderSkeleton";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -25,9 +26,7 @@ export async function generateMetadata(
 
 export default function KDriveBuilderPage(props: PageProps<"/builder/k-drive/[id]">) {
   return (
-    <Suspense
-      fallback={<div className="mx-auto max-w-6xl px-6 py-10 text-slate-400">Loading builder…</div>}
-    >
+    <Suspense fallback={<BuilderSkeleton />}>
       <Editor params={props.params} />
     </Suspense>
   );

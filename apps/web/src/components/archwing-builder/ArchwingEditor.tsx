@@ -1,5 +1,6 @@
 "use client";
 
+import { ChangeMarker } from "@/components/builder/ChangeMarker";
 import Link from "next/link";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import {
@@ -154,7 +155,18 @@ function ArchwingStatsPanel() {
                 .map((line) => (
                   <div key={line.statId} className="flex items-baseline justify-between gap-3">
                     <dt className="text-slate-400">{line.label}</dt>
-                    <dd className="font-mono text-slate-100">
+                    <dd className="relative font-mono text-slate-100">
+                      <ChangeMarker
+                        value={line.value}
+                        lowerIsBetter={line.unit === "seconds"}
+                        format={(c) =>
+                          line.unit === "percent"
+                            ? percent(c)
+                            : line.unit === "multiplier"
+                              ? c.toFixed(2)
+                              : String(Math.round(c * 100) / 100)
+                        }
+                      />
                       {line.unit === "percent"
                         ? percent(line.value)
                         : line.unit === "multiplier"
@@ -613,7 +625,8 @@ export function ArchwingEditor(props: {
       <div className="arsenal mx-auto max-w-[110rem] px-4 py-5 sm:px-6">
         <Header />
         <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[20rem_minmax(0,1fr)_20rem] 2xl:grid-cols-[25rem_minmax(0,1fr)_23rem]">
-          <div className="space-y-4">
+          {/* Stats stay on screen while you scroll the collection. */}
+          <div className="space-y-4 lg:sticky lg:top-4 lg:max-h-[calc(100dvh-2rem)] lg:self-start lg:overflow-y-auto lg:p-1 lg:-m-1 [scrollbar-width:thin]">
             <ArchwingCard />
             <SidePanels column="left" weapons={props.weapons} parts={props.parts ?? []} />
           </div>

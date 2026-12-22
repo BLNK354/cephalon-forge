@@ -1,13 +1,14 @@
 import { expect, test, type Page } from "@playwright/test";
 import {
   AUTH,
+  FIRESTORE,
+  OWNER,
   emailedCode,
   enterCode,
   fillSignInForm,
-  FIRESTORE,
   newAccount,
-  OWNER,
   signInToOldAccount,
+  signOut,
   signUp,
   submitSignUp,
   uniqueName,
@@ -58,7 +59,7 @@ test("signing up takes a name, the password twice and the emailed code", async (
 
   const second = newAccount(account.name.toUpperCase());
   await page.goto("/builds");
-  await page.getByRole("button", { name: "Sign out" }).click();
+  await signOut(page);
   await submitSignUp(page, second);
   await expect(alert(page)).toHaveText("That name is taken.");
   await submitSignUp(page, { ...account, name: uniqueName("Tenno") });

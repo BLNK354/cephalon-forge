@@ -5,24 +5,10 @@ import {
   type WeaponStatLine,
 } from "@cephalon-forge/build-engine";
 import { DAMAGE_LABEL, percent, short } from "@/components/weapons/labels";
+import { WeaponStatChange } from "./WeaponStatChange";
+import { formatWeaponStat } from "./weaponStatText";
 
-export function formatWeaponStat(value: number | null, unit: WeaponStatLine["unit"]): string {
-  if (value === null) return "—";
-  switch (unit) {
-    case "percent":
-      return percent(value);
-    case "multiplier":
-      return `${short(value)}×`;
-    case "perSecond":
-      return `${short(value)}/s`;
-    case "seconds":
-      return `${short(value)} s`;
-    case "metres":
-      return `${short(value)} m`;
-    default:
-      return short(value);
-  }
-}
+export { formatWeaponStat };
 
 /** Better, worse or unchanged against the unmodded weapon. Reload and charge time: lower is better. */
 function changeClass(line: WeaponStatLine): string {
@@ -48,7 +34,10 @@ export function WeaponStatsPanel({ result }: { result: WeaponCalculationResult }
           >
             <dt className="text-slate-300">{line.label}</dt>
             <dd className="text-right font-mono">
-              <span className={changeClass(line)}>{formatWeaponStat(line.value, line.unit)}</span>
+              <span className={`relative ${changeClass(line)}`}>
+                {formatWeaponStat(line.value, line.unit)}
+                <WeaponStatChange value={line.value ?? 0} unit={line.unit} />
+              </span>
               {line.base !== null && line.value !== line.base && (
                 <span className="ml-2 text-xs text-slate-500">
                   from {formatWeaponStat(line.base, line.unit)}

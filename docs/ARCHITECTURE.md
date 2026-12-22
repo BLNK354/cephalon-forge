@@ -67,6 +67,15 @@ Every saved build records `gameDataVersion`, `schemaVersion` (`SCHEMA_VERSION` i
 - **3D effects are CSS only.** `tilt.ts` sets two CSS variables from the pointer and `globals.css`
   does the rest, without React renders. All of it is off under `prefers-reduced-motion`.
 - **Art** goes through `lib/gameArt.ts`, and every use has a fallback. See `docs/DATA_SOURCES.md`.
+- **The look** ("Orbiter console") lives in `globals.css`: `.hud` panels with cut corners and gold
+  ticks, `.btn-primary` / `.btn-secondary`, `.eyebrow`, `.skeleton`. It borrows only the feel of the
+  game: no logos, icons or layouts from it. `corner-shape: bevel` falls back to rounded corners in
+  browsers without it.
+- **Navigation** is `layout/SiteNav.tsx`: an Arsenal menu (its list is `lib/arsenal.ts`, also used
+  on the home page), an Account menu, and a single Menu panel on phones.
+- **Stats stay on screen**: the column holding the stats is `sticky` from `lg`/`xl` up and scrolls
+  on its own when it's taller than the window. `ChangeMarker` flashes ▲/▼ and the size of a change
+  next to a stat after an edit (`aria-hidden`; the stat itself is what screen readers read).
 
 ## Build engine (Milestone C)
 

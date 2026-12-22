@@ -145,7 +145,7 @@ export function BuildEditor(props: {
                 <Collection />
                 <PanelColumn column="middle" panels={PANELS} />
               </div>
-              <div className="space-y-4 lg:col-span-2 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4 lg:space-y-0 xl:col-span-1 xl:block xl:space-y-4">
+              <div className="space-y-4 lg:col-span-2 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4 lg:space-y-0 xl:col-span-1 xl:block xl:space-y-4 xl:sticky xl:top-4 xl:max-h-[calc(100dvh-2rem)] xl:self-start xl:overflow-y-auto xl:p-1 xl:-m-1 [scrollbar-width:thin]">
                 <PanelColumn column="right" panels={PANELS} />
               </div>
             </div>

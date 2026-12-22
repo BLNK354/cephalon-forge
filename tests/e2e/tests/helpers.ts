@@ -149,3 +149,25 @@ export async function save(page: Page): Promise<string> {
   await expect(page).toHaveURL(/\?build=/);
   return new URL(page.url()).searchParams.get("build")!;
 }
+
+/** A link in one of the header's menus, e.g. `menuLink(page, "Account", "My builds")`. */
+export async function menuLink(page: Page, menu: "Arsenal" | "Account", name: string) {
+  await openMenu(page, menu);
+  // Arsenal links also read out their hint, e.g. "Railjack Plexus, parts and turrets".
+  return page.getByRole("banner").getByRole("link", { name: new RegExp(`^${name}(\\s|$)`) });
+}
+
+/** Signs out from the header's Account menu. */
+export async function signOut(page: Page) {
+  await openMenu(page, "Account");
+  await page.getByRole("banner").getByRole("button", { name: "Sign out" }).click();
+}
+
+/** Opens a header menu, clicking again if the page wasn't ready for the first click. */
+async function openMenu(page: Page, menu: "Arsenal" | "Account") {
+  const button = page.getByRole("banner").getByRole("button", { name: menu });
+  await expect(async () => {
+    if ((await button.getAttribute("aria-expanded")) !== "true") await button.click();
+    await expect(button).toHaveAttribute("aria-expanded", "true", { timeout: 1000 });
+  }).toPass();
+}

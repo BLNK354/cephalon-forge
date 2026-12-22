@@ -57,12 +57,30 @@ body {
       radial-gradient(50rem 26rem at 78% 0%, rgb(150 120 60 / 0.16), transparent 70%);
   }
 
+  /*
+   * Orbiter console: cut corners (top right and bottom left), a gold tick on the top edge and a
+   * gold bracket in the bottom-right corner. Browsers without corner-shape show small rounded
+   * corners instead.
+   */
   .hud {
     position: relative;
     border: 1px solid rgb(148 190 210 / 0.18);
-    border-radius: 0.5rem;
+    border-radius: 2px 0.75rem 2px 0.75rem;
+    corner-shape: bevel;
     background: linear-gradient(160deg, rgb(18 30 44 / 0.82), rgb(7 12 20 / 0.82));
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+  }
+  .hud::after {
+    content: "";
+    position: absolute;
+    right: 3px;
+    bottom: 3px;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-right: 1px solid var(--gold);
+    border-bottom: 1px solid var(--gold);
+    opacity: 0.55;
+    pointer-events: none;
   }
   .hud::before {
     content: "";
@@ -78,9 +96,62 @@ body {
     font-family: var(--font-rajdhani), sans-serif;
     font-size: 1rem;
     font-weight: 600;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--gold);
+  }
+
+  /* Buttons and links that look like buttons. */
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0 1.25rem;
+    border: 1px solid transparent;
+    border-radius: 2px 0.6rem 2px 0.6rem;
+    corner-shape: bevel;
+    font-family: var(--font-rajdhani), sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition:
+      background-color 120ms,
+      border-color 120ms,
+      color 120ms;
+  }
+  .btn-primary {
+    background: #67e8f9;
+    color: #04121a;
+  }
+  .btn-primary:hover {
+    background: #a5f3fc;
+  }
+  .btn-secondary {
+    border-color: rgb(232 207 143 / 0.45);
+    color: #f1f5f9;
+  }
+  .btn-secondary:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .btn-primary:focus-visible,
+  .btn-secondary:focus-visible {
+    outline: 2px solid #67e8f9;
+    outline-offset: 2px;
+  }
+
+  /* Small spaced-out label, as on the game's screens. */
+  .eyebrow {
+    font-family: var(--font-rajdhani), sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #67e8f9;
   }
   .hud-tab {
     min-height: 2.25rem;
@@ -248,7 +319,8 @@ body {
     display: block;
     overflow: hidden;
     border: 1px solid color-mix(in srgb, var(--rarity, #64809a) 45%, transparent);
-    border-radius: 0.4rem;
+    border-radius: 0.6rem 2px 0.6rem 2px;
+    corner-shape: bevel;
     background: linear-gradient(165deg, rgb(30 46 64 / 0.75), rgb(8 13 22 / 0.85));
     cursor: pointer;
   }
@@ -381,7 +453,8 @@ body {
     position: relative;
     overflow: hidden;
     border: 1px solid color-mix(in srgb, var(--rarity, #64809a) 60%, transparent);
-    border-radius: 0.4rem;
+    border-radius: 0.6rem 2px 0.6rem 2px;
+    corner-shape: bevel;
     box-shadow: inset 0 0 0 2px rgb(0 0 0 / 0.5);
   }
   .card-face:hover {
@@ -487,5 +560,94 @@ body {
   .forma-applied,
   .forma-picker {
     animation: none;
+  }
+}
+
+/* ---- What changed ---- */
+@layer components {
+  /* Sits just left of the number, in the gap next to its label. */
+  .change-marker {
+    position: absolute;
+    top: 0;
+    right: 100%;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    margin-right: 0.4rem;
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 0.7rem;
+    line-height: 1;
+    white-space: nowrap;
+    pointer-events: none;
+    animation: change-pop 2.4s ease-out forwards;
+  }
+  /* For stats in a grid of narrow cells: the top-right corner of the cell, over its label. */
+  .change-marker-corner {
+    top: 0;
+    right: 0;
+    bottom: auto;
+    margin-right: 0;
+    padding: 0.1rem 0 0.1rem 0.3rem;
+    background: #070c14;
+  }
+  @keyframes change-pop {
+    0% {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    10%,
+    70% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .change-marker {
+      animation-name: change-fade;
+    }
+    @keyframes change-fade {
+      0%,
+      70% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+      }
+    }
+  }
+}
+
+/* ---- Loading placeholders ---- */
+@layer components {
+  .skeleton {
+    border: 1px solid rgb(30 41 59 / 0.8);
+    border-radius: 2px 0.75rem 2px 0.75rem;
+    corner-shape: bevel;
+    background:
+      linear-gradient(100deg, transparent 30%, rgb(103 232 249 / 0.06) 50%, transparent 70%) 0 0 /
+        200% 100% no-repeat,
+      rgb(15 23 42 / 0.6);
+    animation: skeleton-sweep 1.6s linear infinite;
+  }
+  @keyframes skeleton-sweep {
+    from {
+      background-position:
+        150% 0,
+        0 0;
+    }
+    to {
+      background-position:
+        -50% 0,
+        0 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton {
+      animation: none;
+    }
   }
 }

@@ -1,83 +1,24 @@
 import Link from "next/link";
 import { PRODUCT_NAME } from "@cephalon-forge/shared";
-import { AccountMenu } from "./AccountMenu";
+import { SiteNav } from "./SiteNav";
 
 export function SiteHeader() {
   return (
-    <header className="border-b border-slate-800 px-4 py-3 sm:px-6">
-      <div className="mx-auto flex max-w-[110rem] items-center justify-between">
+    <header className="relative z-40 border-b border-slate-800 bg-[#05080e]/80 px-4 py-3 backdrop-blur sm:px-6">
+      {/* A gold tick under the logo, like the panels below. */}
+      <span
+        aria-hidden="true"
+        className="absolute bottom-[-1px] left-4 h-0.5 w-12 bg-[var(--gold)] opacity-70 sm:left-6"
+      />
+      {/* The menus open below the header, lined up with its right edge. */}
+      <div className="relative mx-auto flex max-w-[110rem] items-center justify-between gap-4">
         <Link
           href="/"
-          className="font-mono text-sm font-semibold tracking-[0.25em] text-cyan-300 uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+          className="font-display text-base leading-none font-semibold tracking-[0.2em] whitespace-nowrap text-cyan-300 uppercase sm:text-lg sm:tracking-[0.3em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
         >
           {PRODUCT_NAME}
         </Link>
-        <nav aria-label="Main" className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1">
-          <Link
-            href="/warframes"
-            className="text-sm text-slate-300 hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
-          >
-            Warframes
-          </Link>
-          <Link
-            href="/weapons"
-            className="text-sm text-slate-300 hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
-          >
-            Weapons
-          </Link>
-          <Link
-            href="/companions"
-            className="text-sm text-slate-300 hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
-          >
-            Companions
-          </Link>
-          <Link
-            href="/archwings"
-            className="text-sm text-slate-300 hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
-          >
-            Archwings
-          </Link>
-          <Link
-            href="/archwings#necramechs"
-            className="text-sm text-slate-300 hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
-          >
-            Necramechs
-          </Link>
-          <Link
-            href="/archwings#k-drives"
-            className="text-sm text-slate-300 hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
-          >
-            K-Drives
-          </Link>
-          <Link
-            href="/operator"
-            className="text-sm text-slate-300 hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
-          >
-            Operator
-          </Link>
-          <Link
-            href="/builder/railjack/railjack"
-            className="text-sm text-slate-300 hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
-          >
-            Railjack
-          </Link>
-          <Link
-            href="/builder"
-            className="text-sm text-slate-300 hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
-          >
-            Builder
-          </Link>
-          <Link
-            href="/community"
-            className="text-sm text-slate-300 hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
-          >
-            Community
-          </Link>
-          <AccountMenu />
-          <span className="hidden rounded border border-slate-700 px-2 py-0.5 font-mono text-xs text-slate-400 lg:inline">
-            V0.6 · in development
-          </span>
-        </nav>
+        <SiteNav />
       </div>
     </header>
   );

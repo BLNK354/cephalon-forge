@@ -1,5 +1,7 @@
 "use client";
 
+import { BuilderSkeleton } from "@/components/builder/BuilderSkeleton";
+import { ChangeMarker } from "@/components/builder/ChangeMarker";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
@@ -7,6 +9,7 @@ import {
   RAILJACK_CALCULATION_VERSION,
   calculateRailjackBuild,
   componentDefaults,
+  modDrain,
   createRailjackConfiguration,
   plexusModFits,
   type PlexusSlotResult,
@@ -25,9 +28,14 @@ import {
   type RailjackComponentKind,
   type RailjackSetup,
 } from "@cephalon-forge/shared";
+import { ArmamentIcon } from "@/components/game/ArmamentIcon";
 import { GameArt } from "@/components/game/GameArt";
+import { ModCardFace, rarityClass } from "@/components/game/ItemCards";
+import { PolarityGlyph } from "@/components/game/PolarityGlyph";
+import { EmptyHint, RankControl, RemoveButton } from "@/components/builder/PanelParts";
+import { RankPips, slotState, UnequipButton } from "@/components/builder/SlotParts";
 import { IssuesPanel } from "@/components/builder/StatusPanels";
-import { polarityLabel } from "@/components/builder/labels";
+import { polarityLabel, RELATION_COLOR, RELATION_TEXT } from "@/components/builder/labels";
 import { useAuth } from "@/features/authentication/AuthProvider";
 import { builderHref } from "@/features/saved-builds/builderHref";
 import {
@@ -98,9 +106,7 @@ const POLARITIES = ["madurai", "vazarin", "naramon"];
 
 export function RailjackEditor(props: Props) {
   return (
-    <Suspense
-      fallback={<div className="mx-auto max-w-6xl px-6 py-10 text-slate-400">Loading builder…</div>}
-    >
+    <Suspense fallback={<BuilderSkeleton />}>
       <Editor {...props} />
     </Suspense>
   );
@@ -169,6 +175,21 @@ function Editor({ railjack, mods, components, armaments, gameDataVersion }: Prop
 
   const slotsOf = (group: PlexusSlotResult["group"]) =>
     result.slots.filter((s) => s.group === group);
+  const [selectedSlotId, setSelectedSlotId] = useState("mod-1");
+  const selectedSlot = result.slots.find((s) => s.slotId === selectedSlotId) ?? result.slots[0]!;
+  const equipped = new Set(result.slots.flatMap((s) => (s.mod ? [s.mod.id] : [])));
+  const slotErrors = (slotId: string) =>
+    result.errors.filter((e) => e.slotId === slotId).map((e) => e.message);
+  const slotCard = (slot: PlexusSlotResult) => (
+    <PlexusSlotCard
+      key={slot.slotId}
+      slot={slot}
+      selected={slot.slotId === selectedSlot.slotId}
+      hasError={slotErrors(slot.slotId).length > 0}
+      onSelect={() => setSelectedSlotId(slot.slotId)}
+      onRemove={() => setSlot(slot.slotId, { modId: null, rank: 0 })}
+    />
+  );
 
   return (
     <div className="mx-auto max-w-6xl space-y-6 px-6 py-10">
@@ -221,7 +242,7 @@ function Editor({ railjack, mods, components, armaments, gameDataVersion }: Prop
         onNew={onNew}
       />
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <div className="space-y-6">
           <section aria-labelledby="plexus-heading" className="hud space-y-4 p-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -245,15 +266,9 @@ function Editor({ railjack, mods, components, armaments, gameDataVersion }: Prop
               polarities; the game doesn&apos;t say on which slots, so they&apos;re on the first
               three here.
             </p>
-            {[...slotsOf("integrated"), ...slotsOf("aura")].map((slot) => (
-              <PlexusSlot
-                key={slot.slotId}
-                slot={slot}
-                mods={mods}
-                withPolarity
-                onChange={(patch) => setSlot(slot.slotId, patch)}
-              />
-            ))}
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {[...slotsOf("aura"), ...slotsOf("integrated")].map(slotCard)}
+            </div>
           </section>
 
           {(["battle", "tactical"] as const).map((group) => (
@@ -266,20 +281,26 @@ function Editor({ railjack, mods, components, armaments, gameDataVersion }: Prop
                   ? "Abilities the pilot uses. They take no capacity; the Reactor sets their strength, duration and range."
                   : "Abilities the crew calls from the Tactical Menu. They take no capacity."}
               </p>
-              {slotsOf(group).map((slot) => (
-                <PlexusSlot
-                  key={slot.slotId}
-                  slot={slot}
-                  mods={mods}
-                  withPolarity={false}
-                  onChange={(patch) => setSlot(slot.slotId, patch)}
-                />
-              ))}
+              <div className="grid grid-cols-3 gap-3">{slotsOf(group).map(slotCard)}</div>
             </section>
           ))}
+
+          <PlexusSlotPanel
+            slot={selectedSlot}
+            errors={slotErrors(selectedSlot.slotId)}
+            onChange={(patch) => setSlot(selectedSlot.slotId, patch)}
+          />
+          <PlexusCollection
+            slot={selectedSlot}
+            mods={mods}
+            equipped={equipped}
+            onPick={(m) => setSlot(selectedSlot.slotId, { modId: m.id, rank: m.maxRank })}
+          />
         </div>
 
-        <div className="space-y-6">
+        {/* The stats stay on screen while you pick mods. */}
+        <div className="space-y-6 lg:sticky lg:top-4 lg:max-h-[calc(100dvh-2rem)] lg:self-start lg:overflow-y-auto lg:p-1 lg:-m-1 [scrollbar-width:thin]">
+          <StatsPanel result={result} />
           <section aria-labelledby="components-heading" className="hud space-y-4 p-4">
             <h2 id="components-heading" className="hud-title">
               Components
@@ -340,8 +361,6 @@ function Editor({ railjack, mods, components, armaments, gameDataVersion }: Prop
               Every Railjack also has the Tunguska Cannon, its forward artillery.
             </p>
           </section>
-
-          <StatsPanel result={result} />
           {result.armaments.map((a) => (
             <ArmamentPanel key={a.role} armament={a} />
           ))}
@@ -362,89 +381,125 @@ function Editor({ railjack, mods, components, armaments, gameDataVersion }: Prop
   );
 }
 
-function PlexusSlot(props: {
+function PlexusSlotCard(props: {
   slot: PlexusSlotResult;
-  mods: PlexusMod[];
-  withPolarity: boolean;
-  onChange: (patch: { modId?: string | null; rank?: number; polarity?: string | null }) => void;
+  selected: boolean;
+  hasError: boolean;
+  onSelect: () => void;
+  onRemove: () => void;
 }) {
-  const { slot, mods, withPolarity, onChange } = props;
-  const options = mods.filter((m) => plexusModFits(m, slot));
-  const id = `plexus-${slot.slotId}`;
+  const { slot, selected, hasError } = props;
+  const mod = slot.mod;
+  const capacity = slot.group === "integrated" || slot.group === "aura";
+  const formaApplied = slot.polarity !== slot.defaultPolarity;
   return (
-    <div className="flex items-start gap-3">
-      {slot.mod ? (
-        <GameArt
-          folder="plexus-mods"
-          id={slot.mod.id}
-          className="h-12 w-12 flex-none object-contain"
-        />
-      ) : (
-        <span className="h-12 w-12 flex-none" />
-      )}
-      <div className="min-w-0 flex-1">
-        <label htmlFor={id} className="block text-xs font-medium text-slate-400">
-          {slot.label}
-          {slot.mod && slot.group !== "battle" && slot.group !== "tactical" && (
-            <span className="text-slate-500">
-              {" "}
-              · {slot.drain < 0 ? `adds ${-slot.drain}` : `uses ${slot.drain}`} capacity
+    <div className="group relative hover:z-10">
+      <button
+        type="button"
+        onClick={props.onSelect}
+        aria-pressed={selected}
+        aria-label={`${slot.label}: ${mod ? `${mod.name} rank ${slot.rank}` : "empty"}${capacity ? `, ${polarityLabel(slot.polarity)}` : ""}${hasError ? ", has a problem" : ""}`}
+        className={`slot h-28 w-full text-left ${mod ? rarityClass(mod.rarity) : ""} ${slotState({ selected, hasError, drop: { over: false, blocked: false }, ready: false, dragging: false })}`}
+      >
+        {mod && (
+          <span key={mod.id} className="slot-fill absolute inset-0 overflow-hidden">
+            <GameArt
+              folder="plexus-mods"
+              id={mod.id}
+              eager
+              className="h-full w-full object-cover object-[50%_30%]"
+            />
+            <span className="absolute inset-0 bg-linear-to-t from-slate-950 via-slate-950/60 to-slate-950/10" />
+          </span>
+        )}
+        <span className="relative flex h-full flex-col justify-between p-2">
+          <span className="flex items-start justify-between gap-1 text-xs">
+            <span
+              className={mod ? "rounded-sm bg-slate-950/70 px-1 text-slate-300" : "text-slate-400"}
+            >
+              {slot.label}
+            </span>
+            {capacity && (
+              <span
+                title={`${polarityLabel(slot.polarity)}${formaApplied ? " (Forma applied)" : ""}`}
+                className={`flex items-center gap-1 rounded-sm bg-slate-950/80 px-1 py-0.5 ${formaApplied ? "forma-applied text-amber-200" : "text-slate-300"}`}
+              >
+                {mod && slot.relation && (
+                  <span className={`font-mono ${RELATION_COLOR[slot.relation]}`}>
+                    {slot.drain < 0 ? `+${-slot.drain}` : slot.drain}
+                  </span>
+                )}
+                {slot.polarity && <PolarityGlyph polarity={slot.polarity} className="h-4 w-4" />}
+              </span>
+            )}
+          </span>
+          {mod ? (
+            <span className="block text-center">
+              <span className="block truncate text-sm font-semibold text-(--rarity)">
+                {mod.name}
+              </span>
+              <RankPips rank={slot.rank} max={mod.maxRank} />
+            </span>
+          ) : (
+            <span className="flex flex-1 items-center justify-center text-slate-700">
+              {slot.polarity ? (
+                <PolarityGlyph polarity={slot.polarity} className="h-10 w-10" />
+              ) : (
+                <span className="text-2xl" aria-hidden="true">
+                  +
+                </span>
+              )}
             </span>
           )}
-        </label>
-        <div className="flex flex-wrap gap-2">
-          <select
-            id={id}
-            value={slot.mod?.id ?? ""}
-            onChange={(e) => {
-              const mod = mods.find((m) => m.id === e.target.value);
-              onChange({ modId: mod?.id ?? null, rank: mod?.maxRank ?? 0 });
-            }}
-            className={`${field} min-w-40 flex-1`}
-          >
-            <option value="">Empty</option>
-            {options.map((m) => (
-              <option key={m.id} value={m.id}>
-                {m.name}
-              </option>
-            ))}
-          </select>
-          {slot.mod && (
-            <select
-              aria-label={`${slot.mod.name} rank`}
-              value={slot.rank}
-              onChange={(e) => onChange({ rank: Number(e.target.value) })}
-              className={`${field} w-24 flex-none`}
-            >
-              {Array.from({ length: slot.mod.maxRank + 1 }, (_, r) => (
-                <option key={r} value={r}>
-                  Rank {r}
-                </option>
-              ))}
-            </select>
+        </span>
+      </button>
+      {mod && <UnequipButton name={mod.name} onClick={props.onRemove} />}
+    </div>
+  );
+}
+
+/** The selected slot: its mod's rank and lines, and Forma for integrated and aura slots. */
+function PlexusSlotPanel(props: {
+  slot: PlexusSlotResult;
+  errors: string[];
+  onChange: (patch: { modId?: string | null; rank?: number; polarity?: string | null }) => void;
+}) {
+  const { slot, onChange } = props;
+  const mod = slot.mod;
+  const capacity = slot.group === "integrated" || slot.group === "aura";
+  return (
+    <section aria-labelledby="plexus-slot-heading" className="hud space-y-4 p-4">
+      <h2 id="plexus-slot-heading" className="hud-title">
+        {slot.label} slot
+      </h2>
+      {props.errors.length > 0 && (
+        <ul className="space-y-1 text-sm text-rose-300" role="alert">
+          {props.errors.map((e) => (
+            <li key={e}>{e}</li>
+          ))}
+        </ul>
+      )}
+      {mod ? (
+        <div className="space-y-3">
+          <p className="font-medium text-slate-100">{mod.name}</p>
+          {capacity && slot.relation && (
+            <p className="text-xs text-slate-400">
+              {slot.drain < 0 ? `Adds ${-slot.drain}` : `Costs ${slot.drain}`} capacity ·{" "}
+              {RELATION_TEXT[slot.relation]}
+            </p>
           )}
-          {withPolarity && (
-            <select
-              aria-label={`Polarity of ${slot.label}`}
-              value={slot.polarity === slot.defaultPolarity ? "" : (slot.polarity ?? "")}
-              onChange={(e) => onChange({ polarity: e.target.value || null })}
-              className={`${field} w-36 flex-none`}
-            >
-              <option value="">{polarityLabel(slot.defaultPolarity)}</option>
-              {POLARITIES.filter((p) => p !== slot.defaultPolarity).map((p) => (
-                <option key={p} value={p}>
-                  {polarityLabel(p)} (Forma)
-                </option>
-              ))}
-            </select>
+          {mod.maxRank > 0 && (
+            <RankControl
+              rank={slot.rank}
+              maxRank={mod.maxRank}
+              onChange={(rank) => onChange({ rank })}
+            />
           )}
-        </div>
-        {slot.lines.length > 0 && (
-          <ul className="mt-1 space-y-0.5 text-xs">
+          <ul className="space-y-1 text-sm text-slate-300">
             {slot.lines.map((l, i) => (
-              <li key={i} className="text-slate-400">
+              <li key={i}>
                 {l.text}{" "}
-                {slot.group !== "battle" && slot.group !== "tactical" && (
+                {capacity && (
                   <span className={l.counted ? "text-emerald-300" : "text-slate-500"}>
                     {l.counted ? "(counted)" : "(not in the numbers)"}
                   </span>
@@ -452,9 +507,121 @@ function PlexusSlot(props: {
               </li>
             ))}
           </ul>
-        )}
+          <RemoveButton onClick={() => onChange({ modId: null, rank: 0 })}>
+            Remove {mod.name}
+          </RemoveButton>
+        </div>
+      ) : (
+        <EmptyHint>Pick a mod from the collection.</EmptyHint>
+      )}
+      {capacity && (
+        <fieldset>
+          <legend className="text-sm font-medium text-slate-300">Polarity (Forma)</legend>
+          <div className="mt-2 grid grid-cols-4 gap-1">
+            <button
+              type="button"
+              aria-pressed={slot.polarity === slot.defaultPolarity}
+              onClick={() => onChange({ polarity: null })}
+              className={polarityButton}
+            >
+              {slot.defaultPolarity ? (
+                <PolarityGlyph polarity={slot.defaultPolarity} className="h-5 w-5" />
+              ) : (
+                <span className="text-xs">None</span>
+              )}
+              <span className="sr-only">{polarityLabel(slot.defaultPolarity)} (as it comes)</span>
+            </button>
+            {POLARITIES.filter((p) => p !== slot.defaultPolarity).map((p) => (
+              <button
+                key={p}
+                type="button"
+                title={`${polarityLabel(p)} (Forma)`}
+                aria-label={`${polarityLabel(p)} (Forma)`}
+                aria-pressed={slot.polarity === p}
+                onClick={() => onChange({ polarity: p })}
+                className={polarityButton}
+              >
+                <PolarityGlyph polarity={p} className="h-5 w-5" />
+              </button>
+            ))}
+          </div>
+        </fieldset>
+      )}
+    </section>
+  );
+}
+
+const polarityButton =
+  "flex h-10 items-center justify-center rounded border border-slate-700 text-slate-300 hover:border-amber-200 focus-visible:outline-2 focus-visible:outline-amber-200 aria-pressed:border-amber-200/70 aria-pressed:bg-amber-200/10 aria-pressed:text-amber-100";
+
+/** The Plexus mods that fit the selected slot, as cards. */
+function PlexusCollection(props: {
+  slot: PlexusSlotResult;
+  mods: PlexusMod[];
+  equipped: Set<string>;
+  onPick: (mod: PlexusMod) => void;
+}) {
+  const { slot } = props;
+  const [query, setQuery] = useState("");
+  const capacity = slot.group === "integrated" || slot.group === "aura";
+  const candidates = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return props.mods
+      .filter((m) => plexusModFits(m, slot))
+      .filter(
+        (m) =>
+          !q ||
+          m.name.toLowerCase().includes(q) ||
+          m.rankDescriptions?.at(-1)?.some((t) => t.toLowerCase().includes(q)),
+      )
+      .sort((a, b) => a.name.localeCompare(b.name));
+  }, [props.mods, slot, query]);
+
+  return (
+    <section aria-label="Plexus mods" className="hud collection p-3">
+      <div className="flex flex-wrap items-center gap-x-2">
+        <h2 className="hud-title">Plexus mods</h2>
+        <p className="ml-auto text-xs text-slate-400">
+          For <span className="text-cyan-200">{slot.label}</span>
+        </p>
       </div>
-    </div>
+      <input
+        type="search"
+        aria-label="Search Plexus mods"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Search by name or effect"
+        className="mt-2 w-full rounded border border-slate-700 bg-slate-950/80 px-3 py-1.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+      />
+      <p className="mt-2 text-xs text-slate-400" role="status" aria-live="polite">
+        {candidates.length} mod{candidates.length === 1 ? "" : "s"}
+        {capacity ? " · cost shown at max rank in this slot" : ""}
+      </p>
+      <ul className="collection-list">
+        {candidates.map((m) => {
+          const taken = props.equipped.has(m.id) && slot.mod?.id !== m.id;
+          const cost = capacity ? modDrain(m, m.maxRank, slot.polarity) : undefined;
+          return (
+            <li key={m.id} className="collection-card">
+              <button
+                type="button"
+                disabled={taken}
+                aria-label={`${m.name}, ${taken ? "already equipped" : cost ? `costs ${cost.drain} capacity` : "no capacity"}. ${m.rankDescriptions?.at(-1)?.join(" ") ?? ""}`}
+                onClick={() => props.onPick(m)}
+                className="block w-full rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 disabled:opacity-35 disabled:grayscale"
+              >
+                <ModCardFace
+                  mod={m}
+                  folder="plexus-mods"
+                  cost={cost}
+                  note={taken ? "Already equipped" : undefined}
+                />
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }
 
@@ -531,11 +698,28 @@ function ComponentEditor(props: {
   );
 }
 
-function Stat({ label, value }: { label: string; value: string }) {
+function Stat(props: {
+  label: string;
+  value: string;
+  /** The number behind the text, to mark how much it changed. */
+  raw?: number;
+  lowerIsBetter?: boolean;
+  format?: (change: number) => string;
+}) {
   return (
-    <div>
-      <dt className="text-xs text-slate-400">{label}</dt>
-      <dd className="font-medium text-slate-100 tabular-nums">{value}</dd>
+    <div className="relative">
+      <dt className="text-xs text-slate-400">{props.label}</dt>
+      <dd className="font-medium text-slate-100 tabular-nums">
+        {props.value}
+        {props.raw !== undefined && (
+          <ChangeMarker
+            value={props.raw}
+            corner
+            lowerIsBetter={props.lowerIsBetter}
+            format={props.format ?? ((c) => decimal.format(c))}
+          />
+        )}
+      </dd>
     </div>
   );
 }
@@ -548,19 +732,38 @@ function StatsPanel({ result }: { result: RailjackResult }) {
         Stats
       </h2>
       <dl className="mt-3 grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">
-        <Stat label="Hull" value={number.format(s.hull)} />
-        <Stat label="Armor" value={number.format(s.armor)} />
-        <Stat label="Effective hull" value={number.format(s.effectiveHull)} />
-        <Stat label="Shields" value={number.format(s.shields)} />
-        <Stat label="Shield recharge" value={`${number.format(s.shieldRecharge)}/s`} />
-        <Stat label="Recharge delay" value={`${decimal.format(s.shieldRechargeDelay)} s`} />
-        <Stat label="Speed" value={`${decimal.format(s.speed)} m/s`} />
+        <Stat label="Hull" value={number.format(s.hull)} raw={s.hull} />
+        <Stat label="Armor" value={number.format(s.armor)} raw={s.armor} />
+        <Stat
+          label="Effective hull"
+          value={number.format(s.effectiveHull)}
+          raw={s.effectiveHull}
+          format={(c) => number.format(c)}
+        />
+        <Stat label="Shields" value={number.format(s.shields)} raw={s.shields} />
+        <Stat
+          label="Shield recharge"
+          value={`${number.format(s.shieldRecharge)}/s`}
+          raw={s.shieldRecharge}
+        />
+        <Stat
+          label="Recharge delay"
+          value={`${decimal.format(s.shieldRechargeDelay)} s`}
+          raw={s.shieldRechargeDelay}
+          lowerIsBetter
+        />
+        <Stat label="Speed" value={`${decimal.format(s.speed)} m/s`} raw={s.speed} />
         <Stat label="Boost" value={`×${decimal.format(s.boostMultiplier)}`} />
         <Stat label="Boost speed" value={`${decimal.format(s.boostSpeed)} m/s`} />
-        <Stat label="Ability strength" value={percent(s.abilityStrength)} />
+        <Stat
+          label="Ability strength"
+          value={percent(s.abilityStrength)}
+          raw={s.abilityStrength}
+          format={percent}
+        />
         <Stat label="Ability duration" value={percent(s.abilityDuration)} />
         <Stat label="Ability range" value={percent(s.abilityRange)} />
-        <Stat label="Forge capacity" value={number.format(s.forgeCapacity)} />
+        <Stat label="Forge capacity" value={number.format(s.forgeCapacity)} raw={s.forgeCapacity} />
       </dl>
       <p className="mt-3 text-xs text-slate-400">
         Effective hull is hull × (1 + armor ÷ 300), without shields. Intrinsics and house traits
@@ -586,6 +789,11 @@ function ArmamentPanel({ armament: a }: { armament: RailjackArmamentResult }) {
           folder="railjack-armaments"
           id={a.armament.id}
           className="h-10 w-10 flex-none object-contain"
+          fallback={
+            a.role === "ordnance" || a.role === "artillery" ? (
+              <ArmamentIcon kind={a.role} className="h-10 w-10 flex-none text-cyan-300/80" />
+            ) : undefined
+          }
         />
         <h2 id={id} className="hud-title">
           {ROLE_LABEL[a.role]}: {a.armament.name}
@@ -612,8 +820,20 @@ function ArmamentPanel({ armament: a }: { armament: RailjackArmamentResult }) {
           value={`${percent(a.criticalChance)} ×${decimal.format(a.criticalMultiplier)}`}
         />
         <Stat label="Status" value={percent(a.statusChance)} />
-        <Stat label="Average shot, with crits" value={number.format(a.averageShot)} />
-        {a.dps !== null && <Stat label="Per second, before heat" value={number.format(a.dps)} />}
+        <Stat
+          label="Average shot, with crits"
+          value={number.format(a.averageShot)}
+          raw={a.averageShot}
+          format={(c) => number.format(c)}
+        />
+        {a.dps !== null && (
+          <Stat
+            label="Per second, before heat"
+            value={number.format(a.dps)}
+            raw={a.dps}
+            format={(c) => number.format(c)}
+          />
+        )}
       </dl>
     </section>
   );

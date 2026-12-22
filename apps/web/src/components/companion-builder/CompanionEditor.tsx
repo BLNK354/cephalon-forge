@@ -1,5 +1,6 @@
 "use client";
 
+import { ChangeMarker } from "@/components/builder/ChangeMarker";
 import Link from "next/link";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { modDrain, modFamily, STANDARD_POLARITIES, UNIVERSAL } from "@cephalon-forge/build-engine";
@@ -232,8 +233,9 @@ function CompanionStatsPanel() {
         {result.statLines.map((line) => (
           <div key={line.statId} className="flex items-baseline justify-between gap-3">
             <dt className="text-slate-400">{line.label}</dt>
-            <dd className="font-mono text-slate-100">
+            <dd className="relative font-mono text-slate-100">
               {Math.round(line.value)}
+              <ChangeMarker value={Math.round(line.value)} />
               {line.partBonus !== 0 && (
                 <span
                   className={`ml-2 text-xs ${line.partBonus > 0 ? "text-sky-300" : "text-rose-300"}`}
@@ -653,7 +655,8 @@ export function CompanionEditor(props: {
       <div className="arsenal mx-auto max-w-[110rem] px-4 py-5 sm:px-6">
         <Header />
         <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[20rem_minmax(0,1fr)_20rem] 2xl:grid-cols-[25rem_minmax(0,1fr)_23rem]">
-          <div className="space-y-4">
+          {/* Stats stay on screen while you scroll the collection. */}
+          <div className="space-y-4 lg:sticky lg:top-4 lg:max-h-[calc(100dvh-2rem)] lg:self-start lg:overflow-y-auto lg:p-1 lg:-m-1 [scrollbar-width:thin]">
             <CompanionCard />
             <SidePanels column="left" weapons={props.weapons} />
           </div>

@@ -1,3 +1,4 @@
+import { BuilderSkeleton } from "@/components/builder/BuilderSkeleton";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -31,9 +32,7 @@ const archWeapons: ArchWeaponLink[] = weapons.flatMap((w) =>
 
 export default function ArchwingBuilderPage(props: PageProps<"/builder/archwing/[id]">) {
   return (
-    <Suspense
-      fallback={<div className="mx-auto max-w-6xl px-6 py-10 text-slate-400">Loading builder…</div>}
-    >
+    <Suspense fallback={<BuilderSkeleton />}>
       <Editor params={props.params} />
     </Suspense>
   );

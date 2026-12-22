@@ -209,7 +209,7 @@ export function WeaponEditor(props: {
               <WeaponSlotGrid />
               <WeaponCollection />
             </div>
-            <div className="space-y-4 lg:col-span-2 xl:col-span-1">
+            <div className="space-y-4 lg:col-span-2 xl:col-span-1 xl:sticky xl:top-4 xl:max-h-[calc(100dvh-2rem)] xl:self-start xl:overflow-y-auto xl:p-1 xl:-m-1 [scrollbar-width:thin]">
               <Panels column="right" />
             </div>
           </div>

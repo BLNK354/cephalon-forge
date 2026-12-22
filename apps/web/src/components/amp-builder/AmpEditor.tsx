@@ -1,5 +1,6 @@
 "use client";
 
+import { BuilderSkeleton } from "@/components/builder/BuilderSkeleton";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
@@ -75,9 +76,7 @@ const GROUP_LABEL: Record<FocusNodeGroup, string> = {
 
 export function AmpEditor(props: Props) {
   return (
-    <Suspense
-      fallback={<div className="mx-auto max-w-6xl px-6 py-10 text-slate-400">Loading builder…</div>}
-    >
+    <Suspense fallback={<BuilderSkeleton />}>
       <Editor {...props} />
     </Suspense>
   );

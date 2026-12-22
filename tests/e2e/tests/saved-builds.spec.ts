@@ -1,12 +1,14 @@
 import { expect, test, type Page } from "@playwright/test";
 import {
+  FIRESTORE,
   equipArcane,
   equipMod,
   fillSignInForm,
-  FIRESTORE,
+  menuLink,
   newAccount,
   openBuilder,
   save,
+  signOut,
   signUp,
   slot,
   socketShard,
@@ -16,7 +18,7 @@ import {
 test("accounts: wrong password, sign in, sign out", async ({ page }) => {
   const account = await signUp(page);
   await expect(page.getByText("No saved builds yet.")).toBeVisible();
-  await page.getByRole("button", { name: "Sign out" }).click();
+  await signOut(page);
   await expect(page.getByText("to see your saved builds.")).toBeVisible();
 
   await page.getByRole("banner").getByRole("link", { name: "Sign in" }).click();
@@ -147,7 +149,7 @@ test("signing in from the builder returns to it", async ({ page }) => {
 // links, because a full page load would hide the problem.
 test.describe("editor state after leaving the page", () => {
   async function newSarynBuild(page: Page) {
-    await page.getByRole("banner").getByRole("link", { name: "My builds" }).click();
+    await (await menuLink(page, "Account", "My builds")).click();
     await page.getByRole("link", { name: "New build" }).click();
     // My builds also has a "Saryn Prime" link (the saved build), so wait until it's gone.
     await expect(page).toHaveURL("/builder");
@@ -188,7 +190,7 @@ test.describe("editor state after leaving the page", () => {
     await openBuilder(page, "saryn-prime");
     await equipMod(page, "Mod 1", "Vitality");
     await save(page);
-    await page.getByRole("button", { name: "Sign out" }).click();
+    await signOut(page);
     await expect(page.getByText("to open this saved build.")).toBeVisible();
     await expect(slot(page, "Mod 1")).toHaveAccessibleName(/: empty/);
   });

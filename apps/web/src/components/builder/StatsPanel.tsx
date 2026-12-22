@@ -1,4 +1,5 @@
 import type { BuildCalculationResult, StatLine } from "@cephalon-forge/build-engine";
+import { StatLineChange } from "./StatLineChange";
 import { pct, signedPct, statValue } from "./statText";
 
 function bonusClass(bonus: number) {
@@ -15,7 +16,10 @@ function StatRow({ line, note }: { line: StatLine; note?: string }) {
         {note && <span className="block text-xs text-slate-500">{note}</span>}
       </dt>
       <dd className="text-right font-mono">
-        <span className="text-slate-100">{statValue(line)}</span>
+        <span className="relative text-slate-100">
+          {statValue(line)}
+          <StatLineChange line={line} />
+        </span>
         {line.unit !== "bonus" && line.bonus !== 0 && (
           <span className={`ml-2 text-xs ${bonusClass(line.bonus)}`}>{signedPct(line.bonus)}</span>
         )}

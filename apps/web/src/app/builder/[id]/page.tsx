@@ -1,3 +1,4 @@
+import { BuilderSkeleton } from "@/components/builder/BuilderSkeleton";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -30,9 +31,7 @@ function modsFor(warframe: Warframe): Mod[] {
 
 export default function BuilderPage(props: PageProps<"/builder/[id]">) {
   return (
-    <Suspense
-      fallback={<div className="mx-auto max-w-6xl px-6 py-10 text-slate-400">Loading builder…</div>}
-    >
+    <Suspense fallback={<BuilderSkeleton />}>
       <Editor params={props.params} />
     </Suspense>
   );

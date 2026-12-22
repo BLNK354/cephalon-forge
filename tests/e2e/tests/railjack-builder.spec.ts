@@ -1,9 +1,23 @@
 import { expect, type Page, test } from "@playwright/test";
-import { newAccount, save, signUp, uniqueName, waitForEditor } from "./helpers";
+import { menuLink, newAccount, save, signUp, uniqueName, waitForEditor } from "./helpers";
 
 /** A select by its label. By role, because Next can keep a hidden copy of the page. */
 function select(page: Page, label: string) {
   return page.getByRole("combobox", { name: new RegExp(`^${label}\\b`) });
+}
+
+const escape = (s: string) => s.replace(/[()]/g, "\\$&");
+
+/** Picks a Plexus slot's card, then a mod card from the collection. */
+async function equip(page: Page, slot: string, mod: string) {
+  await page.getByRole("button", { name: new RegExp(`^${escape(slot)}:`) }).click();
+  await expect(page.getByRole("region", { name: `${slot} slot` })).toBeVisible();
+  await page.getByRole("button", { name: new RegExp(`^${mod},`) }).click();
+}
+
+/** A Plexus slot's card, which reads out the mod in it. */
+function slotCard(page: Page, slot: string) {
+  return page.getByRole("button", { name: new RegExp(`^${escape(slot)}:`) });
 }
 
 /** A number input by its label. */
@@ -20,20 +34,27 @@ test("a Railjack counts plain Plexus mods, typed-in components and turret damage
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: "Railjack", exact: true }).first().click();
+  await (await menuLink(page, "Arsenal", "Railjack")).click();
   await expect(page).toHaveURL("/builder/railjack/railjack");
   await waitForEditor(page);
   const plexus = page.getByRole("region", { name: "Plexus: integrated mods" });
   await expect(plexus).toContainText("0 / 60");
 
   // Hyperstrike in the Madurai slot: 15 drain, halved to 8. It's a plain bonus, so it counts.
-  await select(page, "Integrated 2").selectOption({ label: "Hyperstrike" });
+  await equip(page, "Integrated 2", "Hyperstrike");
   await expect(plexus).toContainText("8 / 60");
-  await expect(plexus).toContainText("+75% Turret Damage (counted)");
+  await expect(slotCard(page, "Integrated 2")).toHaveAccessibleName(
+    /^Integrated 2: Hyperstrike rank 5/,
+  );
+  await expect(page.getByRole("region", { name: "Integrated 2 slot" })).toContainText(
+    "+75% Turret Damage (counted)",
+  );
   // Onslaught Matrix's bonuses all have a condition: shown, not counted.
-  await select(page, "Aura").selectOption({ label: "Onslaught Matrix" });
+  await equip(page, "Aura", "Onslaught Matrix");
   await expect(plexus).toContainText("8 / 67");
-  await expect(plexus).toContainText("(not in the numbers)");
+  await expect(page.getByRole("region", { name: "Aura slot" })).toContainText(
+    "(not in the numbers)",
+  );
 
   // A house part's roll is typed in, inside its range.
   await select(page, "Plating").selectOption({ label: "Zetki Plating Mk III" });
@@ -63,10 +84,8 @@ test("a Railjack build saves, opens from My builds and goes in a loadout", async
   await page.goto("/builder/railjack/railjack");
   await waitForEditor(page);
   await page.getByLabel("Build name").fill("Turret boat");
-  await select(page, "Integrated 2").selectOption({ label: "Hyperstrike" });
-  await page
-    .getByRole("combobox", { name: /^Battle \(Super\)/ })
-    .selectOption({ label: "Void Hole" });
+  await equip(page, "Integrated 2", "Hyperstrike");
+  await equip(page, "Battle (Super)", "Void Hole");
   await select(page, "Ordnance").selectOption({ label: "Tycho Seeker Mk III" });
   const id = await save(page);
   await expect(page).toHaveURL(`/builder/railjack/railjack?build=${id}`);
@@ -76,8 +95,10 @@ test("a Railjack build saves, opens from My builds and goes in a loadout", async
   await expect(link).toContainText("Railjack");
   await link.click();
   await expect(page).toHaveURL(`/builder/railjack/railjack?build=${id}`);
-  await expect(select(page, "Integrated 2")).toHaveValue("hyperstrike");
-  await expect(page.getByRole("combobox", { name: /^Battle \(Super\)/ })).toHaveValue("void-hole");
+  await expect(slotCard(page, "Integrated 2")).toHaveAccessibleName(/^Integrated 2: Hyperstrike/);
+  await expect(slotCard(page, "Battle (Super)")).toHaveAccessibleName(
+    /^Battle \(Super\): Void Hole/,
+  );
   await expect(select(page, "Ordnance")).toHaveValue("tycho-seeker-mk-iii");
 
   await page.goto("/loadouts");
