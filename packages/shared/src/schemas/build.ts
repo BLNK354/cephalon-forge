@@ -83,6 +83,17 @@ export const BuildConfigurationSchema = z.object({
       stabilizer: Id.optional(),
     })
     .optional(),
+  /**
+   * Amp builds only (V0.6 step 17): the scaffold and brace (part ids; the prism is the build's
+   * item) and the Operator's Focus school, if chosen.
+   */
+  amp: z
+    .object({
+      scaffold: Id,
+      brace: Id,
+      focusSchool: Id.nullable(),
+    })
+    .optional(),
 });
 
 export type RivenStat = z.infer<typeof RivenStatSchema>;
@@ -141,6 +152,7 @@ export const BuildKindSchema = z.enum([
   "archwing",
   "necramech",
   "k-drive",
+  "amp",
 ]);
 export type BuildKind = z.infer<typeof BuildKindSchema>;
 export type WeaponBuildKind = (typeof WEAPON_BUILD_KINDS)[number];
@@ -193,6 +205,16 @@ export const SavedKDriveBuildSchema = SavedWeaponBuildSchema.extend({
 
 export type SavedKDriveBuild = z.infer<typeof SavedKDriveBuildSchema>;
 
+/**
+ * A saved Amp build (V0.6 step 17), with `itemId` the prism. It holds the Operator's side too:
+ * the Focus school and the Operator arcanes, since the Amp goes with the Operator.
+ */
+export const SavedAmpBuildSchema = SavedWeaponBuildSchema.extend({
+  kind: z.literal("amp"),
+});
+
+export type SavedAmpBuild = z.infer<typeof SavedAmpBuildSchema>;
+
 /** Any saved build. Use `buildKind` to tell them apart. */
 export type SavedBuild =
   | SavedWarframeBuild
@@ -200,7 +222,8 @@ export type SavedBuild =
   | SavedCompanionBuild
   | SavedArchwingBuild
   | SavedNecramechBuild
-  | SavedKDriveBuild;
+  | SavedKDriveBuild
+  | SavedAmpBuild;
 
 export function buildKind(build: SavedBuild): BuildKind {
   return "kind" in build ? build.kind : "warframe";
@@ -273,3 +296,13 @@ export const SaveKDriveBuildRequestSchema = SavedKDriveBuildSchema.pick({
 }).strict();
 
 export type SaveKDriveBuildRequest = z.infer<typeof SaveKDriveBuildRequestSchema>;
+
+export const SaveAmpBuildRequestSchema = SavedAmpBuildSchema.pick({
+  name: true,
+  kind: true,
+  itemId: true,
+  gameDataVersion: true,
+  configuration: true,
+}).strict();
+
+export type SaveAmpBuildRequest = z.infer<typeof SaveAmpBuildRequestSchema>;

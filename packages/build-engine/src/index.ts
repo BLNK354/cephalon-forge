@@ -5,6 +5,7 @@ export {
   ARCHWING_CALCULATION_VERSION,
   NECRAMECH_CALCULATION_VERSION,
   KDRIVE_CALCULATION_VERSION,
+  AMP_CALCULATION_VERSION,
   WEAPON_CALCULATION_VERSION,
 } from "./version";
 export {
@@ -304,3 +305,22 @@ export {
   type MadeLoadoutPiece,
   type MakeLoadoutOptions,
 } from "./loadout-generate";
+export {
+  AMP_ARCANE_SLOTS,
+  MADURAI_AMP_ENERGY,
+  MADURAI_AMP_RECHARGE,
+  OPERATOR_ARCANE_SLOTS,
+  ampArcaneEffect,
+  ampScore,
+  calculateAmpBuild,
+  createAmpConfiguration,
+  makeAmpBuilds,
+  type AmpArcaneResult,
+  type AmpAttackResult,
+  type AmpCatalog,
+  type AmpEngineInput,
+  type AmpFireResult,
+  type AmpMakerGoal,
+  type AmpMakerResult,
+  type AmpResult,
+} from "./amp";

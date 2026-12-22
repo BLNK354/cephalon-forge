@@ -87,6 +87,7 @@ const ALICE_BUILDS = {
   archMelee: saved("a-am", "alice", "arch-melee", "kaszas"),
   necramech: saved("a-nm", "alice", "necramech", "voidrig"),
   kdrive: saved("a-kd", "alice", "k-drive", "bad-baby"),
+  operator: saved("a-op", "alice", "amp", "raplak-prism"),
 };
 
 const piece = (b: ReturnType<typeof saved>) => ({
@@ -180,7 +181,7 @@ describe("loadouts", () => {
     await assertFails(getDocs(collection(db("bob"), "loadouts")));
   });
 
-  it("are created with a name and a build id for any of the twelve pieces", async () => {
+  it("are created with a name and a build id for any of the thirteen pieces", async () => {
     const builds = Object.fromEntries(LOADOUT_SLOTS.map((s) => [s, ALICE_BUILDS[s].id]));
     await assertSucceeds(setDoc(doc(db("alice"), "loadouts/l1"), loadout("l1", "alice")));
     await assertSucceeds(
@@ -273,8 +274,8 @@ describe("shared loadouts", () => {
       Object.fromEntries(
         slots.map((slot) => [slot, { ...piece(ALICE_BUILDS[slot]), configuration: full }]),
       );
-    // All twelve: six in the loadout; the heavy weapon and vehicle pieces in more/pieces.
-    // That's the most reads one batch makes: seventeen of the twenty the rules allow.
+    // All thirteen: six in the loadout; the heavy weapon, vehicle and Operator pieces in
+    // more/pieces. That's the most reads one batch makes: eighteen of the twenty rules allow.
     await assertSucceeds(
       share(db("alice"), "a-old", "alice", { pieces: pieces(LOADOUT_MAIN_SLOTS) }, true, {
         pieces: pieces(LOADOUT_MORE_SLOTS),

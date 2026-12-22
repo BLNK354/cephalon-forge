@@ -50,6 +50,12 @@ export function SiteHeader() {
             K-Drives
           </Link>
           <Link
+            href="/operator"
+            className="text-sm text-slate-300 hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+          >
+            Operator
+          </Link>
+          <Link
             href="/builder"
             className="text-sm text-slate-300 hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
           >

@@ -13,6 +13,11 @@ import { normalizeModularWeapons } from "./normalize/modular-weapons";
 import { normalizeMods } from "./normalize/mods";
 import { KDRIVE_MODS, normalizeKDrives } from "./normalize/kdrives";
 import { normalizeNecramechs } from "./normalize/necramechs";
+import {
+  normalizeAmpParts,
+  normalizeFocusSchools,
+  normalizeOperatorArcanes,
+} from "./normalize/operator";
 import { normalizeWarframes } from "./normalize/warframes";
 import { normalizeWeaponMods } from "./normalize/weapon-mods";
 import { normalizeWeapons } from "./normalize/weapons";
@@ -37,7 +42,7 @@ export interface RawSources {
   companions?: unknown;
   /** Archwing.json. Arch-guns and arch-melee come with the weapons. */
   archwings?: unknown;
-  /** Misc.json, for its K-Drive parts. */
+  /** Misc.json, for its K-Drive and Amp parts. */
   misc?: unknown;
   /** The wiki's Lua tables, as text. */
   wiki?: {
@@ -110,6 +115,9 @@ export function buildCatalog(
     kdrives: kdrives.kdrives,
     kdriveParts: byId(kdrives.parts),
     kdriveMods: byId(kdriveMods),
+    ampParts: normalizeAmpParts(rawMisc, dataset, log),
+    operatorArcanes: normalizeOperatorArcanes(rawArcanes, dataset, log),
+    focusSchools: normalizeFocusSchools(rawMods, dataset, log),
   };
   checkCatalog(catalog, log);
   return {

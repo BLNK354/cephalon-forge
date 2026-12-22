@@ -28,5 +28,7 @@ export function makerItems(): MakerItems {
     necramech: sorted(necramechs.map(pick)),
     // No K-Drive builds are made: tricks and feel can't be scored fairly.
     kdrive: [],
+    // Amps are made on their own builder page, where the goal can be chosen.
+    operator: [],
   };
 }

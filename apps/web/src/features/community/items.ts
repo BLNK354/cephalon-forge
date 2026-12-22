@@ -13,6 +13,7 @@ export function builderPath(kind: BuildKind, itemId: string): string {
   if (kind === "archwing") return `/builder/archwing/${itemId}`;
   if (kind === "necramech") return `/builder/necramech/${itemId}`;
   if (kind === "k-drive") return `/builder/k-drive/${itemId}`;
+  if (kind === "amp") return `/builder/amp/${itemId}`;
   return `/builder/weapon/${itemId}`;
 }
 
@@ -23,6 +24,7 @@ export function itemPagePath(kind: BuildKind, itemId: string): string {
   if (kind === "archwing") return `/builder/archwing/${itemId}`;
   if (kind === "necramech") return `/builder/necramech/${itemId}`;
   if (kind === "k-drive") return `/builder/k-drive/${itemId}`;
+  if (kind === "amp") return `/builder/amp/${itemId}`;
   return `/weapons/${itemId}`;
 }
 
@@ -32,6 +34,7 @@ export function artFolderFor(kind: BuildKind): ArtFolder {
   if (kind === "archwing") return "archwings";
   if (kind === "necramech") return "necramechs";
   if (kind === "k-drive") return "kdrives";
+  if (kind === "amp") return "amp-parts";
   return "weapons";
 }
 
@@ -46,4 +49,5 @@ export const KIND_LABEL: Record<BuildKind, string> = {
   archwing: "Archwing",
   necramech: "Necramech",
   "k-drive": "K-Drive",
+  amp: "Amp",
 };

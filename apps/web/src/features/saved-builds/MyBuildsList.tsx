@@ -31,6 +31,7 @@ interface Props {
   archwingNames: Record<string, string>;
   necramechNames: Record<string, string>;
   kdriveNames: Record<string, string>;
+  ampNames: Record<string, string>;
   currentDataVersion: string;
 }
 
@@ -45,6 +46,7 @@ const KIND_LABELS: Record<BuildKind, string> = {
   archwing: "Archwings",
   necramech: "Necramechs",
   "k-drive": "K-Drives",
+  amp: "Amps",
 };
 
 /** Keyed by account, so one account's list is never shown to the next. */
@@ -168,7 +170,9 @@ function AccountBuilds(props: Props) {
                     ? props.necramechNames
                     : kind === "k-drive"
                       ? props.kdriveNames
-                      : props.weaponNames;
+                      : kind === "amp"
+                        ? props.ampNames
+                        : props.weaponNames;
           const itemName = names[itemId] ?? itemId;
           return (
             <li key={b.id} className="hud flex flex-wrap items-center justify-between gap-3 p-3">
@@ -190,7 +194,9 @@ function AccountBuilds(props: Props) {
                     ? ` (${kind})`
                     : kind === "k-drive"
                       ? " (K-Drive)"
-                      : kind !== "warframe" && ` (${KIND_LABELS[kind].toLowerCase()})`}{" "}
+                      : kind === "amp"
+                        ? " (Operator and Amp)"
+                        : kind !== "warframe" && ` (${KIND_LABELS[kind].toLowerCase()})`}{" "}
                   · updated {dateFormat.format(b.updatedAt)}
                 </span>
                 <span className="mt-1 flex flex-wrap gap-2 text-xs">

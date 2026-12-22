@@ -15,6 +15,7 @@ import {
 } from "firebase/firestore";
 import {
   VEHICLES,
+  AMP_CALCULATION_VERSION,
   blockingSaveErrors,
   CALCULATION_VERSION,
   COMPANION_CALCULATION_VERSION,
@@ -32,6 +33,8 @@ import {
   SavedKDriveBuildSchema,
   SaveNecramechBuildRequestSchema,
   SaveKDriveBuildRequestSchema,
+  SaveAmpBuildRequestSchema,
+  SavedAmpBuildSchema,
   SavedWarframeBuildSchema,
   SavedWeaponBuildSchema,
   SaveWeaponBuildRequestSchema,
@@ -45,6 +48,8 @@ import {
   type SavedNecramechBuild,
   type SaveNecramechBuildRequest,
   type SaveKDriveBuildRequest,
+  type SaveAmpBuildRequest,
+  type SavedAmpBuild,
   type SavedWarframeBuild,
   type SavedWeaponBuild,
   type SaveWeaponBuildRequest,
@@ -279,6 +284,51 @@ export async function updateArchwingBuild(
   await updateDoc(doc(getFirebase().db, BUILDS, buildId), storedVehicleFields(checked, result));
 }
 
+function checkAmpBeforeSave(request: SaveAmpBuildRequest, result: SaveCheck) {
+  const parsed = SaveAmpBuildRequestSchema.safeParse(request);
+  if (!parsed.success) throw new SaveRejected("The build data is malformed.");
+  if (!parsed.data.name.trim()) throw new SaveRejected("Give the build a name first.");
+  const blocking = blockingSaveErrors(result);
+  if (blocking.length > 0) throw new SaveRejected(blocking.map((e) => e.message).join(" "));
+  return parsed.data;
+}
+
+function storedAmpFields(request: SaveAmpBuildRequest, result: SaveCheck) {
+  return {
+    ...storedFields({ ...request, warframeId: request.itemId }, result),
+    calculationVersion: AMP_CALCULATION_VERSION,
+  };
+}
+
+/** Creates a new private Amp (Operator) build owned by `uid`. Returns its id. */
+export async function createAmpBuild(
+  uid: string,
+  request: SaveAmpBuildRequest,
+  result: SaveCheck,
+): Promise<string> {
+  const checked = checkAmpBeforeSave(request, result);
+  const ref = doc(collection(getFirebase().db, BUILDS));
+  await setDoc(ref, {
+    ...storedAmpFields(checked, result),
+    id: ref.id,
+    ownerId: uid,
+    kind: "amp",
+    itemId: checked.itemId,
+    createdAt: serverTimestamp(),
+  });
+  return ref.id;
+}
+
+/** Overwrites the editable fields of an Amp build. Rules keep owner, id, kind and prism fixed. */
+export async function updateAmpBuild(
+  buildId: string,
+  request: SaveAmpBuildRequest,
+  result: SaveCheck,
+): Promise<void> {
+  const checked = checkAmpBeforeSave(request, result);
+  await updateDoc(doc(getFirebase().db, BUILDS, buildId), storedAmpFields(checked, result));
+}
+
 /** Deletes a build together with its public copy, if it was shared. */
 export async function deleteBuild(buildId: string): Promise<void> {
   const { db } = getFirebase();
@@ -313,7 +363,9 @@ function toAnyModel(data: DocumentData): SavedBuild | null {
           ? SavedNecramechBuildSchema
           : data.kind === "k-drive"
             ? SavedKDriveBuildSchema
-            : SavedWeaponBuildSchema;
+            : data.kind === "amp"
+              ? SavedAmpBuildSchema
+              : SavedWeaponBuildSchema;
   const parsed = schema.safeParse(withMillis(data));
   return parsed.success ? parsed.data : null;
 }
@@ -383,6 +435,12 @@ export async function getMyArchwingBuild(buildId: string): Promise<SavedArchwing
 export async function getMyNecramechBuild(buildId: string): Promise<SavedNecramechBuild | null> {
   const build = await getMySavedBuild(buildId);
   return build && "kind" in build && build.kind === "necramech" ? build : null;
+}
+
+/** Null when the build is missing, isn't an Amp build or isn't the player's. */
+export async function getMyAmpBuild(buildId: string): Promise<SavedAmpBuild | null> {
+  const build = await getMySavedBuild(buildId);
+  return build && "kind" in build && build.kind === "amp" ? build : null;
 }
 
 /** A readable message for a failed save or delete. */

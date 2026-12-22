@@ -50,7 +50,8 @@ service cloud.firestore {
         && (!('remix' in d) || (d.remix == true && 'basedOn' in d))
         && !('riven' in d.configuration)
         && !('modular' in d.configuration)
-        && !('weaponParts' in d.configuration);
+        && !('weaponParts' in d.configuration)
+        && !('amp' in d.configuration);
     }
 
     // Weapons, companions, Archwings and Necramechs have no Archon Shard slots. Credit works as
@@ -59,20 +60,25 @@ service cloud.firestore {
     // arcanes or Riven yet.
     // Only companion builds carry `modular` (a MOA's or Hound's parts), and only primary,
     // secondary and melee builds `weaponParts` (a Kitgun's or Zaw's parts, V0.6 step 15).
+    // Amp builds (V0.6 step 17) carry `amp` (scaffold, brace, Focus school) and up to four
+    // arcanes, but no Riven, and are shared only in a loadout.
     function weaponBuild(d) {
       return d.keys().hasOnly(buildFields().concat(['kind', 'itemId', 'basedOn', 'remix']))
         && d.keys().hasAll(buildFields().concat(['kind', 'itemId']))
         && d.kind in ['primary', 'secondary', 'melee', 'arch-gun', 'arch-melee', 'companion',
-                      'archwing', 'necramech', 'k-drive']
+                      'archwing', 'necramech', 'k-drive', 'amp']
         && shortString(d.itemId, 128)
         && (!('basedOn' in d) || shortString(d.basedOn, 128))
         && (!('remix' in d) || (d.remix == true && 'basedOn' in d))
         && d.configuration.shards.size() == 0
         && (d.kind == 'companion' || !('modular' in d.configuration))
         && (d.kind in ['primary', 'secondary', 'melee'] || !('weaponParts' in d.configuration))
+        && (d.kind == 'amp' || !('amp' in d.configuration))
+        && (d.kind != 'amp' || !('riven' in d.configuration))
         && (!(d.kind in ['companion', 'archwing', 'necramech', 'k-drive', 'arch-gun', 'arch-melee'])
           || (d.configuration.arcanes.size() == 0 && !('riven' in d.configuration)))
-        && (!(d.kind in ['companion', 'archwing', 'necramech', 'k-drive']) || !('basedOn' in d));
+        && (!(d.kind in ['companion', 'archwing', 'necramech', 'k-drive', 'amp'])
+          || !('basedOn' in d));
     }
 
     function shortString(value, max) {
@@ -114,13 +120,25 @@ service cloud.firestore {
         && p.get('link', '') is string && p.get('link', '').size() <= 128;
     }
 
+    // An Amp's scaffold and brace (part ids) and the Operator's Focus school, if chosen.
+    // Which parts go together is checked by the engine.
+    function validAmp(a) {
+      return a is map
+        && a.keys().hasOnly(['scaffold', 'brace', 'focusSchool'])
+        && a.keys().hasAll(['scaffold', 'brace', 'focusSchool'])
+        && shortString(a.scaffold, 128)
+        && shortString(a.brace, 128)
+        && (a.focusSchool == null || shortString(a.focusSchool, 128));
+    }
+
     function validConfiguration(c) {
       return c is map
         && c.keys().hasOnly(['orokinReactor', 'slots', 'shards', 'arcanes', 'riven', 'modular',
-                             'weaponParts'])
+                             'weaponParts', 'amp'])
         && (!('riven' in c) || validRiven(c.riven))
         && (!('modular' in c) || validModular(c.modular))
         && (!('weaponParts' in c) || validWeaponParts(c.weaponParts))
+        && (!('amp' in c) || validAmp(c.amp))
         && c.keys().hasAll(['orokinReactor', 'slots', 'shards', 'arcanes'])
         && c.orokinReactor is bool
         && c.slots is list && c.slots.size() <= 32
@@ -190,7 +208,8 @@ service cloud.firestore {
     }
 
     function loadoutMoreSlots() {
-      return ['heavyWeapon', 'archwing', 'archGun', 'archMelee', 'necramech', 'kdrive'];
+      return ['heavyWeapon', 'archwing', 'archGun', 'archMelee', 'necramech', 'kdrive',
+              'operator'];
     }
 
     function optionalId(m, key) {
@@ -211,7 +230,8 @@ service cloud.firestore {
         && optionalId(b, 'archGun')
         && optionalId(b, 'archMelee')
         && optionalId(b, 'necramech')
-        && optionalId(b, 'kdrive');
+        && optionalId(b, 'kdrive')
+        && optionalId(b, 'operator');
     }
 
     function validLoadout(d) {
@@ -517,11 +537,11 @@ service cloud.firestore {
     // read one; only the author's own are listed. Each piece must be the author's own saved
     // build, unchanged and problem-free. That's up to six reads; with the profile, block and
     // activity checks it's ten, the most rules allow in one write. The heavy weapon and the
-    // Archwing, Necramech and K-Drive pieces (V0.6) go in more/pieces, written in the same
-    // batch: up to six reads and the shared loadout itself, seven. The batch reads at most
-    // seventeen of the twenty documents rules allow.
+    // Archwing, Necramech, K-Drive and Operator pieces (V0.6) go in more/pieces, written in the
+    // same batch: up to seven reads and the shared loadout itself, eight. The batch reads at
+    // most eighteen of the twenty documents rules allow.
 
-    // Kept short: rules stop after a set number of steps, and this runs up to six times.
+    // Kept short: rules stop after a set number of steps, and this runs up to seven times.
     function copiesLoadoutPiece(p) {
       let saved = get(/databases/$(database)/documents/builds/$(p.buildId)).data;
       return p.keys().size() == 8
@@ -613,7 +633,8 @@ service cloud.firestore {
         && optionalPiece(d.pieces, 'archGun')
         && optionalPiece(d.pieces, 'archMelee')
         && optionalPiece(d.pieces, 'necramech')
-        && optionalPiece(d.pieces, 'kdrive');
+        && optionalPiece(d.pieces, 'kdrive')
+        && optionalPiece(d.pieces, 'operator');
     }
 
     // For moderators: every comment by a player, also under builds no longer shared.

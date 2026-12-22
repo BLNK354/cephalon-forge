@@ -1,4 +1,5 @@
 import type {
+  AmpCatalog,
   ArchwingCatalog,
   CompanionCatalog,
   EngineCatalog,
@@ -8,6 +9,9 @@ import type {
   WeaponCatalog,
 } from "@cephalon-forge/build-engine";
 import {
+  ampParts,
+  focusSchools,
+  operatorArcanes,
   arcanes,
   archwingMods,
   archwings,
@@ -66,6 +70,13 @@ export const necramechEngineCatalog: NecramechCatalog = {
 export const kdriveEngineCatalog: KDriveCatalog = {
   kdrives: new Map(kdrives.map((k) => [k.id, k])),
   kdriveMods: new Map(kdriveMods.map((m) => [m.id, m])),
+};
+
+/** Every Amp part, Operator and Amp arcane, and Focus school. Small enough to send to browsers. */
+export const ampEngineCatalog: AmpCatalog = {
+  parts: new Map(ampParts.map((p) => [p.id, p])),
+  arcanes: new Map(operatorArcanes.map((a) => [a.id, a])),
+  schools: new Map(focusSchools.map((s) => [s.id, s])),
 };
 
 /** Everything a loadout can hold. Server only. */

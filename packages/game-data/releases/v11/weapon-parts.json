@@ -1,0 +1,1122 @@
+[
+  {
+    "id": "arcroid",
+    "name": "Arcroid",
+    "modular": "kitgun",
+    "part": "loader",
+    "slot": null,
+    "hands": null,
+    "damage": 0,
+    "speed": 0,
+    "criticalChance": 0.03,
+    "criticalMultiplier": 0,
+    "statusChance": 0.03,
+    "magazineTier": "med",
+    "reloadTime": 1.5,
+    "wikiUrl": "https://wiki.warframe.com/w/Arcroid",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "Module:Modular/data#Kitgun/Loader/Arcroid"
+    }
+  },
+  {
+    "id": "bashrack",
+    "name": "Bashrack",
+    "modular": "kitgun",
+    "part": "loader",
+    "slot": null,
+    "hands": null,
+    "damage": 0,
+    "speed": 0,
+    "criticalChance": 0.07,
+    "criticalMultiplier": 0.1,
+    "statusChance": -0.04,
+    "magazineTier": "high",
+    "reloadTime": 1.7,
+    "wikiUrl": "https://wiki.warframe.com/w/Bashrack",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "Module:Modular/data#Kitgun/Loader/Bashrack"
+    }
+  },
+  {
+    "id": "bellows",
+    "name": "Bellows",
+    "modular": "kitgun",
+    "part": "loader",
+    "slot": null,
+    "hands": null,
+    "damage": 0,
+    "speed": 0,
+    "criticalChance": 0,
+    "criticalMultiplier": 0,
+    "statusChance": 0,
+    "magazineTier": "highest",
+    "reloadTime": 2.1,
+    "wikiUrl": "https://wiki.warframe.com/w/Bellows",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "Module:Modular/data#Kitgun/Loader/Bellows"
+    }
+  },
+  {
+    "id": "brash",
+    "name": "Brash",
+    "modular": "kitgun",
+    "part": "grip",
+    "slot": "primary",
+    "hands": null,
+    "damage": 0,
+    "speed": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "criticalChance": 0,
+    "criticalMultiplier": 0,
+    "statusChance": 0,
+    "wikiUrl": "https://wiki.warframe.com/w/Brash",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "Module:Modular/data#Kitgun/Grip/Brash"
+    }
+  },
+  {
+    "id": "deepbreath",
+    "name": "Deepbreath",
+    "modular": "kitgun",
+    "part": "loader",
+    "slot": null,
+    "hands": null,
+    "damage": 0,
+    "speed": 0,
+    "criticalChance": 0,
+    "criticalMultiplier": 0,
+    "statusChance": 0,
+    "magazineTier": "high",
+    "reloadTime": 1.7,
+    "wikiUrl": "https://wiki.warframe.com/w/Deepbreath",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "Module:Modular/data#Kitgun/Loader/Deepbreath"
+    }
+  },
+  {
+    "id": "ekwana-ii-jai",
+    "name": "Ekwana II Jai",
+    "modular": "zaw",
+    "slot": null,
+    "criticalMultiplier": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "part": "link",
+    "hands": null,
+    "damage": -4,
+    "speed": 0.083,
+    "criticalChance": -0.08,
+    "statusChance": 0.14,
+    "wikiUrl": "https://wiki.warframe.com/w/Ekwana_II_Jai",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceSpeedIStatusII"
+    }
+  },
+  {
+    "id": "ekwana-ii-ruhang",
+    "name": "Ekwana II Ruhang",
+    "modular": "zaw",
+    "slot": null,
+    "criticalMultiplier": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "part": "link",
+    "hands": null,
+    "damage": 14,
+    "speed": -0.067,
+    "criticalChance": -0.08,
+    "statusChance": 0.14,
+    "wikiUrl": "https://wiki.warframe.com/w/Ekwana_II_Ruhang",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceDamageIStatusII"
+    }
+  },
+  {
+    "id": "ekwana-jai",
+    "name": "Ekwana Jai",
+    "modular": "zaw",
+    "slot": null,
+    "criticalMultiplier": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "part": "link",
+    "hands": null,
+    "damage": -4,
+    "speed": 0.083,
+    "criticalChance": -0.04,
+    "statusChance": 0.07,
+    "wikiUrl": "https://wiki.warframe.com/w/Ekwana_Jai",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceSpeedIStatusI"
+    }
+  },
+  {
+    "id": "ekwana-jai-ii",
+    "name": "Ekwana Jai II",
+    "modular": "zaw",
+    "slot": null,
+    "criticalMultiplier": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "part": "link",
+    "hands": null,
+    "damage": -8,
+    "speed": 0.167,
+    "criticalChance": -0.04,
+    "statusChance": 0.07,
+    "wikiUrl": "https://wiki.warframe.com/w/Ekwana_Jai_II",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceSpeedIIStatusI"
+    }
+  },
+  {
+    "id": "ekwana-ruhang",
+    "name": "Ekwana Ruhang",
+    "modular": "zaw",
+    "slot": null,
+    "criticalMultiplier": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "part": "link",
+    "hands": null,
+    "damage": 14,
+    "speed": -0.067,
+    "criticalChance": -0.04,
+    "statusChance": 0.07,
+    "wikiUrl": "https://wiki.warframe.com/w/Ekwana_Ruhang",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceDamageIStatusI"
+    }
+  },
+  {
+    "id": "ekwana-ruhang-ii",
+    "name": "Ekwana Ruhang II",
+    "modular": "zaw",
+    "slot": null,
+    "criticalMultiplier": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "part": "link",
+    "hands": null,
+    "damage": 28,
+    "speed": -0.133,
+    "criticalChance": -0.04,
+    "statusChance": 0.07,
+    "wikiUrl": "https://wiki.warframe.com/w/Ekwana_Ruhang_II",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceDamageIIStatusI"
+    }
+  },
+  {
+    "id": "flutterfire",
+    "name": "Flutterfire",
+    "modular": "kitgun",
+    "part": "loader",
+    "slot": null,
+    "hands": null,
+    "damage": 0,
+    "speed": 0,
+    "criticalChance": -0.08,
+    "criticalMultiplier": -0.3,
+    "statusChance": 0.14,
+    "magazineTier": "low",
+    "reloadTime": 1.3,
+    "wikiUrl": "https://wiki.warframe.com/w/Flutterfire",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "Module:Modular/data#Kitgun/Loader/Flutterfire"
+    }
+  },
+  {
+    "id": "gibber",
+    "name": "Gibber",
+    "modular": "kitgun",
+    "part": "grip",
+    "slot": "secondary",
+    "hands": null,
+    "damage": 0,
+    "speed": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "criticalChance": 0,
+    "criticalMultiplier": 0,
+    "statusChance": 0,
+    "wikiUrl": "https://wiki.warframe.com/w/Gibber",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "Module:Modular/data#Kitgun/Grip/Gibber"
+    }
+  },
+  {
+    "id": "haymaker",
+    "name": "Haymaker",
+    "modular": "kitgun",
+    "part": "grip",
+    "slot": "secondary",
+    "hands": null,
+    "damage": 0,
+    "speed": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "criticalChance": 0,
+    "criticalMultiplier": 0,
+    "statusChance": 0,
+    "wikiUrl": "https://wiki.warframe.com/w/Haymaker",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "Module:Modular/data#Kitgun/Grip/Haymaker"
+    }
+  },
+  {
+    "id": "jai",
+    "name": "Jai",
+    "modular": "zaw",
+    "slot": null,
+    "criticalMultiplier": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "part": "link",
+    "hands": null,
+    "damage": -4,
+    "speed": 0.083,
+    "criticalChance": 0,
+    "statusChance": 0,
+    "wikiUrl": "https://wiki.warframe.com/w/Jai",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceSpeedI"
+    }
+  },
+  {
+    "id": "jai-ii",
+    "name": "Jai II",
+    "modular": "zaw",
+    "slot": null,
+    "criticalMultiplier": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "part": "link",
+    "hands": null,
+    "damage": -8,
+    "speed": 0.167,
+    "criticalChance": 0,
+    "statusChance": 0,
+    "wikiUrl": "https://wiki.warframe.com/w/Jai_II",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceSpeedII"
+    }
+  },
+  {
+    "id": "jayap",
+    "name": "Jayap",
+    "modular": "zaw",
+    "slot": null,
+    "criticalMultiplier": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "part": "grip",
+    "hands": "two-handed",
+    "damage": 0,
+    "speed": 0.917,
+    "criticalChance": 0,
+    "statusChance": 0,
+    "wikiUrl": "https://wiki.warframe.com/w/Jayap",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Handle/HandleFive"
+    }
+  },
+  {
+    "id": "killstream",
+    "name": "Killstream",
+    "modular": "kitgun",
+    "part": "loader",
+    "slot": null,
+    "hands": null,
+    "damage": 0,
+    "speed": 0,
+    "criticalChance": 0.14,
+    "criticalMultiplier": 0.3,
+    "statusChance": -0.08,
+    "magazineTier": "low",
+    "reloadTime": 1.3,
+    "wikiUrl": "https://wiki.warframe.com/w/Killstream",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "Module:Modular/data#Kitgun/Loader/Killstream"
+    }
+  },
+  {
+    "id": "korb",
+    "name": "Korb",
+    "modular": "zaw",
+    "slot": null,
+    "criticalMultiplier": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "part": "grip",
+    "hands": "one-handed",
+    "damage": 28,
+    "speed": 0.783,
+    "criticalChance": 0,
+    "statusChance": 0,
+    "wikiUrl": "https://wiki.warframe.com/w/Korb",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Ostron/Melee/ModularMelee02/Handle/HandleNine"
+    }
+  },
+  {
+    "id": "kroostra",
+    "name": "Kroostra",
+    "modular": "zaw",
+    "slot": null,
+    "criticalMultiplier": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "part": "grip",
+    "hands": "two-handed",
+    "damage": 14,
+    "speed": 0.85,
+    "criticalChance": 0,
+    "statusChance": 0,
+    "wikiUrl": "https://wiki.warframe.com/w/Kroostra",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Handle/HandleSix"
+    }
+  },
+  {
+    "id": "kwath",
+    "name": "Kwath",
+    "modular": "zaw",
+    "slot": null,
+    "criticalMultiplier": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "part": "grip",
+    "hands": "one-handed",
+    "damage": 14,
+    "speed": 0.85,
+    "criticalChance": 0,
+    "statusChance": 0,
+    "wikiUrl": "https://wiki.warframe.com/w/Kwath",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Handle/HandleThree"
+    }
+  },
+  {
+    "id": "laka",
+    "name": "Laka",
+    "modular": "zaw",
+    "slot": null,
+    "criticalMultiplier": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "part": "grip",
+    "hands": "one-handed",
+    "damage": 0,
+    "speed": 0.917,
+    "criticalChance": 0,
+    "statusChance": 0,
+    "wikiUrl": "https://wiki.warframe.com/w/Laka",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Handle/HandleTwo"
+    }
+  },
+  {
+    "id": "lovetap",
+    "name": "Lovetap",
+    "modular": "kitgun",
+    "part": "grip",
+    "slot": "secondary",
+    "hands": null,
+    "damage": 0,
+    "speed": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "criticalChance": 0,
+    "criticalMultiplier": 0,
+    "statusChance": 0,
+    "wikiUrl": "https://wiki.warframe.com/w/Lovetap",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "Module:Modular/data#Kitgun/Grip/Lovetap"
+    }
+  },
+  {
+    "id": "macro-arcroid",
+    "name": "Macro Arcroid",
+    "modular": "kitgun",
+    "part": "loader",
+    "slot": null,
+    "hands": null,
+    "damage": 0,
+    "speed": 0,
+    "criticalChance": 0,
+    "criticalMultiplier": 0,
+    "statusChance": 0,
+    "magazineTier": "giga-highest",
+    "reloadTime": 3.1,
+    "wikiUrl": "https://wiki.warframe.com/w/Macro_Arcroid",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "Module:Modular/data#Kitgun/Loader/Macro Arcroid"
+    }
+  },
+  {
+    "id": "macro-thymoid",
+    "name": "Macro Thymoid",
+    "modular": "kitgun",
+    "part": "loader",
+    "slot": null,
+    "hands": null,
+    "damage": 0,
+    "speed": 0,
+    "criticalChance": 0.03,
+    "criticalMultiplier": 0,
+    "statusChance": 0.03,
+    "magazineTier": "mega-highest",
+    "reloadTime": 2.9,
+    "wikiUrl": "https://wiki.warframe.com/w/Macro_Thymoid",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "Module:Modular/data#Kitgun/Loader/Macro Thymoid"
+    }
+  },
+  {
+    "id": "palmaris",
+    "name": "Palmaris",
+    "modular": "kitgun",
+    "part": "grip",
+    "slot": "primary",
+    "hands": null,
+    "damage": 0,
+    "speed": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "criticalChance": 0,
+    "criticalMultiplier": 0,
+    "statusChance": 0,
+    "wikiUrl": "https://wiki.warframe.com/w/Palmaris",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "Module:Modular/data#Kitgun/Grip/Palmaris"
+    }
+  },
+  {
+    "id": "peye",
+    "name": "Peye",
+    "modular": "zaw",
+    "slot": null,
+    "criticalMultiplier": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "part": "grip",
+    "hands": "one-handed",
+    "damage": -4,
+    "speed": 1,
+    "criticalChance": 0,
+    "statusChance": 0,
+    "wikiUrl": "https://wiki.warframe.com/w/Peye",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Handle/HandleOne"
+    }
+  },
+  {
+    "id": "plague-akwin",
+    "name": "Plague Akwin",
+    "modular": "zaw",
+    "slot": null,
+    "criticalMultiplier": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "part": "grip",
+    "hands": "one-handed",
+    "damage": -2,
+    "speed": 0.95,
+    "criticalChance": 0,
+    "statusChance": 0,
+    "wikiUrl": "https://wiki.warframe.com/w/Plague_Akwin",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Ostron/Melee/ModularMeleeInfested/Handles/InfestedHandleOne"
+    }
+  },
+  {
+    "id": "plague-bokwin",
+    "name": "Plague Bokwin",
+    "modular": "zaw",
+    "slot": null,
+    "criticalMultiplier": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "part": "grip",
+    "hands": "two-handed",
+    "damage": 7,
+    "speed": 0.883,
+    "criticalChance": 0,
+    "statusChance": 0,
+    "wikiUrl": "https://wiki.warframe.com/w/Plague_Bokwin",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Ostron/Melee/ModularMeleeInfested/Handles/InfestedHandleTwo"
+    }
+  },
+  {
+    "id": "ramble",
+    "name": "Ramble",
+    "modular": "kitgun",
+    "part": "grip",
+    "slot": "secondary",
+    "hands": null,
+    "damage": 0,
+    "speed": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "criticalChance": 0,
+    "criticalMultiplier": 0,
+    "statusChance": 0,
+    "wikiUrl": "https://wiki.warframe.com/w/Ramble",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "Module:Modular/data#Kitgun/Grip/Ramble"
+    }
+  },
+  {
+    "id": "ramflare",
+    "name": "Ramflare",
+    "modular": "kitgun",
+    "part": "loader",
+    "slot": null,
+    "hands": null,
+    "damage": 0,
+    "speed": 0,
+    "criticalChance": -0.08,
+    "criticalMultiplier": -0.3,
+    "statusChance": 0.14,
+    "magazineTier": "high",
+    "reloadTime": 1.7,
+    "wikiUrl": "https://wiki.warframe.com/w/Ramflare",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "Module:Modular/data#Kitgun/Loader/Ramflare"
+    }
+  },
+  {
+    "id": "ruhang",
+    "name": "Ruhang",
+    "modular": "zaw",
+    "slot": null,
+    "criticalMultiplier": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "part": "link",
+    "hands": null,
+    "damage": 14,
+    "speed": -0.067,
+    "criticalChance": 0,
+    "statusChance": 0,
+    "wikiUrl": "https://wiki.warframe.com/w/Ruhang",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceDamageI"
+    }
+  },
+  {
+    "id": "ruhang-ii",
+    "name": "Ruhang II",
+    "modular": "zaw",
+    "slot": null,
+    "criticalMultiplier": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "part": "link",
+    "hands": null,
+    "damage": 28,
+    "speed": -0.133,
+    "criticalChance": 0,
+    "statusChance": 0,
+    "wikiUrl": "https://wiki.warframe.com/w/Ruhang_II",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceDamageII"
+    }
+  },
+  {
+    "id": "seekalla",
+    "name": "Seekalla",
+    "modular": "zaw",
+    "slot": null,
+    "criticalMultiplier": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "part": "grip",
+    "hands": "two-handed",
+    "damage": -4,
+    "speed": 1,
+    "criticalChance": 0,
+    "statusChance": 0,
+    "wikiUrl": "https://wiki.warframe.com/w/Seekalla",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Handle/HandleFour"
+    }
+  },
+  {
+    "id": "shrewd",
+    "name": "Shrewd",
+    "modular": "kitgun",
+    "part": "grip",
+    "slot": "primary",
+    "hands": null,
+    "damage": 0,
+    "speed": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "criticalChance": 0,
+    "criticalMultiplier": 0,
+    "statusChance": 0,
+    "wikiUrl": "https://wiki.warframe.com/w/Shrewd",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "Module:Modular/data#Kitgun/Grip/Shrewd"
+    }
+  },
+  {
+    "id": "shtung",
+    "name": "Shtung",
+    "modular": "zaw",
+    "slot": null,
+    "criticalMultiplier": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "part": "grip",
+    "hands": "two-handed",
+    "damage": 28,
+    "speed": 0.783,
+    "criticalChance": 0,
+    "statusChance": 0,
+    "wikiUrl": "https://wiki.warframe.com/w/Shtung",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Ostron/Melee/ModularMelee02/Handle/HandleTen"
+    }
+  },
+  {
+    "id": "slap",
+    "name": "Slap",
+    "modular": "kitgun",
+    "part": "loader",
+    "slot": null,
+    "hands": null,
+    "damage": 0,
+    "speed": 0,
+    "criticalChance": 0,
+    "criticalMultiplier": 0,
+    "statusChance": 0,
+    "magazineTier": "low",
+    "reloadTime": 1.3,
+    "wikiUrl": "https://wiki.warframe.com/w/Slap",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "Module:Modular/data#Kitgun/Loader/Slap"
+    }
+  },
+  {
+    "id": "slapneedle",
+    "name": "Slapneedle",
+    "modular": "kitgun",
+    "part": "loader",
+    "slot": null,
+    "hands": null,
+    "damage": 0,
+    "speed": 0,
+    "criticalChance": 0.07,
+    "criticalMultiplier": 0.1,
+    "statusChance": -0.04,
+    "magazineTier": "low",
+    "reloadTime": 1.3,
+    "wikiUrl": "https://wiki.warframe.com/w/Slapneedle",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "Module:Modular/data#Kitgun/Loader/Slapneedle"
+    }
+  },
+  {
+    "id": "sparkfire",
+    "name": "Sparkfire",
+    "modular": "kitgun",
+    "part": "loader",
+    "slot": null,
+    "hands": null,
+    "damage": 0,
+    "speed": 0,
+    "criticalChance": -0.04,
+    "criticalMultiplier": -0.1,
+    "statusChance": 0.07,
+    "magazineTier": "high",
+    "reloadTime": 1.7,
+    "wikiUrl": "https://wiki.warframe.com/w/Sparkfire",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "Module:Modular/data#Kitgun/Loader/Sparkfire"
+    }
+  },
+  {
+    "id": "splat",
+    "name": "Splat",
+    "modular": "kitgun",
+    "part": "loader",
+    "slot": null,
+    "hands": null,
+    "damage": 0,
+    "speed": 0,
+    "criticalChance": 0.14,
+    "criticalMultiplier": 0.3,
+    "statusChance": -0.08,
+    "magazineTier": "high",
+    "reloadTime": 1.7,
+    "wikiUrl": "https://wiki.warframe.com/w/Splat",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "Module:Modular/data#Kitgun/Loader/Splat"
+    }
+  },
+  {
+    "id": "steadyslam",
+    "name": "Steadyslam",
+    "modular": "kitgun",
+    "part": "grip",
+    "slot": "primary",
+    "hands": null,
+    "damage": 0,
+    "speed": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "criticalChance": 0,
+    "criticalMultiplier": 0,
+    "statusChance": 0,
+    "wikiUrl": "https://wiki.warframe.com/w/Steadyslam",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "Module:Modular/data#Kitgun/Grip/Steadyslam"
+    }
+  },
+  {
+    "id": "stitch",
+    "name": "Stitch",
+    "modular": "kitgun",
+    "part": "loader",
+    "slot": null,
+    "hands": null,
+    "damage": 0,
+    "speed": 0,
+    "criticalChance": 0.07,
+    "criticalMultiplier": 0.1,
+    "statusChance": -0.04,
+    "magazineTier": "highest",
+    "reloadTime": 2.1,
+    "wikiUrl": "https://wiki.warframe.com/w/Stitch",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "Module:Modular/data#Kitgun/Loader/Stitch"
+    }
+  },
+  {
+    "id": "swiftfire",
+    "name": "Swiftfire",
+    "modular": "kitgun",
+    "part": "loader",
+    "slot": null,
+    "hands": null,
+    "damage": 0,
+    "speed": 0,
+    "criticalChance": -0.04,
+    "criticalMultiplier": -0.1,
+    "statusChance": 0.07,
+    "magazineTier": "low",
+    "reloadTime": 1.3,
+    "wikiUrl": "https://wiki.warframe.com/w/Swiftfire",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "Module:Modular/data#Kitgun/Loader/Swiftfire"
+    }
+  },
+  {
+    "id": "thunderdrum",
+    "name": "Thunderdrum",
+    "modular": "kitgun",
+    "part": "loader",
+    "slot": null,
+    "hands": null,
+    "damage": 0,
+    "speed": 0,
+    "criticalChance": -0.04,
+    "criticalMultiplier": -0.1,
+    "statusChance": 0.07,
+    "magazineTier": "highest",
+    "reloadTime": 2.1,
+    "wikiUrl": "https://wiki.warframe.com/w/Thunderdrum",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "Module:Modular/data#Kitgun/Loader/Thunderdrum"
+    }
+  },
+  {
+    "id": "thymoid",
+    "name": "Thymoid",
+    "modular": "kitgun",
+    "part": "loader",
+    "slot": null,
+    "hands": null,
+    "damage": 0,
+    "speed": 0,
+    "criticalChance": 0,
+    "criticalMultiplier": 0,
+    "statusChance": 0,
+    "magazineTier": "super-highest",
+    "reloadTime": 2.3,
+    "wikiUrl": "https://wiki.warframe.com/w/Thymoid",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "Module:Modular/data#Kitgun/Loader/Thymoid"
+    }
+  },
+  {
+    "id": "tremor",
+    "name": "Tremor",
+    "modular": "kitgun",
+    "part": "grip",
+    "slot": "primary",
+    "hands": null,
+    "damage": 0,
+    "speed": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "criticalChance": 0,
+    "criticalMultiplier": 0,
+    "statusChance": 0,
+    "wikiUrl": "https://wiki.warframe.com/w/Tremor",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "Module:Modular/data#Kitgun/Grip/Tremor"
+    }
+  },
+  {
+    "id": "ulnaris",
+    "name": "Ulnaris",
+    "modular": "kitgun",
+    "part": "grip",
+    "slot": "secondary",
+    "hands": null,
+    "damage": 0,
+    "speed": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "criticalChance": 0,
+    "criticalMultiplier": 0,
+    "statusChance": 0,
+    "wikiUrl": "https://wiki.warframe.com/w/Ulnaris",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "Module:Modular/data#Kitgun/Grip/Ulnaris"
+    }
+  },
+  {
+    "id": "vargeet-ii-jai",
+    "name": "Vargeet II Jai",
+    "modular": "zaw",
+    "slot": null,
+    "criticalMultiplier": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "part": "link",
+    "hands": null,
+    "damage": -4,
+    "speed": 0.083,
+    "criticalChance": 0.14,
+    "statusChance": -0.08,
+    "wikiUrl": "https://wiki.warframe.com/w/Vargeet_II_Jai",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceSpeedICritII"
+    }
+  },
+  {
+    "id": "vargeet-ii-ruhang",
+    "name": "Vargeet II Ruhang",
+    "modular": "zaw",
+    "slot": null,
+    "criticalMultiplier": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "part": "link",
+    "hands": null,
+    "damage": 14,
+    "speed": -0.067,
+    "criticalChance": 0.14,
+    "statusChance": -0.08,
+    "wikiUrl": "https://wiki.warframe.com/w/Vargeet_II_Ruhang",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceDamageICritII"
+    }
+  },
+  {
+    "id": "vargeet-jai",
+    "name": "Vargeet Jai",
+    "modular": "zaw",
+    "slot": null,
+    "criticalMultiplier": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "part": "link",
+    "hands": null,
+    "damage": -4,
+    "speed": 0.083,
+    "criticalChance": 0.07,
+    "statusChance": -0.04,
+    "wikiUrl": "https://wiki.warframe.com/w/Vargeet_Jai",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceSpeedICritI"
+    }
+  },
+  {
+    "id": "vargeet-jai-ii",
+    "name": "Vargeet Jai II",
+    "modular": "zaw",
+    "slot": null,
+    "criticalMultiplier": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "part": "link",
+    "hands": null,
+    "damage": -8,
+    "speed": 0.167,
+    "criticalChance": 0.07,
+    "statusChance": -0.04,
+    "wikiUrl": "https://wiki.warframe.com/w/Vargeet_Jai_II",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceSpeedIICritI"
+    }
+  },
+  {
+    "id": "vargeet-ruhang",
+    "name": "Vargeet Ruhang",
+    "modular": "zaw",
+    "slot": null,
+    "criticalMultiplier": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "part": "link",
+    "hands": null,
+    "damage": 14,
+    "speed": -0.067,
+    "criticalChance": 0.07,
+    "statusChance": -0.04,
+    "wikiUrl": "https://wiki.warframe.com/w/Vargeet_Ruhang",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceDamageICritI"
+    }
+  },
+  {
+    "id": "vargeet-ruhang-ii",
+    "name": "Vargeet Ruhang II",
+    "modular": "zaw",
+    "slot": null,
+    "criticalMultiplier": 0,
+    "magazineTier": null,
+    "reloadTime": null,
+    "part": "link",
+    "hands": null,
+    "damage": 28,
+    "speed": -0.133,
+    "criticalChance": 0.07,
+    "statusChance": -0.04,
+    "wikiUrl": "https://wiki.warframe.com/w/Vargeet_Ruhang_II",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Ostron/Melee/ModularMelee01/Balance/BalanceDamageIICritI"
+    }
+  },
+  {
+    "id": "zip",
+    "name": "Zip",
+    "modular": "kitgun",
+    "part": "loader",
+    "slot": null,
+    "hands": null,
+    "damage": 0,
+    "speed": 0,
+    "criticalChance": 0,
+    "criticalMultiplier": 0,
+    "statusChance": 0,
+    "magazineTier": "lowest",
+    "reloadTime": 0.9,
+    "wikiUrl": "https://wiki.warframe.com/w/Zip",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "Module:Modular/data#Kitgun/Loader/Zip"
+    }
+  },
+  {
+    "id": "zipfire",
+    "name": "Zipfire",
+    "modular": "kitgun",
+    "part": "loader",
+    "slot": null,
+    "hands": null,
+    "damage": 0,
+    "speed": 0,
+    "criticalChance": -0.04,
+    "criticalMultiplier": -0.1,
+    "statusChance": 0.07,
+    "magazineTier": "lowest",
+    "reloadTime": 0.9,
+    "wikiUrl": "https://wiki.warframe.com/w/Zipfire",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "Module:Modular/data#Kitgun/Loader/Zipfire"
+    }
+  },
+  {
+    "id": "zipneedle",
+    "name": "Zipneedle",
+    "modular": "kitgun",
+    "part": "loader",
+    "slot": null,
+    "hands": null,
+    "damage": 0,
+    "speed": 0,
+    "criticalChance": 0.07,
+    "criticalMultiplier": 0.1,
+    "statusChance": -0.04,
+    "magazineTier": "lowest",
+    "reloadTime": 0.9,
+    "wikiUrl": "https://wiki.warframe.com/w/Zipneedle",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "Module:Modular/data#Kitgun/Loader/Zipneedle"
+    }
+  }
+]

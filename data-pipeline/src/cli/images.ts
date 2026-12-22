@@ -178,6 +178,18 @@ const jobs: Job[] = [
     imageName: mods.get(m.source.uniqueName),
     size: 192,
   })),
+  ...catalog.ampParts.map((p) => ({
+    folder: "amp-parts",
+    id: p.id,
+    imageName: miscImages.get(p.source.uniqueName),
+    size: 192,
+  })),
+  ...catalog.operatorArcanes.map((a) => ({
+    folder: "operator-arcanes",
+    id: a.id,
+    imageName: arcanes.get(a.source.uniqueName),
+    size: 192,
+  })),
   ...catalog.shards.map((s) => ({
     folder: "shards",
     id: s.id,

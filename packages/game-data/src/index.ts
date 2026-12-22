@@ -5,6 +5,9 @@ import {
   weaponModFits,
   weaponPartFits,
   type Ability,
+  type AmpPart,
+  type FocusSchool,
+  type OperatorArcane,
   type Arcane,
   type Archwing,
   type ArchwingMod,
@@ -52,6 +55,9 @@ export const necramechMods = currentRelease.necramechMods as unknown as Necramec
 export const kdrives = currentRelease.kdrives as unknown as KDrive[];
 export const kdriveParts = currentRelease.kdriveParts as unknown as KDrivePart[];
 export const kdriveMods = currentRelease.kdriveMods as unknown as KDriveMod[];
+export const ampParts = currentRelease.ampParts as unknown as AmpPart[];
+export const operatorArcanes = currentRelease.operatorArcanes as unknown as OperatorArcane[];
+export const focusSchools = currentRelease.focusSchools as unknown as FocusSchool[];
 
 const warframeById = new Map(warframes.map((w) => [w.id, w]));
 const abilityById = new Map(abilities.map((a) => [a.id, a]));
@@ -60,6 +66,7 @@ const companionById = new Map(companions.map((c) => [c.id, c]));
 const archwingById = new Map(archwings.map((a) => [a.id, a]));
 const necramechById = new Map(necramechs.map((n) => [n.id, n]));
 const kdriveById = new Map(kdrives.map((k) => [k.id, k]));
+const ampPartById = new Map(ampParts.map((p) => [p.id, p]));
 
 export function getWarframe(id: string): Warframe | undefined {
   return warframeById.get(id);
@@ -161,4 +168,14 @@ export function getKDrive(id: string): KDrive | undefined {
 /** Every mod that fits this K-Drive (all K-Drive mods fit every K-Drive). */
 export function getModsForKDrive(kdrive: KDrive): KDriveMod[] {
   return kdriveMods.filter((m) => archwingModFits(m, kdrive));
+}
+
+export function getAmpPart(id: string): AmpPart | undefined {
+  return ampPartById.get(id);
+}
+
+/** A prism, as the item an Amp build is for. */
+export function getAmpPrism(id: string): AmpPart | undefined {
+  const part = ampPartById.get(id);
+  return part?.part === "prism" ? part : undefined;
 }

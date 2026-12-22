@@ -419,6 +419,51 @@ describe("companion builds", () => {
     await assertFails(setDoc(ref, kdrive({ kind: "kdrive" })));
   });
 
+  it("saves an Amp build with its parts, Focus school and arcanes, but no Riven or credit", async () => {
+    const amp = { scaffold: "shraksun-scaffold", brace: "certus-brace", focusSchool: "madurai" };
+    const arcanes = [
+      { slotId: "amp-1", arcaneId: "virtuos-strike", rank: 3 },
+      { slotId: "amp-2", arcaneId: "virtuos-shadow", rank: 3 },
+      { slotId: "operator-1", arcaneId: "magus-elevate", rank: 5 },
+      { slotId: "operator-2", arcaneId: "magus-vigor", rank: 5 },
+    ];
+    const ampBuild = (overrides: Record<string, unknown> = {}) =>
+      companionBuild("alice", "amp", {
+        name: "Eidolon Amp",
+        kind: "amp",
+        itemId: "raplak-prism",
+        configuration: config({ arcanes, amp }),
+        ...overrides,
+      });
+    const ref = doc(db("alice"), "builds/amp");
+    await assertSucceeds(setDoc(ref, ampBuild()));
+    await assertSucceeds(
+      setDoc(
+        doc(db("alice"), "builds/amp-2"),
+        ampBuild({ id: "amp-2", configuration: config({ amp: { ...amp, focusSchool: null } }) }),
+      ),
+    );
+    await assertFails(updateDoc(ref, { itemId: "shwaak-prism", updatedAt: serverTimestamp() }));
+    // A new document each time, so each refusal is about the field, not overwriting.
+    const create = (overrides: Record<string, unknown>) =>
+      setDoc(doc(db("alice"), "builds/amp-x"), ampBuild({ id: "amp-x", ...overrides }));
+    // Malformed parts, an Amp on another kind of build, a Riven, credit.
+    await assertFails(create({ configuration: config({ amp: { scaffold: "a" } }) }));
+    await assertFails(create({ configuration: config({ amp: { ...amp, extra: true } }) }));
+    await assertFails(create({ kind: "archwing", configuration: config({ amp }) }));
+    await assertFails(
+      setDoc(
+        doc(db("alice"), "builds/wf-amp"),
+        build("alice", "wf-amp", { configuration: config({ amp }) }),
+      ),
+    );
+    const riven = { polarity: "madurai", rank: 8, drain: 18, stats: [{ statId: "x", value: 1 }] };
+    await assertFails(create({ configuration: config({ amp, riven }) }));
+    await assertFails(create({ basedOn: "shared-1" }));
+    // The same document is fine without them.
+    await assertSucceeds(create({}));
+  });
+
   it("saves a MOA's parts and gilding, and refuses malformed ones", async () => {
     const ref = doc(db("alice"), "builds/moa");
     const modular = {

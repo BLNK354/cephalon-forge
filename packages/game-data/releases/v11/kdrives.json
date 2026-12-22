@@ -1,0 +1,97 @@
+[
+  {
+    "id": "bad-baby",
+    "name": "Bad Baby",
+    "description": "",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "baseStats": {
+      "speed": 18,
+      "boostSpeed": 21,
+      "jumpHeight": 2.5,
+      "jumpChargeTime": 1.5
+    },
+    "polarities": [],
+    "wikiUrl": "https://wiki.warframe.com/w/Bad_Baby",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardSolarisA/HoverboardSolarisADeck"
+    }
+  },
+  {
+    "id": "feverspine",
+    "name": "Feverspine",
+    "description": "",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "baseStats": {
+      "speed": 18,
+      "boostSpeed": 21,
+      "jumpHeight": 2.5,
+      "jumpChargeTime": 1.5
+    },
+    "polarities": [],
+    "wikiUrl": "https://wiki.warframe.com/w/Feverspine",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardInfestedB/HoverboardInfestedBDeck"
+    }
+  },
+  {
+    "id": "flatbelly",
+    "name": "Flatbelly",
+    "description": "",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "baseStats": {
+      "speed": 18,
+      "boostSpeed": 21,
+      "jumpHeight": 2.5,
+      "jumpChargeTime": 1.5
+    },
+    "polarities": [],
+    "wikiUrl": "https://wiki.warframe.com/w/Flatbelly",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusA/HoverboardCorpusADeck"
+    }
+  },
+  {
+    "id": "needlenose",
+    "name": "Needlenose",
+    "description": "",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "baseStats": {
+      "speed": 18,
+      "boostSpeed": 21,
+      "jumpHeight": 2.5,
+      "jumpChargeTime": 1.5
+    },
+    "polarities": [],
+    "wikiUrl": "https://wiki.warframe.com/w/Needlenose",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusB/HoverboardCorpusBDeck"
+    }
+  },
+  {
+    "id": "runway",
+    "name": "Runway",
+    "description": "",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "baseStats": {
+      "speed": 18,
+      "boostSpeed": 21,
+      "jumpHeight": 2.5,
+      "jumpChargeTime": 1.5
+    },
+    "polarities": [],
+    "wikiUrl": "https://wiki.warframe.com/w/Runway",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusC/HoverboardCorpusCDeck"
+    }
+  }
+]

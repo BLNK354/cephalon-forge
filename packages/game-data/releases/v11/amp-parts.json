@@ -1,0 +1,758 @@
+[
+  {
+    "id": "anspatha-brace",
+    "name": "Anspatha Brace",
+    "part": "brace",
+    "description": "+20 Amp energy, and it recharges 15 a second faster.",
+    "fire": null,
+    "bonus": {
+      "energy": 20,
+      "rechargeDelay": 0,
+      "rechargeRate": 15,
+      "criticalChance": 0,
+      "statusChance": 0
+    },
+    "mote": false,
+    "wikiUrl": "https://wiki.warframe.com/w/Anspatha_Brace",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set2/Grip/SentAmpSet2GripPartA"
+    }
+  },
+  {
+    "id": "cantic-prism",
+    "name": "Cantic Prism",
+    "part": "prism",
+    "description": "",
+    "fire": {
+      "trigger": "Burst",
+      "fireRate": 2.67,
+      "energyCost": 3,
+      "chargeTime": null,
+      "burstCount": 3,
+      "attacks": [
+        {
+          "name": "Beam",
+          "damage": {
+            "void": 1460
+          },
+          "criticalChance": 0.34,
+          "criticalMultiplier": 2.2,
+          "statusChance": 0.1,
+          "shotType": "Hit-Scan",
+          "range": 100,
+          "multishot": 1
+        }
+      ]
+    },
+    "bonus": null,
+    "mote": false,
+    "wikiUrl": "https://wiki.warframe.com/w/Cantic_Prism",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Corpus/OperatorAmplifiers/Set1/Barrel/CorpAmpSet1BarrelPartA"
+    }
+  },
+  {
+    "id": "certus-brace",
+    "name": "Certus Brace",
+    "part": "brace",
+    "description": "+20% critical chance.",
+    "fire": null,
+    "bonus": {
+      "energy": 0,
+      "rechargeDelay": 0,
+      "rechargeRate": 0,
+      "criticalChance": 0.2,
+      "statusChance": 0
+    },
+    "mote": false,
+    "wikiUrl": "https://wiki.warframe.com/w/Certus_Brace",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Corpus/OperatorAmplifiers/Set1/Grip/CorpAmpSet1GripPartC"
+    }
+  },
+  {
+    "id": "clapkra-brace",
+    "name": "Clapkra Brace",
+    "part": "brace",
+    "description": "+40 Amp energy.",
+    "fire": null,
+    "bonus": {
+      "energy": 40,
+      "rechargeDelay": 0,
+      "rechargeRate": 0,
+      "criticalChance": 0,
+      "statusChance": 0
+    },
+    "mote": false,
+    "wikiUrl": "https://wiki.warframe.com/w/Clapkra_Brace",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set1/Grip/SentAmpSet1GripPartA"
+    }
+  },
+  {
+    "id": "dissic-scaffold",
+    "name": "Dissic Scaffold",
+    "part": "scaffold",
+    "description": "",
+    "fire": {
+      "trigger": "Semi-Auto",
+      "fireRate": 1,
+      "energyCost": 50,
+      "chargeTime": null,
+      "burstCount": null,
+      "attacks": [
+        {
+          "name": "Direct hit",
+          "damage": {
+            "impact": 15
+          },
+          "criticalChance": 0.03,
+          "criticalMultiplier": 1.5,
+          "statusChance": 0.37,
+          "shotType": "Projectile",
+          "multishot": 1,
+          "range": null
+        },
+        {
+          "name": "Explosion",
+          "damage": {
+            "void": 6600
+          },
+          "criticalChance": 0.03,
+          "criticalMultiplier": 1.5,
+          "statusChance": 0.37,
+          "shotType": "AoE",
+          "range": 7,
+          "multishot": 1
+        },
+        {
+          "name": "Fragments",
+          "damage": {
+            "void": 300
+          },
+          "criticalChance": 0.1,
+          "criticalMultiplier": 2,
+          "statusChance": 0.37,
+          "shotType": "AoE",
+          "multishot": 9,
+          "range": null
+        }
+      ]
+    },
+    "bonus": null,
+    "mote": false,
+    "wikiUrl": "https://wiki.warframe.com/w/Dissic_Scaffold",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Corpus/OperatorAmplifiers/Set1/Chassis/CorpAmpSet1ChassisPartB"
+    }
+  },
+  {
+    "id": "exard-scaffold",
+    "name": "Exard Scaffold",
+    "part": "scaffold",
+    "description": "",
+    "fire": {
+      "trigger": "Burst",
+      "fireRate": 1,
+      "energyCost": 20,
+      "chargeTime": null,
+      "burstCount": 3,
+      "attacks": [
+        {
+          "name": "Direct hit",
+          "damage": {
+            "impact": 200
+          },
+          "criticalChance": 0.17,
+          "criticalMultiplier": 1.9,
+          "statusChance": 0.33,
+          "shotType": "Projectile",
+          "multishot": 1,
+          "range": null
+        },
+        {
+          "name": "Explosion",
+          "damage": {
+            "void": 2600
+          },
+          "criticalChance": 0.17,
+          "criticalMultiplier": 1.9,
+          "statusChance": 0.33,
+          "shotType": "AoE",
+          "range": 2.5,
+          "multishot": 1
+        }
+      ]
+    },
+    "bonus": null,
+    "mote": false,
+    "wikiUrl": "https://wiki.warframe.com/w/Exard_Scaffold",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Corpus/OperatorAmplifiers/Set1/Chassis/CorpAmpSet1ChassisPartA"
+    }
+  },
+  {
+    "id": "granmu-prism",
+    "name": "Granmu Prism",
+    "part": "prism",
+    "description": "",
+    "fire": {
+      "trigger": "Burst",
+      "fireRate": 1,
+      "energyCost": 5,
+      "chargeTime": null,
+      "burstCount": 3,
+      "attacks": [
+        {
+          "name": "Direct hit",
+          "damage": {
+            "void": 1000
+          },
+          "criticalChance": 0.26,
+          "criticalMultiplier": 2,
+          "statusChance": 0.12,
+          "shotType": "Projectile",
+          "multishot": 1,
+          "range": null
+        },
+        {
+          "name": "Explosion",
+          "damage": {
+            "void": 1400
+          },
+          "criticalChance": 0.26,
+          "criticalMultiplier": 2,
+          "statusChance": 0.12,
+          "shotType": "AoE",
+          "range": 3.5,
+          "multishot": 1
+        }
+      ]
+    },
+    "bonus": null,
+    "mote": false,
+    "wikiUrl": "https://wiki.warframe.com/w/Granmu_Prism",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set1/Barrel/SentAmpSet1BarrelPartC"
+    }
+  },
+  {
+    "id": "juttni-brace",
+    "name": "Juttni Brace",
+    "part": "brace",
+    "description": "Amp energy starts recharging 1 second sooner.",
+    "fire": null,
+    "bonus": {
+      "energy": 0,
+      "rechargeDelay": -1,
+      "rechargeRate": 0,
+      "criticalChance": 0,
+      "statusChance": 0
+    },
+    "mote": false,
+    "wikiUrl": "https://wiki.warframe.com/w/Juttni_Brace",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set1/Grip/SentAmpSet1GripPartB"
+    }
+  },
+  {
+    "id": "klamora-prism",
+    "name": "Klamora Prism",
+    "part": "prism",
+    "description": "",
+    "fire": {
+      "trigger": "Held",
+      "fireRate": 12,
+      "energyCost": 2.5,
+      "chargeTime": null,
+      "burstCount": null,
+      "attacks": [
+        {
+          "name": "Beam",
+          "damage": {
+            "void": 600
+          },
+          "criticalChance": 0.38,
+          "criticalMultiplier": 2.4,
+          "statusChance": 0.1,
+          "shotType": "Hit-Scan",
+          "range": 14,
+          "multishot": 1
+        }
+      ]
+    },
+    "bonus": null,
+    "mote": false,
+    "wikiUrl": "https://wiki.warframe.com/w/Klamora_Prism",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Corpus/OperatorAmplifiers/Set1/Barrel/CorpAmpSet1BarrelPartC"
+    }
+  },
+  {
+    "id": "klebrik-scaffold",
+    "name": "Klebrik Scaffold",
+    "part": "scaffold",
+    "description": "",
+    "fire": {
+      "trigger": "Held",
+      "fireRate": 12,
+      "energyCost": 3,
+      "chargeTime": null,
+      "burstCount": null,
+      "attacks": [
+        {
+          "name": "Beam",
+          "damage": {
+            "void": 320
+          },
+          "criticalChance": 0.16,
+          "criticalMultiplier": 1.6,
+          "statusChance": 0.14,
+          "shotType": "Hit-Scan",
+          "range": 25,
+          "multishot": 1
+        }
+      ]
+    },
+    "bonus": null,
+    "mote": false,
+    "wikiUrl": "https://wiki.warframe.com/w/Klebrik_Scaffold",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set1/Chassis/SentAmpSet1ChassisPartC"
+    }
+  },
+  {
+    "id": "lega-prism",
+    "name": "Lega Prism",
+    "part": "prism",
+    "description": "",
+    "fire": {
+      "trigger": "Held",
+      "fireRate": 7.5,
+      "energyCost": 0.8,
+      "chargeTime": null,
+      "burstCount": null,
+      "attacks": [
+        {
+          "name": "Beam",
+          "damage": {
+            "void": 600
+          },
+          "criticalChance": 0.08,
+          "criticalMultiplier": 1.6,
+          "statusChance": 0.34,
+          "shotType": "Hit-Scan",
+          "range": 28,
+          "multishot": 1
+        }
+      ]
+    },
+    "bonus": null,
+    "mote": false,
+    "wikiUrl": "https://wiki.warframe.com/w/Lega_Prism",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Corpus/OperatorAmplifiers/Set1/Barrel/CorpAmpSet1BarrelPartB"
+    }
+  },
+  {
+    "id": "lohrin-brace",
+    "name": "Lohrin Brace",
+    "part": "brace",
+    "description": "+12% critical chance and +12% status chance.",
+    "fire": null,
+    "bonus": {
+      "energy": 0,
+      "rechargeDelay": 0,
+      "rechargeRate": 0,
+      "criticalChance": 0.12,
+      "statusChance": 0.12
+    },
+    "mote": false,
+    "wikiUrl": "https://wiki.warframe.com/w/Lohrin_Brace",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set1/Grip/SentAmpSet1GripPartC"
+    }
+  },
+  {
+    "id": "mote-brace",
+    "name": "Mote Brace",
+    "part": "brace",
+    "description": "No bonus.",
+    "fire": null,
+    "bonus": {
+      "energy": 0,
+      "rechargeDelay": 0,
+      "rechargeRate": 0,
+      "criticalChance": 0,
+      "statusChance": 0
+    },
+    "mote": true,
+    "wikiUrl": "https://wiki.warframe.com/w/Mote_Amp",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/SentAmpTrainingGrip"
+    }
+  },
+  {
+    "id": "mote-prism",
+    "name": "Mote Prism",
+    "part": "prism",
+    "description": "",
+    "fire": {
+      "trigger": "Held",
+      "fireRate": 12,
+      "energyCost": 3.5,
+      "chargeTime": null,
+      "burstCount": null,
+      "attacks": [
+        {
+          "name": "Beam",
+          "damage": {
+            "void": 240
+          },
+          "criticalChance": 0.2,
+          "criticalMultiplier": 1.5,
+          "statusChance": 0,
+          "shotType": "Hit-Scan",
+          "range": 30,
+          "multishot": 1
+        }
+      ]
+    },
+    "bonus": null,
+    "mote": true,
+    "wikiUrl": "https://wiki.warframe.com/w/Mote_Amp",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/SentAmpTrainingBarrel"
+    }
+  },
+  {
+    "id": "mote-scaffold",
+    "name": "Mote Scaffold",
+    "part": "scaffold",
+    "description": "",
+    "fire": null,
+    "bonus": null,
+    "mote": true,
+    "wikiUrl": "https://wiki.warframe.com/w/Mote_Amp",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Sentients/OperatorAmplifiers/SentTrainingAmplifier/SentAmpTrainingChassis"
+    }
+  },
+  {
+    "id": "pencha-scaffold",
+    "name": "Pencha Scaffold",
+    "part": "scaffold",
+    "description": "",
+    "fire": {
+      "trigger": "Charge",
+      "fireRate": 2,
+      "energyCost": 10,
+      "chargeTime": 0.8,
+      "burstCount": null,
+      "attacks": [
+        {
+          "name": "Beam",
+          "damage": {
+            "void": 9000
+          },
+          "criticalChance": 0.14,
+          "criticalMultiplier": 1.6,
+          "statusChance": 0.18,
+          "shotType": "Hit-Scan",
+          "range": 40,
+          "multishot": 1
+        }
+      ]
+    },
+    "bonus": null,
+    "mote": false,
+    "wikiUrl": "https://wiki.warframe.com/w/Pencha_Scaffold",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set1/Chassis/SentAmpSet1ChassisPartA"
+    }
+  },
+  {
+    "id": "phahd-scaffold",
+    "name": "Phahd Scaffold",
+    "part": "scaffold",
+    "description": "",
+    "fire": {
+      "trigger": "Semi-Auto",
+      "fireRate": 1.67,
+      "energyCost": 20,
+      "chargeTime": null,
+      "burstCount": null,
+      "attacks": [
+        {
+          "name": "Direct hit",
+          "damage": {
+            "void": 3000
+          },
+          "criticalChance": 0.34,
+          "criticalMultiplier": 2.6,
+          "statusChance": 0.12,
+          "shotType": "Projectile",
+          "range": 300,
+          "multishot": 1
+        },
+        {
+          "name": "Explosion",
+          "damage": {
+            "void": 1100
+          },
+          "criticalChance": 0.34,
+          "criticalMultiplier": 2.6,
+          "statusChance": 0.12,
+          "shotType": "AoE",
+          "range": 5,
+          "multishot": 1
+        }
+      ]
+    },
+    "bonus": null,
+    "mote": false,
+    "wikiUrl": "https://wiki.warframe.com/w/Phahd_Scaffold",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set2/Chassis/SentAmpSet2ChassisPartA"
+    }
+  },
+  {
+    "id": "plaga-brace",
+    "name": "Plaga Brace",
+    "part": "brace",
+    "description": "Amp energy starts recharging 1.5 seconds sooner, but −20 Amp energy.",
+    "fire": null,
+    "bonus": {
+      "energy": -20,
+      "rechargeDelay": -1.5,
+      "rechargeRate": 0,
+      "criticalChance": 0,
+      "statusChance": 0
+    },
+    "mote": false,
+    "wikiUrl": "https://wiki.warframe.com/w/Plaga_Brace",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Corpus/OperatorAmplifiers/Set1/Grip/CorpAmpSet1GripPartB"
+    }
+  },
+  {
+    "id": "propa-scaffold",
+    "name": "Propa Scaffold",
+    "part": "scaffold",
+    "description": "",
+    "fire": {
+      "trigger": "Semi-Auto",
+      "fireRate": 2,
+      "energyCost": 40,
+      "chargeTime": null,
+      "burstCount": null,
+      "attacks": [
+        {
+          "name": "Explosion",
+          "damage": {
+            "void": 9000
+          },
+          "criticalChance": 0.3,
+          "criticalMultiplier": 2,
+          "statusChance": 0,
+          "shotType": "AoE",
+          "range": 14,
+          "multishot": 1
+        }
+      ]
+    },
+    "bonus": null,
+    "mote": false,
+    "wikiUrl": "https://wiki.warframe.com/w/Propa_Scaffold",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Corpus/OperatorAmplifiers/Set1/Chassis/CorpAmpSet1ChassisPartC"
+    }
+  },
+  {
+    "id": "rahn-prism",
+    "name": "Rahn Prism",
+    "part": "prism",
+    "description": "",
+    "fire": {
+      "trigger": "Auto",
+      "fireRate": 5.67,
+      "energyCost": 3,
+      "chargeTime": null,
+      "burstCount": null,
+      "attacks": [
+        {
+          "name": "Shot",
+          "damage": {
+            "void": 1000
+          },
+          "criticalChance": 0.3,
+          "criticalMultiplier": 2,
+          "statusChance": 0.04,
+          "shotType": "Projectile",
+          "multishot": 1,
+          "range": null
+        }
+      ]
+    },
+    "bonus": null,
+    "mote": false,
+    "wikiUrl": "https://wiki.warframe.com/w/Rahn_Prism",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set2/Barrel/SentAmpSet2BarrelPartA"
+    }
+  },
+  {
+    "id": "raplak-prism",
+    "name": "Raplak Prism",
+    "part": "prism",
+    "description": "",
+    "fire": {
+      "trigger": "Semi-Auto",
+      "fireRate": 2,
+      "energyCost": 10,
+      "chargeTime": null,
+      "burstCount": null,
+      "attacks": [
+        {
+          "name": "Beam",
+          "damage": {
+            "void": 3000
+          },
+          "criticalChance": 0.38,
+          "criticalMultiplier": 2.6,
+          "statusChance": 0.1,
+          "shotType": "Hit-Scan",
+          "range": 300,
+          "multishot": 1
+        }
+      ]
+    },
+    "bonus": null,
+    "mote": false,
+    "wikiUrl": "https://wiki.warframe.com/w/Raplak_Prism",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set1/Barrel/SentAmpSet1BarrelPartA"
+    }
+  },
+  {
+    "id": "shraksun-scaffold",
+    "name": "Shraksun Scaffold",
+    "part": "scaffold",
+    "description": "",
+    "fire": {
+      "trigger": "Semi-Auto",
+      "fireRate": 1.33,
+      "energyCost": 10,
+      "chargeTime": null,
+      "burstCount": null,
+      "attacks": [
+        {
+          "name": "Direct hit",
+          "damage": {
+            "void": 3000
+          },
+          "criticalChance": 0.2,
+          "criticalMultiplier": 2,
+          "statusChance": 0.2,
+          "shotType": "Projectile",
+          "range": 9,
+          "multishot": 1
+        },
+        {
+          "name": "Explosion",
+          "damage": {
+            "void": 4500
+          },
+          "criticalChance": 0.2,
+          "criticalMultiplier": 2,
+          "statusChance": 0.3,
+          "shotType": "AoE",
+          "range": 5,
+          "multishot": 1
+        }
+      ]
+    },
+    "bonus": null,
+    "mote": false,
+    "wikiUrl": "https://wiki.warframe.com/w/Shraksun_Scaffold",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set1/Chassis/SentAmpSet1ChassisPartB"
+    }
+  },
+  {
+    "id": "shwaak-prism",
+    "name": "Shwaak Prism",
+    "part": "prism",
+    "description": "",
+    "fire": {
+      "trigger": "Semi-Auto",
+      "fireRate": 1.33,
+      "energyCost": 10,
+      "chargeTime": null,
+      "burstCount": null,
+      "attacks": [
+        {
+          "name": "Shot",
+          "damage": {
+            "void": 3500
+          },
+          "criticalChance": 0.1,
+          "criticalMultiplier": 1.6,
+          "statusChance": 0.2,
+          "shotType": "Projectile",
+          "range": 32,
+          "multishot": 1
+        }
+      ]
+    },
+    "bonus": null,
+    "mote": false,
+    "wikiUrl": "https://wiki.warframe.com/w/Shwaak_Prism",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Sentients/OperatorAmplifiers/Set1/Barrel/SentAmpSet1BarrelPartB"
+    }
+  },
+  {
+    "id": "suo-brace",
+    "name": "Suo Brace",
+    "part": "brace",
+    "description": "+100 Amp energy, but it starts recharging 2 seconds later.",
+    "fire": null,
+    "bonus": {
+      "energy": 100,
+      "rechargeDelay": 2,
+      "rechargeRate": 0,
+      "criticalChance": 0,
+      "statusChance": 0
+    },
+    "mote": false,
+    "wikiUrl": "https://wiki.warframe.com/w/Suo_Brace",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/Corpus/OperatorAmplifiers/Set1/Grip/CorpAmpSet1GripPartA"
+    }
+  }
+]

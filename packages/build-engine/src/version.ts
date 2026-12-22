@@ -31,3 +31,6 @@ export const NECRAMECH_CALCULATION_VERSION = "0.1.0";
 
 /** K-Drive builds (V0.6 step 16): mod slots, capacity and movement stats. */
 export const KDRIVE_CALCULATION_VERSION = "0.1.0";
+
+/** Amp builds (V0.6 step 17): parts, energy, damage numbers and Amp arcanes. */
+export const AMP_CALCULATION_VERSION = "0.1.0";

@@ -12,7 +12,8 @@ const Id = z.string().min(1).max(128);
 /**
  * A loadout's pieces, in the order they're shown. The heavy weapon is an arch-gun used in
  * normal missions; the Archwing carries its own arch-gun and arch-melee (V0.6, step 13). A
- * Necramech (step 14) fights with the heavy weapon, so it has no weapon piece of its own.
+ * Necramech (step 14) fights with the heavy weapon, so it has no weapon piece of its own. The
+ * Operator piece (step 17) is an Amp build, which also holds the Focus school and Operator arcanes.
  */
 export const LOADOUT_SLOTS = [
   "warframe",
@@ -27,6 +28,7 @@ export const LOADOUT_SLOTS = [
   "archMelee",
   "necramech",
   "kdrive",
+  "operator",
 ] as const;
 
 /**
@@ -49,6 +51,7 @@ export const LOADOUT_MORE_SLOTS = [
   "archMelee",
   "necramech",
   "kdrive",
+  "operator",
 ] as const;
 
 export type LoadoutSlot = (typeof LOADOUT_SLOTS)[number];
@@ -66,6 +69,7 @@ export const LOADOUT_SLOT_LABELS: Record<LoadoutSlot, string> = {
   archMelee: "Arch-melee",
   necramech: "Necramech",
   kdrive: "K-Drive",
+  operator: "Operator and Amp",
 };
 
 /** Saved build id for each piece. Pieces left out are empty. */

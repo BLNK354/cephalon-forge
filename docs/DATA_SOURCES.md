@@ -171,6 +171,19 @@ the parts are purely cosmetic and every K-Drive has 18 speed, 21 boost speed, 2.
 (rev 2832470) gives K-Drives 8 slots. Poppin' Vert (double jump height from 0), Vapor Trail's
 energy-fed boost and trick mods aren't counted.
 
+**Operator and Amps (V0.6, step 17):** Amp parts come from WFCD's `Misc.json` (type "Amp"),
+Operator and Amp arcanes from `Arcanes.json`, and Focus nodes from `Mods.json` (type "Focus
+Way"; placeholder numbers like `|VAL|` are dropped from their text). WFCD has no Amp stats, so
+`data-pipeline/src/authored/amps.ts` is written by hand from the Warframe Wiki (CC BY-SA 3.0),
+read 2026-12-22: [Module:Weapons/data/modular](https://wiki.warframe.com/w/Module:Weapons/data/modular)
+(rev 2821326) for each prism's and scaffold's fire (trigger, fire rate, energy a shot, charge,
+burst, damage, multishot, crit, status, range); the [Amp](https://wiki.warframe.com/w/Amp) page
+(rev 2827463) for brace bonuses and the base 100 energy recharging at 30 a second after 2 s; the
+brace pages (Clapkra 2618540, Juttni 2608387, Lohrin 2608392, Anspatha 2680827, Suo 2608398,
+Plaga 2655176, Certus 2779470); and [Mote Amp](https://wiki.warframe.com/w/Mote_Amp) (rev
+2798752: no second fire and no brace bonus). Madurai's Inner Gaze (+40% Amp energy) and Eternal
+Gaze (+60% recharge) are counted at full rank when Madurai is chosen.
+
 ## Kitguns and Zaws (authored)
 
 `data-pipeline/src/authored/modular-weapons.ts` is written by hand from the

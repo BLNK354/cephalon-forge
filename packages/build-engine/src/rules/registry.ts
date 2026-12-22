@@ -348,6 +348,47 @@ export const RULES = {
     notes:
       "K-Drive page notes (rev 2820825): 'All K-Drives have base stats of 21.00 Boost Speed, 0.00 Double Jump Height, 1.50 Jump Charge Time, 2.50 Jump Height, and 18.00 Speed. K-Drive parts are purely cosmetic.' Double jump height is 0, so Poppin' Vert isn't shown as a number; Vapor Trail's boost only counts while it uses energy, so it isn't counted.",
   },
+  ampParts: {
+    id: "amp-parts",
+    summary:
+      "An Amp is a prism (first fire), a scaffold (second fire) and a brace (a bonus). Any prism goes with any scaffold and brace, but the Mote Amp comes built. It takes no mods; it has two Amp arcane slots, and the Operator has two arcane slots of its own.",
+    status: "verified",
+    sources: [`${WIKI}/Amp`, `${WIKI}/Mote_Amp`, `${WIKI}/Arcane_Enhancement`],
+    notes:
+      "Amp page rev 2827463: 7 parts of each kind, 343 Amps; 'All Amps possess two Arcane Enhancement slots, the second of which must be unlocked with an Amp Arcane Adapter' (assumed unlocked). Arcane Enhancement rev 2829714: two arcanes on the Operator and on its Amp. Since Update 32 Amps have full stats when built; gilding doesn't change them.",
+  },
+  ampEnergy: {
+    id: "amp-energy",
+    summary:
+      "An Amp has 100 energy, recharging 30 a second after 2 seconds without firing. Braces change these; Madurai's Inner Gaze adds 40% energy and Eternal Gaze 60% recharge rate.",
+    status: "verified",
+    sources: [
+      `${WIKI}/Amp`,
+      `${WIKI}/Clapkra_Brace`,
+      `${WIKI}/Anspatha_Brace`,
+      `${WIKI}/Focus/Madurai`,
+    ],
+    notes:
+      "Clapkra Brace (rev 2618540): 140 energy, '196 energy' with a maxed Inner Gaze (×1.4). Anspatha (rev 2680827): recharge 30/s to 45/s. Mote Amp (rev 2798752): 'Regenerates 30 energy per second' after 'a 2-second delay'. Madurai's passives are counted when Madurai is the chosen school.",
+  },
+  ampDamage: {
+    id: "amp-damage",
+    summary:
+      "Amp damage is shown without enemies: a shot's damage (every hit and explosion, times multishot), its average with critical hits, per second while firing, and per second over a full drain and recharge.",
+    status: "unverified",
+    sources: [`${WIKI}/Module:Weapons/data/modular`, `${WIKI}/Critical_Hit`],
+    notes:
+      "Part stats from Module:Weapons/data/modular rev 2821326. Average hit = damage × (1 + critical chance × (critical multiplier − 1)). Shots per second is the fire rate, or 1 ÷ charge time for charged scaffolds; burst counts and travel time are left out. Lohrin's and Certus's chances are added flat, before arcane bonuses multiply.",
+  },
+  ampArcanes: {
+    id: "amp-arcanes",
+    summary:
+      "Amp arcanes are counted at their chosen rank as if their condition is met and their effect is up (a headshot for Virtuos Shadow, a drained Amp for Eternal Onslaught). Virtuos Forge, Spike, Surge and Trojan turn Void damage into their element. Operator arcanes and Focus nodes are shown as text.",
+    status: "unverified",
+    sources: [`${WIKI}/Arcane_Enhancement#Amp_Arcanes`],
+    notes:
+      "Values come from each arcane's rank text in the source. Critical and status chance bonuses multiply the Amp's chance like mods do; this is assumed, the wiki doesn't say.",
+  },
   heavyWeaponStats: {
     id: "heavy-weapon-stats",
     summary:

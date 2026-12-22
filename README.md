@@ -277,7 +277,10 @@ started:
 - [x] **K-Drives:** the five boards with the wiki's speed, boost, jump and charge stats, K-Drive
       mods and a list of the cosmetic parts; a K-Drive piece in loadouts (no maker: tricks can't
       be scored fairly)
-- [ ] Phase F: amps and Railjack
+- [x] **Operator and Amps:** Amps built from a prism, scaffold and brace with damage and Amp
+      energy numbers, the Focus school and Operator and Amp arcanes, and an Amp maker; an Operator
+      and Amp piece in loadouts
+- [ ] Phase F: Railjack
 
 How to become a moderator and handle reports: [docs/MODERATION.md](docs/MODERATION.md).
 
@@ -290,11 +293,13 @@ to build, and lists that need them fail until then. The emulators don't check in
 - Catalog covers Warframes, abilities, Warframe mods, Warframe arcanes, Archon Shards, primary,
   secondary and melee weapons with their mods and arcanes, and sentinels, MOAs, Hounds and beasts
   with their mods and weapons, Archwings with arch-guns and arch-melee, Necramechs, Kitguns and
-  Zaws with their parts, and K-Drives. No arch
+  Zaws with their parts, K-Drives, and Amps with Focus schools and Operator and Amp arcanes. No arch
   weapon or companion weapon Rivens, and no arch-gun arcanes, yet; companion, Archwing and
   Necramech builds can't be shared on their own yet, only inside a shared loadout. Necramech
   stats leave out Intrinsics' bonus. MOA, Hound, Kitgun and Zaw part stats are written by hand
-  from the wiki. Zaws show no heavy attack, slam or slide numbers. Companion goal scores
+  from the wiki, and so are Amp part stats. Zaws show no heavy attack, slam or slide numbers.
+  Amp numbers leave out enemies, Operator arcanes and Focus nodes other than Madurai's Amp energy
+  passives (those are shown as text). Amp builds can be shared only inside a shared loadout. Companion goal scores
   count what precepts do only as this site's own points (Vacuum, Regen…), not as calculated
   effects.
 - Calculated stats: Ability Strength, Duration, Efficiency (and energy cost), Range, Sprint Speed,

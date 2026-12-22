@@ -11,6 +11,9 @@ import {
   KDriveListSchema,
   KDriveModListSchema,
   KDrivePartListSchema,
+  AmpPartListSchema,
+  FocusSchoolListSchema,
+  OperatorArcaneListSchema,
   CompanionListSchema,
   CompanionModListSchema,
   CompanionPartListSchema,
@@ -41,6 +44,10 @@ import {
   kdriveMods,
   kdriveParts,
   kdrives,
+  ampParts,
+  focusSchools,
+  getAmpPrism,
+  operatorArcanes,
   companionMods,
   companionParts,
   companions,
@@ -96,6 +103,9 @@ describe("current release", () => {
     expect(KDriveListSchema.safeParse(currentRelease.kdrives).success).toBe(true);
     expect(KDrivePartListSchema.safeParse(currentRelease.kdriveParts).success).toBe(true);
     expect(KDriveModListSchema.safeParse(currentRelease.kdriveMods).success).toBe(true);
+    expect(AmpPartListSchema.safeParse(currentRelease.ampParts).success).toBe(true);
+    expect(OperatorArcaneListSchema.safeParse(currentRelease.operatorArcanes).success).toBe(true);
+    expect(FocusSchoolListSchema.safeParse(currentRelease.focusSchools).success).toBe(true);
   });
 
   it("has counts matching its manifest", () => {
@@ -119,6 +129,9 @@ describe("current release", () => {
       kdrives: kdrives.length,
       kdriveParts: kdriveParts.length,
       kdriveMods: kdriveMods.length,
+      ampParts: ampParts.length,
+      operatorArcanes: operatorArcanes.length,
+      focusSchools: focusSchools.length,
     });
   });
 
@@ -143,6 +156,8 @@ describe("current release", () => {
       kdrives,
       kdriveParts,
       kdriveMods,
+      ampParts,
+      operatorArcanes,
     ]) {
       expect(new Set(list.map((r) => r.id)).size).toBe(list.length);
     }
@@ -287,6 +302,35 @@ describe("Archwing facts", () => {
     expect([count("nose"), count("reactor"), count("jet"), count("board")]).toEqual([5, 5, 5, 0]);
     // K-Drive mods aren't Archwing mods.
     expect(archwingMods.some((m) => m.id === "extreme-velocity")).toBe(false);
+  });
+
+  it("has Amp parts, Operator and Amp arcanes, and the Focus schools", () => {
+    const count = (part: string, mote = false) =>
+      ampParts.filter((p) => p.part === part && p.mote === mote).length;
+    expect([count("prism"), count("scaffold"), count("brace")]).toEqual([7, 7, 7]);
+    expect([count("prism", true), count("scaffold", true), count("brace", true)]).toEqual([
+      1, 1, 1,
+    ]);
+    expect(getAmpPrism("raplak-prism")?.fire).toMatchObject({ fireRate: 2, energyCost: 10 });
+    expect(getAmpPrism("raplak-prism")?.fire?.attacks[0]?.damage).toEqual({ void: 3000 });
+    expect(getAmpPrism("certus-brace")).toBeUndefined();
+    expect(ampParts.find((p) => p.id === "lohrin-brace")?.bonus).toMatchObject({
+      criticalChance: 0.12,
+      statusChance: 0.12,
+    });
+    expect(ampParts.find((p) => p.id === "mote-scaffold")?.fire).toBeNull();
+    const arcanes = (equips: string) => operatorArcanes.filter((a) => a.equips === equips);
+    expect(arcanes("amp")).toHaveLength(13);
+    expect(arcanes("operator")).toHaveLength(23);
+    expect(operatorArcanes.find((a) => a.id === "virtuos-strike")?.maxRank).toBe(3);
+    expect(focusSchools.map((s) => s.id)).toEqual([
+      "madurai",
+      "vazarin",
+      "naramon",
+      "unairu",
+      "zenurik",
+    ]);
+    expect(focusSchools.flatMap((s) => s.nodes)).toHaveLength(105);
   });
 
   it("has arch-guns with their heavy weapon stats, and arch-melee", () => {

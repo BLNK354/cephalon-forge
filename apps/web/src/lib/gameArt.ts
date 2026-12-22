@@ -19,7 +19,9 @@ export type ArtFolder =
   | "necramech-mods"
   | "kdrives"
   | "kdrive-parts"
-  | "kdrive-mods";
+  | "kdrive-mods"
+  | "amp-parts"
+  | "operator-arcanes";
 
 /**
  * Set NEXT_PUBLIC_GAME_ART=off to run the site without any of Digital Extremes' art.

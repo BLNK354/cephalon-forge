@@ -6,6 +6,7 @@ import {
   calculateArchwingBuild,
   calculateNecramechBuild,
   calculateKDriveBuild,
+  calculateAmpBuild,
   vehicleCatalog,
   calculateBuild,
   calculateCompanionBuild,
@@ -15,6 +16,7 @@ import {
   getArchwing,
   getNecramech,
   getKDrive,
+  getAmpPrism,
   getCompanion,
   getWarframe,
   getWeapon,
@@ -41,10 +43,13 @@ import {
   archwingEngineCatalog,
   necramechEngineCatalog,
   kdriveEngineCatalog,
+  ampEngineCatalog,
   companionEngineCatalog,
   engineCatalog,
   weaponEngineCatalog,
 } from "@/lib/engineCatalog";
+import { ampName } from "@/features/operator/ampName";
+import { SharedAmp } from "@/features/operator/SharedAmp";
 import { LoadoutSummaryPanel } from "@/features/loadouts/LoadoutSummaryPanel";
 import { loadoutSummary } from "@/lib/loadoutSummary";
 import { getSharedLoadout } from "@/services/publishedLoadout";
@@ -170,7 +175,8 @@ function pieceView(
   slot: LoadoutSlot,
   piece: PublishedLoadoutPiece,
 ): {
-  folder: "warframes" | "weapons" | "companions" | "archwings" | "necramechs" | "kdrives";
+  folder:
+    "warframes" | "weapons" | "companions" | "archwings" | "necramechs" | "kdrives" | "amp-parts";
   itemName: string | undefined;
   forma: number | null;
   body: React.ReactNode;
@@ -258,6 +264,20 @@ function pieceView(
           catalog={vehicleCatalog("k-drive", kdriveEngineCatalog)}
         />
       ),
+    };
+  }
+  if (piece.kind === "amp") {
+    const prism = getAmpPrism(piece.itemId);
+    if (!prism) return { folder: "amp-parts", itemName: undefined, forma: null, body: null };
+    const result = calculateAmpBuild(
+      { prismId: prism.id, configuration: piece.configuration },
+      ampEngineCatalog,
+    );
+    return {
+      folder: "amp-parts",
+      itemName: ampName(prism.name),
+      forma: null,
+      body: <SharedAmp result={result} />,
     };
   }
   const weapon = getWeapon(piece.itemId);

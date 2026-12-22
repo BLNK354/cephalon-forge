@@ -25,6 +25,9 @@ export const CATALOG_FILES = {
   kdrives: "kdrives.json",
   kdriveParts: "kdrive-parts.json",
   kdriveMods: "kdrive-mods.json",
+  ampParts: "amp-parts.json",
+  operatorArcanes: "operator-arcanes.json",
+  focusSchools: "focus-schools.json",
 } as const satisfies Record<keyof Catalog, string>;
 
 export function sha256(data: string | Buffer): string {

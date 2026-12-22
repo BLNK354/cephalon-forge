@@ -664,6 +664,92 @@ export const KDrivePartSchema = z.object({
 /** Which K-Drives a K-Drive mod fits: every one (`archwingIds: null`). */
 export const KDriveModSchema = ArchwingModSchema;
 
+/** Amp parts (V0.6 step 17): the prism fires first, the scaffold second, the brace adds a bonus. */
+export const AMP_PART_KINDS = ["prism", "scaffold", "brace"] as const;
+
+/** An Amp with no brace bonus: its energy pool, seconds before it recharges, and energy per second. */
+export const AMP_BASE_ENERGY = { pool: 100, rechargeDelay: 2, rechargeRate: 30 } as const;
+
+/** One damage instance of an Amp shot: the hit, or its explosion or fragments. */
+export const AmpAttackSchema = z.object({
+  name: z.string().min(1),
+  damage: DamageSchema,
+  multishot: z.number().positive(),
+  criticalChance: z.number().nonnegative(),
+  criticalMultiplier: z.number().positive(),
+  statusChance: z.number().nonnegative(),
+  /** Metres, when the wiki gives one. */
+  range: z.number().positive().nullable(),
+  shotType: z.string().min(1),
+});
+
+/** A prism's or scaffold's fire mode, written by hand from the wiki. */
+export const AmpFireSchema = z.object({
+  trigger: z.string().min(1),
+  /** Shots per second. */
+  fireRate: z.number().positive(),
+  /** Amp energy per shot (per tick for held beams). */
+  energyCost: z.number().positive(),
+  /** Seconds to charge a shot (Pencha). */
+  chargeTime: z.number().positive().nullable(),
+  /** Shots per burst. */
+  burstCount: z.number().int().positive().nullable(),
+  attacks: z.array(AmpAttackSchema).min(1),
+});
+
+/** What a brace adds: flat amounts, with chances as fractions (+12% = 0.12). */
+export const AmpBraceBonusSchema = z.object({
+  energy: z.number(),
+  rechargeDelay: z.number(),
+  rechargeRate: z.number(),
+  criticalChance: z.number(),
+  statusChance: z.number(),
+});
+
+export const AmpPartSchema = z.object({
+  id: Id,
+  name: z.string().min(1),
+  part: z.enum(AMP_PART_KINDS),
+  description: z.string(),
+  /** Prisms and scaffolds. Null for the Mote Amp's scaffold, which has no second fire. */
+  fire: AmpFireSchema.nullable(),
+  /** Braces only. */
+  bonus: AmpBraceBonusSchema.nullable(),
+  /** The Mote Amp comes built: its three parts only go together. */
+  mote: z.boolean(),
+  wikiUrl: z.url().nullable(),
+  source: SourceRefSchema,
+});
+
+/** An arcane for the Operator (Magus, Emergence) or for the Amp (Virtuos, Eternal). */
+export const OperatorArcaneSchema = ArcaneSchema.extend({
+  equips: z.enum(["operator", "amp"]),
+});
+
+/** Madurai, Vazarin, Naramon, Unairu and Zenurik, by the source's names for them. */
+export const FOCUS_SCHOOLS = ["madurai", "vazarin", "naramon", "unairu", "zenurik"] as const;
+/** Way-bound nodes work with any school; the rest only with their own. */
+export const FOCUS_NODE_GROUPS = ["waybound", "passive", "ability", "tauron"] as const;
+
+export const FocusNodeSchema = z.object({
+  id: Id,
+  name: z.string().min(1),
+  group: z.enum(FOCUS_NODE_GROUPS),
+  maxRank: z.number().int().nonnegative(),
+  /** The node's text at max rank. */
+  description: z.string(),
+  source: SourceRefSchema,
+});
+
+export const FocusSchoolSchema = z.object({
+  id: z.enum(FOCUS_SCHOOLS),
+  name: z.string().min(1),
+  description: z.string().min(1),
+  nodes: z.array(FocusNodeSchema).min(1),
+  /** The source has no record for a school, so this is the folder its nodes are in. */
+  source: SourceRefSchema,
+});
+
 export type Polarity = z.infer<typeof PolaritySchema>;
 export type WarframeVariant = z.infer<typeof WarframeVariantSchema>;
 export type Warframe = z.infer<typeof WarframeSchema>;
@@ -708,6 +794,16 @@ export type KDrive = z.infer<typeof KDriveSchema>;
 export type KDrivePartKind = (typeof KDRIVE_PART_KINDS)[number];
 export type KDrivePart = z.infer<typeof KDrivePartSchema>;
 export type KDriveMod = z.infer<typeof KDriveModSchema>;
+export type AmpPartKind = (typeof AMP_PART_KINDS)[number];
+export type AmpAttack = z.infer<typeof AmpAttackSchema>;
+export type AmpFire = z.infer<typeof AmpFireSchema>;
+export type AmpBraceBonus = z.infer<typeof AmpBraceBonusSchema>;
+export type AmpPart = z.infer<typeof AmpPartSchema>;
+export type OperatorArcane = z.infer<typeof OperatorArcaneSchema>;
+export type FocusSchoolId = (typeof FOCUS_SCHOOLS)[number];
+export type FocusNodeGroup = (typeof FOCUS_NODE_GROUPS)[number];
+export type FocusNode = z.infer<typeof FocusNodeSchema>;
+export type FocusSchool = z.infer<typeof FocusSchoolSchema>;
 
 /** Whether a weapon swings (melee, arch-melee) rather than shoots. */
 export function isMeleeSlot(slot: WeaponSlot): boolean {
@@ -789,3 +885,6 @@ export const NecramechModListSchema = z.array(NecramechModSchema);
 export const KDriveListSchema = z.array(KDriveSchema);
 export const KDrivePartListSchema = z.array(KDrivePartSchema);
 export const KDriveModListSchema = z.array(KDriveModSchema);
+export const AmpPartListSchema = z.array(AmpPartSchema);
+export const OperatorArcaneListSchema = z.array(OperatorArcaneSchema);
+export const FocusSchoolListSchema = z.array(FocusSchoolSchema);

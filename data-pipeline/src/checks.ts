@@ -16,6 +16,9 @@ import {
   KDriveListSchema,
   KDriveModListSchema,
   KDrivePartListSchema,
+  AmpPartListSchema,
+  FocusSchoolListSchema,
+  OperatorArcaneListSchema,
   KDRIVE_PART_KINDS,
   NecramechModListSchema,
   ShardListSchema,
@@ -37,6 +40,9 @@ import {
   type KDrive,
   type KDriveMod,
   type KDrivePart,
+  type AmpPart,
+  type FocusSchool,
+  type OperatorArcane,
   type NecramechMod,
   type Shard,
   type Warframe,
@@ -68,6 +74,9 @@ export interface Catalog {
   kdrives: KDrive[];
   kdriveParts: KDrivePart[];
   kdriveMods: KDriveMod[];
+  ampParts: AmpPart[];
+  operatorArcanes: OperatorArcane[];
+  focusSchools: FocusSchool[];
 }
 
 /** Schema, duplicate, reference and vocabulary checks on a normalized catalog. */
@@ -92,6 +101,9 @@ export function checkCatalog(catalog: Catalog, log: IssueLog): void {
     ["kdrives", KDriveListSchema.safeParse(catalog.kdrives)],
     ["kdriveParts", KDrivePartListSchema.safeParse(catalog.kdriveParts)],
     ["kdriveMods", KDriveModListSchema.safeParse(catalog.kdriveMods)],
+    ["ampParts", AmpPartListSchema.safeParse(catalog.ampParts)],
+    ["operatorArcanes", OperatorArcaneListSchema.safeParse(catalog.operatorArcanes)],
+    ["focusSchools", FocusSchoolListSchema.safeParse(catalog.focusSchools)],
   ] as const;
   for (const [name, result] of schemaChecks) {
     if (!result.success) {
@@ -153,6 +165,7 @@ export function checkCatalog(catalog: Catalog, log: IssueLog): void {
       log.error("MISSING_REFERENCE", `No K-Drive ${part}s in the catalog`);
     }
   }
+  checkOperator(catalog, log);
 
   for (const s of catalog.shards) {
     if (new Set(s.effects.map((e) => e.id)).size !== s.effects.length) {
@@ -350,5 +363,36 @@ function checkCompanions(catalog: Catalog, log: IssueLog): void {
     if (!catalog.companions.some((c) => companionModFits(m, c))) {
       log.warn("MOD_FITS_NOTHING", `Companion mod ${m.name} (${m.id}) fits no companion`);
     }
+  }
+}
+
+/** Amps need all three parts, and the Operator both kinds of arcane and all five schools. */
+function checkOperator(catalog: Catalog, log: IssueLog): void {
+  // Synthetic fixtures have no Amp parts at all.
+  if (catalog.ampParts.length === 0) return;
+  for (const part of ["prism", "scaffold", "brace"] as const) {
+    if (!catalog.ampParts.some((p) => p.part === part && !p.mote)) {
+      log.error("MISSING_REFERENCE", `No Amp ${part}s in the catalog`);
+    }
+  }
+  for (const p of catalog.ampParts) {
+    if (p.part === "brace" ? !p.bonus : !p.fire && !p.mote) {
+      log.error("MISSING_FIELD", `Amp part ${p.name} has no stats`);
+    }
+  }
+  if (catalog.ampParts.filter((p) => p.mote).length !== 3) {
+    log.error("MISSING_REFERENCE", "The Mote Amp needs its prism, scaffold and brace");
+  }
+  for (const equips of ["operator", "amp"] as const) {
+    if (!catalog.operatorArcanes.some((a) => a.equips === equips)) {
+      log.error("MISSING_REFERENCE", `No ${equips} arcanes in the catalog`);
+    }
+  }
+  if (catalog.focusSchools.length !== 5) {
+    log.error("MISSING_REFERENCE", `${catalog.focusSchools.length} Focus schools, not 5`);
+  }
+  const ids = [...catalog.ampParts, ...catalog.operatorArcanes].map((x) => x.id);
+  for (const id of new Set(ids.filter((id, i) => ids.indexOf(id) !== i))) {
+    log.error("DUPLICATE_ID", `Operator item id "${id}" is used twice`);
   }
 }

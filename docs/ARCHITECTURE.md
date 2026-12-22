@@ -420,6 +420,38 @@ excludedTags}` or `{kind: "unresolved"}`. `weaponModFits` and `weaponArcaneFits`
   the loadout, so a share batch reads at most 17 of the 20 documents rules allow. The loadout
   maker offers no K-Drive (`makerItems` leaves it empty, and the form hides empty slots).
 
+## Operator and Amps (V0.6, step 17)
+
+- Data release v11 adds `amp-parts.json` (24: 7 prisms, 7 scaffolds, 7 braces and the Mote Amp's
+  three parts), `operator-arcanes.json` (36: 13 Amp and 23 Operator arcanes, `equips` telling
+  which) and `focus-schools.json` (5 schools, 105 nodes). `normalize/operator.ts` reads Amp parts
+  from `Misc.json` (type "Amp"; the part kind comes from the Barrel, Chassis or Grip folder),
+  arcanes from `Arcanes.json` ("Operator Arcane", "Amp Arcane") and Focus nodes from `Mods.json`
+  (type "Focus Way", grouped by folder into waybound, passive, ability and tauron). Part stats are
+  written by hand in `authored/amps.ts`; a part without them fails the build. `checkOperator`
+  checks each part kind, the Mote Amp, both arcane kinds and the five schools.
+- `build-engine/src/amp.ts` is separate from the mod engine: an Amp has no mods. `calculateAmpBuild`
+  checks the parts (a scaffold and brace that fit the prism; the Mote Amp's own parts only), the
+  Focus school and four arcane slots (two Amp, two Operator), then works out Amp energy (brace,
+  then Madurai's +40% energy and +60% recharge) and, for each fire, crit and status with the
+  brace, shots a second, energy a shot, damage while firing and over time (firing time against
+  recharge delay and refill). Amp arcanes are read from their rank text (crit, status, crit
+  damage, fire rate, energy, efficiency, damage, Void conversion); Operator arcanes are listed
+  as text. Rules `ampParts` and `ampEnergy` are verified, `ampDamage` and `ampArcanes` not.
+  `AMP_CALCULATION_VERSION` is 0.1.0.
+- `makeAmpBuilds` tries every scaffold, brace and pair of Amp arcanes at max rank (Void
+  conversions left out, since there are no enemies) for a prism, keeping the build's Focus
+  school and Operator arcanes, and ranks them by damage while firing or over time, for the
+  prism's fire, the scaffold's or both.
+- `/operator` lists the prisms, the strongest Amps and the Focus schools; `/builder/amp/[id]` is
+  `AmpEditor` (a client component with its own save controls and maker). Saved Amp builds are
+  `{kind: "amp", itemId: <prism>}` with `configuration.amp` (`scaffold`, `brace`,
+  `focusSchool`); the rules allow `amp` only on Amp builds, with no Riven, credit or sharing alone.
+- Loadouts gain `operator` ("Operator and Amp"), in `LOADOUT_MORE_SLOTS`: `more/pieces` now reads
+  up to seven builds plus the loadout, so a share batch reads at most 18 of the 20 documents
+  rules allow. A shared loadout shows the Amp's parts, school, arcanes and damage. The loadout
+  maker skips it.
+
 ## Engine coverage
 
 Effect coverage is reported on two axes instead of one: `implementation`

@@ -1,8 +1,8 @@
 # Plan: all equipment and loadouts (V0.6)
 
 Status: in progress. Phases A (weapons), B (companions), C (loadouts), D (Archwing and
-Necramechs) and E (Kitguns and Zaws) done; in phase F, step 16 (K-Drives) is done and step 17
-(Operator and Drifter) is next.
+Necramechs) and E (Kitguns and Zaws) done; in phase F, steps 16 (K-Drives) and 17 (Operator
+and Drifter) are done and step 18 (Railjack) is next.
 
 ## The idea
 
@@ -406,6 +406,16 @@ maker, and the loadout maker skips K-Drives.
 - Amps (prism, scaffold and brace; part stats written by hand from the wiki), Focus school, and
   Operator and Amp arcanes.
 - The build maker covers amps, on damage numbers like weapons.
+
+Done. Release v11 adds the 24 Amp parts (7 prisms, scaffolds and braces, and the Mote Amp's
+three), 36 Operator and Amp arcanes and the five Focus schools with their 105 nodes. Part stats
+are written by hand from the wiki. An Amp build is one prism with a scaffold, brace, Focus
+school, two Amp arcanes and two Operator arcanes; the builder shows Amp energy and each fire's
+damage while firing and over time, counting the brace, Madurai's Amp energy passives and Amp
+arcanes. The Amp maker, on the builder page, tries every scaffold, brace and pair of Amp arcanes
+for the prism. Amp builds go in a loadout's new Operator and Amp piece; the loadout maker skips
+it. Operator arcanes and other Focus nodes are shown as text, not numbers. The Drifter has no
+build of its own: its gear is the Operator's.
 
 **18. Railjack**
 

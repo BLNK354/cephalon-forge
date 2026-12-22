@@ -1,0 +1,1388 @@
+[
+  {
+    "id": "adarza-kavat",
+    "name": "Adarza Kavat",
+    "type": "Kavat",
+    "class": "beast",
+    "compatibilityTags": [
+      "KAVAT_MOD"
+    ],
+    "description": "A vicious and deadly Kavat prized for its combat prowess, offering increased critical chance and punishing those that dare attack it.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga",
+      "penjaga"
+    ],
+    "stats": {
+      "health": 310,
+      "shield": 270,
+      "armor": 300,
+      "energy": 100
+    },
+    "statsGrowWithRank": false,
+    "weaponId": "adarza-claws",
+    "modular": null,
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2016-07-08",
+    "introducedIn": "Update: Specters of the Rail 0.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Adarza_Kavat",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Game/CatbrowPet/MirrorCatbrowPetPowerSuit"
+    }
+  },
+  {
+    "id": "bhaira-hound",
+    "name": "Bhaira Hound",
+    "type": "Hound",
+    "class": "robotic",
+    "compatibilityTags": [
+      "ZANUKA_MOD"
+    ],
+    "description": "A Hound Model, built at Fortuna with a Core, a Bracket and a Stabilizer.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga",
+      "penjaga",
+      "penjaga",
+      "penjaga"
+    ],
+    "stats": {
+      "health": 350,
+      "shield": 350,
+      "armor": 350,
+      "energy": 0
+    },
+    "statsGrowWithRank": false,
+    "weaponId": "lacerten",
+    "modular": "hound",
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2021-07-06",
+    "introducedIn": "Update 30.5",
+    "wikiUrl": "https://wiki.warframe.com/w/Bhaira_Hound",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartHeadB"
+    }
+  },
+  {
+    "id": "carrier",
+    "name": "Carrier",
+    "type": "Sentinel",
+    "class": "robotic",
+    "compatibilityTags": [
+      "SENTINEL_MOD"
+    ],
+    "description": "With 'Assault Mode' and 'Ammo Case' as default Precepts, Carrier is a seeker Sentinel. Carrier also comes with a shotgun weapon.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga",
+      "penjaga",
+      "penjaga",
+      "vazarin",
+      "penjaga"
+    ],
+    "stats": {
+      "health": 560,
+      "shield": 250,
+      "armor": 80,
+      "energy": 100
+    },
+    "statsGrowWithRank": true,
+    "weaponId": null,
+    "modular": null,
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2013-09-13",
+    "introducedIn": "Update 10.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Carrier",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Sentinels/SentinelPowersuits/CarrierPowerSuit"
+    }
+  },
+  {
+    "id": "carrier-prime",
+    "name": "Carrier Prime",
+    "type": "Sentinel",
+    "class": "robotic",
+    "compatibilityTags": [
+      "SENTINEL_MOD"
+    ],
+    "description": "This ornate sentinel is an excellent example of late Orokin craftsmanship and styling.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga",
+      "penjaga",
+      "madurai",
+      "penjaga",
+      "vazarin",
+      "penjaga"
+    ],
+    "stats": {
+      "health": 650,
+      "shield": 300,
+      "armor": 150,
+      "energy": 100
+    },
+    "statsGrowWithRank": true,
+    "weaponId": null,
+    "modular": null,
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2015-07-07",
+    "introducedIn": "Update 16.11",
+    "wikiUrl": "https://wiki.warframe.com/w/Carrier%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Sentinels/SentinelPowersuits/PrimeCarrierPowerSuit"
+    }
+  },
+  {
+    "id": "chesa-kubrow",
+    "name": "Chesa Kubrow",
+    "type": "Kubrow",
+    "class": "beast",
+    "compatibilityTags": [
+      "KUBROW_MOD"
+    ],
+    "description": "A clever accomplice, trained to relieve the enemy of both their weapons and their loot caches.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga",
+      "vazarin",
+      "penjaga"
+    ],
+    "stats": {
+      "health": 940,
+      "shield": 290,
+      "armor": 300,
+      "energy": 100
+    },
+    "statsGrowWithRank": false,
+    "weaponId": "chesa-claws",
+    "modular": null,
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2015-07-31",
+    "introducedIn": "Update 17.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Chesa_Kubrow",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Game/KubrowPet/RetrieverKubrowPetPowerSuit"
+    }
+  },
+  {
+    "id": "crescent-vulpaphyla",
+    "name": "Crescent Vulpaphyla",
+    "type": "Vulpaphyla",
+    "class": "beast",
+    "compatibilityTags": [
+      "VULPAPHYLA_MOD"
+    ],
+    "description": "Fast and foxy, Vulpaphyla are agile allies to bring along on your next adventure.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga"
+    ],
+    "stats": {
+      "health": 680,
+      "shield": 370,
+      "armor": 300,
+      "energy": 100
+    },
+    "statsGrowWithRank": false,
+    "weaponId": "crescent-claws",
+    "modular": null,
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2020-08-25",
+    "introducedIn": "Update 29.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Crescent_Vulpaphyla",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/CreaturePets/HornedInfestedCatbrowPetPowerSuit"
+    }
+  },
+  {
+    "id": "dethcube",
+    "name": "Dethcube",
+    "type": "Sentinel",
+    "class": "robotic",
+    "compatibilityTags": [
+      "SENTINEL_MOD"
+    ],
+    "description": "With 'Assault Mode' and 'Vaporize' as default precepts, Dethcube acts exactly as advertised, as a badass cube of 'deth'. Comes loaded with Deth Machine Rifle weapon.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga",
+      "penjaga",
+      "penjaga",
+      "penjaga"
+    ],
+    "stats": {
+      "health": 560,
+      "shield": 250,
+      "armor": 80,
+      "energy": 100
+    },
+    "statsGrowWithRank": true,
+    "weaponId": null,
+    "modular": null,
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2013-05-23",
+    "introducedIn": "Update 8.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Dethcube",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Sentinels/SentinelPowersuits/DethCubePowerSuit"
+    }
+  },
+  {
+    "id": "dethcube-prime",
+    "name": "Dethcube Prime",
+    "type": "Sentinel",
+    "class": "robotic",
+    "compatibilityTags": [
+      "SENTINEL_MOD"
+    ],
+    "description": "With 'Assault Mode' and 'Vaporize' as default precepts, Dethcube Prime is the apex of lethal support. Comes loaded with Deth Machine Rifle Prime weapon.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga",
+      "penjaga",
+      "penjaga",
+      "vazarin",
+      "penjaga"
+    ],
+    "stats": {
+      "health": 600,
+      "shield": 300,
+      "armor": 150,
+      "energy": 125
+    },
+    "statsGrowWithRank": true,
+    "weaponId": null,
+    "modular": null,
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2019-10-01",
+    "introducedIn": "Update 25.8",
+    "wikiUrl": "https://wiki.warframe.com/w/Dethcube%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Sentinels/SentinelPowersuits/PrimeDethCubePowerSuit"
+    }
+  },
+  {
+    "id": "diriga",
+    "name": "Diriga",
+    "type": "Sentinel",
+    "class": "robotic",
+    "compatibilityTags": [
+      "SENTINEL_MOD"
+    ],
+    "description": "Diriga shocks nearby enemies, and picks off distant threats, utilizing the Vulklok sniper rifle and the 'Calculated Shot', 'Arc Coil' and 'Electro Pulse' precepts.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga",
+      "penjaga",
+      "penjaga",
+      "penjaga"
+    ],
+    "stats": {
+      "health": 700,
+      "shield": 150,
+      "armor": 80,
+      "energy": 100
+    },
+    "statsGrowWithRank": true,
+    "weaponId": null,
+    "modular": null,
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2015-09-02",
+    "introducedIn": "Update 17.3",
+    "wikiUrl": "https://wiki.warframe.com/w/Diriga",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Sentinels/SentinelPowersuits/ArcDronePowerSuit"
+    }
+  },
+  {
+    "id": "djinn",
+    "name": "Djinn",
+    "type": "Sentinel",
+    "class": "robotic",
+    "compatibilityTags": [
+      "SENTINEL_MOD"
+    ],
+    "description": "With 'Thumper' and 'Fatal Attraction' as default Precepts, Djinn is a combat Sentinel. Djinn also comes with a poison dart weapon.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga",
+      "penjaga",
+      "penjaga",
+      "naramon",
+      "penjaga"
+    ],
+    "stats": {
+      "health": 560,
+      "shield": 250,
+      "armor": 80,
+      "energy": 100
+    },
+    "statsGrowWithRank": true,
+    "weaponId": null,
+    "modular": null,
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2013-09-13",
+    "introducedIn": "Update 10.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Djinn",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Sentinels/SentinelPowersuits/GubberPowerSuit"
+    }
+  },
+  {
+    "id": "dorma-hound",
+    "name": "Dorma Hound",
+    "type": "Hound",
+    "class": "robotic",
+    "compatibilityTags": [
+      "ZANUKA_MOD"
+    ],
+    "description": "A Hound Model, built at Fortuna with a Core, a Bracket and a Stabilizer.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga",
+      "penjaga",
+      "penjaga",
+      "penjaga"
+    ],
+    "stats": {
+      "health": 350,
+      "shield": 350,
+      "armor": 350,
+      "energy": 0
+    },
+    "statsGrowWithRank": false,
+    "weaponId": "batoten",
+    "modular": "hound",
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2021-07-06",
+    "introducedIn": "Update 30.5",
+    "wikiUrl": "https://wiki.warframe.com/w/Dorma_Hound",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartHeadA"
+    }
+  },
+  {
+    "id": "hec-hound",
+    "name": "Hec Hound",
+    "type": "Hound",
+    "class": "robotic",
+    "compatibilityTags": [
+      "ZANUKA_MOD"
+    ],
+    "description": "A Hound Model, built at Fortuna with a Core, a Bracket and a Stabilizer.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga",
+      "penjaga",
+      "penjaga",
+      "penjaga"
+    ],
+    "stats": {
+      "health": 350,
+      "shield": 350,
+      "armor": 350,
+      "energy": 0
+    },
+    "statsGrowWithRank": false,
+    "weaponId": "akaten",
+    "modular": "hound",
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2021-07-06",
+    "introducedIn": "Update 30.5",
+    "wikiUrl": "https://wiki.warframe.com/w/Hec_Hound",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartHeadC"
+    }
+  },
+  {
+    "id": "helios",
+    "name": "Helios",
+    "type": "Sentinel",
+    "class": "robotic",
+    "compatibilityTags": [
+      "SENTINEL_MOD"
+    ],
+    "description": "With 'Investigator' as its unique Precept and 'Deconstructor' as its weapon, the versatile Helios Sentinel acts as both a lethal guardian and an automatic codex scanner. Scans require an equipped Codex Scanner and an available charge.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga",
+      "penjaga",
+      "penjaga",
+      "vazarin",
+      "penjaga"
+    ],
+    "stats": {
+      "health": 560,
+      "shield": 250,
+      "armor": 80,
+      "energy": 100
+    },
+    "statsGrowWithRank": true,
+    "weaponId": null,
+    "modular": null,
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2014-03-19",
+    "introducedIn": "Update 12.5",
+    "wikiUrl": "https://wiki.warframe.com/w/Helios",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Sentinels/SentinelPowersuits/MeleePetPowerSuit"
+    }
+  },
+  {
+    "id": "helios-prime",
+    "name": "Helios Prime",
+    "type": "Sentinel",
+    "class": "robotic",
+    "compatibilityTags": [
+      "SENTINEL_MOD"
+    ],
+    "description": "This knowledge hungry protector defends its master with Deconstructor Prime.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga",
+      "penjaga",
+      "penjaga",
+      "vazarin",
+      "penjaga"
+    ],
+    "stats": {
+      "health": 700,
+      "shield": 300,
+      "armor": 100,
+      "energy": 100
+    },
+    "statsGrowWithRank": true,
+    "weaponId": null,
+    "modular": null,
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2017-02-28",
+    "introducedIn": "Hotfix 19.11.5",
+    "wikiUrl": "https://wiki.warframe.com/w/Helios%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Sentinels/SentinelPowersuits/PrimeHeliosPowerSuit"
+    }
+  },
+  {
+    "id": "helminth-charger",
+    "name": "Helminth Charger",
+    "type": "Kubrow",
+    "class": "beast",
+    "compatibilityTags": [
+      "HELMINTH_MOD"
+    ],
+    "description": "An experimental blending of Kubrow and Infestation. Uses maggots and other Infested abilities to inflict damage and control the battlefield.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga",
+      "madurai",
+      "penjaga"
+    ],
+    "stats": {
+      "health": 710,
+      "shield": 330,
+      "armor": 300,
+      "energy": 100
+    },
+    "statsGrowWithRank": false,
+    "weaponId": "helminth-claws",
+    "modular": null,
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2016-12-22",
+    "introducedIn": "Update 19.5",
+    "wikiUrl": "https://wiki.warframe.com/w/Helminth_Charger",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Game/KubrowPet/ChargerKubrowPetPowerSuit"
+    }
+  },
+  {
+    "id": "huras-kubrow",
+    "name": "Huras Kubrow",
+    "type": "Kubrow",
+    "class": "beast",
+    "compatibilityTags": [
+      "KUBROW_MOD"
+    ],
+    "description": "A stealthy ally, surprising enemies with impressive takedowns of explosive force.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga",
+      "madurai",
+      "penjaga"
+    ],
+    "stats": {
+      "health": 560,
+      "shield": 490,
+      "armor": 300,
+      "energy": 100
+    },
+    "statsGrowWithRank": false,
+    "weaponId": "huras-claws",
+    "modular": null,
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2014-07-18",
+    "introducedIn": "Update 14.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Huras_Kubrow",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Game/KubrowPet/FurtiveKubrowPetPowerSuit"
+    }
+  },
+  {
+    "id": "lambeo-moa",
+    "name": "Lambeo Moa",
+    "type": "MOA",
+    "class": "robotic",
+    "compatibilityTags": [
+      "MOA_MOD"
+    ],
+    "description": "A MOA Model, built at Fortuna with a Core, a Gyro and a Bracket.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga",
+      "penjaga",
+      "penjaga",
+      "penjaga"
+    ],
+    "stats": {
+      "health": 350,
+      "shield": 350,
+      "armor": 350,
+      "energy": 0
+    },
+    "statsGrowWithRank": false,
+    "weaponId": null,
+    "modular": "moa",
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2018-11-08",
+    "introducedIn": "Update 24.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Lambeo_Moa",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetHeadLambeo"
+    }
+  },
+  {
+    "id": "medjay-predasite",
+    "name": "Medjay Predasite",
+    "type": "Predasite",
+    "class": "beast",
+    "compatibilityTags": [
+      "PREDASITE_MOD"
+    ],
+    "description": "These hard-charging, four-legged predators make formidable companions when in the field.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga"
+    ],
+    "stats": {
+      "health": 710,
+      "shield": 350,
+      "armor": 300,
+      "energy": 100
+    },
+    "statsGrowWithRank": false,
+    "weaponId": "medjay-claws",
+    "modular": null,
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2020-08-25",
+    "introducedIn": "Update 29.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Medjay_Predasite",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/CreaturePets/MedjayPredatorKubrowPetPowerSuit"
+    }
+  },
+  {
+    "id": "nautilus",
+    "name": "Nautilus",
+    "type": "Sentinel",
+    "class": "robotic",
+    "compatibilityTags": [
+      "SENTINEL_MOD"
+    ],
+    "description": "With 'Auto Omni' and 'Cordon' as default Precepts, this Sentinel is the ideal companion for long voyages aboard a Railjack.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga",
+      "penjaga",
+      "penjaga",
+      "penjaga"
+    ],
+    "stats": {
+      "health": 560,
+      "shield": 250,
+      "armor": 80,
+      "energy": 100
+    },
+    "statsGrowWithRank": true,
+    "weaponId": null,
+    "modular": null,
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2021-03-19",
+    "introducedIn": "Update 29.10",
+    "wikiUrl": "https://wiki.warframe.com/w/Nautilus",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Sentinels/SentinelPowersuits/EmpyreanSentinelPowerSuit"
+    }
+  },
+  {
+    "id": "nautilus-prime",
+    "name": "Nautilus Prime",
+    "type": "Sentinel",
+    "class": "robotic",
+    "compatibilityTags": [
+      "SENTINEL_MOD"
+    ],
+    "description": "This brave deckhand defends his crew with Verglas Prime.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga",
+      "vazarin",
+      "penjaga",
+      "penjaga",
+      "penjaga"
+    ],
+    "stats": {
+      "health": 560,
+      "shield": 350,
+      "armor": 175,
+      "energy": 100
+    },
+    "statsGrowWithRank": true,
+    "weaponId": null,
+    "modular": null,
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2024-08-21",
+    "introducedIn": "Update 36.1",
+    "wikiUrl": "https://wiki.warframe.com/w/Nautilus%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Sentinels/SentinelPowersuits/NautilusPrimeSentinelPowerSuit"
+    }
+  },
+  {
+    "id": "nychus-moa",
+    "name": "Nychus Moa",
+    "type": "MOA",
+    "class": "robotic",
+    "compatibilityTags": [
+      "MOA_MOD"
+    ],
+    "description": "A MOA Model, built at Fortuna with a Core, a Gyro and a Bracket.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga",
+      "penjaga",
+      "penjaga",
+      "penjaga"
+    ],
+    "stats": {
+      "health": 350,
+      "shield": 350,
+      "armor": 350,
+      "energy": 0
+    },
+    "statsGrowWithRank": false,
+    "weaponId": null,
+    "modular": "moa",
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2020-06-11",
+    "introducedIn": "Update 28.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Nychus_Moa",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetHeadMelee"
+    }
+  },
+  {
+    "id": "oloro-moa",
+    "name": "Oloro Moa",
+    "type": "MOA",
+    "class": "robotic",
+    "compatibilityTags": [
+      "MOA_MOD"
+    ],
+    "description": "A MOA Model, built at Fortuna with a Core, a Gyro and a Bracket.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga",
+      "penjaga",
+      "penjaga",
+      "penjaga"
+    ],
+    "stats": {
+      "health": 350,
+      "shield": 350,
+      "armor": 350,
+      "energy": 0
+    },
+    "statsGrowWithRank": false,
+    "weaponId": null,
+    "modular": "moa",
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2018-11-08",
+    "introducedIn": "Update 24.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Oloro_Moa",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetHeadOloro"
+    }
+  },
+  {
+    "id": "oxylus",
+    "name": "Oxylus",
+    "type": "Sentinel",
+    "class": "robotic",
+    "compatibilityTags": [
+      "SENTINEL_MOD"
+    ],
+    "description": "With 'Scan Aquatic Lifeforms' and 'Scan Matter' as default Precepts, Oxylus was designed to assist in Search-and-Rescue operations through the harsh landscape around The Orb Vallis. Oxylus also comes with a Multron rifle.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga",
+      "penjaga",
+      "penjaga",
+      "vazarin",
+      "penjaga"
+    ],
+    "stats": {
+      "health": 560,
+      "shield": 250,
+      "armor": 80,
+      "energy": 100
+    },
+    "statsGrowWithRank": true,
+    "weaponId": null,
+    "modular": null,
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2018-11-08",
+    "introducedIn": "Update 24.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Oxylus",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Sentinels/SentinelPowersuits/RadarPowerSuit"
+    }
+  },
+  {
+    "id": "panzer-vulpaphyla",
+    "name": "Panzer Vulpaphyla",
+    "type": "Vulpaphyla",
+    "class": "beast",
+    "compatibilityTags": [
+      "VULPAPHYLA_MOD"
+    ],
+    "description": "Fast and foxy, Vulpaphyla are agile allies to bring along on your next adventure.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga"
+    ],
+    "stats": {
+      "health": 680,
+      "shield": 370,
+      "armor": 300,
+      "energy": 100
+    },
+    "statsGrowWithRank": false,
+    "weaponId": "panzer-claws",
+    "modular": null,
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2020-08-25",
+    "introducedIn": "Update 29.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Panzer_Vulpaphyla",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/CreaturePets/ArmoredInfestedCatbrowPetPowerSuit"
+    }
+  },
+  {
+    "id": "para-moa",
+    "name": "Para Moa",
+    "type": "MOA",
+    "class": "robotic",
+    "compatibilityTags": [
+      "MOA_MOD"
+    ],
+    "description": "A MOA Model, built at Fortuna with a Core, a Gyro and a Bracket.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga",
+      "penjaga",
+      "penjaga",
+      "penjaga"
+    ],
+    "stats": {
+      "health": 350,
+      "shield": 350,
+      "armor": 350,
+      "energy": 0
+    },
+    "statsGrowWithRank": false,
+    "weaponId": null,
+    "modular": "moa",
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2018-11-08",
+    "introducedIn": "Update 24.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Para_Moa",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetHeadPara"
+    }
+  },
+  {
+    "id": "pharaoh-predasite",
+    "name": "Pharaoh Predasite",
+    "type": "Predasite",
+    "class": "beast",
+    "compatibilityTags": [
+      "PREDASITE_MOD"
+    ],
+    "description": "These hard-charging, four-legged predators make formidable companions when in the field.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga"
+    ],
+    "stats": {
+      "health": 710,
+      "shield": 350,
+      "armor": 300,
+      "energy": 100
+    },
+    "statsGrowWithRank": false,
+    "weaponId": "pharaoh-claws",
+    "modular": null,
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2020-08-25",
+    "introducedIn": "Update 29.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Pharaoh_Predasite",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/CreaturePets/PharaohPredatorKubrowPetPowerSuit"
+    }
+  },
+  {
+    "id": "prisma-shade",
+    "name": "Prisma Shade",
+    "type": "Sentinel",
+    "class": "robotic",
+    "compatibilityTags": [
+      "SENTINEL_MOD"
+    ],
+    "description": "A rare jewel of the void. How could anything so beautiful be crafted for stealth?",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga",
+      "penjaga",
+      "penjaga",
+      "naramon",
+      "penjaga"
+    ],
+    "stats": {
+      "health": 700,
+      "shield": 300,
+      "armor": 80,
+      "energy": 100
+    },
+    "statsGrowWithRank": true,
+    "weaponId": null,
+    "modular": null,
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2015-08-21",
+    "introducedIn": "Hotfix 17.2.2",
+    "wikiUrl": "https://wiki.warframe.com/w/Prisma_Shade",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Sentinels/SentinelPowersuits/PrismaShadePowerSuit"
+    }
+  },
+  {
+    "id": "raksa-kubrow",
+    "name": "Raksa Kubrow",
+    "type": "Kubrow",
+    "class": "beast",
+    "compatibilityTags": [
+      "KUBROW_MOD"
+    ],
+    "description": "A strong guardian focused on protecting its master by bolstering their defense and by driving away attackers.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga",
+      "vazarin",
+      "penjaga"
+    ],
+    "stats": {
+      "health": 750,
+      "shield": 390,
+      "armor": 300,
+      "energy": 100
+    },
+    "statsGrowWithRank": false,
+    "weaponId": "raksa-claws",
+    "modular": null,
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2014-07-18",
+    "introducedIn": "Update 14.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Raksa_Kubrow",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Game/KubrowPet/GuardKubrowPetPowerSuit"
+    }
+  },
+  {
+    "id": "sahasa-kubrow",
+    "name": "Sahasa Kubrow",
+    "type": "Kubrow",
+    "class": "beast",
+    "compatibilityTags": [
+      "KUBROW_MOD"
+    ],
+    "description": "A reliable partner that locates supplies for their Tenno master and while thinning enemy ranks.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga",
+      "vazarin",
+      "penjaga"
+    ],
+    "stats": {
+      "health": 940,
+      "shield": 290,
+      "armor": 300,
+      "energy": 100
+    },
+    "statsGrowWithRank": false,
+    "weaponId": "sahasa-claws",
+    "modular": null,
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2014-07-18",
+    "introducedIn": "Update 14.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Sahasa_Kubrow",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Game/KubrowPet/AdventurerKubrowPetPowerSuit"
+    }
+  },
+  {
+    "id": "shade",
+    "name": "Shade",
+    "type": "Sentinel",
+    "class": "robotic",
+    "compatibilityTags": [
+      "SENTINEL_MOD"
+    ],
+    "description": "With 'Revenge' and 'Ghost' as default Precepts, Shade is well suited for stealth gameplay. Shade also comes with a burst laser pistol.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga",
+      "penjaga",
+      "penjaga",
+      "penjaga"
+    ],
+    "stats": {
+      "health": 600,
+      "shield": 130,
+      "armor": 80,
+      "energy": 100
+    },
+    "statsGrowWithRank": true,
+    "weaponId": null,
+    "modular": null,
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2013-03-18",
+    "introducedIn": "Update 7.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Shade",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Sentinels/SentinelPowersuits/ShadePowerSuit"
+    }
+  },
+  {
+    "id": "shade-prime",
+    "name": "Shade Prime",
+    "type": "Sentinel",
+    "class": "robotic",
+    "compatibilityTags": [
+      "SENTINEL_MOD"
+    ],
+    "description": "Shade Prime specializes in stealth and comes locked and loaded with the Burst Laser Prime. Together, you can dominate the shadows.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga",
+      "penjaga",
+      "penjaga",
+      "penjaga",
+      "naramon",
+      "penjaga"
+    ],
+    "stats": {
+      "health": 700,
+      "shield": 300,
+      "armor": 100,
+      "energy": 100
+    },
+    "statsGrowWithRank": true,
+    "weaponId": null,
+    "modular": null,
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2023-03-15",
+    "introducedIn": "Hotfix 32.3.6",
+    "wikiUrl": "https://wiki.warframe.com/w/Shade%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Sentinels/SentinelPowersuits/PrimeShadePowerSuit"
+    }
+  },
+  {
+    "id": "sly-vulpaphyla",
+    "name": "Sly Vulpaphyla",
+    "type": "Vulpaphyla",
+    "class": "beast",
+    "compatibilityTags": [
+      "VULPAPHYLA_MOD"
+    ],
+    "description": "Fast and foxy, Vulpaphyla are agile allies to bring along on your next adventure.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga"
+    ],
+    "stats": {
+      "health": 680,
+      "shield": 370,
+      "armor": 300,
+      "energy": 100
+    },
+    "statsGrowWithRank": false,
+    "weaponId": "sly-claws",
+    "modular": null,
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2020-08-25",
+    "introducedIn": "Update 29.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Sly_Vulpaphyla",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/CreaturePets/VulpineInfestedCatbrowPetPowerSuit"
+    }
+  },
+  {
+    "id": "smeeta-kavat",
+    "name": "Smeeta Kavat",
+    "type": "Kavat",
+    "class": "beast",
+    "compatibilityTags": [
+      "KAVAT_MOD"
+    ],
+    "description": "This sly feline is playful yet devious.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga",
+      "penjaga"
+    ],
+    "stats": {
+      "health": 390,
+      "shield": 230,
+      "armor": 300,
+      "energy": 100
+    },
+    "statsGrowWithRank": false,
+    "weaponId": "smeeta-claws",
+    "modular": null,
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2016-07-08",
+    "introducedIn": "Update: Specters of the Rail 0.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Smeeta_Kavat",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Game/CatbrowPet/CheshireCatbrowPetPowerSuit"
+    }
+  },
+  {
+    "id": "sunika-kubrow",
+    "name": "Sunika Kubrow",
+    "type": "Kubrow",
+    "class": "beast",
+    "compatibilityTags": [
+      "KUBROW_MOD"
+    ],
+    "description": "Bred by the Orokin for combat. This martial beast lives to create chaos and bring down the most fierce opponents.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga",
+      "vazarin",
+      "penjaga"
+    ],
+    "stats": {
+      "health": 830,
+      "shield": 350,
+      "armor": 300,
+      "energy": 100
+    },
+    "statsGrowWithRank": false,
+    "weaponId": "sunika-claws",
+    "modular": null,
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2014-07-18",
+    "introducedIn": "Update 14.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Sunika_Kubrow",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Game/KubrowPet/HunterKubrowPetPowerSuit"
+    }
+  },
+  {
+    "id": "taxon",
+    "name": "Taxon",
+    "type": "Sentinel",
+    "class": "robotic",
+    "compatibilityTags": [
+      "SENTINEL_MOD"
+    ],
+    "description": "With 'Assault Mode' and 'Molecular Conversion' as default Precepts, Taxon protects its owner with shield restoration. Equipped with the Artax ice-beam.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga",
+      "penjaga",
+      "penjaga",
+      "penjaga"
+    ],
+    "stats": {
+      "health": 560,
+      "shield": 250,
+      "armor": 80,
+      "energy": 100
+    },
+    "statsGrowWithRank": true,
+    "weaponId": null,
+    "modular": null,
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2017-02-09",
+    "introducedIn": "Update 19.10",
+    "wikiUrl": "https://wiki.warframe.com/w/Taxon",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Sentinels/SentinelPowersuits/TnSentinelCrossPowerSuit"
+    }
+  },
+  {
+    "id": "vasca-kavat",
+    "name": "Vasca Kavat",
+    "type": "Kavat",
+    "class": "beast",
+    "compatibilityTags": [
+      "KAVAT_MOD"
+    ],
+    "description": "Now free of the Vasca virus, these Kavats can transfuse life to extend not only their own health but that of their master.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga",
+      "penjaga"
+    ],
+    "stats": {
+      "health": 310,
+      "shield": 270,
+      "armor": 300,
+      "energy": 100
+    },
+    "statsGrowWithRank": false,
+    "weaponId": "vasca-claws",
+    "modular": null,
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2019-10-31",
+    "introducedIn": "Update 26.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Vasca_Kavat",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Game/CatbrowPet/VampireCatbrowPetPowerSuit"
+    }
+  },
+  {
+    "id": "vizier-predasite",
+    "name": "Vizier Predasite",
+    "type": "Predasite",
+    "class": "beast",
+    "compatibilityTags": [
+      "PREDASITE_MOD"
+    ],
+    "description": "These hard-charging, four-legged predators make formidable companions when in the field.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga"
+    ],
+    "stats": {
+      "health": 710,
+      "shield": 350,
+      "armor": 300,
+      "energy": 100
+    },
+    "statsGrowWithRank": false,
+    "weaponId": "vizier-claws",
+    "modular": null,
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2020-08-25",
+    "introducedIn": "Update 29.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Vizier_Predasite",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/CreaturePets/VizierPredatorKubrowPetPowerSuit"
+    }
+  },
+  {
+    "id": "wyrm",
+    "name": "Wyrm",
+    "type": "Sentinel",
+    "class": "robotic",
+    "compatibilityTags": [
+      "SENTINEL_MOD"
+    ],
+    "description": "With 'Assault Mode' and 'Crowd Dispersion' as default Precepts, Wyrm is a highly offensive Sentinel. Wyrm also comes with a laser rifle.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga",
+      "penjaga",
+      "penjaga",
+      "penjaga"
+    ],
+    "stats": {
+      "health": 560,
+      "shield": 250,
+      "armor": 80,
+      "energy": 100
+    },
+    "statsGrowWithRank": true,
+    "weaponId": null,
+    "modular": null,
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2013-03-18",
+    "introducedIn": "Update 7.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Wyrm",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Sentinels/SentinelPowersuits/WyrmPowerSuit"
+    }
+  },
+  {
+    "id": "wyrm-prime",
+    "name": "Wyrm Prime",
+    "type": "Sentinel",
+    "class": "robotic",
+    "compatibilityTags": [
+      "SENTINEL_MOD"
+    ],
+    "description": "Both bodyguard and status symbol, the Wyrm Prime Sentinel was the last line of defense for high ranking Tenno in the Orokin Era.",
+    "masteryRequirement": 0,
+    "maxRank": 30,
+    "polarities": [
+      "penjaga",
+      "penjaga",
+      "penjaga",
+      "penjaga"
+    ],
+    "stats": {
+      "health": 450,
+      "shield": 600,
+      "armor": 150,
+      "energy": 100
+    },
+    "statsGrowWithRank": true,
+    "weaponId": null,
+    "modular": null,
+    "isPrime": true,
+    "vaulted": true,
+    "releaseDate": "2014-06-11",
+    "introducedIn": "Update 13.7",
+    "wikiUrl": "https://wiki.warframe.com/w/Wyrm%2FPrime",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Sentinels/SentinelPowersuits/PrimeWyrmPowerSuit"
+    }
+  }
+]

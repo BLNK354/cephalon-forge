@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
+  ampParts,
   archwings,
   companions,
   kdrives,
@@ -9,6 +10,7 @@ import {
   warframes,
   weapons,
 } from "@cephalon-forge/game-data";
+import { ampName } from "@/features/operator/ampName";
 import { MyBuildsList } from "@/features/saved-builds/MyBuildsList";
 
 export const metadata: Metadata = {
@@ -23,6 +25,9 @@ export default function MyBuildsPage() {
   const archwingNames = Object.fromEntries(archwings.map((a) => [a.id, a.name]));
   const necramechNames = Object.fromEntries(necramechs.map((n) => [n.id, n.name]));
   const kdriveNames = Object.fromEntries(kdrives.map((k) => [k.id, k.name]));
+  const ampNames = Object.fromEntries(
+    ampParts.filter((p) => p.part === "prism").map((p) => [p.id, ampName(p.name)]),
+  );
   return (
     <div className="mx-auto max-w-3xl px-6 py-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -47,6 +52,7 @@ export default function MyBuildsPage() {
           archwingNames={archwingNames}
           necramechNames={necramechNames}
           kdriveNames={kdriveNames}
+          ampNames={ampNames}
           currentDataVersion={manifest.version}
         />
       </div>
