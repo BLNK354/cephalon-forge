@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { useAuth } from "@/features/authentication/AuthProvider";
 import { ARSENAL } from "@/lib/arsenal";
 import { getFirebase } from "@/lib/firebase/client";
+import { DiscordLink } from "./DiscordLink";
 
 const MAIN = [
   { href: "/builder", label: "Builder" },
@@ -85,6 +86,7 @@ export function SiteNav() {
             {item.label}
           </Link>
         ))}
+        <DiscordLink className={navLink}>Discord</DiscordLink>
       </nav>
 
       {!ready ? (
@@ -164,6 +166,12 @@ export function SiteNav() {
                   {item.label}
                 </Link>
               ))}
+              <DiscordLink
+                onClick={close}
+                className={`${menuItem} font-display text-base font-semibold tracking-[0.08em] text-cyan-300 uppercase`}
+              >
+                Discord
+              </DiscordLink>
             </div>
             <div className="mt-2 grid grid-cols-2 gap-1 border-t border-slate-800 pt-2">
               {MAIN.map((item) => (

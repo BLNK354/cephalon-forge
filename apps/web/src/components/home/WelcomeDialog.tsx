@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
+import { DiscordLink } from "@/components/layout/DiscordLink";
+import { DISCORD_INVITE } from "@/lib/contact";
 
-/** Set for the rest of the browser visit once the note is closed, so it shows once per visit. */
+/** Set for the rest of the browser visit once the note has shown, so it shows once per visit. */
 const SEEN_KEY = "cephalon-forge:welcome-seen";
 
 /** A short note from the site's maker, shown in the middle of the home page on each visit. */
@@ -11,29 +13,23 @@ export function WelcomeDialog() {
   const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    let seen = false;
     try {
-      seen = sessionStorage.getItem(SEEN_KEY) === "1";
+      if (sessionStorage.getItem(SEEN_KEY) === "1") return;
+      // Marked as soon as it shows: the close event comes later, and may never come if the
+      // player leaves the page first.
+      sessionStorage.setItem(SEEN_KEY, "1");
     } catch {
-      // Storage can be blocked; then it just shows.
+      // Storage can be blocked; then it shows on every visit to the home page.
     }
-    if (!seen) dialog.current?.showModal();
+    dialog.current?.showModal();
   }, []);
 
   const close = () => dialog.current?.close();
-  const remember = () => {
-    try {
-      sessionStorage.setItem(SEEN_KEY, "1");
-    } catch {
-      // Nothing to do: it shows again next time.
-    }
-  };
 
   return (
     <dialog
       ref={dialog}
       aria-labelledby="welcome-heading"
-      onClose={remember}
       // A click on the dimmed backdrop lands on the dialog itself.
       onClick={(e) => {
         if (e.target === e.currentTarget) close();
@@ -58,6 +54,7 @@ export function WelcomeDialog() {
             It&apos;s still a work in progress, and it isn&apos;t perfect yet. Some numbers may be
             off, and some game mechanics aren&apos;t covered. If you spot a mistake, have an idea,
             or know the mechanics well, I&apos;d really appreciate your feedback and suggestions.
+            {DISCORD_INVITE && " You can reach me any time on my Discord server."}
           </p>
           <p className="text-slate-400">Thanks for stopping by, and happy building.</p>
         </div>
@@ -65,6 +62,9 @@ export function WelcomeDialog() {
           <Link href="/builder" onClick={close} className="btn-primary">
             Start building
           </Link>
+          <DiscordLink onClick={close} className="btn-secondary">
+            Join my Discord
+          </DiscordLink>
           <button type="button" onClick={close} className="btn-secondary">
             Close
           </button>
