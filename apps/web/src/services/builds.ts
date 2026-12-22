@@ -18,6 +18,7 @@ import {
   blockingSaveErrors,
   CALCULATION_VERSION,
   COMPANION_CALCULATION_VERSION,
+  NECRAMECH_CALCULATION_VERSION,
   WEAPON_CALCULATION_VERSION,
   type BuildCalculationResult,
 } from "@cephalon-forge/build-engine";
@@ -28,6 +29,8 @@ import {
   SaveBuildRequestSchema,
   SaveCompanionBuildRequestSchema,
   SavedCompanionBuildSchema,
+  SavedNecramechBuildSchema,
+  SaveNecramechBuildRequestSchema,
   SavedWarframeBuildSchema,
   SavedWeaponBuildSchema,
   SaveWeaponBuildRequestSchema,
@@ -38,6 +41,8 @@ import {
   type SaveCompanionBuildRequest,
   type SavedBuild,
   type SavedCompanionBuild,
+  type SavedNecramechBuild,
+  type SaveNecramechBuildRequest,
   type SavedWarframeBuild,
   type SavedWeaponBuild,
   type SaveWeaponBuildRequest,
@@ -213,8 +218,13 @@ export async function updateCompanionBuild(
   await updateDoc(doc(getFirebase().db, BUILDS, buildId), storedCompanionFields(checked, result));
 }
 
-function checkArchwingBeforeSave(request: SaveArchwingBuildRequest, result: SaveCheck) {
-  const parsed = SaveArchwingBuildRequestSchema.safeParse(request);
+/** An Archwing or Necramech build: the same shape, told apart by `kind`. */
+export type SaveVehicleBuildRequest = SaveArchwingBuildRequest | SaveNecramechBuildRequest;
+
+function checkVehicleBeforeSave(request: SaveVehicleBuildRequest, result: SaveCheck) {
+  const schema =
+    request.kind === "necramech" ? SaveNecramechBuildRequestSchema : SaveArchwingBuildRequestSchema;
+  const parsed = schema.safeParse(request);
   if (!parsed.success) throw new SaveRejected("The build data is malformed.");
   if (!parsed.data.name.trim()) throw new SaveRejected("Give the build a name first.");
   const blocking = blockingSaveErrors(result);
@@ -222,40 +232,44 @@ function checkArchwingBeforeSave(request: SaveArchwingBuildRequest, result: Save
   return parsed.data;
 }
 
-function storedArchwingFields(request: SaveArchwingBuildRequest, result: SaveCheck) {
+function storedVehicleFields(request: SaveVehicleBuildRequest, result: SaveCheck) {
   return {
     ...storedFields({ ...request, warframeId: request.itemId }, result),
-    calculationVersion: ARCHWING_CALCULATION_VERSION,
+    calculationVersion:
+      request.kind === "necramech" ? NECRAMECH_CALCULATION_VERSION : ARCHWING_CALCULATION_VERSION,
   };
 }
 
-/** Creates a new private Archwing build owned by `uid`. Returns its id. */
+/** Creates a new private Archwing or Necramech build owned by `uid`. Returns its id. */
 export async function createArchwingBuild(
   uid: string,
-  request: SaveArchwingBuildRequest,
+  request: SaveVehicleBuildRequest,
   result: SaveCheck,
 ): Promise<string> {
-  const checked = checkArchwingBeforeSave(request, result);
+  const checked = checkVehicleBeforeSave(request, result);
   const ref = doc(collection(getFirebase().db, BUILDS));
   await setDoc(ref, {
-    ...storedArchwingFields(checked, result),
+    ...storedVehicleFields(checked, result),
     id: ref.id,
     ownerId: uid,
-    kind: "archwing",
+    kind: checked.kind,
     itemId: checked.itemId,
     createdAt: serverTimestamp(),
   });
   return ref.id;
 }
 
-/** Overwrites the editable fields of an Archwing build. Rules keep owner, id, kind and Archwing fixed. */
+/**
+ * Overwrites the editable fields of an Archwing or Necramech build. Rules keep owner, id,
+ * kind and item fixed.
+ */
 export async function updateArchwingBuild(
   buildId: string,
-  request: SaveArchwingBuildRequest,
+  request: SaveVehicleBuildRequest,
   result: SaveCheck,
 ): Promise<void> {
-  const checked = checkArchwingBeforeSave(request, result);
-  await updateDoc(doc(getFirebase().db, BUILDS, buildId), storedArchwingFields(checked, result));
+  const checked = checkVehicleBeforeSave(request, result);
+  await updateDoc(doc(getFirebase().db, BUILDS, buildId), storedVehicleFields(checked, result));
 }
 
 /** Deletes a build together with its public copy, if it was shared. */
@@ -288,7 +302,9 @@ function toAnyModel(data: DocumentData): SavedBuild | null {
       ? SavedCompanionBuildSchema
       : data.kind === "archwing"
         ? SavedArchwingBuildSchema
-        : SavedWeaponBuildSchema;
+        : data.kind === "necramech"
+          ? SavedNecramechBuildSchema
+          : SavedWeaponBuildSchema;
   const parsed = schema.safeParse(withMillis(data));
   return parsed.success ? parsed.data : null;
 }
@@ -352,6 +368,12 @@ export async function getMyCompanionBuild(buildId: string): Promise<SavedCompani
 export async function getMyArchwingBuild(buildId: string): Promise<SavedArchwingBuild | null> {
   const build = await getMySavedBuild(buildId);
   return build && "kind" in build && build.kind === "archwing" ? build : null;
+}
+
+/** Null when the build is missing, isn't a Necramech build or isn't the player's. */
+export async function getMyNecramechBuild(buildId: string): Promise<SavedNecramechBuild | null> {
+  const build = await getMySavedBuild(buildId);
+  return build && "kind" in build && build.kind === "necramech" ? build : null;
 }
 
 /** A readable message for a failed save or delete. */

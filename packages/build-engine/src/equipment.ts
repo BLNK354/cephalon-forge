@@ -2,8 +2,8 @@ import { isArchSlot, type Weapon, type WeaponSlot } from "@cephalon-forge/shared
 import { ARCANE_SLOTS, SHARD_SLOTS } from "./extras";
 import { NORMAL_SLOT_COUNT } from "./slots";
 
-/** Kinds of equipment the engine can build. More arrive with Necramechs and others. */
-export type EquipmentKind = "warframe" | WeaponSlot | "companion" | "archwing";
+/** Kinds of equipment the engine can build. */
+export type EquipmentKind = "warframe" | WeaponSlot | "companion" | "archwing" | "necramech";
 
 export interface EquipmentKindInfo {
   label: string;
@@ -64,6 +64,19 @@ export const EQUIPMENT_KINDS: Record<EquipmentKind, EquipmentKindInfo> = {
     label: "Archwing",
     specialSlot: null,
     normalSlots: NORMAL_SLOT_COUNT,
+    exilusSlot: false,
+    arcaneSlots: [],
+    shardSlots: [],
+    capacityDoubler: "Orokin Reactor",
+  },
+  /**
+   * 12 mod slots and a Reactor; no aura, Exilus, arcanes or shards
+   * (https://wiki.warframe.com/w/Necramech, "Ranking and Modding").
+   */
+  necramech: {
+    label: "Necramech",
+    specialSlot: null,
+    normalSlots: 12,
     exilusSlot: false,
     arcaneSlots: [],
     shardSlots: [],

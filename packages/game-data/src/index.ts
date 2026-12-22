@@ -12,6 +12,8 @@ import {
   type CompanionPart,
   type GameDataManifest,
   type Mod,
+  type Necramech,
+  type NecramechMod,
   type Shard,
   type Warframe,
   type Weapon,
@@ -39,12 +41,15 @@ export const companionMods = currentRelease.companionMods as unknown as Companio
 export const companionParts = currentRelease.companionParts as unknown as CompanionPart[];
 export const archwings = currentRelease.archwings as unknown as Archwing[];
 export const archwingMods = currentRelease.archwingMods as unknown as ArchwingMod[];
+export const necramechs = currentRelease.necramechs as unknown as Necramech[];
+export const necramechMods = currentRelease.necramechMods as unknown as NecramechMod[];
 
 const warframeById = new Map(warframes.map((w) => [w.id, w]));
 const abilityById = new Map(abilities.map((a) => [a.id, a]));
 const weaponById = new Map(weapons.map((w) => [w.id, w]));
 const companionById = new Map(companions.map((c) => [c.id, c]));
 const archwingById = new Map(archwings.map((a) => [a.id, a]));
+const necramechById = new Map(necramechs.map((n) => [n.id, n]));
 
 export function getWarframe(id: string): Warframe | undefined {
   return warframeById.get(id);
@@ -117,4 +122,13 @@ export function getArchwing(id: string): Archwing | undefined {
 /** Every mod that fits this Archwing, augments included. */
 export function getModsForArchwing(archwing: Archwing): ArchwingMod[] {
   return archwingMods.filter((m) => archwingModFits(m, archwing));
+}
+
+export function getNecramech(id: string): Necramech | undefined {
+  return necramechById.get(id);
+}
+
+/** Every mod that fits this Necramech. */
+export function getModsForNecramech(necramech: Necramech): NecramechMod[] {
+  return necramechMods.filter((m) => archwingModFits(m, necramech));
 }

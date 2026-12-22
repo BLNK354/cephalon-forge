@@ -2,6 +2,7 @@ import type { Ability, Warframe, WarframeVariant } from "@cephalon-forge/shared"
 import type { IssueLog } from "../issues";
 import type { RawWarframe } from "../raw-schemas";
 import { slugify, stripGameMarkup, uniqueNameTail } from "../text";
+import { NECRAMECH_CATEGORY } from "./necramechs";
 
 /** Only playable Warframes are in the V0.1 catalog. */
 const PLAYABLE_CATEGORY = "Suits";
@@ -31,6 +32,8 @@ export function normalizeWarframes(
   const included: RawWarframe[] = [];
 
   for (const raw of raws) {
+    // Necramechs are their own kind (normalizeNecramechs).
+    if (raw.productCategory === NECRAMECH_CATEGORY) continue;
     if (raw.productCategory !== PLAYABLE_CATEGORY) {
       excluded.push({
         name: raw.name,

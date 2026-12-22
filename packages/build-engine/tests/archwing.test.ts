@@ -65,7 +65,7 @@ describe("Archwing calculation", () => {
     expect(r.stats.shield).toBe(odonata.rank30Stats.shield * 2);
     expect(r.stats.armor).toBe(odonata.baseStats.armor * 2);
     expect(r.stats.energy).toBe(odonata.rank30Stats.energy * 2);
-    expect(r.stats.flightSpeed).toBeCloseTo(odonata.baseStats.sprintSpeed * 1.275);
+    expect(r.stats.speed).toBeCloseTo(odonata.baseStats.sprintSpeed * 1.275);
   });
 
   it("adds ability mods like a Warframe's, with Efficiency capped at 175%", () => {

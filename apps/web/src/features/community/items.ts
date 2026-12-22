@@ -11,6 +11,7 @@ export function builderPath(kind: BuildKind, itemId: string): string {
   if (kind === "warframe") return `/builder/${itemId}`;
   if (kind === "companion") return `/builder/companion/${itemId}`;
   if (kind === "archwing") return `/builder/archwing/${itemId}`;
+  if (kind === "necramech") return `/builder/necramech/${itemId}`;
   return `/builder/weapon/${itemId}`;
 }
 
@@ -19,6 +20,7 @@ export function itemPagePath(kind: BuildKind, itemId: string): string {
   if (kind === "warframe") return `/warframes/${itemId}`;
   if (kind === "companion") return `/builder/companion/${itemId}`;
   if (kind === "archwing") return `/builder/archwing/${itemId}`;
+  if (kind === "necramech") return `/builder/necramech/${itemId}`;
   return `/weapons/${itemId}`;
 }
 
@@ -26,6 +28,7 @@ export function artFolderFor(kind: BuildKind): ArtFolder {
   if (kind === "warframe") return "warframes";
   if (kind === "companion") return "companions";
   if (kind === "archwing") return "archwings";
+  if (kind === "necramech") return "necramechs";
   return "weapons";
 }
 
@@ -38,4 +41,5 @@ export const KIND_LABEL: Record<BuildKind, string> = {
   "arch-melee": "Arch-melee",
   companion: "Companion",
   archwing: "Archwing",
+  necramech: "Necramech",
 };

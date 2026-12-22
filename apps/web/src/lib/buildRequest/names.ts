@@ -3,6 +3,7 @@ import {
   archwings,
   companions,
   mods,
+  necramechs,
   warframes,
   weaponMods,
   weapons,
@@ -44,6 +45,11 @@ export const findCompanion = (name: string): Named | null => companionIds.get(ke
 const archwingIds = byName(archwings.map((a) => ({ id: a.id, name: a.name })));
 export const ARCHWING_NAMES = archwings.map((a) => a.name);
 export const findArchwing = (name: string): Named | null => archwingIds.get(key(name)) ?? null;
+
+const necramechIds = byName(necramechs.map((n) => ({ id: n.id, name: n.name })));
+export const NECRAMECH_NAMES = necramechs.map((n) => n.name);
+export const findNecramech = (name: string): Named | null =>
+  necramechIds.get(key(name)) ?? null;
 export const WEAPON_NAMES = weapons.map((w) => w.name);
 
 export const findWarframe = (name: string): Named | null => warframeIds.get(key(name)) ?? null;

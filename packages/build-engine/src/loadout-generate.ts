@@ -8,10 +8,18 @@ import type {
 } from "@cephalon-forge/shared";
 import {
   calculateArchwingBuild,
+  calculateNecramechBuild,
   createArchwingConfiguration,
+  createNecramechConfiguration,
   type ArchwingCatalog,
+  type NecramechCatalog,
 } from "./archwing";
-import { makeArchwingBuilds, type ArchwingBuildGoal } from "./archwing-generate";
+import {
+  makeArchwingBuilds,
+  makeNecramechBuilds,
+  type ArchwingBuildGoal,
+  type NecramechBuildGoal,
+} from "./archwing-generate";
 import { calculateBuild } from "./calculate";
 import {
   calculateCompanionBuild,
@@ -38,7 +46,14 @@ interface GoalPlan {
   weapons: WeaponBuildGoal;
   companion: CompanionBuildGoal;
   archwing: ArchwingBuildGoal;
-  why: { warframe: string; weapons: string; companion: string; archwing: string };
+  necramech: NecramechBuildGoal;
+  why: {
+    warframe: string;
+    weapons: string;
+    companion: string;
+    archwing: string;
+    necramech: string;
+  };
 }
 
 /** This site's own table: which goal each piece gets for a loadout goal, and why. */
@@ -48,11 +63,13 @@ export const LOADOUT_GOAL_PLANS: Record<LoadoutGoal, GoalPlan> = {
     weapons: "sustained",
     companion: "survival",
     archwing: "survival",
+    necramech: "survival",
     why: {
       warframe: "All-round: a bit of everything the Warframe does.",
       weapons: "Sustained damage: steady damage over a fight, counting reloads.",
       companion: "Survival: a companion that stays up keeps helping.",
       archwing: "Survival: an Archwing that stays up through the mission.",
+      necramech: "Survival: Health, Shields and Armor to stay in the fight.",
     },
   },
   survival: {
@@ -60,11 +77,13 @@ export const LOADOUT_GOAL_PLANS: Record<LoadoutGoal, GoalPlan> = {
     weapons: "sustained",
     companion: "survival",
     archwing: "survival",
+    necramech: "survival",
     why: {
       warframe: "Tank: the most Health, Shields, Armor and damage reduction it can get.",
       weapons: "Sustained damage: long fights need damage that keeps going through reloads.",
       companion: "Survival: a companion that doesn't go down keeps its help coming.",
       archwing: "Survival: the most Health, Shields and Armor it can get.",
+      necramech: "Survival: Health, Shields and Armor to stay in the fight.",
     },
   },
   "weapon-damage": {
@@ -72,11 +91,13 @@ export const LOADOUT_GOAL_PLANS: Record<LoadoutGoal, GoalPlan> = {
     weapons: "sustained",
     companion: "survival",
     archwing: "survival",
+    necramech: "survival",
     why: {
       warframe: "Weapon platform: the Warframe's buffs go to the weapons.",
       weapons: "Sustained damage: the most damage over a fight, counting reloads.",
       companion: "Survival: the companion stays up and out of the way.",
       archwing: "Survival: the arch weapons do the work while the Archwing stays up.",
+      necramech: "Survival: Health, Shields and Armor to stay in the fight.",
     },
   },
   "ability-damage": {
@@ -84,11 +105,13 @@ export const LOADOUT_GOAL_PLANS: Record<LoadoutGoal, GoalPlan> = {
     weapons: "comfort",
     companion: "support",
     archwing: "abilities",
+    necramech: "abilities",
     why: {
       warframe: "Nuke: abilities do the killing.",
       weapons: "Comfort: the weapons back the abilities up, so they're made easy to use.",
       companion: "Support: help such as picking up loot while abilities do the work.",
       archwing: "Abilities: Strength, Range, Duration and Efficiency for its abilities.",
+      necramech: "Abilities: Strength, Range, Duration and Efficiency for its abilities.",
     },
   },
   farming: {
@@ -96,11 +119,13 @@ export const LOADOUT_GOAL_PLANS: Record<LoadoutGoal, GoalPlan> = {
     weapons: "comfort",
     companion: "support",
     archwing: "abilities",
+    necramech: "abilities",
     why: {
       warframe: "Farming: more loot from what it kills.",
       weapons: "Comfort: easy weapons for clearing rooms quickly.",
       companion: "Support: help such as Vacuum, which picks up the loot.",
       archwing: "Abilities: its abilities clear groups of enemies.",
+      necramech: "Abilities: Strength, Range, Duration and Efficiency for its abilities.",
     },
   },
   speed: {
@@ -108,11 +133,13 @@ export const LOADOUT_GOAL_PLANS: Record<LoadoutGoal, GoalPlan> = {
     weapons: "burst",
     companion: "support",
     archwing: "speed",
+    necramech: "survival",
     why: {
       warframe: "Speed: moving through the mission fast.",
       weapons: "Burst damage: kill quickly and move on.",
       companion: "Support: help such as picking up loot on the way.",
       archwing: "Speed: flying through the mission fast.",
+      necramech: "Survival: Health, Shields and Armor to stay in the fight.",
     },
   },
   endurance: {
@@ -120,18 +147,20 @@ export const LOADOUT_GOAL_PLANS: Record<LoadoutGoal, GoalPlan> = {
     weapons: "sustained",
     companion: "survival",
     archwing: "survival",
+    necramech: "survival",
     why: {
       warframe: "Endurance: built to last through long missions.",
       weapons: "Sustained damage: damage that keeps up over a long run.",
       companion: "Survival: a companion that lasts the whole run.",
       archwing: "Survival: an Archwing that lasts the whole run.",
+      necramech: "Survival: Health, Shields and Armor to stay in the fight.",
     },
   },
 };
 
 export interface MadeLoadoutPiece {
   slot: LoadoutSlot;
-  kind: "warframe" | WeaponSlot | "companion" | "archwing";
+  kind: "warframe" | WeaponSlot | "companion" | "archwing" | "necramech";
   itemId: string;
   /** The goal this piece was made for (a Warframe, weapon or companion goal). */
   goal: string;
@@ -284,7 +313,53 @@ export function makeLoadout(
       });
   }
 
+  const necramechId = items.necramech;
+  if (necramechId) {
+    const piece = catalogs.necramech.necramechs.has(necramechId)
+      ? makeNecramechPiece(necramechId, catalogs.necramech, plan, gameDataVersion, maxForma)
+      : null;
+    if (piece) pieces.push(piece);
+    else
+      skipped.push({
+        slot: "necramech",
+        itemId: necramechId,
+        reason: catalogs.necramech.necramechs.has(necramechId)
+          ? "No build could be made for it."
+          : "Not a Necramech.",
+      });
+  }
+
   return { pieces, skipped };
+}
+
+function makeNecramechPiece(
+  necramechId: string,
+  catalog: NecramechCatalog,
+  plan: GoalPlan,
+  gameDataVersion: string,
+  maxForma: number,
+): MadeLoadoutPiece | null {
+  const necramech = catalog.necramechs.get(necramechId)!;
+  const input = {
+    necramechId,
+    gameDataVersion,
+    configuration: createNecramechConfiguration(necramech),
+  };
+  const made = makeNecramechBuilds(input, catalog, plan.necramech, { maxForma })[0];
+  if (!made) return null;
+  const result = calculateNecramechBuild({ ...input, configuration: made.configuration }, catalog);
+  return {
+    slot: "necramech",
+    kind: "necramech",
+    itemId: necramechId,
+    goal: plan.necramech,
+    why: plan.why.necramech,
+    configuration: made.configuration,
+    forma: made.forma,
+    valid: result.valid,
+    errors: result.errors,
+    warnings: result.warnings,
+  };
 }
 
 function makeArchwingPiece(

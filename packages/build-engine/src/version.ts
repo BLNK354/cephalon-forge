@@ -24,3 +24,6 @@ export const COMPANION_CALCULATION_VERSION = "0.2.0";
 
 /** Version of the Archwing calculation rules. 0.1.0: Archwings (V0.6 step 13). */
 export const ARCHWING_CALCULATION_VERSION = "0.1.0";
+
+/** Version of the Necramech calculation rules. 0.1.0: Necramechs (V0.6 step 14). */
+export const NECRAMECH_CALCULATION_VERSION = "0.1.0";

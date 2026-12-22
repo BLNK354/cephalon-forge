@@ -6,12 +6,13 @@ import {
   type SavedBuild,
 } from "@cephalon-forge/shared";
 
-/** Names of every Warframe, weapon, companion and Archwing, by id, for showing builds. */
+/** Names of every Warframe, weapon, companion, Archwing and Necramech, by id, for showing builds. */
 export interface ItemNames {
   warframe: Record<string, string>;
   weapon: Record<string, string>;
   companion: Record<string, string>;
   archwing: Record<string, string>;
+  necramech: Record<string, string>;
   /** Weapons only companions use (sentinel and beast weapons). */
   companionWeaponIds: string[];
 }
@@ -25,6 +26,7 @@ export function fitsSlot(build: SavedBuild, slot: LoadoutSlot, companionWeapons:
     case "warframe":
     case "companion":
     case "archwing":
+    case "necramech":
       return kind === slot;
     // The same arch-gun build works in either slot; the heavy weapon counts its heavy weapon stats.
     case "heavyWeapon":
@@ -49,6 +51,8 @@ export function itemName(names: ItemNames, kind: BuildKind, itemId: string): str
         ? names.companion
         : kind === "archwing"
           ? names.archwing
-          : names.weapon;
+          : kind === "necramech"
+            ? names.necramech
+            : names.weapon;
   return map[itemId] ?? itemId;
 }

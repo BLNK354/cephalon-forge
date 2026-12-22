@@ -11,7 +11,8 @@ const Id = z.string().min(1).max(128);
 
 /**
  * A loadout's pieces, in the order they're shown. The heavy weapon is an arch-gun used in
- * normal missions; the Archwing carries its own arch-gun and arch-melee (V0.6, step 13).
+ * normal missions; the Archwing carries its own arch-gun and arch-melee (V0.6, step 13). A
+ * Necramech (step 14) fights with the heavy weapon, so it has no weapon piece of its own.
  */
 export const LOADOUT_SLOTS = [
   "warframe",
@@ -24,6 +25,7 @@ export const LOADOUT_SLOTS = [
   "archwing",
   "archGun",
   "archMelee",
+  "necramech",
 ] as const;
 
 /**
@@ -39,7 +41,13 @@ export const LOADOUT_MAIN_SLOTS = [
   "companion",
   "companionWeapon",
 ] as const;
-export const LOADOUT_MORE_SLOTS = ["heavyWeapon", "archwing", "archGun", "archMelee"] as const;
+export const LOADOUT_MORE_SLOTS = [
+  "heavyWeapon",
+  "archwing",
+  "archGun",
+  "archMelee",
+  "necramech",
+] as const;
 
 export type LoadoutSlot = (typeof LOADOUT_SLOTS)[number];
 
@@ -54,6 +62,7 @@ export const LOADOUT_SLOT_LABELS: Record<LoadoutSlot, string> = {
   archwing: "Archwing",
   archGun: "Arch-gun",
   archMelee: "Arch-melee",
+  necramech: "Necramech",
 };
 
 /** Saved build id for each piece. Pieces left out are empty. */

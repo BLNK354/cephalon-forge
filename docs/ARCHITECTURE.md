@@ -342,6 +342,30 @@ excludedTags}` or `{kind: "unresolved"}`. `weaponModFits` and `weaponArcaneFits`
   that one with `getAfter` on the loadout, so each write reads at most ten documents.
   `getSharedLoadout` merges the two.
 
+## Necramechs (V0.6, step 14)
+
+- Data release v8 adds `necramechs.json` (2) and `necramech-mods.json` (28). Necramechs
+  (`MechSuits` in WFCD's `Warframes.json`) are no longer dropped as Warframes;
+  `normalize/necramechs.ts` gives them the Archwing shape (`NecramechSchema = ArchwingSchema`),
+  with `rank30Stats` holding the max rank values (rank 0 plus the Update 34 gains).
+  `normalizeArchwingMods` takes the mod kind, so Necramech mods reuse it; their compatibility is
+  `{kind: "rule", archwingIds: null}` (every Necramech).
+- `packages/build-engine/src/archwing.ts` is now the vehicle core: `VEHICLES` holds each kind's
+  slots, capacity, rank, speed label, rules and calculation version (Archwing 8 slots and 30
+  capacity; Necramech 12 slots and 40, rank 40). `calculateVehicleBuild(kind, …)`,
+  `createVehicleConfiguration`, `vehicleSlotProblem` and `makeVehicleBuilds` take the kind; the
+  Archwing and Necramech functions wrap them. The speed stat is `speed` (flight speed for an
+  Archwing, sprint speed for a Necramech). `NECRAMECH_CALCULATION_VERSION` is 0.1.0, with rules
+  `necramechSlots`, `necramechStats` and `necramechAbilityStats`.
+- The Archwing builder components take a `kind` (`VEHICLE_UI` in `ArchwingEditorContext.tsx`
+  holds labels, art folders and paths); `/builder/necramech/[id]` uses them with arch-guns only.
+  `/archwings` lists Necramechs too. Saved Necramech builds are `{kind: "necramech", itemId}`,
+  saved through the Archwing services, and the rules treat them like Archwing builds.
+- Loadouts gain `necramech`, in `LOADOUT_MORE_SLOTS`: `more/pieces` now reads up to five builds
+  plus the loadout, so a share batch reads at most 16 documents. The engine notes a Necramech
+  without a heavy weapon (`necramech-without-gun`), and the loadout maker gives the Necramech
+  the abilities goal when the Archwing's is abilities, survival otherwise.
+
 ## Engine coverage
 
 Effect coverage is reported on two axes instead of one: `implementation`

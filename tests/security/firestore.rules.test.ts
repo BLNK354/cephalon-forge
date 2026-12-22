@@ -380,6 +380,25 @@ describe("companion builds", () => {
     await assertFails(setDoc(ref, companionBuild("alice", "helios", { basedOn: "shared-1" })));
   });
 
+  it("saves a Necramech build like an Archwing's: no arcanes, Riven, parts or credit", async () => {
+    const necramech = (overrides: Record<string, unknown> = {}) =>
+      companionBuild("alice", "mech", {
+        name: "Tanky Voidrig",
+        kind: "necramech",
+        itemId: "voidrig",
+        ...overrides,
+      });
+    const ref = doc(db("alice"), "builds/mech");
+    await assertSucceeds(setDoc(ref, necramech()));
+    await assertFails(updateDoc(ref, { kind: "archwing", updatedAt: serverTimestamp() }));
+    const arcanes = [{ slotId: "arcane-1", arcaneId: "arcane-grace", rank: 5 }];
+    await assertFails(setDoc(ref, necramech({ configuration: config({ arcanes }) })));
+    await assertFails(
+      setDoc(ref, necramech({ configuration: config({ modular: { gilded: false } }) })),
+    );
+    await assertFails(setDoc(ref, necramech({ basedOn: "shared-1" })));
+  });
+
   it("saves a MOA's parts and gilding, and refuses malformed ones", async () => {
     const ref = doc(db("alice"), "builds/moa");
     const modular = {

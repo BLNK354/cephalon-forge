@@ -136,6 +136,18 @@ const jobs: Job[] = [
     imageName: mods.get(m.source.uniqueName),
     size: 192,
   })),
+  ...catalog.necramechs.map((n) => ({
+    folder: "necramechs",
+    id: n.id,
+    imageName: frames.get(n.source.uniqueName),
+    size: 384,
+  })),
+  ...catalog.necramechMods.map((m) => ({
+    folder: "necramech-mods",
+    id: m.id,
+    imageName: mods.get(m.source.uniqueName),
+    size: 192,
+  })),
   ...catalog.shards.map((s) => ({
     folder: "shards",
     id: s.id,

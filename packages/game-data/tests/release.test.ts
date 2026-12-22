@@ -6,6 +6,8 @@ import {
   ArcaneListSchema,
   ArchwingListSchema,
   ArchwingModListSchema,
+  NecramechListSchema,
+  NecramechModListSchema,
   CompanionListSchema,
   CompanionModListSchema,
   CompanionPartListSchema,
@@ -26,6 +28,10 @@ import {
   archwings,
   getArchwing,
   getModsForArchwing,
+  getModsForNecramech,
+  getNecramech,
+  necramechMods,
+  necramechs,
   companionMods,
   companionParts,
   companions,
@@ -73,6 +79,8 @@ describe("current release", () => {
     expect(CompanionPartListSchema.safeParse(currentRelease.companionParts).success).toBe(true);
     expect(ArchwingListSchema.safeParse(currentRelease.archwings).success).toBe(true);
     expect(ArchwingModListSchema.safeParse(currentRelease.archwingMods).success).toBe(true);
+    expect(NecramechListSchema.safeParse(currentRelease.necramechs).success).toBe(true);
+    expect(NecramechModListSchema.safeParse(currentRelease.necramechMods).success).toBe(true);
   });
 
   it("has counts matching its manifest", () => {
@@ -90,6 +98,8 @@ describe("current release", () => {
       companionParts: companionParts.length,
       archwings: archwings.length,
       archwingMods: archwingMods.length,
+      necramechs: necramechs.length,
+      necramechMods: necramechMods.length,
     });
   });
 
@@ -108,6 +118,8 @@ describe("current release", () => {
       companionParts,
       archwings,
       archwingMods,
+      necramechs,
+      necramechMods,
     ]) {
       expect(new Set(list.map((r) => r.id)).size).toBe(list.length);
     }
@@ -201,6 +213,31 @@ describe("Archwing facts", () => {
     expect(ids("odonata-prime")).toContain("energy-field");
     expect(ids("amesha")).not.toContain("energy-field");
     expect(ids("elytron")).toContain("afterburner");
+  });
+
+  it("has both Necramechs with their max rank values from the wiki's Update 34 notes", () => {
+    // https://wiki.warframe.com/w/Necramech, Update 34: base and max rank values.
+    expect(necramechs.map((n) => n.id)).toEqual(["bonewidow", "voidrig"]);
+    expect(getNecramech("bonewidow")).toMatchObject({
+      maxRank: 40,
+      baseStats: { health: 1880, shield: 430, armor: 480, energy: 175 },
+      rank30Stats: { health: 2880, shield: 630, energy: 225 },
+    });
+    expect(getNecramech("voidrig")).toMatchObject({
+      baseStats: { health: 1400, shield: 850, armor: 385, energy: 175 },
+      rank30Stats: { health: 2400, shield: 1050, energy: 225 },
+    });
+    // Necramechs are no longer dropped as Warframes, and their mods aren't Warframe mods.
+    expect(getWarframe("voidrig")).toBeUndefined();
+    expect(mods.some((m) => m.name.startsWith("Necramech "))).toBe(false);
+  });
+
+  it("gives every Necramech all 28 Necramech mods", () => {
+    for (const n of necramechs) {
+      const ids = getModsForNecramech(n).map((m) => m.id);
+      expect(ids).toHaveLength(28);
+      expect(ids).toContain("necramech-vitality");
+    }
   });
 
   it("has arch-guns with their heavy weapon stats, and arch-melee", () => {

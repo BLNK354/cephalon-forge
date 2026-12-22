@@ -1,0 +1,670 @@
+[
+  {
+    "id": "afterburner",
+    "name": "Afterburner",
+    "polarity": "zenurik",
+    "rarity": "Rare",
+    "baseDrain": 6,
+    "maxRank": 3,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": [
+        "elytron"
+      ]
+    },
+    "sourceVariant": "other",
+    "rankDescriptions": [
+      [
+        "Core Vent Augment: Blast Damage ignites exhaust fumes for 6s. Enemies passing through the flames take 200 Heat Damage."
+      ],
+      [
+        "Core Vent Augment: Blast Damage ignites exhaust fumes for 8s. Enemies passing through the flames take 300 Heat Damage."
+      ],
+      [
+        "Core Vent Augment: Blast Damage ignites exhaust fumes for 10s. Enemies passing through the flames take 400 Heat Damage."
+      ],
+      [
+        "Core Vent Augment: Blast Damage ignites exhaust fumes for 12s. Enemies passing through the flames take 500 Heat Damage."
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Afterburner",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Archwing/DemolitionJetPack/ExhaustTrailAugmentCard"
+    }
+  },
+  {
+    "id": "argon-plating",
+    "name": "Argon Plating",
+    "polarity": "vazarin",
+    "rarity": "Common",
+    "baseDrain": 4,
+    "maxRank": 5,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+17% Armor"
+      ],
+      [
+        "+33% Armor"
+      ],
+      [
+        "+50% Armor"
+      ],
+      [
+        "+67% Armor"
+      ],
+      [
+        "+83% Armor"
+      ],
+      [
+        "+100% Armor"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Argon_Plating",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Archwing/Suit/ArchwingSuitArmourMod"
+    }
+  },
+  {
+    "id": "auxiliary-power",
+    "name": "Auxiliary Power",
+    "polarity": "madurai",
+    "rarity": "Uncommon",
+    "baseDrain": 6,
+    "maxRank": 5,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+17% Energy Max"
+      ],
+      [
+        "+33% Energy Max"
+      ],
+      [
+        "+50% Energy Max"
+      ],
+      [
+        "+67% Energy Max"
+      ],
+      [
+        "+83% Energy Max"
+      ],
+      [
+        "+100% Energy Max"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Auxiliary_Power",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Archwing/Suit/ArchwingSuitPowerMaxMod"
+    }
+  },
+  {
+    "id": "cold-snap",
+    "name": "Cold Snap",
+    "polarity": "zenurik",
+    "rarity": "Rare",
+    "baseDrain": 6,
+    "maxRank": 3,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": [
+        "itzal"
+      ]
+    },
+    "sourceVariant": "other",
+    "rankDescriptions": [
+      [
+        "Cosmic Crush Augment: The black hole saps the area of heat, freezing enemies in range. Enemies near the black hole are completely frozen for 2s."
+      ],
+      [
+        "Cosmic Crush Augment: The black hole saps the area of heat, freezing enemies in range. Enemies near the black hole are completely frozen for 3s."
+      ],
+      [
+        "Cosmic Crush Augment: The black hole saps the area of heat, freezing enemies in range. Enemies near the black hole are completely frozen for 4s."
+      ],
+      [
+        "Cosmic Crush Augment: The black hole saps the area of heat, freezing enemies in range. Enemies near the black hole are completely frozen for 5s."
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Cold_Snap",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Archwing/StealthJetPack/GravInstabilityAugmentCard"
+    }
+  },
+  {
+    "id": "efficient-transferral",
+    "name": "Efficient Transferral",
+    "polarity": "vazarin",
+    "rarity": "Rare",
+    "baseDrain": 4,
+    "maxRank": 3,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+7.5% Ability Duration"
+      ],
+      [
+        "+15% Ability Duration"
+      ],
+      [
+        "+22.5% Ability Duration"
+      ],
+      [
+        "+30% Ability Duration"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Efficient_Transferral",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Archwing/Suit/ArchwingSuitAbilityDurationMod"
+    }
+  },
+  {
+    "id": "energy-amplifier",
+    "name": "Energy Amplifier",
+    "polarity": "naramon",
+    "rarity": "Uncommon",
+    "baseDrain": 6,
+    "maxRank": 5,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+10% Ability Range"
+      ],
+      [
+        "+20% Ability Range"
+      ],
+      [
+        "+30% Ability Range"
+      ],
+      [
+        "+40% Ability Range"
+      ],
+      [
+        "+50% Ability Range"
+      ],
+      [
+        "+60% Ability Range"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Energy_Amplifier",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Archwing/Suit/ArchwingSuitAbilityRangeMod"
+    }
+  },
+  {
+    "id": "energy-field",
+    "name": "Energy Field",
+    "polarity": "zenurik",
+    "rarity": "Rare",
+    "baseDrain": 6,
+    "maxRank": 3,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": [
+        "odonata",
+        "odonata-prime"
+      ]
+    },
+    "sourceVariant": "other",
+    "rankDescriptions": [
+      [
+        "Energy Shell Augment: Energy Shell applies to allies within 80m."
+      ],
+      [
+        "Energy Shell Augment: Energy Shell applies to allies within 100m."
+      ],
+      [
+        "Energy Shell Augment: Energy Shell applies to allies within 120m."
+      ],
+      [
+        "Energy Shell Augment: Energy Shell applies to allies within 140m."
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Energy_Field",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/Archwing/StandardJetPack/FireShieldAugmentCard"
+    }
+  },
+  {
+    "id": "energy-inversion",
+    "name": "Energy Inversion",
+    "polarity": "vazarin",
+    "rarity": "Common",
+    "baseDrain": 2,
+    "maxRank": 3,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+25% Shield Capacity"
+      ],
+      [
+        "+50% Shield Capacity"
+      ],
+      [
+        "+75% Shield Capacity"
+      ],
+      [
+        "+100% Shield Capacity"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Energy_Inversion",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Archwing/Suit/ArchwingSuitShieldMaxMod"
+    }
+  },
+  {
+    "id": "enhanced-durability",
+    "name": "Enhanced Durability",
+    "polarity": "vazarin",
+    "rarity": "Uncommon",
+    "baseDrain": 4,
+    "maxRank": 5,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+17% Health"
+      ],
+      [
+        "+33% Health"
+      ],
+      [
+        "+50% Health"
+      ],
+      [
+        "+67% Health"
+      ],
+      [
+        "+83% Health"
+      ],
+      [
+        "+100% Health"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Enhanced_Durability",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Archwing/Suit/ArchwingSuitHealthMaxMod"
+    }
+  },
+  {
+    "id": "hyperion-thrusters",
+    "name": "Hyperion Thrusters",
+    "polarity": "naramon",
+    "rarity": "Rare",
+    "baseDrain": 10,
+    "maxRank": 10,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+2.5% Flight Speed"
+      ],
+      [
+        "+5% Flight Speed"
+      ],
+      [
+        "+7.5% Flight Speed"
+      ],
+      [
+        "+10% Flight Speed"
+      ],
+      [
+        "+12.5% Flight Speed"
+      ],
+      [
+        "+15% Flight Speed"
+      ],
+      [
+        "+17.5% Flight Speed"
+      ],
+      [
+        "+20% Flight Speed"
+      ],
+      [
+        "+22.5% Flight Speed"
+      ],
+      [
+        "+25% Flight Speed"
+      ],
+      [
+        "+27.5% Flight Speed"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Hyperion_Thrusters",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Archwing/Suit/ArchwingSuitSprintSpeedMod"
+    }
+  },
+  {
+    "id": "kinetic-diversion",
+    "name": "Kinetic Diversion",
+    "polarity": "madurai",
+    "rarity": "Rare",
+    "baseDrain": 6,
+    "maxRank": 3,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Convert +10% of Damage on Health to Energy. Without Shields, ally Overguard imitates Health."
+      ],
+      [
+        "Convert +20% of Damage on Health to Energy. Without Shields, ally Overguard imitates Health."
+      ],
+      [
+        "Convert +30% of Damage on Health to Energy. Without Shields, ally Overguard imitates Health."
+      ],
+      [
+        "Convert +40% of Damage on Health to Energy. Without Shields, ally Overguard imitates Health."
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Kinetic_Diversion",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Archwing/Suit/ArchwingDamageToEnergyMod"
+    }
+  },
+  {
+    "id": "morphic-transformer",
+    "name": "Morphic Transformer",
+    "polarity": "madurai",
+    "rarity": "Rare",
+    "baseDrain": 6,
+    "maxRank": 3,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+5% Ability Strength"
+      ],
+      [
+        "+10% Ability Strength"
+      ],
+      [
+        "+15% Ability Strength"
+      ],
+      [
+        "+20% Ability Strength"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Morphic_Transformer",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Archwing/Suit/ArchwingSuitAbilityStrengthMod"
+    }
+  },
+  {
+    "id": "primed-morphic-transformer",
+    "name": "Primed Morphic Transformer",
+    "polarity": "madurai",
+    "rarity": "Legendary",
+    "baseDrain": 6,
+    "maxRank": 10,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "expert",
+    "rankDescriptions": [
+      [
+        "+5% Ability Strength"
+      ],
+      [
+        "+10% Ability Strength"
+      ],
+      [
+        "+15% Ability Strength"
+      ],
+      [
+        "+20% Ability Strength"
+      ],
+      [
+        "+25% Ability Strength"
+      ],
+      [
+        "+30% Ability Strength"
+      ],
+      [
+        "+35% Ability Strength"
+      ],
+      [
+        "+40% Ability Strength"
+      ],
+      [
+        "+45% Ability Strength"
+      ],
+      [
+        "+50% Ability Strength"
+      ],
+      [
+        "+55% Ability Strength"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Primed_Morphic_Transformer",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Archwing/Expert/ArchwingSuitAbilityStrengthModExpert"
+    }
+  },
+  {
+    "id": "superior-defenses",
+    "name": "Superior Defenses",
+    "polarity": "vazarin",
+    "rarity": "Uncommon",
+    "baseDrain": 4,
+    "maxRank": 3,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+25% Shield Recharge",
+        "-12.5% Shield Recharge Delay"
+      ],
+      [
+        "+50% Shield Recharge",
+        "-25% Shield Recharge Delay"
+      ],
+      [
+        "+75% Shield Recharge",
+        "-37.5% Shield Recharge Delay"
+      ],
+      [
+        "+100% Shield Recharge",
+        "-50% Shield Recharge Delay"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Superior_Defenses",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Archwing/Suit/ArchwingSuitShieldRechargeRateMod"
+    }
+  },
+  {
+    "id": "system-reroute",
+    "name": "System Reroute",
+    "polarity": "naramon",
+    "rarity": "Rare",
+    "baseDrain": 6,
+    "maxRank": 10,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+5% Ability Efficiency"
+      ],
+      [
+        "+10% Ability Efficiency"
+      ],
+      [
+        "+15% Ability Efficiency"
+      ],
+      [
+        "+20% Ability Efficiency"
+      ],
+      [
+        "+25% Ability Efficiency"
+      ],
+      [
+        "+30% Ability Efficiency"
+      ],
+      [
+        "+35% Ability Efficiency"
+      ],
+      [
+        "+40% Ability Efficiency"
+      ],
+      [
+        "+45% Ability Efficiency"
+      ],
+      [
+        "+50% Ability Efficiency"
+      ],
+      [
+        "+55% Ability Efficiency"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/System_Reroute",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Archwing/Suit/ArchwingSuitAbilityEfficiencyMod"
+    }
+  }
+]

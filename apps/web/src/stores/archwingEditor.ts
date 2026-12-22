@@ -1,8 +1,14 @@
 import { createStore } from "zustand/vanilla";
-import type { Archwing, BuildConfiguration, SavedArchwingBuild } from "@cephalon-forge/shared";
+import type {
+  Archwing,
+  BuildConfiguration,
+  SavedArchwingBuild,
+  SavedNecramechBuild,
+} from "@cephalon-forge/shared";
 import {
-  createArchwingConfiguration,
+  createVehicleConfiguration,
   setMod,
+  type VehicleKind,
   setPolarity,
   setRank,
   setReactor,
@@ -17,10 +23,13 @@ export interface SavedArchwingRef {
 }
 
 /**
- * Local editor state for one Archwing build. Edits stay in the browser; only an explicit
- * save writes to the backend. Its arch-gun and arch-melee are built on the weapon pages.
+ * Local editor state for one Archwing or Necramech build (`kind`; Necramechs share the
+ * Archwing shapes). Edits stay in the browser; only an explicit save writes to the backend.
+ * Its arch weapons are built on the weapon pages.
  */
 export interface ArchwingEditorState {
+  kind: VehicleKind;
+  /** The Archwing or Necramech. */
   archwing: Archwing;
   configuration: BuildConfiguration;
   name: string;
@@ -40,24 +49,25 @@ export interface ArchwingEditorState {
   rename: (name: string) => void;
   reset: () => void;
   startNew: () => void;
-  load: (build: SavedArchwingBuild) => void;
+  load: (build: SavedArchwingBuild | SavedNecramechBuild) => void;
   markSaved: (saved: SavedArchwingRef) => void;
 }
 
 export type ArchwingEditorStore = ReturnType<typeof createArchwingEditorStore>;
 
-export function createArchwingEditorStore(archwing: Archwing) {
+export function createArchwingEditorStore(archwing: Archwing, kind: VehicleKind = "archwing") {
   return createStore<ArchwingEditorState>()((set) => {
     const edit = (change: (c: BuildConfiguration) => BuildConfiguration) =>
       set((s) => ({ configuration: change(s.configuration), dirty: true }));
     const fresh = () => ({
-      configuration: createArchwingConfiguration(archwing),
+      configuration: createVehicleConfiguration(kind, archwing),
       name: `${archwing.name} build`,
       saved: null,
       selectedSlotId: "mod-1",
       dirty: false,
     });
     return {
+      kind,
       archwing,
       ...fresh(),
       selectSlot: (slotId) => set({ selectedSlotId: slotId }),
@@ -76,7 +86,7 @@ export function createArchwingEditorStore(archwing: Archwing) {
       reset: () =>
         set((s) => ({
           configuration: {
-            ...createArchwingConfiguration(archwing),
+            ...createVehicleConfiguration(kind, archwing),
             orokinReactor: s.configuration.orokinReactor,
           },
           dirty: true,

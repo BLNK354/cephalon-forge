@@ -13,7 +13,9 @@ export type ArtFolder =
   | "companion-mods"
   | "companion-parts"
   | "archwings"
-  | "archwing-mods";
+  | "archwing-mods"
+  | "necramechs"
+  | "necramech-mods";
 
 /**
  * Set NEXT_PUBLIC_GAME_ART=off to run the site without any of Digital Extremes' art.

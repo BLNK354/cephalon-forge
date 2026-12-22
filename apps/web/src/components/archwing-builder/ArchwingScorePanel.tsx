@@ -2,10 +2,10 @@
 
 import { useId, useRef, useState } from "react";
 import {
-  ARCHWING_GOALS,
-  type ArchwingBuildGoal,
+  VEHICLE_GOALS,
   type ArchwingScorePart,
   type MadeArchwingBuild,
+  type VehicleBuildGoal,
 } from "@cephalon-forge/build-engine";
 import type { BuildConfiguration } from "@cephalon-forge/shared";
 import { fieldClass } from "@/features/community/styles";
@@ -15,6 +15,7 @@ import {
   useArchwingEditor,
   useArchwingEditorStore,
   useArchwingScores,
+  useVehicle,
 } from "./ArchwingEditorContext";
 
 const buttonClass =
@@ -28,6 +29,7 @@ function amountText(part: ArchwingScorePart, n: number) {
 }
 
 function PartRow({ part }: { part: ArchwingScorePart }) {
+  const { label } = useVehicle();
   return (
     <li className="py-2 text-sm">
       <div className="flex items-baseline justify-between gap-3">
@@ -45,7 +47,7 @@ function PartRow({ part }: { part: ArchwingScorePart }) {
       </div>
       <p className="mt-1 text-xs text-slate-400">
         {amountText(part, part.amount)} now, all points at {amountText(part, part.target)}
-        {part.measure.startsWith("ability") ? "" : " the Archwing with no mods"}
+        {part.measure.startsWith("ability") ? "" : ` the ${label} with no mods`}
       </p>
     </li>
   );
@@ -88,8 +90,8 @@ function MadeBuildCard(props: { build: MadeArchwingBuild; number: number; onUse:
   );
 }
 
-/** Makes whole Archwing builds for the chosen goal, within a Forma limit. */
-function ArchwingBuildMaker({ goal }: { goal: ArchwingBuildGoal }) {
+/** Makes whole Archwing or Necramech builds for the chosen goal, within a Forma limit. */
+function ArchwingBuildMaker({ goal }: { goal: VehicleBuildGoal }) {
   const make = useArchwingBuildMaker();
   const store = useArchwingEditorStore();
   const hasMods = useArchwingEditor((s) => s.configuration.slots.some((slot) => slot.modId));
@@ -97,7 +99,7 @@ function ArchwingBuildMaker({ goal }: { goal: ArchwingBuildGoal }) {
   const [maxForma, setMaxForma] = useState(4);
   const [keepMods, setKeepMods] = useState(true);
   const [working, setWorking] = useState(false);
-  const [made, setMade] = useState<{ goal: ArchwingBuildGoal; builds: MadeArchwingBuild[] } | null>(
+  const [made, setMade] = useState<{ goal: VehicleBuildGoal; builds: MadeArchwingBuild[] } | null>(
     null,
   );
   const [undo, setUndo] = useState<{ number: number; before: BuildConfiguration } | null>(null);
@@ -210,10 +212,11 @@ function ArchwingBuildMaker({ goal }: { goal: ArchwingBuildGoal }) {
   );
 }
 
-/** How well the Archwing build fits a goal, where each point comes from, and the maker. */
+/** How well the build fits a goal, where each point comes from, and the maker. */
 export function ArchwingScorePanel() {
+  const vehicle = useVehicle();
   const scores = useArchwingScores();
-  const [goal, setGoal] = useState<ArchwingBuildGoal>("survival");
+  const [goal, setGoal] = useState<VehicleBuildGoal>("survival");
   const selectId = useId();
   const current = scores.scores.find((s) => s.goal === goal);
   if (!current) return null;
@@ -234,10 +237,10 @@ export function ArchwingScorePanel() {
       <select
         id={selectId}
         value={goal}
-        onChange={(e) => setGoal(e.target.value as ArchwingBuildGoal)}
+        onChange={(e) => setGoal(e.target.value as VehicleBuildGoal)}
         className={fieldClass}
       >
-        {Object.entries(ARCHWING_GOALS).map(([id, label]) => (
+        {Object.entries(VEHICLE_GOALS[vehicle.kind]).map(([id, label]) => (
           <option key={id} value={id}>
             {label}
           </option>
@@ -265,8 +268,8 @@ export function ArchwingScorePanel() {
           </p>
           <p>
             Toughness is effective health: Health with Armor&apos;s damage reduction (armor ÷ (armor
-            + 300), the Warframe formula: the Archwing pages don&apos;t give another), plus Shields,
-            compared with the same Archwing with no mods.
+            + 300), the Warframe formula: the {vehicle.label} pages don&apos;t give another), plus
+            Shields, compared with the same {vehicle.label} with no mods.
           </p>
         </div>
       </details>

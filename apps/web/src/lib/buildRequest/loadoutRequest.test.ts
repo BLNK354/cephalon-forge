@@ -6,6 +6,7 @@ const reading = {
   weapons: ["Braton Prime", "Lex Prime"],
   companion: "Carrier Prime",
   archwing: null,
+  necramech: null,
   goal: "survival",
   maxForma: 3,
   offTopic: false,
@@ -58,6 +59,22 @@ describe("typed loadout requests", () => {
       archGun: "fluctus",
       archMelee: "veritux",
     });
+  });
+
+  it("puts a Necramech in its slot, with its arch-gun as the heavy weapon", () => {
+    const ids = (r: ReturnType<typeof placeReading>) =>
+      Object.fromEntries(Object.entries(r.items).map(([k, v]) => [k, v.id]));
+    const base = { ...checkLoadoutReading(reading)!, companion: null, warframe: null };
+    expect(ids(placeReading({ ...base, necramech: "Voidrig", weapons: ["Mausolon"] }))).toEqual({
+      necramech: "voidrig",
+      heavyWeapon: "mausolon",
+    });
+    expect(placeReading({ ...base, necramech: "Bonemech" }).unknown).toEqual(["Bonemech"]);
+    // An answer without the field (as before Necramechs) still counts as none named.
+    const older: Record<string, unknown> = { ...reading };
+    delete older.necramech;
+    expect(checkLoadoutReading(older)?.necramech).toBeNull();
+    expect(fakeLoadoutReading("survival loadout for Bonewidow").necramech).toBe("Bonewidow");
   });
 
   it("the test stand-in reads names and a goal", () => {

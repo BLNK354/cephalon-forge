@@ -152,8 +152,8 @@ export function MakeLoadout({ items }: { items: MakerItems }) {
         check,
       );
     }
-    if (piece.kind === "archwing") {
-      return createArchwingBuild(uid, { ...common, kind: "archwing", itemId: piece.itemId }, check);
+    if (piece.kind === "archwing" || piece.kind === "necramech") {
+      return createArchwingBuild(uid, { ...common, kind: piece.kind, itemId: piece.itemId }, check);
     }
     return createWeaponBuild(uid, { ...common, kind: piece.kind, itemId: piece.itemId }, check);
   }

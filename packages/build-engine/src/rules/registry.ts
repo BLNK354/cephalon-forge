@@ -303,6 +303,33 @@ export const RULES = {
     notes:
       "Ability Efficiency is capped at 175% as for Warframes; the Archwing pages don't give a different cap.",
   },
+  necramechSlots: {
+    id: "necramech-slots",
+    summary:
+      "Necramechs have 12 mod slots. 5 Forma take them from rank 30 to 40, which gives 40 capacity (80 with an Orokin Reactor); builds here assume rank 40. No aura, Exilus, arcane or shard slots.",
+    status: "verified",
+    sources: [`${WIKI}/Necramech`, `${WIKI}/Orokin_Reactor`],
+    notes:
+      "Necramech page, 'Ranking and Modding': 'Necramechs feature 12 mod slots … each polarization increases its rank by 2, up to a max of 40 after 5 Forma, increasing mod capacity to a total of 80 at rank 40 (with an Orokin Reactor installed)'. Each of those Forma also sets a slot's polarity, so the Forma counted here are the ones that change a polarity. Read 2026-12-21.",
+  },
+  necramechStats: {
+    id: "necramech-stats",
+    summary:
+      "A Necramech gains 1000 Health, 200 Shields and 50 Energy from rank 0 to max rank; Armor doesn't grow. Since Update 34, Health, Shield, Energy and Armor mods multiply the max rank values.",
+    status: "verified",
+    sources: [`${WIKI}/Necramech`],
+    notes:
+      "Necramech page, Update 34 notes: 'Necramechs have also been updated to apply Health / Shield / Energy / Armor values to Max Rank stats' (Bonewidow Health 1880 → 2880, Shields 430 → 630, Energy 175 → 225; Voidrig Health 1400 → 2400, Shields 850 → 1050). Read 2026-12-21. Necramech Intrinsics (rank 9: +25% Health and Shields) belong to the player, not the build, and aren't counted.",
+  },
+  necramechAbilityStats: {
+    id: "necramech-ability-stats",
+    summary:
+      "Necramech ability mods (Intensify, Streamline, Stretch, Continuity) add to 100% Ability Strength, Efficiency, Range and Duration like Warframe mods.",
+    status: "verified",
+    sources: [`${WIKI}/Necramech`, `${WIKI}/Ability_Efficiency`],
+    notes:
+      "Ability Efficiency is capped at 175% as for Warframes; the Necramech page doesn't give a different cap.",
+  },
   heavyWeaponStats: {
     id: "heavy-weapon-stats",
     summary:

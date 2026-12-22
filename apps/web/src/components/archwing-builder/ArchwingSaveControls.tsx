@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useLayoutEffect, useState } from "react";
-import { ARCHWING_CALCULATION_VERSION } from "@cephalon-forge/build-engine";
+import { VEHICLES } from "@cephalon-forge/build-engine";
 import { useAuth } from "@/features/authentication/AuthProvider";
 import { builderHref } from "@/features/saved-builds/builderHref";
 import {
@@ -18,6 +18,7 @@ import {
   useArchwingCatalog,
   useArchwingEditor,
   useArchwingEditorStore,
+  useVehicle,
 } from "./ArchwingEditorContext";
 
 type Status =
@@ -29,8 +30,12 @@ type Status =
 const button =
   "min-h-10 rounded-md border px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300 disabled:opacity-60";
 
-/** Build name, save / save as copy / delete. Writes only on an explicit click. Archwing builds are shared as part of a loadout. */
+/**
+ * Build name, save / save as copy / delete. Writes only on an explicit click. Archwing and
+ * Necramech builds are shared as part of a loadout.
+ */
 export function ArchwingSaveControls() {
+  const vehicle = useVehicle();
   const router = useRouter();
   const pathname = usePathname();
   const search = useSearchParams().toString();
@@ -56,7 +61,7 @@ export function ArchwingSaveControls() {
     if (!user) return;
     const request = {
       name: asCopy ? `${trimmed} (copy)`.slice(0, 80) : trimmed,
-      kind: "archwing" as const,
+      kind: vehicle.kind,
       itemId: archwing.id,
       gameDataVersion,
       configuration,
@@ -75,14 +80,16 @@ export function ArchwingSaveControls() {
         buildId,
         ownerId: user.uid,
         gameDataVersion,
-        calculationVersion: ARCHWING_CALCULATION_VERSION,
+        calculationVersion: VEHICLES[vehicle.kind].calculationVersion,
       });
       setStatus({
         kind: "done",
         text: result.valid ? "Saved." : "Saved as a draft. It still has problems to fix.",
       });
       if (!saved || asCopy)
-        router.replace(`/builder/archwing/${archwing.id}?build=${buildId}`, { scroll: false });
+        router.replace(`${vehicle.builderPath}/${archwing.id}?build=${buildId}`, {
+          scroll: false,
+        });
     } catch (err) {
       setStatus({ kind: "error", text: buildErrorMessage(err) });
     }
@@ -186,6 +193,8 @@ interface Failure {
 
 /** Opens the saved build named in `?build=`, like the weapon loader. */
 export function ArchwingBuildLoader() {
+  const vehicle = useVehicle();
+  const version = VEHICLES[vehicle.kind].calculationVersion;
   const buildId = useSearchParams().get("build");
   const router = useRouter();
   const { user, ready } = useAuth();
@@ -223,17 +232,17 @@ export function ArchwingBuildLoader() {
         if (cancelled) return;
         if (!build) return setFailure({ buildId, outcome: "not-found" });
         // Another kind of build, or one for another Archwing: open it where it belongs.
-        if (!("kind" in build) || build.kind !== "archwing" || build.itemId !== archwingId) {
+        if (!("kind" in build) || build.kind !== vehicle.kind || build.itemId !== archwingId) {
           router.replace(builderHref(build));
           return;
         }
-        store.getState().load(build);
+        store.getState().load(build as Parameters<ReturnType<typeof store.getState>["load"]>[0]);
       })
       .catch(() => !cancelled && setFailure({ buildId, outcome: "error" }));
     return () => {
       cancelled = true;
     };
-  }, [buildId, showing, ready, user, archwingId, store, router]);
+  }, [buildId, showing, ready, user, archwingId, store, router, vehicle.kind]);
 
   const box = "rounded-lg border px-4 py-3 text-sm";
   if (state === "loading") {
@@ -247,7 +256,7 @@ export function ArchwingBuildLoader() {
     return (
       <p className={`${box} border-amber-400/40 text-amber-100`}>
         <Link
-          href={`/sign-in?next=${encodeURIComponent(`/builder/archwing/${archwingId}?build=${buildId}`)}`}
+          href={`/sign-in?next=${encodeURIComponent(`${vehicle.builderPath}/${archwingId}?build=${buildId}`)}`}
           className="underline"
         >
           Sign in
@@ -275,9 +284,9 @@ export function ArchwingBuildLoader() {
       `Saved with data release ${saved.gameDataVersion}; it's shown with the current release ${currentData}. Saving updates it.`,
     );
   }
-  if (saved && saved.calculationVersion !== ARCHWING_CALCULATION_VERSION) {
+  if (saved && saved.calculationVersion !== version) {
     notes.push(
-      `Saved with Archwing rules ${saved.calculationVersion}; recalculated here with ${ARCHWING_CALCULATION_VERSION}.`,
+      `Saved with ${vehicle.label} rules ${saved.calculationVersion}; recalculated here with ${version}.`,
     );
   }
   if (notes.length === 0) return null;

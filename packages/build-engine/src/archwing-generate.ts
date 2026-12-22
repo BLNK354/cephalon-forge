@@ -1,19 +1,25 @@
-import type { Archwing, ArchwingMod, BuildConfiguration } from "@cephalon-forge/shared";
+import type { Archwing, ArchwingMod, BuildConfiguration, Necramech } from "@cephalon-forge/shared";
 import {
-  archwingSlotLayout,
-  archwingSlotProblem,
-  calculateArchwingBuild,
+  calculateVehicleBuild,
+  vehicleCatalog,
+  vehicleSlotLayout,
+  vehicleSlotProblem,
   type ArchwingCalculationResult,
   type ArchwingCatalog,
   type ArchwingEngineInput,
   type ArchwingStatId,
+  type NecramechCatalog,
+  type NecramechEngineInput,
+  type VehicleCatalog,
+  type VehicleEngineInput,
+  type VehicleKind,
 } from "./archwing";
 import { modFamily } from "./families";
 import { arrangeMods, type ArrangePick } from "./generate";
 import { playerMods } from "./variants";
 
 /*
- * The Archwing build maker and its goal scores. Every point is calculated: an Archwing's
+ * The Archwing and Necramech build maker and its goal scores. Every point is calculated: the
  * stats are all the engine counts (augments and conditional effects aren't). Each measure
  * earns its points from no gain up to a target this site chose, near what the best mods
  * reach; past the target more doesn't score. The maker adds the mod that raises the score
@@ -28,6 +34,24 @@ export const ARCHWING_GOALS = {
 } as const;
 
 export type ArchwingBuildGoal = keyof typeof ARCHWING_GOALS;
+
+/** Necramech goals: no speed goal, as no Necramech mod changes its speed. */
+export const NECRAMECH_GOALS = {
+  survival: "Survival",
+  abilities: "Abilities",
+} as const;
+
+export type NecramechBuildGoal = keyof typeof NECRAMECH_GOALS;
+
+/** Every vehicle goal; a Necramech has only some of them. */
+export type VehicleBuildGoal = ArchwingBuildGoal;
+
+export const VEHICLE_GOALS: Record<VehicleKind, Partial<Record<VehicleBuildGoal, string>>> = {
+  archwing: ARCHWING_GOALS,
+  necramech: NECRAMECH_GOALS,
+};
+
+const goalsOf = (kind: VehicleKind) => Object.keys(VEHICLE_GOALS[kind]) as VehicleBuildGoal[];
 
 type Measure = "toughness" | "energy" | Exclude<ArchwingStatId, "health" | "shield" | "armor">;
 
@@ -62,25 +86,60 @@ export const ARCHWING_GOAL_RULES: Record<
     energy: { points: 15, target: 2 },
   },
   speed: {
-    flightSpeed: { points: 55, target: 1.275 },
+    speed: { points: 55, target: 1.275 },
     toughness: { points: 25, target: 2 },
     abilityEfficiency: { points: 10, target: 1.5 },
     energy: { points: 10, target: 2 },
   },
 };
 
+/**
+ * Each Necramech goal's 100 points. Necramech Vitality, Steel Fiber and Redirection at max
+ * rank give Bonewidow about 3.1× and Voidrig about 2.9× the bare Necramech's toughness.
+ * Intensify, Streamline and Continuity are +30%, Stretch +45% and Flow +100% Energy.
+ */
+export const NECRAMECH_GOAL_RULES: Record<
+  NecramechBuildGoal,
+  Partial<Record<Measure, MeasureRule>>
+> = {
+  survival: {
+    toughness: { points: 75, target: 2.9 },
+    energy: { points: 10, target: 2 },
+    abilityEfficiency: { points: 15, target: 1.3 },
+  },
+  abilities: {
+    abilityStrength: { points: 30, target: 1.3 },
+    abilityEfficiency: { points: 20, target: 1.3 },
+    abilityRange: { points: 20, target: 1.45 },
+    abilityDuration: { points: 15, target: 1.3 },
+    energy: { points: 15, target: 2 },
+  },
+};
+
+const GOAL_RULES: Record<
+  VehicleKind,
+  Partial<Record<VehicleBuildGoal, Partial<Record<Measure, MeasureRule>>>>
+> = {
+  archwing: ARCHWING_GOAL_RULES,
+  necramech: NECRAMECH_GOAL_RULES,
+};
+
 const MEASURE_LABELS: Record<Measure, string> = {
   toughness: "Health, Shields and Armor",
   energy: "Energy",
-  flightSpeed: "Flight Speed",
+  speed: "Speed",
   abilityStrength: "Ability Strength",
   abilityDuration: "Ability Duration",
   abilityRange: "Ability Range",
   abilityEfficiency: "Ability Efficiency",
 };
 
-const NOT_SEEN =
-  "augments and conditional effects (Kinetic Diversion, Superior Defenses' recharge), and your arch-gun and arch-melee";
+const NOT_SEEN: Record<VehicleKind, string> = {
+  archwing:
+    "augments and conditional effects (Kinetic Diversion, Superior Defenses' recharge), and your arch-gun and arch-melee",
+  necramech:
+    "melee, hover and slide mods, conditional effects (Necramech Augur, Rage, Repair, Rebuke), Necramech Intrinsics, and your arch-gun",
+};
 
 export interface ArchwingScorePart {
   measure: Measure;
@@ -93,7 +152,7 @@ export interface ArchwingScorePart {
 }
 
 export interface ArchwingGoalScore {
-  goal: ArchwingBuildGoal;
+  goal: VehicleBuildGoal;
   score: number;
   /** Before rounding, to rank builds. */
   exact: number;
@@ -123,7 +182,7 @@ function bareStats(archwing: Archwing) {
     shield: archwing.rank30Stats.shield,
     armor: archwing.baseStats.armor,
     energy: archwing.rank30Stats.energy,
-    flightSpeed: archwing.baseStats.sprintSpeed,
+    speed: archwing.baseStats.sprintSpeed,
   };
 }
 
@@ -139,8 +198,8 @@ function measureAmount(
       return ratio(archwingEffectiveHealth(stats), archwingEffectiveHealth(bare));
     case "energy":
       return ratio(stats.energy, bare.energy);
-    case "flightSpeed":
-      return ratio(stats.flightSpeed, bare.flightSpeed);
+    case "speed":
+      return ratio(stats.speed, bare.speed);
     default:
       return stats[measure];
   }
@@ -152,9 +211,27 @@ export function scoreArchwingResult(
   archwing: Archwing,
   goal: ArchwingBuildGoal,
 ): ArchwingGoalScore {
+  return scoreVehicleResult("archwing", result, archwing, goal);
+}
+
+/** How well a calculated Necramech build fits a goal, out of 100. */
+export function scoreNecramechResult(
+  result: ArchwingCalculationResult,
+  necramech: Necramech,
+  goal: NecramechBuildGoal,
+): ArchwingGoalScore {
+  return scoreVehicleResult("necramech", result, necramech, goal);
+}
+
+export function scoreVehicleResult(
+  kind: VehicleKind,
+  result: ArchwingCalculationResult,
+  archwing: Archwing,
+  goal: VehicleBuildGoal,
+): ArchwingGoalScore {
   const parts: ArchwingScorePart[] = [];
   let exact = 0;
-  for (const [measure, rule] of Object.entries(ARCHWING_GOAL_RULES[goal]) as [
+  for (const [measure, rule] of Object.entries(GOAL_RULES[kind][goal] ?? {}) as [
     Measure,
     MeasureRule,
   ][]) {
@@ -170,7 +247,7 @@ export function scoreArchwingResult(
       target: rule.target,
     });
   }
-  return { goal, score: Math.round(exact), exact, parts, notSeen: NOT_SEEN };
+  return { goal, score: Math.round(exact), exact, parts, notSeen: NOT_SEEN[kind] };
 }
 
 /** Every goal's score for a calculated build. */
@@ -178,11 +255,24 @@ export function scoreArchwingGoals(
   result: ArchwingCalculationResult,
   archwing: Archwing,
 ): ArchwingGoalScores {
+  return scoreVehicleGoals("archwing", result, archwing);
+}
+
+export function scoreNecramechGoals(
+  result: ArchwingCalculationResult,
+  necramech: Necramech,
+): ArchwingGoalScores {
+  return scoreVehicleGoals("necramech", result, necramech);
+}
+
+export function scoreVehicleGoals(
+  kind: VehicleKind,
+  result: ArchwingCalculationResult,
+  archwing: Archwing,
+): ArchwingGoalScores {
   return {
     valid: result.valid,
-    scores: (Object.keys(ARCHWING_GOALS) as ArchwingBuildGoal[]).map((goal) =>
-      scoreArchwingResult(result, archwing, goal),
-    ),
+    scores: goalsOf(kind).map((goal) => scoreVehicleResult(kind, result, archwing, goal)),
   };
 }
 
@@ -207,9 +297,13 @@ interface MakerPick extends ArrangePick {
 }
 
 /** All goals' scores added up: fills slots the goal itself has no more use for. */
-function allGoals(result: ArchwingCalculationResult, archwing: Archwing): number {
-  return (Object.keys(ARCHWING_GOALS) as ArchwingBuildGoal[]).reduce(
-    (sum, g) => sum + scoreArchwingResult(result, archwing, g).exact,
+function allGoals(
+  kind: VehicleKind,
+  result: ArchwingCalculationResult,
+  archwing: Archwing,
+): number {
+  return goalsOf(kind).reduce(
+    (sum, g) => sum + scoreVehicleResult(kind, result, archwing, g).exact,
     0,
   );
 }
@@ -224,24 +318,59 @@ export function makeArchwingBuilds(
   goal: ArchwingBuildGoal,
   options: MakeArchwingBuildsOptions,
 ): MadeArchwingBuild[] {
-  const archwing = catalog.archwings.get(input.archwingId);
+  return makeVehicleBuilds(
+    "archwing",
+    { ...input, itemId: input.archwingId },
+    vehicleCatalog("archwing", catalog),
+    goal,
+    options,
+  );
+}
+
+/** Makes up to three Necramech builds for a goal, as for Archwings. */
+export function makeNecramechBuilds(
+  input: NecramechEngineInput,
+  catalog: NecramechCatalog,
+  goal: NecramechBuildGoal,
+  options: MakeArchwingBuildsOptions,
+): MadeArchwingBuild[] {
+  return makeVehicleBuilds(
+    "necramech",
+    { ...input, itemId: input.necramechId },
+    vehicleCatalog("necramech", catalog),
+    goal,
+    options,
+  );
+}
+
+export function makeVehicleBuilds(
+  kind: VehicleKind,
+  input: VehicleEngineInput,
+  catalog: VehicleCatalog,
+  goal: VehicleBuildGoal,
+  options: MakeArchwingBuildsOptions,
+): MadeArchwingBuild[] {
+  const archwing = catalog.items.get(input.itemId);
   if (!archwing) return [];
   const maxForma = Math.max(0, Math.floor(options.maxForma));
-  const layout = archwingSlotLayout(archwing).map((s) => ({ ...s, kind: "normal" as const }));
+  const layout = vehicleSlotLayout(kind, archwing).map((s) => ({
+    ...s,
+    kind: "normal" as const,
+  }));
   const room = layout.length;
 
   const kept: MakerPick[] = [];
   if (options.keepMods) {
     for (const s of input.configuration.slots) {
-      const mod = s.modId ? catalog.archwingMods.get(s.modId) : undefined;
-      if (mod && !archwingSlotProblem(mod, archwing)) {
+      const mod = s.modId ? catalog.mods.get(s.modId) : undefined;
+      if (mod && !vehicleSlotProblem(kind, mod, archwing)) {
         kept.push({ mod, rank: s.rank, kind: "normal", kept: true });
       }
     }
   }
   const keptFamilies = new Set(kept.map((p) => modFamily(p.mod)));
-  const candidates: MakerPick[] = playerMods(catalog.archwingMods.values())
-    .filter((mod) => !archwingSlotProblem(mod, archwing) && !keptFamilies.has(modFamily(mod)))
+  const candidates: MakerPick[] = playerMods(catalog.mods.values())
+    .filter((mod) => !vehicleSlotProblem(kind, mod, archwing) && !keptFamilies.has(modFamily(mod)))
     .map((mod) => ({ mod, rank: mod.maxRank, kind: "normal" as const, kept: false }))
     .sort((a, b) => a.mod.id.localeCompare(b.mod.id));
 
@@ -253,10 +382,16 @@ export function makeArchwingBuilds(
         ...input.configuration,
         slots: arrangeMods(layout, picks, forma),
       };
-      const result = calculateArchwingBuild({ ...input, configuration }, catalog);
+      const result = calculateVehicleBuild(kind, { ...input, configuration }, catalog);
       const ok = result.valid && result.forma.total <= forma;
-      const score = scoreArchwingResult(result, archwing, goal);
-      return { configuration, result, ok, value: score.exact, all: allGoals(result, archwing) };
+      const score = scoreVehicleResult(kind, result, archwing, goal);
+      return {
+        configuration,
+        result,
+        ok,
+        value: score.exact,
+        all: allGoals(kind, result, archwing),
+      };
     };
     type Built = ReturnType<typeof build>;
     // The goal first, then every goal's score, then capacity left.

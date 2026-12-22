@@ -122,7 +122,13 @@ export const WEAPON_BUILD_KINDS = [
   "arch-gun",
   "arch-melee",
 ] as const;
-export const BuildKindSchema = z.enum(["warframe", ...WEAPON_BUILD_KINDS, "companion", "archwing"]);
+export const BuildKindSchema = z.enum([
+  "warframe",
+  ...WEAPON_BUILD_KINDS,
+  "companion",
+  "archwing",
+  "necramech",
+]);
 export type BuildKind = z.infer<typeof BuildKindSchema>;
 export type WeaponBuildKind = (typeof WEAPON_BUILD_KINDS)[number];
 
@@ -160,9 +166,20 @@ export const SavedArchwingBuildSchema = SavedWeaponBuildSchema.extend({
 
 export type SavedArchwingBuild = z.infer<typeof SavedArchwingBuildSchema>;
 
+/** A saved Necramech build (V0.6 step 14): like an Archwing build, with `itemId` the Necramech. */
+export const SavedNecramechBuildSchema = SavedWeaponBuildSchema.extend({
+  kind: z.literal("necramech"),
+});
+
+export type SavedNecramechBuild = z.infer<typeof SavedNecramechBuildSchema>;
+
 /** Any saved build. Use `buildKind` to tell them apart. */
 export type SavedBuild =
-  SavedWarframeBuild | SavedWeaponBuild | SavedCompanionBuild | SavedArchwingBuild;
+  | SavedWarframeBuild
+  | SavedWeaponBuild
+  | SavedCompanionBuild
+  | SavedArchwingBuild
+  | SavedNecramechBuild;
 
 export function buildKind(build: SavedBuild): BuildKind {
   return "kind" in build ? build.kind : "warframe";
@@ -215,3 +232,13 @@ export const SaveArchwingBuildRequestSchema = SavedArchwingBuildSchema.pick({
 }).strict();
 
 export type SaveArchwingBuildRequest = z.infer<typeof SaveArchwingBuildRequestSchema>;
+
+export const SaveNecramechBuildRequestSchema = SavedNecramechBuildSchema.pick({
+  name: true,
+  kind: true,
+  itemId: true,
+  gameDataVersion: true,
+  configuration: true,
+}).strict();
+
+export type SaveNecramechBuildRequest = z.infer<typeof SaveNecramechBuildRequestSchema>;

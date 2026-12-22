@@ -84,10 +84,44 @@ describe("text helpers", () => {
 });
 
 describe("normalizeWarframes", () => {
-  it("keeps only playable Warframes and records why others were excluded", () => {
+  it("keeps only playable Warframes; Necramechs become their own kind", () => {
     const { catalog, excluded } = build();
     expect(catalog.warframes.map((w) => w.id)).toEqual(["testframe", "testframe-prime"]);
-    expect(excluded).toEqual([expect.objectContaining({ name: "Testmech" })]);
+    expect(excluded).toEqual([]);
+    expect(catalog.necramechs.map((n) => n.id)).toEqual(["testmech"]);
+  });
+
+  it("records why other Warframes.json records were excluded", () => {
+    const log = new IssueLog();
+    const { excluded } = buildCatalog(
+      {
+        warframes: [frame({ name: "Testsuit", productCategory: "SpaceSuits", type: "Archwing" })],
+        mods: [],
+        arcanes: [],
+      },
+      "fixture",
+      log,
+    );
+    expect(excluded).toEqual([expect.objectContaining({ name: "Testsuit" })]);
+  });
+
+  it("gives Necramechs their max rank stats and fits Necramech mods to every one", () => {
+    const { catalog } = build([
+      mod({
+        uniqueName: "/Lotus/Upgrades/Mods/Necramech/TestVitality",
+        name: "Necramech Test",
+        type: "Necramech Mod",
+        compatName: "Necramech",
+      }),
+    ]);
+    const mech = catalog.necramechs[0]!;
+    expect(mech.maxRank).toBe(40);
+    expect(mech.rank30Stats).toEqual({ health: 1100, shield: 300, energy: 150 });
+    expect(catalog.necramechMods.map((m) => [m.id, m.compatibility])).toEqual([
+      ["necramech-test", { kind: "rule", archwingIds: null }],
+    ]);
+    // Necramech mods aren't Warframe mods.
+    expect(catalog.mods.map((m) => m.id)).not.toContain("necramech-test");
   });
 
   it("groups variants into one family and detects prime", () => {

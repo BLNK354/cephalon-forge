@@ -2,7 +2,13 @@
 
 import Link from "next/link";
 import { Suspense, useEffect, useMemo, useState } from "react";
-import { modDrain, modFamily, STANDARD_POLARITIES, UNIVERSAL } from "@cephalon-forge/build-engine";
+import {
+  modDrain,
+  modFamily,
+  STANDARD_POLARITIES,
+  UNIVERSAL,
+  type VehicleKind,
+} from "@cephalon-forge/build-engine";
 import type { Archwing, ArchwingMod } from "@cephalon-forge/shared";
 import { GameArt } from "@/components/game/GameArt";
 import { ModCardFace, rarityClass } from "@/components/game/ItemCards";
@@ -24,6 +30,7 @@ import {
   useArchwingCalculation,
   useArchwingEditor,
   useArchwingCatalog,
+  useVehicle,
 } from "./ArchwingEditorContext";
 
 /** An arch-gun or arch-melee, for the links to the weapon builder. */
@@ -34,6 +41,7 @@ export interface ArchWeaponLink {
 }
 
 function Header() {
+  const vehicle = useVehicle();
   const archwing = useArchwingEditor((s) => s.archwing);
   const reactor = useArchwingEditor((s) => s.configuration.orokinReactor);
   const toggleReactor = useArchwingEditor((s) => s.toggleReactor);
@@ -43,8 +51,8 @@ function Header() {
       <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
         <div>
           <nav aria-label="Breadcrumb" className="text-sm text-slate-400">
-            <Link href="/archwings" className="hover:text-cyan-300">
-              Archwings
+            <Link href={vehicle.listHref} className="hover:text-cyan-300">
+              {vehicle.plural}
             </Link>{" "}
             / <span className="text-slate-300">{archwing.name}</span>
           </nav>
@@ -89,19 +97,20 @@ function Header() {
 }
 
 function ArchwingCard() {
+  const vehicle = useVehicle();
   const archwing = useArchwingEditor((s) => s.archwing);
   return (
     <div className="hud p-4">
       <div className="flex h-36 items-center justify-center">
         <GameArt
-          folder="archwings"
+          folder={vehicle.folder}
           id={archwing.id}
           eager
           className="max-h-full max-w-full object-contain"
         />
       </div>
       <p className="mt-2 text-center text-sm text-slate-400">
-        Archwing · Mastery {archwing.masteryRequirement}
+        {vehicle.label} · Mastery {archwing.masteryRequirement}
       </p>
     </div>
   );
@@ -109,8 +118,9 @@ function ArchwingCard() {
 
 const percent = (v: number) => `${Math.round(v * 1000) / 10}%`;
 
-/** Health, Shields, Armor, Energy, Flight Speed and ability stats at rank 30, after mods. */
+/** Health, Shields, Armor, Energy, speed and ability stats at max rank, after mods. */
 function ArchwingStatsPanel() {
+  const { kind } = useVehicle();
   const result = useArchwingCalculation();
   const groups = [
     ["survival", "Survival"],
@@ -120,7 +130,7 @@ function ArchwingStatsPanel() {
   return (
     <section aria-labelledby="archwing-stats-heading" className="hud p-4">
       <h2 id="archwing-stats-heading" className="hud-title">
-        Stats at rank 30
+        {kind === "necramech" ? "Stats at rank 40" : "Stats at rank 30"}
       </h2>
       {groups.map(([group, title]) => (
         <div key={group} className="mt-3">
@@ -151,7 +161,9 @@ function ArchwingStatsPanel() {
       ))}
       <p className="mt-3 text-xs text-slate-500">
         Energy costs {percent(result.stats.energyCostMultiplier)} of normal. Since Update 34,
-        Health, Shield, Energy and Armor mods multiply the rank 30 values.
+        Health, Shield, Energy and Armor mods multiply the max rank values.
+        {kind === "necramech" &&
+          " Ranks 31 to 40 add only mod capacity. Necramech Intrinsics (+25% Health and Shields at rank 9) aren't counted."}
       </p>
     </section>
   );
@@ -177,20 +189,33 @@ function AbilitiesPanel() {
   );
 }
 
-/** Where to build the arch-guns and arch-melee it carries. */
+/** Where to build the arch-guns and arch-melee it carries. A Necramech carries only an arch-gun. */
 function ArchWeaponsPanel({ weapons }: { weapons: ArchWeaponLink[] }) {
-  const [shown, setShown] = useState<"arch-gun" | "arch-melee">("arch-gun");
+  const { kind } = useVehicle();
+  const [picked, setShown] = useState<"arch-gun" | "arch-melee">("arch-gun");
+  const shown = kind === "necramech" ? "arch-gun" : picked;
   if (weapons.length === 0) return null;
   return (
     <section aria-labelledby="arch-weapons-heading" className="hud p-4">
       <h2 id="arch-weapons-heading" className="hud-title">
         Arch weapons
       </h2>
-      <p className="mt-2 text-sm text-slate-400">
-        Any Archwing carries one arch-gun and one arch-melee. They&apos;re built and saved on their
-        own; an arch-gun also works as a heavy weapon in normal missions.
-      </p>
-      <div role="group" aria-label="Arch weapon type" className="mt-2 flex">
+      {kind === "necramech" ? (
+        <p className="mt-2 text-sm text-slate-400">
+          A Necramech fires an arch-gun with its heavy weapon numbers. It&apos;s built and saved on
+          its own; in a loadout, the Necramech uses the heavy weapon.
+        </p>
+      ) : (
+        <p className="mt-2 text-sm text-slate-400">
+          Any Archwing carries one arch-gun and one arch-melee. They&apos;re built and saved on
+          their own; an arch-gun also works as a heavy weapon in normal missions.
+        </p>
+      )}
+      <div
+        role="group"
+        aria-label="Arch weapon type"
+        className={`mt-2 flex ${kind === "necramech" ? "hidden" : ""}`}
+      >
         {(
           [
             ["arch-gun", "Arch-guns"],
@@ -232,6 +257,7 @@ function ModSlot({ slotId, hasError }: { slotId: string; hasError: boolean }) {
   const selectSlot = useArchwingEditor((s) => s.selectSlot);
   const remove = useArchwingEditor((s) => s.remove);
   const { modById } = useArchwingCatalog();
+  const { modFolder } = useVehicle();
   const mod = slot.modId ? modById.get(slot.modId) : undefined;
   const formaApplied = slot.polarity !== slot.defaultPolarity;
   const noDrop = { over: false, blocked: false };
@@ -247,7 +273,7 @@ function ModSlot({ slotId, hasError }: { slotId: string; hasError: boolean }) {
         {mod && (
           <span key={mod.id} className="slot-fill absolute inset-0 overflow-hidden">
             <GameArt
-              folder="archwing-mods"
+              folder={modFolder}
               id={mod.id}
               eager
               className="h-full w-full object-cover object-[50%_30%]"
@@ -391,6 +417,7 @@ function Collection() {
   const selectedSlotId = useArchwingEditor((s) => s.selectedSlotId);
   const equip = useArchwingEditor((s) => s.equip);
   const { mods, modById } = useArchwingCatalog();
+  const vehicle = useVehicle();
   const result = useArchwingCalculation();
   const [query, setQuery] = useState("");
   const slotPolarity = result.slots.find((s) => s.slotId === selectedSlotId)?.polarity ?? null;
@@ -425,7 +452,7 @@ function Collection() {
   return (
     <section aria-label="Collection" className="hud collection p-3">
       <div className="flex flex-wrap items-center gap-x-2">
-        <h2 className="hud-title">Archwing mods</h2>
+        <h2 className="hud-title">{vehicle.label} mods</h2>
         <p className="ml-auto text-xs text-slate-400">
           For <span className="text-cyan-200">{slotLabel(selectedSlotId)}</span>
         </p>
@@ -457,7 +484,7 @@ function Collection() {
               >
                 <ModCardFace
                   mod={m}
-                  folder="archwing-mods"
+                  folder={vehicle.modFolder}
                   cost={cost}
                   note={clash ? `Can't go with ${clash.name}` : undefined}
                 />
@@ -502,6 +529,8 @@ function SidePanels({ column, weapons }: { column: "left" | "right"; weapons: Ar
 }
 
 export function ArchwingEditor(props: {
+  /** Archwing unless given; Necramechs share this builder. */
+  kind?: VehicleKind;
   archwing: Archwing;
   mods: ArchwingMod[];
   weapons: ArchWeaponLink[];
@@ -509,6 +538,7 @@ export function ArchwingEditor(props: {
 }) {
   return (
     <ArchwingEditorProvider
+      kind={props.kind ?? "archwing"}
       archwing={props.archwing}
       mods={props.mods}
       gameDataVersion={props.gameDataVersion}

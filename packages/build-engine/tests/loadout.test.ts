@@ -8,6 +8,8 @@ import {
   companions,
   manifest,
   mods,
+  necramechMods,
+  necramechs,
   shards,
   warframes,
   weaponArcanes,
@@ -20,6 +22,7 @@ import {
   calculateWeaponBuild,
   companionCanCarry,
   createArchwingConfiguration,
+  createNecramechConfiguration,
   createCompanionConfiguration,
   createConfiguration,
   createWeaponConfiguration,
@@ -41,6 +44,10 @@ const catalogs: LoadoutCatalogs = {
   archwing: {
     archwings: new Map(archwings.map((a) => [a.id, a])),
     archwingMods: new Map(archwingMods.map((m) => [m.id, m])),
+  },
+  necramech: {
+    necramechs: new Map(necramechs.map((n) => [n.id, n])),
+    necramechMods: new Map(necramechMods.map((m) => [m.id, m])),
   },
   weapon: {
     weapons: new Map(weapons.map((w) => [w.id, w])),
@@ -334,5 +341,43 @@ describe("arch weapons in loadout summaries", () => {
       catalogs,
     );
     expect(summary.notes.map((n) => n.id)).toEqual(["archwing-without-weapons"]);
+  });
+
+  it("makes a Necramech for the goal, and notes it has no arch-gun without a heavy weapon", () => {
+    const made = makeLoadout({ necramech: "voidrig" }, catalogs, "ability-damage", v, {
+      maxForma: 4,
+    });
+    expect(made.skipped).toEqual([]);
+    const [piece] = made.pieces;
+    expect(piece).toMatchObject({ slot: "necramech", kind: "necramech", goal: "abilities" });
+    expect(piece!.valid).toBe(true);
+    expect(piece!.configuration.slots.map((s) => s.modId)).toContain("necramech-intensify");
+    expect(makeLoadout({ necramech: "amesha" }, catalogs, "general", v, { maxForma: 0 })).toEqual({
+      pieces: [],
+      skipped: [{ slot: "necramech", itemId: "amesha", reason: "Not a Necramech." }],
+    });
+
+    const necramech = {
+      necramechId: "voidrig",
+      configuration: createNecramechConfiguration(necramechs.find((n) => n.id === "voidrig")!),
+    };
+    const alone = summarizeLoadout({ gameDataVersion: v, weapons: [], necramech }, catalogs);
+    expect(alone.notes.map((n) => n.id)).toEqual(["necramech-without-gun"]);
+    const imperator = weapon("imperator");
+    const armed = summarizeLoadout(
+      {
+        gameDataVersion: v,
+        weapons: [
+          {
+            slot: "heavyWeapon",
+            weaponId: "imperator",
+            configuration: createWeaponConfiguration(imperator),
+          },
+        ],
+        necramech,
+      },
+      catalogs,
+    );
+    expect(armed.notes.map((n) => n.id)).not.toContain("necramech-without-gun");
   });
 });

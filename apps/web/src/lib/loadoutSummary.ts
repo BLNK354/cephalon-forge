@@ -35,7 +35,7 @@ export function loadoutSummary(
   pieces: Partial<Record<LoadoutSlot, LoadoutPieceInput>>,
 ): LoadoutSummary {
   const input: LoadoutInput = { gameDataVersion: manifest.version, weapons: [] };
-  const { warframe, companion, archwing } = pieces;
+  const { warframe, companion, archwing, necramech } = pieces;
   if (warframe?.kind === "warframe") {
     input.warframe = { warframeId: warframe.itemId, configuration: warframe.configuration };
   }
@@ -44,6 +44,9 @@ export function loadoutSummary(
   }
   if (archwing?.kind === "archwing") {
     input.archwing = { archwingId: archwing.itemId, configuration: archwing.configuration };
+  }
+  if (necramech?.kind === "necramech") {
+    input.necramech = { necramechId: necramech.itemId, configuration: necramech.configuration };
   }
   for (const slot of WEAPON_SLOTS) {
     const piece = pieces[slot];

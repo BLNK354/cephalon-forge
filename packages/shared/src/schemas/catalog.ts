@@ -518,6 +518,16 @@ export const ArchwingModSchema = ModSchema.omit({ compatibility: true }).extend(
   compatibility: ArchwingModCompatibilitySchema,
 });
 
+/**
+ * A Necramech (Bonewidow, Voidrig; V0.6 step 14). Built like an Archwing, so it has the same
+ * shape: `rank30Stats` are its max rank stats (ranks 31 to 40 add only mod capacity), and
+ * `baseStats.sprintSpeed` is its sprint speed.
+ */
+export const NecramechSchema = ArchwingSchema;
+
+/** Which Necramechs a Necramech mod fits: every one (`archwingIds: null`) or the named ones. */
+export const NecramechModSchema = ArchwingModSchema;
+
 export type Polarity = z.infer<typeof PolaritySchema>;
 export type WarframeVariant = z.infer<typeof WarframeVariantSchema>;
 export type Warframe = z.infer<typeof WarframeSchema>;
@@ -550,6 +560,8 @@ export type ArchwingAbility = z.infer<typeof ArchwingAbilitySchema>;
 export type Archwing = z.infer<typeof ArchwingSchema>;
 export type ArchwingModCompatibility = z.infer<typeof ArchwingModCompatibilitySchema>;
 export type ArchwingMod = z.infer<typeof ArchwingModSchema>;
+export type Necramech = z.infer<typeof NecramechSchema>;
+export type NecramechMod = z.infer<typeof NecramechModSchema>;
 
 /** Whether a weapon swings (melee, arch-melee) rather than shoots. */
 export function isMeleeSlot(slot: WeaponSlot): boolean {
@@ -615,3 +627,5 @@ export const CompanionModListSchema = z.array(CompanionModSchema);
 export const CompanionPartListSchema = z.array(CompanionPartSchema);
 export const ArchwingListSchema = z.array(ArchwingSchema);
 export const ArchwingModListSchema = z.array(ArchwingModSchema);
+export const NecramechListSchema = z.array(NecramechSchema);
+export const NecramechModListSchema = z.array(NecramechModSchema);

@@ -7,7 +7,7 @@ import type {
   Weapon,
 } from "@cephalon-forge/shared";
 import { calculateBuild } from "./calculate";
-import type { ArchwingCatalog } from "./archwing";
+import type { ArchwingCatalog, NecramechCatalog } from "./archwing";
 import { calculateCompanionBuild, type CompanionCatalog } from "./companion";
 import type { EngineCatalog } from "./types";
 import {
@@ -109,6 +109,7 @@ export interface LoadoutInput {
   weapons: { slot: LoadoutWeaponSlot; weaponId: string; configuration: BuildConfiguration }[];
   companion?: { companionId: string; configuration: BuildConfiguration };
   archwing?: { archwingId: string; configuration: BuildConfiguration };
+  necramech?: { necramechId: string; configuration: BuildConfiguration };
 }
 
 export interface LoadoutCatalogs {
@@ -116,6 +117,7 @@ export interface LoadoutCatalogs {
   weapon: WeaponCatalog;
   companion: CompanionCatalog;
   archwing: ArchwingCatalog;
+  necramech: NecramechCatalog;
 }
 
 export type WeaponLean = "critical" | "status" | "both" | "neither";
@@ -374,6 +376,19 @@ export function summarizeLoadout(input: LoadoutInput, catalogs: LoadoutCatalogs)
       id: "archwing-without-weapons",
       text: `${archwing.name} has no arch-gun or arch-melee in the loadout.`,
       reason: "The arch-gun and arch-melee slots are empty.",
+    });
+  }
+
+  // A Necramech fights with the heavy weapon: the arch-gun it carries.
+  const necramech = input.necramech
+    ? catalogs.necramech.necramechs.get(input.necramech.necramechId)
+    : undefined;
+  if (necramech && !input.weapons.some((w) => w.slot === "heavyWeapon")) {
+    notes.push({
+      id: "necramech-without-gun",
+      text: `${necramech.name} has no arch-gun in the loadout.`,
+      reason:
+        "A Necramech fires the arch-gun in the heavy weapon slot (with its heavy weapon numbers); that slot is empty.",
     });
   }
 

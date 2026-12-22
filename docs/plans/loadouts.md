@@ -1,7 +1,7 @@
 # Plan: all equipment and loadouts (V0.6)
 
-Status: in progress. Phases A (weapons), B (companions) and C (loadouts) done, and step 13
-(Archwing) of Phase D; step 14 (Necramechs) is next.
+Status: in progress. Phases A (weapons), B (companions), C (loadouts) and D (Archwing and
+Necramechs) done; step 15 (Kitguns and Zaws) is next.
 
 ## The idea
 
@@ -349,6 +349,20 @@ arcanes and Rivens, and sharing Archwing or arch weapon builds on their own outs
 - Bonewidow and Voidrig come back into the catalog as their own kind, with Necramech mods.
   Necramechs carry arch-guns, so those builds are shared with Phase D's arch-gun builds.
 - The build maker covers Necramechs.
+
+Done. Release v8 adds Bonewidow and Voidrig as their own kind, with the 28 Necramech mods (all
+fit both). The source's Necramech health, shield and energy are rank 0 values; the max rank
+values add what the wiki's Necramech page lists for Update 34 (1000 health, 200 shields, 50
+energy), giving Bonewidow 2880 health, 630 shields and 225 energy and Voidrig 2400, 1050 and 225.
+The builder treats a Necramech as rank 40 with five Forma (80 capacity with a reactor) and 12 mod
+slots, and shares the Archwing builder: health, shields, armour, energy, sprint speed and the four
+ability stats, with survival and abilities goals for its scores and build maker. Intrinsics'
+bonus health and shields are not counted, and the Pugil melee can't be modded so it isn't built.
+A Necramech fires an arch-gun with its heavy weapon stats, so its gun is the loadout's heavy
+weapon piece; a loadout with a Necramech and no heavy weapon gets a note. Loadouts gain a
+Necramech piece, kept in the shared loadout's second document; that batch now reads at most 16
+of the 20 documents rules allow. A typed loadout request reads a named Necramech. Not done yet:
+sharing a Necramech build on its own outside a loadout.
 
 ### Phase E: modular weapons
 

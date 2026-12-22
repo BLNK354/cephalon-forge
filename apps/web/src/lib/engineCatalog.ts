@@ -3,6 +3,7 @@ import type {
   CompanionCatalog,
   EngineCatalog,
   LoadoutCatalogs,
+  NecramechCatalog,
   WeaponCatalog,
 } from "@cephalon-forge/build-engine";
 import {
@@ -13,6 +14,8 @@ import {
   companionParts,
   companions,
   mods,
+  necramechMods,
+  necramechs,
   shards,
   warframes,
   weaponArcanes,
@@ -48,10 +51,17 @@ export const archwingEngineCatalog: ArchwingCatalog = {
   archwingMods: new Map(archwingMods.map((m) => [m.id, m])),
 };
 
+/** Every Necramech and Necramech mod. Server only, like `engineCatalog`. */
+export const necramechEngineCatalog: NecramechCatalog = {
+  necramechs: new Map(necramechs.map((n) => [n.id, n])),
+  necramechMods: new Map(necramechMods.map((m) => [m.id, m])),
+};
+
 /** Everything a loadout can hold. Server only. */
 export const loadoutCatalogs: LoadoutCatalogs = {
   engine: engineCatalog,
   weapon: weaponEngineCatalog,
   companion: companionEngineCatalog,
   archwing: archwingEngineCatalog,
+  necramech: necramechEngineCatalog,
 };

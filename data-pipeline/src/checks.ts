@@ -11,6 +11,8 @@ import {
   companionModFits,
   KNOWN_POLARITIES,
   ModListSchema,
+  NecramechListSchema,
+  NecramechModListSchema,
   ShardListSchema,
   WarframeListSchema,
   WeaponArcaneListSchema,
@@ -26,6 +28,8 @@ import {
   type CompanionMod,
   type CompanionPart,
   type Mod,
+  type Necramech,
+  type NecramechMod,
   type Shard,
   type Warframe,
   type Weapon,
@@ -48,6 +52,8 @@ export interface Catalog {
   companionParts: CompanionPart[];
   archwings: Archwing[];
   archwingMods: ArchwingMod[];
+  necramechs: Necramech[];
+  necramechMods: NecramechMod[];
 }
 
 /** Schema, duplicate, reference and vocabulary checks on a normalized catalog. */
@@ -66,6 +72,8 @@ export function checkCatalog(catalog: Catalog, log: IssueLog): void {
     ["companionParts", CompanionPartListSchema.safeParse(catalog.companionParts)],
     ["archwings", ArchwingListSchema.safeParse(catalog.archwings)],
     ["archwingMods", ArchwingModListSchema.safeParse(catalog.archwingMods)],
+    ["necramechs", NecramechListSchema.safeParse(catalog.necramechs)],
+    ["necramechMods", NecramechModListSchema.safeParse(catalog.necramechMods)],
   ] as const;
   for (const [name, result] of schemaChecks) {
     if (!result.success) {
@@ -118,7 +126,8 @@ export function checkCatalog(catalog: Catalog, log: IssueLog): void {
 
   checkWeapons(catalog, log);
   checkCompanions(catalog, log);
-  checkArchwings(catalog, log);
+  checkVehicles("Archwing", catalog.archwings, catalog.archwingMods, 8, log);
+  checkVehicles("Necramech", catalog.necramechs, catalog.necramechMods, 12, log);
 
   for (const s of catalog.shards) {
     if (new Set(s.effects.map((e) => e.id)).size !== s.effects.length) {
@@ -144,6 +153,8 @@ export function checkCatalog(catalog: Catalog, log: IssueLog): void {
   catalog.companionMods.forEach((m) => note(m.polarity));
   catalog.archwings.forEach((a) => a.polarities.forEach(note));
   catalog.archwingMods.forEach((m) => note(m.polarity));
+  catalog.necramechs.forEach((n) => n.polarities.forEach(note));
+  catalog.necramechMods.forEach((m) => note(m.polarity));
   for (const [p, count] of seenPolarities) {
     if (!known.has(p))
       log.warn("UNKNOWN_POLARITY", `Polarity "${p}" used ${count}× is not recognised`);
@@ -209,22 +220,29 @@ function checkWeapons(catalog: Catalog, log: IssueLog): void {
   }
 }
 
-/** Every Archwing gets mods, every Archwing mod fits one, rank 30 isn't below rank 0. */
-function checkArchwings(catalog: Catalog, log: IssueLog): void {
-  for (const a of catalog.archwings) {
-    const fits = catalog.archwingMods.filter(
-      (m) => m.sourceVariant !== "pvp" && archwingModFits(m, a),
-    );
-    if (fits.length < 8) log.warn("FEW_MODS", `${a.name} fits only ${fits.length} mods`);
+/**
+ * Every Archwing or Necramech gets enough mods to fill its slots, every mod fits one, and the
+ * max rank stats aren't below rank 0.
+ */
+function checkVehicles(
+  label: string,
+  items: Archwing[],
+  mods: ArchwingMod[],
+  slots: number,
+  log: IssueLog,
+): void {
+  for (const a of items) {
+    const fits = mods.filter((m) => m.sourceVariant !== "pvp" && archwingModFits(m, a));
+    if (fits.length < slots) log.warn("FEW_MODS", `${a.name} fits only ${fits.length} mods`);
     for (const stat of ["health", "shield", "energy"] as const) {
       if (a.rank30Stats[stat] < a.baseStats[stat]) {
-        log.error("RANK_30_BELOW_BASE", `${a.name}: rank 30 ${stat} is below rank 0`);
+        log.error("RANK_30_BELOW_BASE", `${a.name}: max rank ${stat} is below rank 0`);
       }
     }
   }
-  for (const m of catalog.archwingMods) {
-    if (m.compatibility.kind === "rule" && !catalog.archwings.some((a) => archwingModFits(m, a))) {
-      log.warn("MOD_FITS_NOTHING", `Archwing mod ${m.name} (${m.id}) fits no Archwing`);
+  for (const m of mods) {
+    if (m.compatibility.kind === "rule" && !items.some((a) => archwingModFits(m, a))) {
+      log.warn("MOD_FITS_NOTHING", `${label} mod ${m.name} (${m.id}) fits no ${label}`);
     }
   }
 }

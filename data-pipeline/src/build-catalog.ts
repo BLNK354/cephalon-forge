@@ -3,13 +3,14 @@ import { checkCatalog, type Catalog } from "./checks";
 import type { IssueLog } from "./issues";
 import { ARCHON_SHARDS } from "./authored/shards";
 import { normalizeArcanes, normalizeWeaponArcanes } from "./normalize/arcanes";
-import { normalizeArchwingMods, normalizeArchwings } from "./normalize/archwings";
+import { NECRAMECH_MODS, normalizeArchwingMods, normalizeArchwings } from "./normalize/archwings";
 import {
   normalizeCompanionMods,
   normalizeCompanionParts,
   normalizeCompanions,
 } from "./normalize/companions";
 import { normalizeMods } from "./normalize/mods";
+import { normalizeNecramechs } from "./normalize/necramechs";
 import { normalizeWarframes } from "./normalize/warframes";
 import { normalizeWeaponMods } from "./normalize/weapon-mods";
 import { normalizeWeapons } from "./normalize/weapons";
@@ -66,6 +67,8 @@ export function buildCatalog(
   const companionParts = normalizeCompanionParts(rawCompanions, companionMods.mods, dataset, log);
   const archwings = normalizeArchwings(rawArchwings, dataset, log);
   const archwingMods = normalizeArchwingMods(rawMods, archwings, dataset, log);
+  const necramechs = normalizeNecramechs(rawWarframes, dataset, log);
+  const necramechMods = normalizeArchwingMods(rawMods, necramechs, dataset, log, NECRAMECH_MODS);
 
   const byId = <T extends { id: string }>(list: T[]) =>
     [...list].sort((a, b) => a.id.localeCompare(b.id));
@@ -83,6 +86,8 @@ export function buildCatalog(
     companionParts: byId(companionParts),
     archwings: [...archwings].sort((a, b) => a.name.localeCompare(b.name)),
     archwingMods: byId(archwingMods),
+    necramechs: [...necramechs].sort((a, b) => a.name.localeCompare(b.name)),
+    necramechMods: byId(necramechMods),
   };
   checkCatalog(catalog, log);
   return {

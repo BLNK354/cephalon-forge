@@ -66,13 +66,36 @@ export function normalizeArchwings(
 /** "Odonata" names Odonata and Odonata Prime, as augments do. */
 const familyOf = (name: string) => name.replace(/ Prime$/, "");
 
+/** Mods for a vehicle kind: Archwings, or Necramechs (`NECRAMECH_MODS`). */
+export interface VehicleModSource {
+  /** The source's mod type ("Archwing Mod"). */
+  modType: string;
+  /** The source's target for mods that fit every one ("Archwing"). */
+  anyTarget: string;
+  /** For messages ("Archwing"). */
+  label: string;
+}
+
+const ARCHWING_MODS: VehicleModSource = {
+  modType: ARCHWING_MOD_TYPE,
+  anyTarget: ANY_ARCHWING,
+  label: "Archwing",
+};
+
+export const NECRAMECH_MODS: VehicleModSource = {
+  modType: "Necramech Mod",
+  anyTarget: "Necramech",
+  label: "Necramech",
+};
+
 export function normalizeArchwingMods(
   raws: RawMod[],
   archwings: Archwing[],
   dataset: string,
   log: IssueLog,
+  kind: VehicleModSource = ARCHWING_MODS,
 ): ArchwingMod[] {
-  const list = raws.filter((m) => m.type === ARCHWING_MOD_TYPE);
+  const list = raws.filter((m) => m.type === kind.modType);
   const counts = new Map<string, number>();
   for (const m of list) counts.set(slugify(m.name), (counts.get(slugify(m.name)) ?? 0) + 1);
 
@@ -85,7 +108,7 @@ export function normalizeArchwingMods(
     // The source writes augment targets with a leading space (" Odonata").
     const target = (raw.compatName ?? "").trim();
     let compatibility: ArchwingModCompatibility = { kind: "unresolved", sourceTarget: target };
-    if (target === ANY_ARCHWING) {
+    if (target === kind.anyTarget) {
       compatibility = { kind: "rule", archwingIds: null };
     } else {
       const named = archwings.filter((a) => familyOf(a.name) === familyOf(target));
@@ -96,7 +119,7 @@ export function normalizeArchwingMods(
     if (compatibility.kind === "unresolved") {
       log.warn(
         "UNRESOLVED_MOD_TARGET",
-        `Archwing mod ${raw.name} (${id}): target "${target}" isn't an Archwing`,
+        `${kind.label} mod ${raw.name} (${id}): target "${target}" isn't a ${kind.label}`,
       );
     }
     const rankDescriptions = raw.levelStats?.map((l) => l.stats.map(stripGameMarkup)) ?? null;

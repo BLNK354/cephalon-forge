@@ -1,6 +1,6 @@
 import type {
   ArchwingCalculationResult,
-  ArchwingCatalog,
+  VehicleCatalog,
   BuildCalculationResult,
   CompanionCalculationResult,
   CompanionCatalog,
@@ -233,9 +233,10 @@ export function SharedCompanionSlots(props: {
   );
 }
 
+/** An Archwing's or Necramech's mods. */
 export function SharedArchwingSlots(props: {
   result: ArchwingCalculationResult;
-  catalog: ArchwingCatalog;
+  catalog: VehicleCatalog;
 }) {
   return (
     <section aria-label="Mods" className="space-y-3">
@@ -244,8 +245,8 @@ export function SharedArchwingSlots(props: {
           <ModCard
             key={s.slotId}
             slot={s}
-            mod={s.modId ? props.catalog.archwingMods.get(s.modId) : undefined}
-            folder="archwing-mods"
+            mod={s.modId ? props.catalog.mods.get(s.modId) : undefined}
+            folder={props.result.equipment === "necramech" ? "necramech-mods" : "archwing-mods"}
           />
         ))}
       </ul>

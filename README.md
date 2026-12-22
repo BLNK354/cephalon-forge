@@ -247,7 +247,7 @@ Remixing shared builds ([plan](docs/plans/remix.md)):
 ## V0.6 milestones
 
 More equipment ([plan](docs/plans/loadouts.md)). Phases A (weapons), B (companions) and C
-(loadouts) are done, and the Archwing half of Phase D:
+(loadouts) and D (Archwing and Necramechs) are done:
 
 - [x] **Weapon builder:** primary, secondary and melee weapons, with arsenal stats, damage
       numbers, heavy attacks and the combo multiplier
@@ -268,7 +268,10 @@ More equipment ([plan](docs/plans/loadouts.md)). Phases A (weapons), B (companio
 - [x] **Archwing:** Archwings with rank 30 stats, survival, abilities and speed goals and a build
       maker; arch-guns and arch-melee in the weapon builder, with arch-guns' heavy weapon numbers;
       the heavy weapon, Archwing, arch-gun and arch-melee in loadouts
-- [ ] Phases D to F: Necramechs, Kitguns and Zaws, K-Drive, amps and Railjack
+- [x] **Necramechs:** Bonewidow and Voidrig with max rank stats, Necramech mods, survival and
+      abilities goals and a build maker; a Necramech piece in loadouts, with its arch-gun as the
+      heavy weapon
+- [ ] Phases E and F: Kitguns and Zaws, K-Drive, amps and Railjack
 
 How to become a moderator and handle reports: [docs/MODERATION.md](docs/MODERATION.md).
 
@@ -280,9 +283,10 @@ to build, and lists that need them fail until then. The emulators don't check in
 
 - Catalog covers Warframes, abilities, Warframe mods, Warframe arcanes, Archon Shards, primary,
   secondary and melee weapons with their mods and arcanes, and sentinels, MOAs, Hounds and beasts
-  with their mods and weapons, and Archwings with arch-guns and arch-melee. No arch weapon or
-  companion weapon Rivens, and no arch-gun arcanes, yet; companion and Archwing builds
-  can't be shared on their own yet, only inside a shared loadout. MOA and Hound part stats are written by hand from the wiki. Companion goal scores
+  with their mods and weapons, Archwings with arch-guns and arch-melee, and Necramechs. No arch
+  weapon or companion weapon Rivens, and no arch-gun arcanes, yet; companion, Archwing and
+  Necramech builds can't be shared on their own yet, only inside a shared loadout. Necramech
+  stats leave out Intrinsics' bonus. MOA and Hound part stats are written by hand from the wiki. Companion goal scores
   count what precepts do only as this site's own points (Vacuum, Regen…), not as calculated
   effects.
 - Calculated stats: Ability Strength, Duration, Efficiency (and energy cost), Range, Sprint Speed,

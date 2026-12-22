@@ -1,4 +1,4 @@
-import { archwings, companions, warframes, weapons } from "@cephalon-forge/game-data";
+import { archwings, companions, necramechs, warframes, weapons } from "@cephalon-forge/game-data";
 import type { LoadoutSlot } from "@cephalon-forge/shared";
 
 export interface MakerItem {
@@ -25,5 +25,6 @@ export function makerItems(): MakerItems {
     archwing: sorted(archwings.map(pick)),
     archGun: sorted(forSlot("arch-gun").map(pick)),
     archMelee: sorted(forSlot("arch-melee").map(pick)),
+    necramech: sorted(necramechs.map(pick)),
   };
 }

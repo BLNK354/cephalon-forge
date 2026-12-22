@@ -4,12 +4,15 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import {
   calculateArchwingBuild,
+  calculateNecramechBuild,
+  vehicleCatalog,
   calculateBuild,
   calculateCompanionBuild,
   calculateWeaponBuild,
 } from "@cephalon-forge/build-engine";
 import {
   getArchwing,
+  getNecramech,
   getCompanion,
   getWarframe,
   getWeapon,
@@ -34,6 +37,7 @@ import {
 } from "@/features/community/SharedLoadout";
 import {
   archwingEngineCatalog,
+  necramechEngineCatalog,
   companionEngineCatalog,
   engineCatalog,
   weaponEngineCatalog,
@@ -163,7 +167,7 @@ function pieceView(
   slot: LoadoutSlot,
   piece: PublishedLoadoutPiece,
 ): {
-  folder: "warframes" | "weapons" | "companions" | "archwings";
+  folder: "warframes" | "weapons" | "companions" | "archwings" | "necramechs";
   itemName: string | undefined;
   forma: number | null;
   body: React.ReactNode;
@@ -210,7 +214,31 @@ function pieceView(
       folder: "archwings",
       itemName: archwing.name,
       forma: result.forma.total,
-      body: <SharedArchwingSlots result={result} catalog={archwingEngineCatalog} />,
+      body: (
+        <SharedArchwingSlots
+          result={result}
+          catalog={vehicleCatalog("archwing", archwingEngineCatalog)}
+        />
+      ),
+    };
+  }
+  if (piece.kind === "necramech") {
+    const necramech = getNecramech(piece.itemId);
+    if (!necramech) return { folder: "necramechs", itemName: undefined, forma: null, body: null };
+    const result = calculateNecramechBuild(
+      { necramechId: necramech.id, ...base },
+      necramechEngineCatalog,
+    );
+    return {
+      folder: "necramechs",
+      itemName: necramech.name,
+      forma: result.forma.total,
+      body: (
+        <SharedArchwingSlots
+          result={result}
+          catalog={vehicleCatalog("necramech", necramechEngineCatalog)}
+        />
+      ),
     };
   }
   const weapon = getWeapon(piece.itemId);

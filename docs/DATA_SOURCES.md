@@ -149,6 +149,17 @@ Energy and Armor mods multiply the rank 30 values (rule `archwingStats`). The Ar
 their targets (`ARCHWING_GOAL_RULES`) are this site's own choices. Arch-gun arcanes and arch weapon
 Rivens aren't modelled yet.
 
+**Necramechs (V0.6, step 14):** Bonewidow and Voidrig come from WFCD's `Warframes.json`
+(category `MechSuits`), with rank 0 health, shields and energy. The max rank values add the gains
+the wiki's [Necramech](https://wiki.warframe.com/w/Necramech) page gives in its Update 34 notes
+(+1000 health, +200 shields, +50 energy), written in `data-pipeline/src/normalize/necramechs.ts`
+and checked on 2026-12-21: Bonewidow 2880 health, 630 shields, 480 armour, 225 energy; Voidrig
+2400, 1050, 385, 225. The same page gives 12 mod slots and rank 40 after five Forma (each adds
+two ranks), so the builder assumes rank 40 and 80 capacity with a reactor (rule
+`necramechSlots`). Intrinsics' +25% health and shields at rank 9 are not counted, and the
+default Pugil melee can't be modded. The Necramech goals and their targets
+(`NECRAMECH_GOAL_RULES`) are this site's own choices.
+
 ## Archon Shards (authored)
 
 `data-pipeline/src/authored/shards.ts` is written by hand from the
