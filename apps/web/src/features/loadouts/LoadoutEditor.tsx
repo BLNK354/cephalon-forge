@@ -1,11 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import {
   buildItemId,
-  buildKind,
   LOADOUT_NAME_MAX,
   LOADOUT_SLOT_LABELS,
   LOADOUT_SLOTS,
@@ -17,7 +16,7 @@ import {
 import { GameArt } from "@/components/game/GameArt";
 import { useAuth } from "@/features/authentication/AuthProvider";
 import { CopyLinkButton } from "@/features/community/CopyLinkButton";
-import { artFolderFor } from "@/features/community/items";
+import { artFolderFor, builderPath } from "@/features/community/items";
 import { dangerButton, fieldClass, plainButton, primaryButton } from "@/features/community/styles";
 import { builderHref } from "@/features/saved-builds/builderHref";
 import { buildErrorMessage, listAllMyBuilds } from "@/services/builds";
@@ -30,14 +29,25 @@ import {
   unshareLoadout,
   updateLoadout,
 } from "@/services/loadouts";
-import { fitsSlot, itemName, type ItemNames } from "./fits";
+import { fitsSlot, itemName, slotKind, type ItemNames } from "./fits";
 import { LoadoutTogether } from "./LoadoutTogether";
+import { isLoadoutSlot, withLoadoutReturn } from "./returnTo";
 
 type State =
   | { kind: "loading" }
   | { kind: "missing" }
   | { kind: "error"; message: string }
-  | { kind: "ready"; loadout: Loadout; builds: SavedBuild[]; sharedAt: number | null };
+  | {
+      kind: "ready";
+      loadout: Loadout;
+      builds: SavedBuild[];
+      sharedAt: number | null;
+      notice: Notice | null;
+      /** Bumped when a build comes back from the builder, so the editor starts afresh. */
+      version: number;
+    };
+
+type Notice = { ok: boolean; text: string };
 
 /** Keyed by account and loadout, so nothing carries over from one to the next. */
 export function LoadoutEditor(props: { loadoutId: string; names: ItemNames }) {
@@ -47,6 +57,13 @@ export function LoadoutEditor(props: { loadoutId: string; names: ItemNames }) {
 
 function AccountLoadout({ loadoutId, names }: { loadoutId: string; names: ItemNames }) {
   const { user, ready } = useAuth();
+  const router = useRouter();
+  const params = useSearchParams();
+  // Back from a builder opened from a slot: that build goes in the slot, then the address is
+  // tidied so a reload doesn't do it again. Next may show a kept copy of this page, so this
+  // follows the address rather than reading it once.
+  const returnSlot = params.get("slot");
+  const returnBuild = params.get("build");
   const [state, setState] = useState<State>({ kind: "loading" });
 
   useEffect(() => {
@@ -58,11 +75,49 @@ function AccountLoadout({ loadoutId, names }: { loadoutId: string; names: ItemNa
       // The sharing state is extra: the editor still works without it.
       sharedAt(loadoutId).catch(() => null),
     ])
-      .then(([loadout, builds, shared]) => {
+      .then(async ([loadout, builds, shared]) => {
         if (cancelled) return;
-        setState(
-          loadout ? { kind: "ready", loadout, builds, sharedAt: shared } : { kind: "missing" },
-        );
+        if (!loadout) {
+          setState({ kind: "missing" });
+          return;
+        }
+        const slot = returnSlot;
+        const buildId = returnBuild;
+        const build = buildId ? builds.find((b) => b.id === buildId) : undefined;
+        let notice: Notice | null = null;
+        if (
+          isLoadoutSlot(slot) &&
+          build &&
+          fitsSlot(build, slot, new Set(names.companionWeaponIds))
+        ) {
+          const where = `the ${LOADOUT_SLOT_LABELS[slot]} slot`;
+          if (loadout.builds[slot] === build.id) {
+            notice = { ok: true, text: `"${build.name}" is in ${where}.` };
+          } else {
+            const request = { name: loadout.name, builds: { ...loadout.builds, [slot]: build.id } };
+            try {
+              await updateLoadout(loadout.id, request);
+              loadout = { ...loadout, ...request };
+              notice = { ok: true, text: `Added "${build.name}" to ${where}.` };
+            } catch (err) {
+              notice = { ok: false, text: buildErrorMessage(err) };
+            }
+          }
+        }
+        if (cancelled) return;
+        setState((prev) => {
+          const before = prev.kind === "ready" ? prev : null;
+          return {
+            kind: "ready",
+            loadout,
+            builds,
+            sharedAt: shared,
+            notice: notice ?? before?.notice ?? null,
+            version: (before?.version ?? 0) + (notice ? 1 : 0),
+          };
+        });
+        // Only once the build is in: tidying the address loads the loadout again.
+        if (slot || buildId) router.replace(`/loadouts/${loadoutId}`, { scroll: false });
       })
       .catch(
         () =>
@@ -71,7 +126,7 @@ function AccountLoadout({ loadoutId, names }: { loadoutId: string; names: ItemNa
     return () => {
       cancelled = true;
     };
-  }, [ready, user, loadoutId]);
+  }, [ready, user, loadoutId, returnSlot, returnBuild, router, names]);
 
   if (!ready) return <p className="text-slate-400">Loading…</p>;
   if (!user) {
@@ -116,10 +171,12 @@ function AccountLoadout({ loadoutId, names }: { loadoutId: string; names: ItemNa
   }
   return (
     <Editor
+      key={state.version}
       uid={user.uid}
       initial={state.loadout}
       builds={state.builds}
       initialSharedAt={state.sharedAt}
+      notice={state.notice}
       names={names}
     />
   );
@@ -130,6 +187,7 @@ function Editor(props: {
   initial: Loadout;
   builds: SavedBuild[];
   initialSharedAt: number | null;
+  notice: Notice | null;
   names: ItemNames;
 }) {
   const { names } = props;
@@ -139,9 +197,19 @@ function Editor(props: {
   const [builds, setBuilds] = useState<LoadoutBuilds>(saved.builds);
   const [shared, setShared] = useState(props.initialSharedAt);
   const [busy, setBusy] = useState<string | null>(null);
-  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+  const [message, setMessage] = useState<Notice | null>(props.notice);
 
   const byId = useMemo(() => new Map(props.builds.map((b) => [b.id, b])), [props.builds]);
+  // The item picked in each slot. A slot can have an item without a build yet: it isn't saved
+  // until a build is chosen.
+  const [items, setItems] = useState<Partial<Record<LoadoutSlot, string>>>(() => {
+    const picked: Partial<Record<LoadoutSlot, string>> = {};
+    for (const slot of LOADOUT_SLOTS) {
+      const build = byId.get(saved.builds[slot] ?? "");
+      if (build) picked[slot] = buildItemId(build);
+    }
+    return picked;
+  });
   const companionWeapons = useMemo(() => new Set(names.companionWeaponIds), [names]);
   const dirty =
     name.trim() !== saved.name ||
@@ -155,6 +223,39 @@ function Editor(props: {
       return next;
     });
     setMessage(null);
+  }
+
+  function pickItem(slot: LoadoutSlot, itemId: string) {
+    setItems((i) => ({ ...i, [slot]: itemId || undefined }));
+    const current = byId.get(builds[slot] ?? "");
+    if (current && buildItemId(current) === itemId) return;
+    // A build for another item doesn't fit; one saved build for this item is the obvious pick.
+    const forItem = itemId
+      ? props.builds.filter((b) => buildItemId(b) === itemId && fitsSlot(b, slot, companionWeapons))
+      : [];
+    choose(slot, forItem.length === 1 ? forItem[0].id : "");
+  }
+
+  /** Opens a builder from a slot, saving the loadout first so nothing chosen here is lost. */
+  async function openBuilder(href: string) {
+    if (dirty) {
+      if (!name.trim()) {
+        setMessage({ ok: false, text: "Give the loadout a name first." });
+        return;
+      }
+      setBusy("open");
+      setMessage(null);
+      try {
+        const request = { name: name.trim(), builds };
+        await updateLoadout(props.initial.id, request);
+        setSaved(request);
+      } catch (err) {
+        setMessage({ ok: false, text: buildErrorMessage(err) });
+        setBusy(null);
+        return;
+      }
+    }
+    router.push(href);
   }
 
   async function run(what: string, work: () => Promise<string>, errorText = buildErrorMessage) {
@@ -223,7 +324,8 @@ function Editor(props: {
         {saved.name}
       </h1>
       <p className="mt-2 max-w-prose text-sm text-slate-400">
-        A loadout uses your saved builds. Change a build and every loadout with it changes too.
+        Pick what goes in each slot, then one of its saved builds, or make a new one. A loadout uses
+        your saved builds: change a build and every loadout with it changes too.
       </p>
 
       <label className="mt-6 block max-w-md text-sm text-slate-300">
@@ -240,68 +342,23 @@ function Editor(props: {
       </label>
 
       <ul className="mt-6 space-y-3">
-        {LOADOUT_SLOTS.map((slot) => {
-          const chosenId = builds[slot];
-          const chosen = chosenId ? byId.get(chosenId) : undefined;
-          const options = props.builds.filter((b) => fitsSlot(b, slot, companionWeapons));
-          const selectId = `slot-${slot}`;
-          return (
-            <li key={slot} className="hud flex flex-wrap items-center gap-3 p-3">
-              <div className="h-14 w-14 shrink-0">
-                {chosen && (
-                  <GameArt
-                    folder={artFolderFor(buildKind(chosen))}
-                    id={buildItemId(chosen)}
-                    className="h-14 w-14 object-contain object-bottom"
-                  />
-                )}
-              </div>
-              <div className="min-w-0 flex-1 basis-56">
-                <label htmlFor={selectId} className="block text-xs text-slate-400">
-                  {LOADOUT_SLOT_LABELS[slot]}
-                </label>
-                <select
-                  id={selectId}
-                  value={chosenId ?? ""}
-                  onChange={(e) => choose(slot, e.target.value)}
-                  className={fieldClass}
-                >
-                  <option value="">None</option>
-                  {chosenId && !chosen && <option value={chosenId}>Missing build</option>}
-                  {options.map((b) => (
-                    <option key={b.id} value={b.id}>
-                      {b.name} ({itemName(names, buildKind(b), buildItemId(b))})
-                    </option>
-                  ))}
-                </select>
-                {chosenId && !chosen && (
-                  <p className="mt-1 text-xs text-amber-300">
-                    Missing: this build was deleted. Choose another one or None.
-                  </p>
-                )}
-                {chosen && !chosen.validation.valid && (
-                  <p className="mt-1 text-xs text-amber-300">
-                    This build has problems to fix before the loadout can be shared.
-                  </p>
-                )}
-                {options.length === 0 && !chosenId && (
-                  <p className="mt-1 text-xs text-slate-500">
-                    No saved {LOADOUT_SLOT_LABELS[slot].toLowerCase()} builds yet.
-                  </p>
-                )}
-              </div>
-              {chosen && (
-                <Link
-                  href={builderHref(chosen)}
-                  aria-label={`Open ${chosen.name} in the builder`}
-                  className={plainButton}
-                >
-                  Open build
-                </Link>
-              )}
-            </li>
-          );
-        })}
+        {LOADOUT_SLOTS.map((slot) => (
+          <SlotRow
+            key={slot}
+            slot={slot}
+            loadoutId={props.initial.id}
+            names={names}
+            builds={props.builds}
+            companionWeapons={companionWeapons}
+            itemId={items[slot] ?? ""}
+            chosenId={builds[slot]}
+            chosen={byId.get(builds[slot] ?? "")}
+            busy={busy !== null}
+            onItem={(itemId) => pickItem(slot, itemId)}
+            onBuild={(buildId) => choose(slot, buildId)}
+            onOpen={openBuilder}
+          />
+        ))}
       </ul>
 
       <div className="mt-6">
@@ -368,5 +425,165 @@ function Editor(props: {
         </p>
       )}
     </div>
+  );
+}
+
+function SlotRow(props: {
+  slot: LoadoutSlot;
+  loadoutId: string;
+  names: ItemNames;
+  builds: SavedBuild[];
+  companionWeapons: Set<string>;
+  itemId: string;
+  chosenId: string | undefined;
+  chosen: SavedBuild | undefined;
+  busy: boolean;
+  onItem: (itemId: string) => void;
+  onBuild: (buildId: string) => void;
+  onOpen: (href: string) => void;
+}) {
+  const { slot, names, itemId, chosenId, chosen } = props;
+  const kind = slotKind(slot);
+  const label = LOADOUT_SLOT_LABELS[slot];
+  const nameOf = (id: string) => itemName(names, kind, id);
+  const fitting = props.builds.filter((b) => fitsSlot(b, slot, props.companionWeapons));
+  const withBuilds = new Set(fitting.map(buildItemId));
+  const all = names.slotItems[slot];
+  const mine = all.filter((id) => withBuilds.has(id));
+  const others = mine.length ? all.filter((id) => !withBuilds.has(id)) : all;
+  const forItem = fitting.filter((b) => buildItemId(b) === itemId);
+  const from = { loadoutId: props.loadoutId, slot };
+  const open = (href: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+    // A plain click saves the loadout's unsaved choices first; other clicks open as usual.
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    props.onOpen(href);
+  };
+  const itemSelect = `slot-${slot}`;
+  const buildSelect = `slot-${slot}-build`;
+  const missing = Boolean(chosenId && !chosen);
+
+  return (
+    <li className="hud flex flex-wrap items-start gap-3 p-3">
+      <div className="h-14 w-14 shrink-0">
+        {itemId && (
+          <GameArt
+            folder={artFolderFor(kind)}
+            id={itemId}
+            className="h-14 w-14 object-contain object-bottom"
+          />
+        )}
+      </div>
+      <div className="grid min-w-0 flex-1 basis-56 gap-2 sm:grid-cols-2">
+        <div className="min-w-0">
+          <label htmlFor={itemSelect} className="block text-xs text-slate-400">
+            {label}
+          </label>
+          <select
+            id={itemSelect}
+            value={itemId}
+            onChange={(e) => props.onItem(e.target.value)}
+            className={fieldClass}
+          >
+            <option value="">None</option>
+            {mine.length > 0 && (
+              <optgroup label="With your builds">
+                {mine.map((id) => (
+                  <option key={id} value={id}>
+                    {nameOf(id)}
+                  </option>
+                ))}
+              </optgroup>
+            )}
+            {mine.length > 0 ? (
+              <optgroup label="Everything else">
+                {others.map((id) => (
+                  <option key={id} value={id}>
+                    {nameOf(id)}
+                  </option>
+                ))}
+              </optgroup>
+            ) : (
+              others.map((id) => (
+                <option key={id} value={id}>
+                  {nameOf(id)}
+                </option>
+              ))
+            )}
+          </select>
+        </div>
+        {itemId && (
+          <div className="min-w-0">
+            <label htmlFor={buildSelect} className="block text-xs text-slate-400">
+              {label} build
+            </label>
+            <select
+              id={buildSelect}
+              value={chosen ? chosen.id : ""}
+              onChange={(e) => props.onBuild(e.target.value)}
+              className={fieldClass}
+            >
+              <option value="">{forItem.length ? "Choose a build" : "No saved builds yet"}</option>
+              {forItem.map((b) => (
+                <option key={b.id} value={b.id}>
+                  {b.name}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
+        <div className="sm:col-span-2">
+          {missing && (
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-amber-300">
+              Missing: this build was deleted. Choose another one, or clear the slot.
+              <button
+                type="button"
+                onClick={() => props.onBuild("")}
+                aria-label={`Clear the ${label} slot`}
+                className={plainButton}
+              >
+                Clear slot
+              </button>
+            </p>
+          )}
+          {chosen && !chosen.validation.valid && (
+            <p className="text-xs text-amber-300">
+              This build has problems to fix before the loadout can be shared.
+            </p>
+          )}
+          {itemId && !chosen && !missing && (
+            <p className="text-xs text-slate-500">
+              {forItem.length
+                ? `Choose one of your ${nameOf(itemId)} builds, or make a new one.`
+                : `Make a ${nameOf(itemId)} build and it goes in this slot.`}
+            </p>
+          )}
+        </div>
+      </div>
+      {itemId && (
+        <div className="flex shrink-0 flex-wrap gap-2 self-center">
+          {chosen && (
+            <Link
+              href={withLoadoutReturn(builderHref(chosen), from)}
+              onClick={open(withLoadoutReturn(builderHref(chosen), from))}
+              aria-label={`Edit ${chosen.name} in the builder`}
+              aria-disabled={props.busy || undefined}
+              className={plainButton}
+            >
+              Edit build
+            </Link>
+          )}
+          <Link
+            href={withLoadoutReturn(builderPath(kind, itemId), from)}
+            onClick={open(withLoadoutReturn(builderPath(kind, itemId), from))}
+            aria-label={`New ${nameOf(itemId)} build`}
+            aria-disabled={props.busy || undefined}
+            className={chosen ? plainButton : primaryButton}
+          >
+            New build
+          </Link>
+        </div>
+      )}
+    </li>
   );
 }

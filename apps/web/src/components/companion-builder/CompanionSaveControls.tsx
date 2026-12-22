@@ -5,6 +5,8 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useLayoutEffect, useState } from "react";
 import { COMPANION_CALCULATION_VERSION } from "@cephalon-forge/build-engine";
 import { useAuth } from "@/features/authentication/AuthProvider";
+import { BackToLoadout } from "@/components/builder/BackToLoadout";
+import { keepLoadoutReturn } from "@/features/loadouts/returnTo";
 import { builderHref } from "@/features/saved-builds/builderHref";
 import {
   buildErrorMessage,
@@ -82,7 +84,10 @@ export function CompanionSaveControls() {
         text: result.valid ? "Saved." : "Saved as a draft. It still has problems to fix.",
       });
       if (!saved || asCopy)
-        router.replace(`/builder/companion/${companion.id}?build=${buildId}`, { scroll: false });
+        router.replace(
+          keepLoadoutReturn(`/builder/companion/${companion.id}?build=${buildId}`, search),
+          { scroll: false },
+        );
     } catch (err) {
       setStatus({ kind: "error", text: buildErrorMessage(err) });
     }
@@ -175,6 +180,7 @@ export function CompanionSaveControls() {
       >
         {statusText}
       </p>
+      <BackToLoadout buildId={saved?.buildId ?? null} dirty={dirty} />
     </div>
   );
 }

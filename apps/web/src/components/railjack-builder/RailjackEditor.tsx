@@ -37,6 +37,8 @@ import { RankPips, slotState, UnequipButton } from "@/components/builder/SlotPar
 import { IssuesPanel } from "@/components/builder/StatusPanels";
 import { polarityLabel, RELATION_COLOR, RELATION_TEXT } from "@/components/builder/labels";
 import { useAuth } from "@/features/authentication/AuthProvider";
+import { BackToLoadout } from "@/components/builder/BackToLoadout";
+import { keepLoadoutReturn } from "@/features/loadouts/returnTo";
 import { builderHref } from "@/features/saved-builds/builderHref";
 import {
   buildErrorMessage,
@@ -902,9 +904,12 @@ function SaveControls(props: {
         text: result.valid ? "Saved." : "Saved as a draft. It still has problems to fix.",
       });
       if (!saved || asCopy)
-        router.replace(`/builder/railjack/${props.railjack.id}?build=${buildId}`, {
-          scroll: false,
-        });
+        router.replace(
+          keepLoadoutReturn(`/builder/railjack/${props.railjack.id}?build=${buildId}`, search),
+          {
+            scroll: false,
+          },
+        );
     } catch (err) {
       setStatus({ kind: "error", text: buildErrorMessage(err) });
     }
@@ -997,6 +1002,7 @@ function SaveControls(props: {
       >
         {statusText}
       </p>
+      <BackToLoadout buildId={saved?.buildId ?? null} dirty={dirty} />
     </div>
   );
 }

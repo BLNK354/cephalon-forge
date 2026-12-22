@@ -7,6 +7,7 @@ import {
   signUp,
   uniqueName,
   waitForEditor,
+  putInLoadout,
 } from "./helpers";
 
 /** A select by its label. By role, because Next can keep a hidden copy of the page. */
@@ -114,11 +115,11 @@ test("a Railjack build saves, opens from My builds and goes in a loadout", async
   await page.getByLabel("New loadout name").fill("Void Storm");
   await page.getByRole("button", { name: "Create loadout" }).click();
   await expect(page).toHaveURL(/\/loadouts\/[^/]+$/);
-  await page.getByLabel("Railjack", { exact: true }).selectOption("Turret boat (Railjack)");
+  await putInLoadout(page, "Railjack", "Railjack", "Turret boat");
   await page.getByRole("button", { name: "Save loadout" }).click();
   await expect(page.getByRole("status")).toHaveText("Saved.");
-  await expect(page.getByRole("link", { name: "Open Turret boat in the builder" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "Edit Turret boat in the builder" })).toHaveAttribute(
     "href",
-    `/builder/railjack/railjack?build=${id}`,
+    new RegExp(`^/builder/railjack/railjack\\?build=${id}&loadout=`),
   );
 });

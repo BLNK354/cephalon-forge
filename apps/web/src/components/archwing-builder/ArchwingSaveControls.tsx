@@ -5,6 +5,8 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useLayoutEffect, useState } from "react";
 import { VEHICLES } from "@cephalon-forge/build-engine";
 import { useAuth } from "@/features/authentication/AuthProvider";
+import { BackToLoadout } from "@/components/builder/BackToLoadout";
+import { keepLoadoutReturn } from "@/features/loadouts/returnTo";
 import { builderHref } from "@/features/saved-builds/builderHref";
 import {
   buildErrorMessage,
@@ -87,9 +89,12 @@ export function ArchwingSaveControls() {
         text: result.valid ? "Saved." : "Saved as a draft. It still has problems to fix.",
       });
       if (!saved || asCopy)
-        router.replace(`${vehicle.builderPath}/${archwing.id}?build=${buildId}`, {
-          scroll: false,
-        });
+        router.replace(
+          keepLoadoutReturn(`${vehicle.builderPath}/${archwing.id}?build=${buildId}`, search),
+          {
+            scroll: false,
+          },
+        );
     } catch (err) {
       setStatus({ kind: "error", text: buildErrorMessage(err) });
     }
@@ -182,6 +187,7 @@ export function ArchwingSaveControls() {
       >
         {statusText}
       </p>
+      <BackToLoadout buildId={saved?.buildId ?? null} dirty={dirty} />
     </div>
   );
 }

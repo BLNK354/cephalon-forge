@@ -5,6 +5,8 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { WEAPON_CALCULATION_VERSION } from "@cephalon-forge/build-engine";
 import { useAuth } from "@/features/authentication/AuthProvider";
+import { BackToLoadout } from "@/components/builder/BackToLoadout";
+import { keepLoadoutReturn } from "@/features/loadouts/returnTo";
 import { PublishDialog } from "@/features/community/PublishDialog";
 import {
   buildErrorMessage,
@@ -89,7 +91,9 @@ export function WeaponSaveControls() {
         text: result.valid ? "Saved." : "Saved as a draft. It still has problems to fix.",
       });
       if (!saved || asCopy)
-        router.replace(`/builder/weapon/${weapon.id}?build=${buildId}`, { scroll: false });
+        router.replace(keepLoadoutReturn(`/builder/weapon/${weapon.id}?build=${buildId}`, search), {
+          scroll: false,
+        });
     } catch (err) {
       setStatus({ kind: "error", text: buildErrorMessage(err) });
     }
@@ -190,6 +194,7 @@ export function WeaponSaveControls() {
       >
         {statusText}
       </p>
+      <BackToLoadout buildId={saved?.buildId ?? null} dirty={dirty} />
       {sharing && user && saved && (
         <PublishDialog
           key={saved.buildId}

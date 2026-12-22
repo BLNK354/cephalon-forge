@@ -3,6 +3,7 @@ import {
   equipMod,
   newAccount,
   openBuilder,
+  putInLoadout,
   save,
   signUp,
   uniqueName,
@@ -35,16 +36,20 @@ test("a loadout is made from saved builds, shared as a copy, and shows a deleted
   const loadoutId = new URL(page.url()).pathname.split("/").pop()!;
   await expect(page.getByRole("heading", { name: "Steel Path" })).toBeVisible();
 
-  await page.getByLabel("Warframe", { exact: true }).selectOption("Spores (Saryn Prime)");
-  await page.getByLabel("Primary", { exact: true }).selectOption("Braton crit (Braton Prime)");
+  await putInLoadout(page, "Warframe", "Saryn Prime", "Spores");
+  await putInLoadout(page, "Primary", "Braton Prime", "Braton crit");
   // A normal primary isn't a companion weapon.
-  await expect(page.getByLabel("Companion weapon").getByRole("option")).toHaveCount(1);
+  await expect(
+    page
+      .getByLabel("Companion weapon", { exact: true })
+      .getByRole("option", { name: "Braton Prime" }),
+  ).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Share by link" })).toBeDisabled();
   await page.getByRole("button", { name: "Save loadout" }).click();
   await expect(page.getByRole("status")).toHaveText("Saved.");
-  await expect(page.getByRole("link", { name: "Open Braton crit in the builder" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "Edit Braton crit in the builder" })).toHaveAttribute(
     "href",
-    /\/builder\/weapon\/braton-prime\?build=/,
+    /\/builder\/weapon\/braton-prime\?build=.+&loadout=.+&slot=primary$/,
   );
 
   // Sharing copies each build.
@@ -69,7 +74,7 @@ test("a loadout is made from saved builds, shared as a copy, and shows a deleted
   await expect(page.getByRole("button", { name: "Delete Braton crit" })).toHaveCount(0);
   await page.goto(`/loadouts/${loadoutId}`);
   await expect(page.getByText("Missing: this build was deleted.", { exact: false })).toBeVisible();
-  await expect(page.getByLabel("Primary", { exact: true })).toHaveValue(/.+/);
+  await expect(page.getByLabel("Primary", { exact: true })).toHaveValue("");
   await visitor.reload();
   await expect(
     visitor.getByRole("region", { name: "Braton crit" }).getByText("Serration"),
@@ -80,7 +85,7 @@ test("a loadout is made from saved builds, shared as a copy, and shows a deleted
   await expect(
     page.getByRole("alert").filter({ hasText: "the Primary build was deleted" }),
   ).toBeVisible();
-  await page.getByLabel("Primary", { exact: true }).selectOption("None");
+  await page.getByRole("button", { name: "Clear the Primary slot" }).click();
   await page.getByRole("button", { name: "Save loadout" }).click();
   await expect(page.getByRole("status")).toContainText("Saved.");
   await expect(async () => {
@@ -107,6 +112,53 @@ test("a loadout is made from saved builds, shared as a copy, and shows a deleted
   await expect(page.getByText("No loadouts yet.", { exact: false })).toBeVisible();
   await page.goto("/builds");
   await expect(page.getByRole("button", { name: "Delete Spores" })).toBeVisible();
+});
+
+test("a slot offers every item, opens the builder, and the saved build comes back to it", async ({
+  page,
+}) => {
+  test.setTimeout(120_000);
+  await signUp(page, newAccount(uniqueName("Gauss")));
+  await page.goto("/loadouts");
+  await page.getByLabel("New loadout name").fill("Speed run");
+  await page.getByRole("button", { name: "Create loadout" }).click();
+  await expect(page).toHaveURL(/\/loadouts\/[^/]+$/);
+  const loadoutId = new URL(page.url()).pathname.split("/").pop()!;
+
+  // Any Warframe can be picked, even with no saved builds yet.
+  await page.getByLabel("Warframe", { exact: true }).selectOption({ label: "Gauss Prime" });
+  await expect(page.getByLabel("Warframe build", { exact: true })).toHaveValue("");
+  await page.getByRole("link", { name: "New Gauss Prime build" }).click();
+  await expect(page).toHaveURL(
+    new RegExp(`/builder/gauss-prime\\?loadout=${loadoutId}&slot=warframe$`),
+  );
+  await waitForEditor(page);
+  await expect(page.getByText("Save the build to put it in the loadout.")).toBeVisible();
+  await page.getByLabel("Build name").fill("Sprint");
+  await equipMod(page, "Mod 3", "Intensify");
+  await save(page);
+  // Saving keeps where the builder was opened from.
+  await expect(page).toHaveURL(/&loadout=.+&slot=warframe$/);
+  await page.getByRole("link", { name: /Back to loadout with this build/ }).click();
+
+  await expect(page).toHaveURL(new RegExp(`/loadouts/${loadoutId}$`));
+  await expect(page.getByRole("status")).toHaveText('Added "Sprint" to the Warframe slot.');
+  await expect(
+    page.getByLabel("Warframe build", { exact: true }).locator("option:checked"),
+  ).toHaveText("Sprint");
+  await expect(page.getByRole("button", { name: "Saved" })).toBeVisible();
+
+  // Editing it from the loadout comes back the same way.
+  await page.getByRole("link", { name: "Edit Sprint in the builder" }).click();
+  await expect(page).toHaveURL(/\/builder\/gauss-prime\?build=.+&loadout=.+&slot=warframe$/);
+  await waitForEditor(page);
+  await page.getByLabel("Build name").fill("Sprint fast");
+  await save(page);
+  await page.getByRole("link", { name: /Back to loadout with this build/ }).click();
+  await expect(page.getByRole("status")).toHaveText('"Sprint fast" is in the Warframe slot.');
+  await expect(
+    page.getByLabel("Warframe build", { exact: true }).locator("option:checked"),
+  ).toHaveText("Sprint fast");
 });
 
 test("a typed request makes a whole loadout for one goal, which shows notes and can be compared", async ({

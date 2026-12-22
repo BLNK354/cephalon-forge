@@ -26,6 +26,8 @@ import type {
 import { GameArt } from "@/components/game/GameArt";
 import { IssuesPanel } from "@/components/builder/StatusPanels";
 import { useAuth } from "@/features/authentication/AuthProvider";
+import { BackToLoadout } from "@/components/builder/BackToLoadout";
+import { keepLoadoutReturn } from "@/features/loadouts/returnTo";
 import { ampName } from "@/features/operator/ampName";
 import { builderHref } from "@/features/saved-builds/builderHref";
 import {
@@ -629,7 +631,10 @@ function SaveControls(props: {
         text: result.valid ? "Saved." : "Saved as a draft. It still has problems to fix.",
       });
       if (!saved || asCopy)
-        router.replace(`/builder/amp/${props.prism.id}?build=${buildId}`, { scroll: false });
+        router.replace(
+          keepLoadoutReturn(`/builder/amp/${props.prism.id}?build=${buildId}`, search),
+          { scroll: false },
+        );
     } catch (err) {
       setStatus({ kind: "error", text: buildErrorMessage(err) });
     }
@@ -722,6 +727,7 @@ function SaveControls(props: {
       >
         {statusText}
       </p>
+      <BackToLoadout buildId={saved?.buildId ?? null} dirty={dirty} />
     </div>
   );
 }

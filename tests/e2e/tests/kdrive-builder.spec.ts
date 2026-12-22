@@ -1,5 +1,14 @@
 import { expect, test } from "@playwright/test";
-import { equipMod, newAccount, save, signUp, slot, uniqueName, waitForEditor } from "./helpers";
+import {
+  equipMod,
+  newAccount,
+  save,
+  signUp,
+  slot,
+  uniqueName,
+  waitForEditor,
+  putInLoadout,
+} from "./helpers";
 
 test("a K-Drive build has 8 slots, the wiki's stats and no maker", async ({ page }) => {
   await page.goto("/archwings");
@@ -53,10 +62,10 @@ test("a K-Drive build saves, opens from My builds and goes in a loadout", async 
   await page.getByLabel("New loadout name").fill("Open world");
   await page.getByRole("button", { name: "Create loadout" }).click();
   await expect(page).toHaveURL(/\/loadouts\/[^/]+$/);
-  await page.getByLabel("K-Drive", { exact: true }).selectOption("Flatbelly speed (Flatbelly)");
+  await putInLoadout(page, "K-Drive", "Flatbelly", "Flatbelly speed");
   await page.getByRole("button", { name: "Save loadout" }).click();
   await expect(page.getByRole("status")).toHaveText("Saved.");
   await expect(
-    page.getByRole("link", { name: "Open Flatbelly speed in the builder" }),
-  ).toHaveAttribute("href", `/builder/k-drive/flatbelly?build=${id}`);
+    page.getByRole("link", { name: "Edit Flatbelly speed in the builder" }),
+  ).toHaveAttribute("href", new RegExp(`^/builder/k-drive/flatbelly\\?build=${id}&loadout=`));
 });

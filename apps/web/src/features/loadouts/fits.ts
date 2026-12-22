@@ -21,6 +21,37 @@ export interface ItemNames {
   railjack: Record<string, string>;
   /** Weapons only companions use (sentinel and beast weapons). */
   companionWeaponIds: string[];
+  /** Everything that can go in each slot, by id, sorted by name. */
+  slotItems: Record<LoadoutSlot, string[]>;
+}
+
+/**
+ * The kind of build a slot holds, for its builder page, art and names. Companion weapons are
+ * saved as primary or melee builds; any weapon kind opens the same weapon builder.
+ */
+export function slotKind(slot: LoadoutSlot): BuildKind {
+  switch (slot) {
+    case "warframe":
+    case "primary":
+    case "secondary":
+    case "melee":
+    case "companion":
+    case "archwing":
+    case "necramech":
+    case "railjack":
+      return slot;
+    case "companionWeapon":
+      return "primary";
+    case "heavyWeapon":
+    case "archGun":
+      return "arch-gun";
+    case "archMelee":
+      return "arch-melee";
+    case "kdrive":
+      return "k-drive";
+    case "operator":
+      return "amp";
+  }
 }
 
 /** Whether a saved build can go in a loadout slot. */

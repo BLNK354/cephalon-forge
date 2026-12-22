@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { newAccount, save, signUp, uniqueName, waitForEditor } from "./helpers";
+import { newAccount, save, signUp, uniqueName, waitForEditor, putInLoadout } from "./helpers";
 
 /**
  * A select by its label. By role, because Next can keep a hidden copy of the page.
@@ -76,12 +76,10 @@ test("an Amp build saves, opens from My builds and goes in a loadout", async ({ 
   await page.getByLabel("New loadout name").fill("Eidolon hunt");
   await page.getByRole("button", { name: "Create loadout" }).click();
   await expect(page).toHaveURL(/\/loadouts\/[^/]+$/);
-  await page
-    .getByLabel("Operator and Amp", { exact: true })
-    .selectOption("Shwaak eidolons (Shwaak Amp)");
+  await putInLoadout(page, "Operator and Amp", "Shwaak Amp", "Shwaak eidolons");
   await page.getByRole("button", { name: "Save loadout" }).click();
   await expect(page.getByRole("status")).toHaveText("Saved.");
   await expect(
-    page.getByRole("link", { name: "Open Shwaak eidolons in the builder" }),
-  ).toHaveAttribute("href", `/builder/amp/shwaak-prism?build=${id}`);
+    page.getByRole("link", { name: "Edit Shwaak eidolons in the builder" }),
+  ).toHaveAttribute("href", new RegExp(`^/builder/amp/shwaak-prism\\?build=${id}&loadout=`));
 });

@@ -179,3 +179,9 @@ export async function closeWelcome(page: Page) {
   await note.getByRole("button", { name: "Close" }).click();
   await expect(note).toBeHidden();
 }
+
+/** Puts a saved build in a loadout slot: first the item, then its build. */
+export async function putInLoadout(page: Page, slotLabel: string, item: string, build: string) {
+  await page.getByLabel(slotLabel, { exact: true }).selectOption({ label: item });
+  await page.getByLabel(`${slotLabel} build`, { exact: true }).selectOption({ label: build });
+}

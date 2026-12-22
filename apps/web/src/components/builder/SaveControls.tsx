@@ -5,6 +5,8 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { CALCULATION_VERSION } from "@cephalon-forge/build-engine";
 import { useAuth } from "@/features/authentication/AuthProvider";
+import { BackToLoadout } from "./BackToLoadout";
+import { keepLoadoutReturn } from "@/features/loadouts/returnTo";
 import { PublishDialog } from "@/features/community/PublishDialog";
 import { buildErrorMessage, createBuild, deleteBuild, updateBuild } from "@/services/builds";
 import { useCalculation, useEditor, useEditorStore, useGameDataVersion } from "./EditorContext";
@@ -77,7 +79,9 @@ export function SaveControls() {
         text: result.valid ? "Saved." : "Saved as a draft. It still has problems to fix.",
       });
       if (!saved || asCopy)
-        router.replace(`/builder/${warframeId}?build=${buildId}`, { scroll: false });
+        router.replace(keepLoadoutReturn(`/builder/${warframeId}?build=${buildId}`, search), {
+          scroll: false,
+        });
     } catch (err) {
       setStatus({ kind: "error", text: buildErrorMessage(err) });
     }
@@ -179,6 +183,7 @@ export function SaveControls() {
       >
         {statusText}
       </p>
+      <BackToLoadout buildId={saved?.buildId ?? null} dirty={dirty} />
       {sharing && user && saved && (
         <PublishDialog
           key={saved.buildId}
