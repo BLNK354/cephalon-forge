@@ -17,6 +17,7 @@ export function polarityShort(polarity: string | null): string {
 export function slotLabel(slotId: string): string {
   if (slotId === "exilus") return "Exilus";
   if (slotId === "stance") return "Stance";
+  if (slotId === "arcane-modular") return "Kitgun or Zaw arcane";
   const [kind, n] = slotId.split("-");
   if (kind === "aura") return n === "1" ? "Aura" : `Aura ${n}`;
   if (kind === "arcane") return `Arcane ${n}`;

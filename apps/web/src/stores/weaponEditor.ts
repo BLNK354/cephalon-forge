@@ -5,6 +5,7 @@ import {
   type Riven,
   type SavedWeaponBuild,
   type Weapon,
+  type WeaponPartKind,
 } from "@cephalon-forge/shared";
 import {
   createWeaponConfiguration,
@@ -67,6 +68,10 @@ export interface WeaponEditorState {
   moveMod: (from: string, to: string) => void;
   moveArcane: (from: string, to: string) => void;
   toggleCatalyst: (installed: boolean) => void;
+  /** A Kitgun's or Zaw's grip, loader or link. */
+  choosePart: (kind: WeaponPartKind, partId: string) => void;
+  /** Whether the Kitgun or Zaw is gilded. */
+  toggleGilded: (gilded: boolean) => void;
   /** The Riven dialog is open. */
   rivenEditorOpen: boolean;
   openRivenEditor: (open: boolean) => void;
@@ -122,6 +127,12 @@ export function createWeaponEditorStore(weapon: Weapon) {
       moveMod: (from, to) => edit((c) => moveMod(c, from, to)),
       moveArcane: (from, to) => edit((c) => moveArcane(c, from, to)),
       toggleCatalyst: (installed) => edit((c) => setReactor(c, installed)),
+      choosePart: (kind, partId) =>
+        edit((c) =>
+          c.weaponParts ? { ...c, weaponParts: { ...c.weaponParts, [kind]: partId } } : c,
+        ),
+      toggleGilded: (gilded) =>
+        edit((c) => (c.weaponParts ? { ...c, weaponParts: { ...c.weaponParts, gilded } } : c)),
       comboMultiplier: 1,
       heavyWeapon: false,
       rivenEditorOpen: false,
@@ -172,7 +183,13 @@ export function createWeaponEditorStore(weapon: Weapon) {
         set({ heavyWeapon: heavyWeapon && weapon.atmosphere !== null }),
       rename: (name) => set({ name, dirty: true }),
       applyConfiguration: (configuration) => set({ configuration, dirty: true }),
-      reset: () => set({ configuration: createWeaponConfiguration(weapon), dirty: true }),
+      // Clearing keeps a Kitgun's or Zaw's parts: they're the weapon, not the build.
+      reset: () =>
+        set((s) => {
+          const empty = createWeaponConfiguration(weapon);
+          const parts = s.configuration.weaponParts;
+          return { configuration: parts ? { ...empty, weaponParts: parts } : empty, dirty: true };
+        }),
       startNew: () => set(fresh()),
       startRemix: (original, configuration) =>
         set({

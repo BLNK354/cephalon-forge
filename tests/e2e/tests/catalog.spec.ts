@@ -43,7 +43,8 @@ test("filtering weapons by slot and class leads to a weapon's page", async ({ pa
     );
   }).toPass();
   await page.getByLabel("Class").selectOption("Nikana");
-  await expect(results).toHaveText(/^6 of /);
+  // Six Nikanas and the Sepfahn Zaw (one-handed Sepfahn is a Nikana).
+  await expect(results).toHaveText(/^7 of /);
 
   await page.getByRole("link", { name: /Nikana Prime/ }).click();
   await expect(page).toHaveURL("/weapons/nikana-prime");

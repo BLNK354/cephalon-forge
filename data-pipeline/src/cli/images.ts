@@ -5,13 +5,16 @@
  * art are listed in the generated file. The art belongs to Digital Extremes: see
  * docs/DATA_SOURCES.md before changing what's used or how.
  */
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
 import { CURRENT_POINTER, rawDirFor, RELEASES_DIR, REPO_ROOT, WFCD_SOURCE } from "../config";
 import { readRelease } from "../release-io";
 
 const OUT_DIR = join(REPO_ROOT, "apps/web/public/game");
+// Downloads go here first and replace OUT_DIR only once every one has worked, so a failed run
+// (a network timeout, say) leaves the art that was there.
+const NEXT_DIR = `${OUT_DIR}.next`;
 const GENERATED = join(REPO_ROOT, "apps/web/src/lib/gameArt.generated.ts");
 
 interface RawItem {
@@ -88,11 +91,18 @@ const jobs: Job[] = [
     imageName: arcanes.get(a.source.uniqueName),
     size: 160,
   })),
+  // A Zaw's art is its Strike's; Kitguns have none in the source.
   ...catalog.weapons.map((w) => ({
     folder: "weapons",
     id: w.id,
-    imageName: weaponImages.get(w.source.uniqueName),
+    imageName: weaponImages.get(w.source.uniqueName.split("#")[0]!),
     size: 320,
+  })),
+  ...catalog.weaponParts.map((p) => ({
+    folder: "weapon-parts",
+    id: p.id,
+    imageName: weaponImages.get(p.source.uniqueName),
+    size: 160,
   })),
   ...shownWeaponMods.map((m) => ({
     folder: "weapon-mods",
@@ -190,7 +200,7 @@ function download(imageName: string): Promise<Buffer | null> {
   return pending;
 }
 
-rmSync(OUT_DIR, { recursive: true, force: true });
+rmSync(NEXT_DIR, { recursive: true, force: true });
 const missing: string[] = [];
 let bytes = 0;
 const queue = [...jobs];
@@ -217,13 +227,15 @@ await Promise.all(
         .resize(job.size, job.size, { fit: "inside", withoutEnlargement: true })
         .webp({ quality: 80 })
         .toBuffer();
-      mkdirSync(join(OUT_DIR, job.folder), { recursive: true });
-      writeFileSync(join(OUT_DIR, job.folder, `${job.id}.webp`), image);
+      mkdirSync(join(NEXT_DIR, job.folder), { recursive: true });
+      writeFileSync(join(NEXT_DIR, job.folder, `${job.id}.webp`), image);
       bytes += image.length;
     }
   }),
 );
 
+rmSync(OUT_DIR, { recursive: true, force: true });
+renameSync(NEXT_DIR, OUT_DIR);
 missing.sort();
 writeFileSync(
   GENERATED,

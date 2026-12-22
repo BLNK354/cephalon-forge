@@ -13,15 +13,18 @@ export interface WeaponSummary {
   className: string;
   /** Robotic weapons, Hound weapons and beast claws. */
   companion: boolean;
+  /** Kitguns and Zaws, built from parts. */
+  modular: boolean;
 }
 
-type SlotFilter = "all" | WeaponSlot | "companion";
+type SlotFilter = "all" | WeaponSlot | "companion" | "modular";
 
 const FILTERS: { value: SlotFilter; label: string }[] = [
   { value: "all", label: "All" },
   { value: "primary", label: "Primary" },
   { value: "secondary", label: "Secondary" },
   { value: "melee", label: "Melee" },
+  { value: "modular", label: "Kitgun & Zaw" },
   { value: "companion", label: "Companion" },
   { value: "arch-gun", label: "Arch-gun" },
   { value: "arch-melee", label: "Arch-melee" },
@@ -31,6 +34,7 @@ const FILTERS: { value: SlotFilter; label: string }[] = [
 function inSlot(w: WeaponSummary, slot: SlotFilter): boolean {
   if (slot === "all") return true;
   if (slot === "companion") return w.companion;
+  if (slot === "modular") return w.modular;
   return !w.companion && w.slot === slot;
 }
 

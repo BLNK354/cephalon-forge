@@ -38,3 +38,6 @@ Thumbs.db
 # game data: raw snapshots are re-downloadable (hashes live in each manifest); staging is pre-review
 packages/game-data/raw/
 packages/game-data/staging/
+
+# Half-finished art download (pnpm data:images)
+apps/web/public/game.next/

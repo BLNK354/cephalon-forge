@@ -234,6 +234,7 @@ function build() {
       ],
       weapons: rawWeapons,
       wiki: { weapons: [wikiWeapons], mods: wikiMods },
+      modularWeapons: false,
     },
     "fixture",
     log,
@@ -261,9 +262,10 @@ describe("normalizeWeapons", () => {
     expect(Object.fromEntries(excluded.map((e) => [e.name, e.reason]))).toMatchObject({
       "Exalted Thing": expect.stringContaining("Exalted"),
       "Some Amp": expect.stringContaining("amp"),
-      "Zaw Strike": expect.stringContaining("Zaw"),
       "Brand New": expect.stringContaining("no wiki entry"),
     });
+    // Zaw parts are read as parts of the hand-written Zaws, not weapons or exclusions.
+    expect(excluded.map((e) => e.name)).not.toContain("Zaw Strike");
   });
 
   it("cleans single-precision noise and turns attack percentages into fractions", () => {
@@ -361,10 +363,15 @@ describe("weapon arcanes", () => {
   it("keeps primary, secondary and melee arcanes, with bow and shotgun limits", () => {
     const { catalog, weapon } = build();
     expect(catalog.weaponArcanes.map((a) => a.id)).toEqual([
+      "kitgun-test",
       "melee-test",
       "primary-test",
       "shotgun-test",
     ]);
+    // Kitgun arcanes go on Kitguns only.
+    const kitgunArcane = catalog.weaponArcanes.find((a) => a.id === "kitgun-test")!;
+    expect(kitgunArcane.modular).toBe("kitgun");
+    expect(weaponArcaneFits(kitgunArcane, weapon("testpistol"))).toBe(false);
     const shotgunArcane = catalog.weaponArcanes.find((a) => a.id === "shotgun-test")!;
     const fits = (w: Weapon) => weaponArcaneFits(shotgunArcane, w);
     expect(fits(weapon("testboom"))).toBe(true);

@@ -1,6 +1,10 @@
 "use client";
 
-import type { ArcaneSlotResult, WeaponSlotResult } from "@cephalon-forge/build-engine";
+import {
+  MODULAR_ARCANE_SLOT,
+  type ArcaneSlotResult,
+  type WeaponSlotResult,
+} from "@cephalon-forge/build-engine";
 import { GameArt } from "@/components/game/GameArt";
 import { rarityClass } from "@/components/game/ItemCards";
 import { PolarityGlyph } from "@/components/game/PolarityGlyph";
@@ -121,7 +125,11 @@ function ArcaneSlot({
   const selectSlot = useWeaponEditor((s) => s.selectSlot);
   const equipArcane = useWeaponEditor((s) => s.equipArcane);
   const { arcaneById } = useWeaponCatalog();
+  const kind = useWeaponEditor((s) => s.weapon.modular?.kind);
   const arcane = slot.arcaneId ? arcaneById.get(slot.arcaneId) : undefined;
+  // A Kitgun or Zaw has a second slot for its own arcanes.
+  const label =
+    slot.slotId === MODULAR_ARCANE_SLOT ? `${kind === "zaw" ? "Zaw" : "Kitgun"} arcane` : "Arcane";
   const { dropRef, ...drop } = useSlotDrop(slot.slotId, (item) => fits(item, slot.slotId));
   const { dragRef, handlers, isDragging } = useDragItem(
     slot.slotId,
@@ -135,10 +143,10 @@ function ArcaneSlot({
         type="button"
         onClick={() => selectSlot(slot.slotId)}
         aria-pressed={selected}
-        aria-label={`Arcane: ${arcane ? `${arcane.name} rank ${slot.rank}` : "empty"}${hasError ? ", has a problem" : ""}`}
+        aria-label={`${label}: ${arcane ? `${arcane.name} rank ${slot.rank}` : "empty"}${hasError ? ", has a problem" : ""}`}
         className={`slot tilt flex h-28 w-full flex-col items-center justify-center gap-1 p-2 ${arcane ? rarityClass(arcane.rarity) : ""} ${slotState({ selected, hasError, drop, ready: drop.ready, dragging: isDragging })}`}
       >
-        <span className="absolute top-2 left-2 text-xs text-slate-400">Arcane</span>
+        <span className="absolute top-2 left-2 text-xs text-slate-400">{label}</span>
         {arcane ? (
           <>
             <GameArt
@@ -168,10 +176,11 @@ function ArcaneSlot({
 /** Stance, Exilus and arcane on top, then the eight mod slots. */
 export function WeaponSlotGrid() {
   const result = useWeaponCalculation();
-  const { modById } = useWeaponCatalog();
+  const { modById, arcaneById } = useWeaponCatalog();
   const weapon = useWeaponEditor((s) => s.weapon);
   const errorSlots = new Set(result.errors.map((e) => e.slotId).filter(Boolean));
-  const fits: Fits = (item, slotId) => canDropOnWeapon(item, slotId, { result, modById, weapon });
+  const fits: Fits = (item, slotId) =>
+    canDropOnWeapon(item, slotId, { result, modById, weapon, arcaneById });
 
   return (
     <section aria-label="Mod and arcane slots" className="slot-wall space-y-3">

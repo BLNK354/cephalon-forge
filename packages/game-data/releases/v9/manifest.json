@@ -1,0 +1,145 @@
+{
+  "version": "v9",
+  "schemaVersion": 1,
+  "gameVersion": "45.0.2",
+  "publishedAt": "2026-12-22T02:07:20.836Z",
+  "source": {
+    "dataset": "wfcd-warframe-items",
+    "sourceVersion": "v1.1276.58",
+    "license": "MIT (WFCD/warframe-items). Game data © Digital Extremes Ltd. Weapon classes, companion types, beast claws, heavy weapon stats and tags: CC BY-NC-SA 3.0 (Warframe Wiki). Game data © Digital Extremes Ltd.",
+    "attribution": "Catalog data from WFCD/warframe-items (https://github.com/WFCD/warframe-items), MIT licence, compiled from Digital Extremes' public data exports. Archon Shard values authored from the Warframe Wiki (https://wiki.warframe.com/w/Archon_Shard), cross-checked with WFCD/warframe-worldstate-data v3.21.2 (MIT). Weapon classes, companion types, beast claws, arch-gun heavy weapon stats and compatibility tags from the Warframe Wiki (https://wiki.warframe.com), CC BY-NC-SA 3.0."
+  },
+  "files": {
+    "warframes": "warframes.json",
+    "abilities": "abilities.json",
+    "mods": "mods.json",
+    "arcanes": "arcanes.json",
+    "shards": "shards.json",
+    "weapons": "weapons.json",
+    "weaponMods": "weapon-mods.json",
+    "weaponArcanes": "weapon-arcanes.json",
+    "weaponParts": "weapon-parts.json",
+    "companions": "companions.json",
+    "companionMods": "companion-mods.json",
+    "companionParts": "companion-parts.json",
+    "archwings": "archwings.json",
+    "archwingMods": "archwing-mods.json",
+    "necramechs": "necramechs.json",
+    "necramechMods": "necramech-mods.json"
+  },
+  "counts": {
+    "warframes": 121,
+    "abilities": 272,
+    "mods": 465,
+    "arcanes": 71,
+    "shards": 12,
+    "weapons": 673,
+    "weaponMods": 873,
+    "weaponArcanes": 67,
+    "weaponParts": 56,
+    "companions": 39,
+    "companionMods": 134,
+    "companionParts": 26,
+    "archwings": 5,
+    "archwingMods": 15,
+    "necramechs": 2,
+    "necramechMods": 28
+  },
+  "rawSnapshot": [
+    {
+      "file": "Warframes.json",
+      "url": "https://raw.githubusercontent.com/WFCD/warframe-items/v1.1276.58/data/json/Warframes.json",
+      "sha256": "e44f51cc7e7959512fb3e2ff09e0950b8e45095deb21919d8bda26cf728d7030"
+    },
+    {
+      "file": "Mods.json",
+      "url": "https://raw.githubusercontent.com/WFCD/warframe-items/v1.1276.58/data/json/Mods.json",
+      "sha256": "e203cedf4838c349f97f45ef50e52d9513f2aa3c85fc9ddf0c618d5721689031"
+    },
+    {
+      "file": "Arcanes.json",
+      "url": "https://raw.githubusercontent.com/WFCD/warframe-items/v1.1276.58/data/json/Arcanes.json",
+      "sha256": "6c5ef1f072ac3caa3e52a30ce153ebe8a61e80b78f4a815335a157bfd565d373"
+    },
+    {
+      "file": "Primary.json",
+      "url": "https://raw.githubusercontent.com/WFCD/warframe-items/v1.1276.58/data/json/Primary.json",
+      "sha256": "0228307226fee23e23a891d44e9131460386016f521358b00b86d36449f55662"
+    },
+    {
+      "file": "Secondary.json",
+      "url": "https://raw.githubusercontent.com/WFCD/warframe-items/v1.1276.58/data/json/Secondary.json",
+      "sha256": "3f7bf6b2ee1b43293641571b81fbad775a137ddfa35bc9e94c6465dbdd7c2688"
+    },
+    {
+      "file": "Melee.json",
+      "url": "https://raw.githubusercontent.com/WFCD/warframe-items/v1.1276.58/data/json/Melee.json",
+      "sha256": "95013e4fd0c96bd00c75990a2416ba621be7644f2826528131a4f397dfd97ed7"
+    },
+    {
+      "file": "Sentinels.json",
+      "url": "https://raw.githubusercontent.com/WFCD/warframe-items/v1.1276.58/data/json/Sentinels.json",
+      "sha256": "3ba97ec86e7c80aef7c1a743c3c0272099457635544dfc5cfe37108f3ff9615f"
+    },
+    {
+      "file": "Pets.json",
+      "url": "https://raw.githubusercontent.com/WFCD/warframe-items/v1.1276.58/data/json/Pets.json",
+      "sha256": "c93864dd3cd10fc84a5c3a9d03c862b29da77b777a5068bde7425dc52f9534a8"
+    },
+    {
+      "file": "SentinelWeapons.json",
+      "url": "https://raw.githubusercontent.com/WFCD/warframe-items/v1.1276.58/data/json/SentinelWeapons.json",
+      "sha256": "21ccfa1bbe861e3946781e577d9e0528a0d0d6c4313054c8bcda4ba5fc349604"
+    },
+    {
+      "file": "Archwing.json",
+      "url": "https://raw.githubusercontent.com/WFCD/warframe-items/v1.1276.58/data/json/Archwing.json",
+      "sha256": "ebe76f869ddd1509ae19cf45e27ad3f1e3ae20449be7f17f978b63dd31abd169"
+    },
+    {
+      "file": "Arch-Gun.json",
+      "url": "https://raw.githubusercontent.com/WFCD/warframe-items/v1.1276.58/data/json/Arch-Gun.json",
+      "sha256": "746c9fe0417ab3df9a6bc9fb4c820e93291b9ddbff2b7ab24521a85c0676a184"
+    },
+    {
+      "file": "Arch-Melee.json",
+      "url": "https://raw.githubusercontent.com/WFCD/warframe-items/v1.1276.58/data/json/Arch-Melee.json",
+      "sha256": "499ffe1e54adb3aeeae52965d0b8be93b66ec4ee65f1e5473a6219a6d23288df"
+    },
+    {
+      "file": "wiki-weapons-primary.lua",
+      "url": "https://wiki.warframe.com/index.php?title=Module%3AWeapons%2Fdata%2Fprimary&oldid=2830076&action=raw",
+      "sha256": "2aa40b20446444cc6ef74f9c0d76b4e6df4f8ef9d4f8fef81e29cd1fc74e879f"
+    },
+    {
+      "file": "wiki-weapons-secondary.lua",
+      "url": "https://wiki.warframe.com/index.php?title=Module%3AWeapons%2Fdata%2Fsecondary&oldid=2830876&action=raw",
+      "sha256": "397c538e7b35a3272ea14614e4b0ca191894719c25f48c846c8fa9c439e8dba2"
+    },
+    {
+      "file": "wiki-weapons-melee.lua",
+      "url": "https://wiki.warframe.com/index.php?title=Module%3AWeapons%2Fdata%2Fmelee&oldid=2832340&action=raw",
+      "sha256": "6c53c12920fb1d489aa378882c0d9de3c30741bea769bd32afe099a3f71b4941"
+    },
+    {
+      "file": "wiki-mods.lua",
+      "url": "https://wiki.warframe.com/index.php?title=Module%3AMods%2Fdata&oldid=2830235&action=raw",
+      "sha256": "c9d2ba60cca54f8dafd373bae372b1da348ddeb1f2495c1df8b2ed4e8d13b693"
+    },
+    {
+      "file": "wiki-weapons-companion.lua",
+      "url": "https://wiki.warframe.com/index.php?title=Module%3AWeapons%2Fdata%2Fcompanion&oldid=2830824&action=raw",
+      "sha256": "36aac7e9e97df9227b0025e5becc2ee196d931ba40720d904f5b9d8f6449b9e7"
+    },
+    {
+      "file": "wiki-companions.lua",
+      "url": "https://wiki.warframe.com/index.php?title=Module%3ACompanions%2Fdata&oldid=2830662&action=raw",
+      "sha256": "355319ec2c9f860a811f7cd31159f92542bb0660e4542a0ea9f54ab5123b71ab"
+    },
+    {
+      "file": "wiki-weapons-archwing.lua",
+      "url": "https://wiki.warframe.com/index.php?title=Module%3AWeapons%2Fdata%2Farchwing&oldid=2822807&action=raw",
+      "sha256": "5a7643c946e117977d4cc4a1ce1dc73a5665e3d781ae55132be8cc2e946ff77c"
+    }
+  ]
+}

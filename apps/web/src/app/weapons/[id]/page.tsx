@@ -8,6 +8,7 @@ import {
   getModsForWeapon,
   getSpecificWeaponMods,
   getWeapon,
+  getWeaponPart,
   getWeaponVariants,
   weapons,
 } from "@cephalon-forge/game-data";
@@ -112,6 +113,14 @@ function mainStats(
   if (s.magazineSize !== null) rows.push({ label: "Magazine", value: String(s.magazineSize) });
   if (s.reloadTime !== null) rows.push({ label: "Reload", value: `${short(s.reloadTime)} s` });
   return rows;
+}
+
+/** "Ramble grip and Arcroid loader" for a Kitgun's or Zaw's default parts. */
+function partNames(weapon: Weapon): string {
+  const d = weapon.modular?.defaultParts;
+  if (!d) return "";
+  const name = (id: string | undefined) => (id ? (getWeaponPart(id)?.name ?? id) : "");
+  return `${name(d.grip)} grip and ${d.loader ? `${name(d.loader)} loader` : `${name(d.link)} link`}`;
 }
 
 function meleeStats(weapon: Weapon): { label: string; value: string }[] {
@@ -256,6 +265,11 @@ async function WeaponDetail({ params }: { params: Promise<{ id: string }> }) {
             <h2 id="stats-heading" className="text-sm font-semibold text-slate-200">
               Main attack, unmodded
             </h2>
+            {weapon.modular && (
+              <p className="mt-2 text-xs text-slate-400">
+                With the default parts: {partNames(weapon)}. Pick other parts in the builder.
+              </p>
+            )}
             <StatList rows={mainStats(weapon)} />
             {isMelee && (
               <>

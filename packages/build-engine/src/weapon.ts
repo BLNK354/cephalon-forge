@@ -9,6 +9,7 @@ import {
   type Weapon,
   type WeaponArcane,
   type WeaponMod,
+  type WeaponPart,
   type WeaponSlot,
 } from "@cephalon-forge/shared";
 import { isLikelySetMod } from "./effects";
@@ -21,6 +22,12 @@ import {
   weaponArcaneSlots,
 } from "./equipment";
 import { modFamily } from "./families";
+import {
+  assembleModularWeapon,
+  defaultWeaponParts,
+  MODULAR_ARCANE_SLOT,
+  type ModularWeaponResult,
+} from "./modular-weapon";
 import { countForma, type FormaCount } from "./forma";
 import {
   auraBonus,
@@ -54,6 +61,8 @@ export interface WeaponCatalog {
   weapons: ReadonlyMap<string, Weapon>;
   weaponMods: ReadonlyMap<string, WeaponMod>;
   weaponArcanes: ReadonlyMap<string, WeaponArcane>;
+  /** Kitgun and Zaw parts. */
+  weaponParts: ReadonlyMap<string, WeaponPart>;
 }
 
 /**
@@ -180,6 +189,8 @@ export interface WeaponCalculationResult {
   numbers: WeaponDamageNumbers;
   /** Heavy attack, slams and follow-through. Null for guns. */
   melee: MeleeNumbers | null;
+  /** A Kitgun's or Zaw's parts. Null for other weapons. */
+  modular: ModularWeaponResult | null;
   errors: BuildIssue[];
   warnings: BuildIssue[];
   coverage: EffectCoverage[];
@@ -263,13 +274,18 @@ export function isWeaponModPickable(
   return weaponSlotProblem(mod, slotKind, weapon) === null;
 }
 
-/** An empty configuration for a weapon: no mods, default polarities, no Catalyst. */
+/**
+ * An empty configuration for a weapon: no mods, default polarities, no Catalyst. Kitguns and
+ * Zaws start gilded, with their default parts.
+ */
 export function createWeaponConfiguration(weapon: Weapon): BuildConfiguration {
+  const weaponParts = defaultWeaponParts(weapon);
   return {
     orokinReactor: hasBuiltInCatalyst(weapon),
     slots: weaponSlotLayout(weapon).map((s) => ({ slotId: s.slotId, modId: null, rank: 0 })),
     shards: [],
     arcanes: weaponArcaneSlots(weapon).map((slotId) => ({ slotId, arcaneId: null, rank: 0 })),
+    ...(weaponParts ? { weaponParts } : {}),
   };
 }
 
@@ -309,9 +325,10 @@ export function calculateWeaponBuild(
 
   const found = catalog.weapons.get(input.weaponId);
   if (!found) return unknownWeaponResult(input.weaponId);
-  const weapon = input.heavyWeapon ? asHeavyWeapon(found) : found;
-  if (input.heavyWeapon) rulesUsed.add("heavyWeaponStats");
   const config = input.configuration;
+  const assembled = assembleModularWeapon(found, config, catalog.weaponParts, errors, rulesUsed);
+  const weapon = input.heavyWeapon ? asHeavyWeapon(assembled.weapon) : assembled.weapon;
+  if (input.heavyWeapon) rulesUsed.add("heavyWeaponStats");
   const layout = weaponSlotLayout(weapon);
   const layoutById = new Map(layout.map((s) => [s.slotId, s]));
   const configById = new Map<string, BuildConfiguration["slots"][number]>();
@@ -367,6 +384,13 @@ export function calculateWeaponBuild(
               : "Umbra Forma can't be applied to stance or Exilus slots.",
           slotId: def.slotId,
         });
+      } else if (!assembled.gilded) {
+        errors.push({
+          code: "NOT_GILDED",
+          message: `Gild ${weapon.name} before adding Forma.`,
+          slotId: def.slotId,
+        });
+        rulesUsed.add("modularWeaponGilding");
       } else {
         polarity = p;
         rulesUsed.add("formaTypes");
@@ -527,7 +551,10 @@ export function calculateWeaponBuild(
     }
   }
 
-  const arcanes = resolveWeaponArcane(config, weapon, catalog, errors, equipped);
+  const arcanes = resolveWeaponArcane(config, weapon, catalog, errors, equipped, {
+    gilded: assembled.gilded,
+    rules: rulesUsed,
+  });
   if (input.aura && input.aura.effects.length > 0) {
     rulesUsed.add("auraWeaponBonus");
     equipped.push({
@@ -600,6 +627,7 @@ export function calculateWeaponBuild(
     statLines: calc.lines,
     numbers: calc.numbers,
     melee: calc.melee,
+    modular: assembled.modular,
     errors,
     warnings: dedupe(warnings),
     coverage: calc.coverage,
@@ -618,6 +646,7 @@ function resolveWeaponArcane(
   catalog: WeaponCatalog,
   errors: BuildIssue[],
   equipped: EquippedEffects[],
+  modular: { gilded: boolean; rules: Set<RuleKey> },
 ): ArcaneSlotResult[] {
   const byId = new Map<string, BuildConfiguration["arcanes"][number]>();
   const arcaneSlots = weaponArcaneSlots(weapon);
@@ -655,6 +684,23 @@ function resolveWeaponArcane(
       errors.push({
         code: "WRONG_WEAPON",
         message: `${arcane.name} doesn't fit ${weapon.name}.`,
+        slotId,
+      });
+    } else if ((slotId === MODULAR_ARCANE_SLOT) !== Boolean(arcane.modular)) {
+      modular.rules.add("modularWeaponGilding");
+      errors.push({
+        code: "INCOMPATIBLE_SLOT",
+        message:
+          slotId === MODULAR_ARCANE_SLOT
+            ? `Only ${weapon.modular?.kind === "zaw" ? "Zaw" : "Kitgun"} arcanes go in this slot.`
+            : `${arcane.name} goes in ${weapon.name}'s own arcane slot.`,
+        slotId,
+      });
+    } else if (arcane.modular && !modular.gilded) {
+      modular.rules.add("modularWeaponGilding");
+      errors.push({
+        code: "NOT_GILDED",
+        message: `Gild ${weapon.name} before adding ${arcane.name}.`,
         slotId,
       });
     } else {
@@ -1075,6 +1121,7 @@ function unknownWeaponResult(weaponId: string): WeaponCalculationResult {
       notes: [],
     },
     melee: null,
+    modular: null,
     errors: [{ code: "UNKNOWN_WEAPON", message: `Unknown weapon "${weaponId}".` }],
     warnings: [],
     coverage: [],

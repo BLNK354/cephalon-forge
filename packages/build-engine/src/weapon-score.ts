@@ -284,15 +284,20 @@ export function scoreWeaponResult(
 /** The weapon with no mods, Forma or arcanes, as the scores compare against. */
 export function weaponBaseline(
   weapon: Weapon,
-  input: Pick<WeaponEngineInput, "gameDataVersion" | "heavyWeapon">,
+  input: Pick<WeaponEngineInput, "gameDataVersion" | "heavyWeapon"> & {
+    /** A Kitgun's or Zaw's parts: the baseline is the same weapon without mods. */
+    configuration?: { weaponParts?: WeaponEngineInput["configuration"]["weaponParts"] };
+  },
   catalog: WeaponCatalog,
 ): WeaponCalculationResult {
+  const empty = createWeaponConfiguration(weapon);
+  const parts = input.configuration?.weaponParts;
   return calculateWeaponBuild(
     {
       weaponId: weapon.id,
       gameDataVersion: input.gameDataVersion,
       ...(input.heavyWeapon ? { heavyWeapon: true } : {}),
-      configuration: createWeaponConfiguration(weapon),
+      configuration: weapon.modular && parts ? { ...empty, weaponParts: parts } : empty,
       comboMultiplier: SCORE_COMBO,
     },
     catalog,

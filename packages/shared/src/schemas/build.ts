@@ -61,6 +61,18 @@ export const BuildConfigurationSchema = z.object({
   arcanes: z.array(ArcaneSlotSchema).max(8),
   /** Weapon builds only. */
   riven: RivenSchema.optional(),
+  /**
+   * Kitgun and Zaw builds only: the chosen parts (part ids: a grip, and a loader or a link) and
+   * whether it's gilded, which opens its own arcane slot.
+   */
+  weaponParts: z
+    .object({
+      gilded: z.boolean(),
+      grip: Id,
+      loader: Id.optional(),
+      link: Id.optional(),
+    })
+    .optional(),
   /** MOA and Hound builds only: the chosen parts (part ids) and whether it's gilded. */
   modular: z
     .object({

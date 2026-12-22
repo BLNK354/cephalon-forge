@@ -247,6 +247,96 @@ export const WeaponStatsSchema = z.object({
   reloadTime: z.number().nonnegative().nullable(),
 });
 
+/** Weapons built from parts: Kitguns (Fortuna) and Zaws (Cetus). */
+export const MODULAR_WEAPON_KINDS = ["kitgun", "zaw"] as const;
+export const WEAPON_PART_KINDS = ["grip", "loader", "link"] as const;
+/** The parts each modular weapon is built from, besides its Chamber or Strike. */
+export const MODULAR_WEAPON_PARTS = {
+  kitgun: ["grip", "loader"],
+  zaw: ["grip", "link"],
+} as const satisfies Record<
+  (typeof MODULAR_WEAPON_KINDS)[number],
+  readonly (typeof WEAPON_PART_KINDS)[number][]
+>;
+/** A Zaw's grip makes it one-handed or two-handed, which sets its class. */
+export const ZAW_HANDS = ["one-handed", "two-handed"] as const;
+/** A Kitgun loader picks one of its chamber's magazine sizes. */
+export const KITGUN_MAGAZINE_TIERS = [
+  "lowest",
+  "low",
+  "med",
+  "high",
+  "highest",
+  "super-highest",
+  "mega-highest",
+  "giga-highest",
+] as const;
+
+const ModularPartsSchema = z.object({ grip: Id, loader: Id.optional(), link: Id.optional() });
+
+/**
+ * What a Kitgun Chamber or Zaw Strike brings; the parts add the rest (`asModularWeapon` in the
+ * engine). The weapon's `stats` and `attacks` are those of its `defaultParts`.
+ */
+export const ModularWeaponSchema = z.discriminatedUnion("kind", [
+  z.object({
+    kind: z.literal("kitgun"),
+    /** The Chamber, shared by its primary and secondary weapons ("catchmoon"). */
+    chamber: Id,
+    /** Damage per grip (grip part id). */
+    damageByGrip: z.record(Id, DamageSchema),
+    fireRateByGrip: z.record(Id, z.number().positive()),
+    /** Beam range per grip, in metres. Null for chambers that aren't beams. */
+    rangeByGrip: z.record(Id, z.number().positive()).nullable(),
+    magazineByTier: z.record(z.enum(KITGUN_MAGAZINE_TIERS), z.number().int().positive()),
+    criticalChance: z.number().nonnegative(),
+    criticalMultiplier: z.number().nonnegative(),
+    statusChance: z.number().nonnegative(),
+    defaultParts: ModularPartsSchema,
+  }),
+  z.object({
+    kind: z.literal("zaw"),
+    /** The Strike, shared by its one-handed and two-handed weapons ("balla"). */
+    strike: Id,
+    hands: z.enum(ZAW_HANDS),
+    /** The Strike's damage; its ratio is kept when the parts add damage. */
+    damage: DamageSchema,
+    /** Added to the grip's base speed. */
+    speed: z.number(),
+    criticalChance: z.number().nonnegative(),
+    criticalMultiplier: z.number().nonnegative(),
+    statusChance: z.number().nonnegative(),
+    /** Two-handed Zaws multiply their damage by a factor that depends on the Strike. */
+    damageFactor: z.number().positive(),
+    defaultParts: ModularPartsSchema,
+  }),
+]);
+
+/** A Kitgun grip or loader, or a Zaw grip or link, from the wiki's Module:Modular/data. */
+export const WeaponPartSchema = z.object({
+  id: Id,
+  name: z.string().min(1),
+  modular: z.enum(MODULAR_WEAPON_KINDS),
+  part: z.enum(WEAPON_PART_KINDS),
+  /** Kitgun grips: whether the Kitgun is a primary or secondary weapon. Null otherwise. */
+  slot: z.enum(["primary", "secondary"]).nullable(),
+  /** Zaw grips: one-handed or two-handed. Null otherwise. */
+  hands: z.enum(ZAW_HANDS).nullable(),
+  /** Zaw grips and links: damage added to the Strike's total. */
+  damage: z.number(),
+  /** Zaw grips: base attack speed. Links: speed added to it. */
+  speed: z.number(),
+  /** Loaders and links: added to the Chamber's or Strike's. */
+  criticalChance: z.number(),
+  criticalMultiplier: z.number(),
+  statusChance: z.number(),
+  /** Loaders: which of the Chamber's magazine sizes, and the reload time in seconds. */
+  magazineTier: z.enum(KITGUN_MAGAZINE_TIERS).nullable(),
+  reloadTime: z.number().positive().nullable(),
+  wikiUrl: z.url().nullable(),
+  source: SourceRefSchema,
+});
+
 export const WeaponSchema = z.object({
   id: Id,
   name: z.string().min(1),
@@ -305,6 +395,8 @@ export const WeaponSchema = z.object({
    * Null for the player's own weapons.
    */
   companion: z.enum(["robotic", "beast"]).nullable(),
+  /** Kitguns and Zaws: built from parts. Absent for every other weapon. */
+  modular: ModularWeaponSchema.optional(),
   /** Riven disposition, 1 to 5. */
   disposition: z.number().int().min(1).max(5).nullable(),
   isPrime: z.boolean(),
@@ -349,6 +441,11 @@ export const WeaponArcaneSchema = z.object({
   id: Id,
   name: z.string().min(1),
   slot: z.enum(WEAPON_SLOTS),
+  /**
+   * Kitgun arcanes (Pax, Residual) and Zaw arcanes (Exodia): only gilded weapons of that kind,
+   * in their own arcane slot. Absent for every other arcane.
+   */
+  modular: z.enum(MODULAR_WEAPON_KINDS).optional(),
   /** Null: any weapon in the slot. Otherwise only these types (bow or shotgun arcanes). */
   weaponTypes: z.array(z.enum(WEAPON_TYPES)).nullable(),
   rarity: z.string().min(1),
@@ -548,6 +645,12 @@ export type Weapon = z.infer<typeof WeaponSchema>;
 export type WeaponModCompatibility = z.infer<typeof WeaponModCompatibilitySchema>;
 export type WeaponMod = z.infer<typeof WeaponModSchema>;
 export type WeaponArcane = z.infer<typeof WeaponArcaneSchema>;
+export type ModularWeaponKind = (typeof MODULAR_WEAPON_KINDS)[number];
+export type WeaponPartKind = (typeof WEAPON_PART_KINDS)[number];
+export type ZawHands = (typeof ZAW_HANDS)[number];
+export type KitgunMagazineTier = (typeof KITGUN_MAGAZINE_TIERS)[number];
+export type ModularWeapon = z.infer<typeof ModularWeaponSchema>;
+export type WeaponPart = z.infer<typeof WeaponPartSchema>;
 export type CompanionClass = (typeof COMPANION_CLASSES)[number];
 export type Companion = z.infer<typeof CompanionSchema>;
 export type CompanionModCompatibility = z.infer<typeof CompanionModCompatibilitySchema>;
@@ -596,11 +699,21 @@ export function weaponModFits(mod: Pick<WeaponMod, "compatibility">, weapon: Wea
 /** Whether a weapon arcane fits a weapon. */
 /** Companion weapons take no arcanes (https://wiki.warframe.com/w/Sentinel). */
 export function weaponArcaneFits(arcane: WeaponArcane, weapon: Weapon): boolean {
+  if (arcane.modular) return weapon.modular?.kind === arcane.modular;
   return (
     !weapon.companion &&
     arcane.slot === weapon.slot &&
     (!arcane.weaponTypes || arcane.weaponTypes.includes(weapon.type))
   );
+}
+
+/** Whether a part goes on a modular weapon: its kind, and the grip's slot or hands. */
+export function weaponPartFits(part: WeaponPart, weapon: Weapon): boolean {
+  const m = weapon.modular;
+  if (!m || part.modular !== m.kind) return false;
+  if (!(MODULAR_WEAPON_PARTS[m.kind] as readonly string[]).includes(part.part)) return false;
+  if (part.part !== "grip") return true;
+  return m.kind === "kitgun" ? part.slot === weapon.slot : part.hands === m.hands;
 }
 
 /** Whether a companion mod fits a companion. Shared by the pipeline's checks and the engine. */
@@ -622,6 +735,7 @@ export const ShardListSchema = z.array(ShardSchema);
 export const WeaponListSchema = z.array(WeaponSchema);
 export const WeaponModListSchema = z.array(WeaponModSchema);
 export const WeaponArcaneListSchema = z.array(WeaponArcaneSchema);
+export const WeaponPartListSchema = z.array(WeaponPartSchema);
 export const CompanionListSchema = z.array(CompanionSchema);
 export const CompanionModListSchema = z.array(CompanionModSchema);
 export const CompanionPartListSchema = z.array(CompanionPartSchema);

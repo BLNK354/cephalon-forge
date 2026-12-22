@@ -1,4 +1,10 @@
-import type { Arcane, WeaponArcane, WeaponSlot, WeaponType } from "@cephalon-forge/shared";
+import type {
+  Arcane,
+  ModularWeaponKind,
+  WeaponArcane,
+  WeaponSlot,
+  WeaponType,
+} from "@cephalon-forge/shared";
 import type { IssueLog } from "../issues";
 import type { RawArcane } from "../raw-schemas";
 import { slugify, stripGameMarkup } from "../text";
@@ -62,16 +68,22 @@ export function normalizeArcanes(
   return { arcanes, excluded };
 }
 
-const WEAPON_ARCANE_TYPES: Record<string, { slot: WeaponSlot; weaponTypes: WeaponType[] | null }> =
-  {
-    "Primary Arcane": { slot: "primary", weaponTypes: null },
-    "Bow Arcane": { slot: "primary", weaponTypes: ["bow"] },
-    "Shotgun Arcane": { slot: "primary", weaponTypes: ["shotgun"] },
-    "Secondary Arcane": { slot: "secondary", weaponTypes: null },
-    "Melee Arcane": { slot: "melee", weaponTypes: null },
-  };
+const WEAPON_ARCANE_TYPES: Record<
+  string,
+  { slot: WeaponSlot; weaponTypes: WeaponType[] | null; modular?: ModularWeaponKind }
+> = {
+  "Primary Arcane": { slot: "primary", weaponTypes: null },
+  "Bow Arcane": { slot: "primary", weaponTypes: ["bow"] },
+  "Shotgun Arcane": { slot: "primary", weaponTypes: ["shotgun"] },
+  "Secondary Arcane": { slot: "secondary", weaponTypes: null },
+  "Melee Arcane": { slot: "melee", weaponTypes: null },
+  // Gilded Kitguns and Zaws only, in an arcane slot of their own (Kitgun and Zaw pages). A
+  // Kitgun arcane fits primary and secondary Kitguns alike: `modular` decides, not the slot.
+  "Kitgun Arcane": { slot: "secondary", weaponTypes: null, modular: "kitgun" },
+  "Zaw Arcane": { slot: "melee", weaponTypes: null, modular: "zaw" },
+};
 
-/** Primary, secondary and melee arcanes. Kitgun, Zaw, Operator and Amp arcanes come later. */
+/** Primary, secondary, melee, Kitgun and Zaw arcanes. Operator and Amp arcanes come later. */
 export function normalizeWeaponArcanes(
   raws: RawArcane[],
   dataset: string,
@@ -109,6 +121,7 @@ export function normalizeWeaponArcanes(
       name: raw.name,
       slot: kind.slot,
       weaponTypes: kind.weaponTypes,
+      ...(kind.modular ? { modular: kind.modular } : {}),
       rarity: raw.rarity ?? "unknown",
       maxRank: raw.levelStats.length - 1,
       rankDescriptions: raw.levelStats.map((l) => rankText(l.stats)),

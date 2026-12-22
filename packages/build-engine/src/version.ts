@@ -16,8 +16,9 @@ export const CALCULATION_VERSION = "0.3.0";
  * 0.2.0: melee heavy attacks, slams, follow-through and the combo multiplier; Blood Rush and
  *        Weeping Wounds now count.
  * 0.3.0: arch-guns (also as heavy weapons) and arch-melee.
+ * 0.4.0: Kitguns and Zaws built from parts, gilding, and their own arcane slot.
  */
-export const WEAPON_CALCULATION_VERSION = "0.3.0";
+export const WEAPON_CALCULATION_VERSION = "0.4.0";
 
 /** Version of the companion calculation rules. 0.1.0: sentinels and beasts (V0.6). */
 export const COMPANION_CALCULATION_VERSION = "0.2.0";

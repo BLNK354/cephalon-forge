@@ -442,6 +442,44 @@ describe("companion builds", () => {
       }),
     );
   });
+
+  it("saves a Kitgun's or Zaw's parts on weapon builds only, and refuses malformed ones", async () => {
+    const ref = doc(db("alice"), "builds/zaw");
+    const weaponParts = { gilded: true, grip: "korb", link: "jai" };
+    const frame = build("alice", "zaw");
+    const zaw = (parts: unknown, kind = "melee") => {
+      const rest: Record<string, unknown> = { ...frame };
+      delete rest.warframeId;
+      return {
+        ...rest,
+        kind,
+        itemId: "balla-dagger",
+        configuration: { ...frame.configuration, weaponParts: parts },
+      };
+    };
+    await assertSucceeds(setDoc(ref, zaw(weaponParts)));
+    await assertSucceeds(
+      setDoc(doc(db("alice"), "builds/kitgun"), {
+        ...zaw({ gilded: false, grip: "ramble", loader: "arcroid" }, "secondary"),
+        id: "kitgun",
+      }),
+    );
+    await assertSucceeds(
+      updateDoc(ref, { "configuration.weaponParts.gilded": true, updatedAt: serverTimestamp() }),
+    );
+    await assertFails(setDoc(ref, zaw({ gilded: true })));
+    await assertFails(setDoc(ref, zaw({ ...weaponParts, gilded: "yes" })));
+    await assertFails(setDoc(ref, zaw({ ...weaponParts, strike: "balla" })));
+    await assertFails(setDoc(ref, zaw({ ...weaponParts, link: "x".repeat(129) })));
+    await assertFails(setDoc(ref, zaw(weaponParts, "companion")));
+    await assertFails(setDoc(ref, zaw(weaponParts, "arch-melee")));
+    await assertFails(
+      setDoc(doc(db("alice"), "builds/frame"), {
+        ...frame,
+        configuration: { ...frame.configuration, weaponParts },
+      }),
+    );
+  });
 });
 
 describe("deleting builds", () => {

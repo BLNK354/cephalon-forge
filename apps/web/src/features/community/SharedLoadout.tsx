@@ -165,8 +165,16 @@ export function SharedWeaponSlots(props: {
     <ModCard key={s.slotId} slot={s} mod={modOf(s.modId)} folder="weapon-mods" />
   );
   const grid = "grid grid-cols-2 gap-3 sm:grid-cols-4";
+  const m = result.modular;
   return (
     <section aria-label="Mods and arcanes" className="space-y-3">
+      {m && (
+        <p className="text-sm text-slate-300">
+          <span className="text-slate-400">Parts: </span>
+          {m.grip.name} grip · {m.loader ? `${m.loader.name} loader` : `${m.link?.name} link`} ·{" "}
+          {m.gilded ? "gilded" : "not gilded"}
+        </p>
+      )}
       <ul className={grid}>
         {result.slots.filter((s) => s.kind !== "normal").map(card)}
         {result.arcanes.map((s) => (

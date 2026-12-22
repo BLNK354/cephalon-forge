@@ -89,7 +89,8 @@ export function renderReport(input: {
     "## Not in this release",
     "",
     "- Machine-readable mod effects and drain-per-rank rules (authored and verified in Milestones C/D).",
-    "- Kitguns, Zaws, K-Drives, Railjack, and Kitgun, Zaw, Operator and Amp arcanes (later V0.6 steps).",
+    "- K-Drives, Railjack, and Operator and Amp arcanes (later V0.6 steps).",
+    "- Zaw heavy attack, slam and slide numbers (the wiki has none), and Kitgun art (the source has none).",
     "- Images (Digital Extremes artwork; licensing not cleared).",
     "",
   );

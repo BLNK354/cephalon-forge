@@ -14,6 +14,7 @@ export const CATALOG_FILES = {
   weapons: "weapons.json",
   weaponMods: "weapon-mods.json",
   weaponArcanes: "weapon-arcanes.json",
+  weaponParts: "weapon-parts.json",
   companions: "companions.json",
   companionMods: "companion-mods.json",
   companionParts: "companion-parts.json",

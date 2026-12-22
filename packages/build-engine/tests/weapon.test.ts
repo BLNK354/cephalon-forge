@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { weaponArcanes, weaponMods, weapons } from "@cephalon-forge/game-data";
+import { weaponArcanes, weaponParts, weaponMods, weapons } from "@cephalon-forge/game-data";
 import type { BuildConfiguration } from "@cephalon-forge/shared";
 import {
   calculateWeaponBuild,
@@ -17,6 +17,7 @@ const catalog: WeaponCatalog = {
   weapons: new Map(weapons.map((w) => [w.id, w])),
   weaponMods: new Map(weaponMods.map((m) => [m.id, m])),
   weaponArcanes: new Map(weaponArcanes.map((a) => [a.id, a])),
+  weaponParts: new Map(weaponParts.map((p) => [p.id, p])),
 };
 const weapon = (id: string) => {
   const w = catalog.weapons.get(id);

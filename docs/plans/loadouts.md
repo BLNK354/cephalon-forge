@@ -1,7 +1,7 @@
 # Plan: all equipment and loadouts (V0.6)
 
-Status: in progress. Phases A (weapons), B (companions), C (loadouts) and D (Archwing and
-Necramechs) done; step 15 (Kitguns and Zaws) is next.
+Status: in progress. Phases A (weapons), B (companions), C (loadouts), D (Archwing and
+Necramechs) and E (Kitguns and Zaws) done; step 16 (K-Drives) is next.
 
 ## The idea
 
@@ -372,6 +372,17 @@ sharing a Necramech build on its own outside a loadout.
   stats by hand from the wiki, with credit.
 - The builder picks the parts first, then the mods. Kitgun and Zaw arcanes come in.
 - The weapon build maker covers them once the part stats are verified.
+
+Done. Release v9 adds 34 modular weapons: 12 Kitguns (six Chambers, each as a secondary and a
+primary) and 22 Zaws (11 Strikes, each one-handed and two-handed), with 56 parts (10 Kitgun grips,
+20 loaders, 10 Zaw grips and 16 links) and the 16 Kitgun and Zaw arcanes. The part stats are
+written by hand from the wiki's data modules, with credit. Each weapon is stored with its default
+parts' stats, so lists, mods and the weapon page work as for any weapon; the builder's Parts panel
+picks the grip and loader or link and whether it is gilded, and the engine recalculates the
+weapon's stats from them. The formulas were checked against the wiki's Zaw Stats table (five
+builds) and its generated Kitgun builds (three). A gilded Kitgun or Zaw takes Forma and a second
+arcane slot for Kitgun or Zaw arcanes; the maker fills it. Zaw heavy attack, slam and slide
+numbers aren't shown (the wiki has none), and the source has no Kitgun art.
 
 ### Phase F: other systems (where feasible)
 

@@ -17,6 +17,7 @@ import {
   ShardListSchema,
   WarframeListSchema,
   WeaponArcaneListSchema,
+  WeaponPartListSchema,
   WeaponListSchema,
   WeaponModListSchema,
 } from "@cephalon-forge/shared";
@@ -39,6 +40,7 @@ import {
   getCompanion,
   getModsForCompanion,
   getPartsForCompanion,
+  getPartsForWeapon,
   getModsForWeapon,
   getSpecificMods,
   getSpecificWeaponMods,
@@ -52,6 +54,7 @@ import {
   warframes,
   weaponArcanes,
   weaponMods,
+  weaponParts,
   weapons,
 } from "../src";
 
@@ -74,6 +77,7 @@ describe("current release", () => {
     expect(WeaponListSchema.safeParse(currentRelease.weapons).success).toBe(true);
     expect(WeaponModListSchema.safeParse(currentRelease.weaponMods).success).toBe(true);
     expect(WeaponArcaneListSchema.safeParse(currentRelease.weaponArcanes).success).toBe(true);
+    expect(WeaponPartListSchema.safeParse(currentRelease.weaponParts).success).toBe(true);
     expect(CompanionListSchema.safeParse(currentRelease.companions).success).toBe(true);
     expect(CompanionModListSchema.safeParse(currentRelease.companionMods).success).toBe(true);
     expect(CompanionPartListSchema.safeParse(currentRelease.companionParts).success).toBe(true);
@@ -93,6 +97,7 @@ describe("current release", () => {
       weapons: weapons.length,
       weaponMods: weaponMods.length,
       weaponArcanes: weaponArcanes.length,
+      weaponParts: weaponParts.length,
       companions: companions.length,
       companionMods: companionMods.length,
       companionParts: companionParts.length,
@@ -113,6 +118,7 @@ describe("current release", () => {
       weapons,
       weaponMods,
       weaponArcanes,
+      weaponParts,
       companions,
       companionMods,
       companionParts,
@@ -349,6 +355,47 @@ describe("companion facts", () => {
     expect(companionParts.find((p) => p.id === "zubb-bracket")?.preceptModId).toBe(
       "evasive-denial",
     );
+  });
+
+  it("builds Kitguns per Chamber and slot, and Zaws per Strike and hand", () => {
+    const modular = weapons.filter((w) => w.modular);
+    expect(modular.filter((w) => w.modular?.kind === "kitgun")).toHaveLength(12);
+    expect(modular.filter((w) => w.modular?.kind === "zaw")).toHaveLength(22);
+    expect(weaponParts).toHaveLength(56);
+    // Catchmoon with Ramble and Arcroid (wiki: Module:Modular/data/kitgun).
+    expect(getWeapon("catchmoon-secondary")).toMatchObject({
+      slot: "secondary",
+      type: "pistol",
+      stats: {
+        damage: { heat: 143, impact: 65 },
+        fireRate: 2.5,
+        criticalChance: 0.24,
+        magazineSize: 9,
+        reloadTime: 1.5,
+      },
+    });
+    expect(getWeapon("tombfinger-primary")).toMatchObject({ type: "launcher", trigger: "Charge" });
+    expect(getWeapon("balla-dagger")).toMatchObject({
+      className: "Dagger",
+      polarities: { stance: "madurai" },
+      compatibilityTags: ["DAGGERS_STANCE"],
+    });
+    expect(getWeapon("cyath-polearm")?.stats.totalDamage).toBeCloseTo(244.08);
+    const parts = (id: string) => getPartsForWeapon(getWeapon(id)!).map((p) => p.id);
+    expect(parts("catchmoon-secondary")).toEqual(expect.arrayContaining(["gibber", "zip"]));
+    expect(parts("catchmoon-secondary")).not.toContain("brash");
+    expect(parts("balla-dagger")).toEqual(expect.arrayContaining(["korb", "jai"]));
+    expect(parts("balla-dagger")).not.toContain("shtung");
+    expect(parts("balla-staff")).toContain("shtung");
+    // Stances follow the class; Zaw and Kitgun arcanes only fit their own kind.
+    expect(getModsForWeapon(getWeapon("dehtat-rapier")!).some((m) => m.category === "stance")).toBe(
+      true,
+    );
+    expect(getArcanesForWeapon(getWeapon("balla-dagger")!).map((a) => a.id)).toContain(
+      "exodia-brave",
+    );
+    expect(getArcanesForWeapon(getWeapon("gaze-primary")!).map((a) => a.id)).toContain("pax-bolt");
+    expect(getArcanesForWeapon(getWeapon("soma")!).map((a) => a.id)).not.toContain("pax-bolt");
   });
 
   it("gives MOAs and Hounds their own precepts, and Hound weapons melee mods", () => {

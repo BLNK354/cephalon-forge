@@ -7,6 +7,7 @@ import {
   CompanionListSchema,
   CompanionModListSchema,
   CompanionPartListSchema,
+  WeaponPartListSchema,
   MODULAR_COMPANION_PARTS,
   companionModFits,
   KNOWN_POLARITIES,
@@ -34,6 +35,8 @@ import {
   type Warframe,
   type Weapon,
   type WeaponArcane,
+  type WeaponPart,
+  weaponPartFits,
   type WeaponMod,
 } from "@cephalon-forge/shared";
 import type { IssueLog } from "./issues";
@@ -47,6 +50,7 @@ export interface Catalog {
   weapons: Weapon[];
   weaponMods: WeaponMod[];
   weaponArcanes: WeaponArcane[];
+  weaponParts: WeaponPart[];
   companions: Companion[];
   companionMods: CompanionMod[];
   companionParts: CompanionPart[];
@@ -67,6 +71,7 @@ export function checkCatalog(catalog: Catalog, log: IssueLog): void {
     ["weapons", WeaponListSchema.safeParse(catalog.weapons)],
     ["weaponMods", WeaponModListSchema.safeParse(catalog.weaponMods)],
     ["weaponArcanes", WeaponArcaneListSchema.safeParse(catalog.weaponArcanes)],
+    ["weaponParts", WeaponPartListSchema.safeParse(catalog.weaponParts)],
     ["companions", CompanionListSchema.safeParse(catalog.companions)],
     ["companionMods", CompanionModListSchema.safeParse(catalog.companionMods)],
     ["companionParts", CompanionPartListSchema.safeParse(catalog.companionParts)],
@@ -216,6 +221,23 @@ function checkWeapons(catalog: Catalog, log: IssueLog): void {
     }
     if (w.slot !== "arch-gun" && w.atmosphere) {
       log.error("HEAVY_WEAPON_STATS", `${w.name} isn't an arch-gun but has heavy weapon stats`);
+    }
+  }
+
+  // Kitguns and Zaws: their default parts exist and fit, and every part fits some weapon.
+  const partById = new Map(catalog.weaponParts.map((p) => [p.id, p]));
+  for (const w of catalog.weapons) {
+    if (!w.modular) continue;
+    for (const id of Object.values(w.modular.defaultParts)) {
+      const part = id ? partById.get(id) : undefined;
+      if (!part || !weaponPartFits(part, w)) {
+        log.error("MISSING_REFERENCE", `${w.name}: default part "${id}" missing or doesn't fit`);
+      }
+    }
+  }
+  for (const p of catalog.weaponParts) {
+    if (!catalog.weapons.some((w) => weaponPartFits(p, w))) {
+      log.warn("PART_FITS_NOTHING", `Weapon part ${p.name} fits no weapon in the catalog`);
     }
   }
 }

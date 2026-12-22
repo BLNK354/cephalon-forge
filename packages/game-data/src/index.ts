@@ -3,6 +3,7 @@ import {
   companionModFits,
   weaponArcaneFits,
   weaponModFits,
+  weaponPartFits,
   type Ability,
   type Arcane,
   type Archwing,
@@ -19,6 +20,7 @@ import {
   type Weapon,
   type WeaponArcane,
   type WeaponMod,
+  type WeaponPart,
 } from "@cephalon-forge/shared";
 import { currentRelease } from "./current.generated";
 
@@ -36,6 +38,7 @@ export const shards = currentRelease.shards as unknown as Shard[];
 export const weapons = currentRelease.weapons as unknown as Weapon[];
 export const weaponMods = currentRelease.weaponMods as unknown as WeaponMod[];
 export const weaponArcanes = currentRelease.weaponArcanes as unknown as WeaponArcane[];
+export const weaponParts = currentRelease.weaponParts as unknown as WeaponPart[];
 export const companions = currentRelease.companions as unknown as Companion[];
 export const companionMods = currentRelease.companionMods as unknown as CompanionMod[];
 export const companionParts = currentRelease.companionParts as unknown as CompanionPart[];
@@ -99,6 +102,17 @@ export function getSpecificWeaponMods(weapon: Weapon): WeaponMod[] {
 
 export function getArcanesForWeapon(weapon: Weapon): WeaponArcane[] {
   return weaponArcanes.filter((a) => weaponArcaneFits(a, weapon));
+}
+
+const weaponPartById = new Map(weaponParts.map((p) => [p.id, p]));
+
+export function getWeaponPart(id: string): WeaponPart | undefined {
+  return weaponPartById.get(id);
+}
+
+/** The grips, and loaders or links, a Kitgun or Zaw can be built with (none for others). */
+export function getPartsForWeapon(weapon: Weapon): WeaponPart[] {
+  return weapon.modular ? weaponParts.filter((p) => weaponPartFits(p, weapon)) : [];
 }
 
 export function getCompanion(id: string): Companion | undefined {

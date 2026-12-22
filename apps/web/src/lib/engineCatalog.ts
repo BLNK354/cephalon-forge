@@ -20,6 +20,7 @@ import {
   warframes,
   weaponArcanes,
   weaponMods,
+  weaponParts,
   weapons,
 } from "@cephalon-forge/game-data";
 
@@ -31,11 +32,12 @@ export const engineCatalog: EngineCatalog = {
   shards: new Map(shards.map((s) => [s.id, s])),
 };
 
-/** Every weapon, weapon mod and weapon arcane. Server only, like `engineCatalog`. */
+/** Every weapon, weapon mod, weapon arcane and Kitgun or Zaw part. Server only, like `engineCatalog`. */
 export const weaponEngineCatalog: WeaponCatalog = {
   weapons: new Map(weapons.map((w) => [w.id, w])),
   weaponMods: new Map(weaponMods.map((m) => [m.id, m])),
   weaponArcanes: new Map(weaponArcanes.map((a) => [a.id, a])),
+  weaponParts: new Map(weaponParts.map((p) => [p.id, p])),
 };
 
 /** Every companion, companion mod and MOA or Hound part. Server only, like `engineCatalog`. */

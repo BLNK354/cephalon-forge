@@ -3,6 +3,7 @@ import {
   RIVEN_MOD_ID,
   weaponArcaneFits,
   type BuildConfiguration,
+  type ModularWeaponKind,
   type Weapon,
   type WeaponBuildGoal,
   type WeaponMod,
@@ -11,6 +12,7 @@ import {
 import { PLAYER_BONUS, type WeaponGoalStats } from "./community";
 import { weaponArcaneSlots } from "./equipment";
 import { modFamily } from "./families";
+import { MODULAR_ARCANE_SLOT } from "./modular-weapon";
 import { playerMods } from "./variants";
 import { arrangeMods, drainIn, type ArrangePick } from "./generate";
 import type { SlotKind } from "./slots";
@@ -136,6 +138,33 @@ export const WEAPON_ARCANE_PICKS: Record<WeaponSlot, Record<WeaponBuildGoal, Arc
   // Arch weapons' arcane slots aren't built yet.
   "arch-gun": { sustained: [], burst: [], critical: [], status: [], comfort: [] },
   "arch-melee": { sustained: [], burst: [], critical: [], status: [], comfort: [] },
+};
+
+/** Kitgun and Zaw arcanes, for a Kitgun's or Zaw's own arcane slot (gilded only). */
+export const MODULAR_ARCANE_PICKS: Record<
+  ModularWeaponKind,
+  Record<WeaponBuildGoal, ArcanePick[]>
+> = {
+  kitgun: {
+    sustained: [
+      { id: "pax-seeker", why: "headshot kills send seeking projectiles at nearby heads" },
+    ],
+    burst: [{ id: "pax-seeker", why: "headshot kills send seeking projectiles at nearby heads" }],
+    critical: [
+      { id: "pax-seeker", why: "headshot kills send seeking projectiles at nearby heads" },
+    ],
+    status: [{ id: "residual-viremia", why: "kills can leave toxic pools that hurt enemies" }],
+    comfort: [{ id: "pax-soar", why: "better accuracy and less recoil while airborne" }],
+  },
+  zaw: {
+    sustained: [{ id: "exodia-triumph", why: "+50% combo count chance" }],
+    burst: [{ id: "exodia-triumph", why: "+50% combo count chance" }],
+    critical: [{ id: "exodia-triumph", why: "+50% combo count chance" }],
+    status: [
+      { id: "exodia-force", why: "status effects can deal 200% weapon damage around the target" },
+    ],
+    comfort: [{ id: "exodia-might", why: "finisher kills can give +30% life steal" }],
+  },
 };
 
 /** A mod the maker can place: a weapon mod, or the player's Riven. */
@@ -422,18 +451,26 @@ function addArcane(
   let arcanes = configuration.arcanes;
   // What players use comes before this site's picks.
   const fromPlayers = (players?.arcanes ?? []).filter((a) => a.share >= PLAYER_ARCANE_SHARE);
-  for (const pick of [...fromPlayers, ...WEAPON_ARCANE_PICKS[weapon.slot][goal]]) {
-    const slotId = free[added.length];
-    if (!slotId) break;
-    const arcane = catalog.weaponArcanes.get(pick.id);
-    if (!arcane || !weaponArcaneFits(arcane, weapon)) continue;
-    if (arcanes.some((a) => a.arcaneId === arcane.id)) continue;
-    arcanes = [
-      ...arcanes.filter((a) => a.slotId !== slotId),
-      { slotId, arcaneId: arcane.id, rank: arcane.maxRank },
-    ];
-    added.push(arcane.id);
-    if ("share" in pick) popular[arcane.id] = pick.share;
+  for (const slotId of free) {
+    const own = slotId === MODULAR_ARCANE_SLOT;
+    // Kitgun and Zaw arcanes need a gilded weapon.
+    if (own && (!weapon.modular || configuration.weaponParts?.gilded === false)) continue;
+    const sitePicks = own
+      ? MODULAR_ARCANE_PICKS[weapon.modular!.kind][goal]
+      : WEAPON_ARCANE_PICKS[weapon.slot][goal];
+    for (const pick of [...fromPlayers, ...sitePicks]) {
+      const arcane = catalog.weaponArcanes.get(pick.id);
+      if (!arcane || !weaponArcaneFits(arcane, weapon)) continue;
+      if (Boolean(arcane.modular) !== own) continue;
+      if (arcanes.some((a) => a.arcaneId === arcane.id)) continue;
+      arcanes = [
+        ...arcanes.filter((a) => a.slotId !== slotId),
+        { slotId, arcaneId: arcane.id, rank: arcane.maxRank },
+      ];
+      added.push(arcane.id);
+      if ("share" in pick) popular[arcane.id] = pick.share;
+      break;
+    }
   }
   return { configuration: { ...configuration, arcanes }, added, popular };
 }

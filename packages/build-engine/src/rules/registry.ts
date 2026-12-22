@@ -394,6 +394,30 @@ export const RULES = {
     status: "verified",
     sources: [`${WIKI}/MOA_(Companion)`, `${WIKI}/Hound_(Companion)`],
   },
+  modularWeaponParts: {
+    id: "modular-weapon-parts",
+    summary:
+      "A Kitgun's stats come from its Chamber and grip (damage, fire rate, beam range) and its loader (critical and status chance added, magazine size, reload). A Zaw's damage is its Strike's plus its grip's and link's, times the Strike's factor when two-handed; its speed adds the grip's, Strike's and link's.",
+    status: "verified",
+    sources: [
+      `${WIKI}/Kitgun`,
+      `${WIKI}/Zaw`,
+      `${WIKI}/Zaw_Stats`,
+      `${WIKI}/Module:Modular/data`,
+      `${WIKI}/Module:Modular/data/kitgun`,
+    ],
+    notes:
+      "Part stats are written by hand in data-pipeline/src/authored/modular-weapons.ts from Module:Modular/data. The sums were checked against the wiki's generated Kitgun builds and its Zaw Stats table. Zaws have no heavy attack, slam or slide numbers on the wiki, so those aren't shown.",
+  },
+  modularWeaponGilding: {
+    id: "modular-weapon-gilding",
+    summary:
+      "A Kitgun or Zaw must be gilded before it takes Forma or a Kitgun or Zaw arcane. Those arcanes go in their own slot, beside the usual weapon arcane.",
+    status: "verified",
+    sources: [`${WIKI}/Kitgun`, `${WIKI}/Zaw`],
+    notes:
+      "Kitgun page: a newly built Kitgun cannot be 'Polarized … or have Kitgun Arcanes installed'; Kitgun arcanes 'can be installed simultaneously with Secondary/Primary arcanes'. Zaw page: 'Gilded Zaws can be further improved through the installation of Exodia Arcanes'.",
+  },
   beastClawsCatalyst: {
     id: "beast-claws-catalyst",
     summary:

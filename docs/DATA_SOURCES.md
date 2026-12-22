@@ -44,7 +44,8 @@ Extremes' own public export data, MIT licensed, and widely used by Warframe comm
   rifle mods, which is right. Classes come from the wiki (below).
 - Weapons missing from the wiki are treated as unreleased or not player-usable and excluded:
   Enkaus, the Doppelganger Grimoire and Dark Split-Sword. So are Sirocco (an Operator amp listed
-  as a pistol), Zaw parts and the wiki class "Exalted Weapon" (Exalted Blade and the like).
+  as a pistol) and the wiki class "Exalted Weapon" (Exalted Blade and the like). Zaw Strikes,
+  grips and links are read as parts of the hand-written Zaws (below).
 
 ## Warframe Wiki (weapon classes, companion types and mod tags)
 
@@ -159,6 +160,36 @@ two ranks), so the builder assumes rank 40 and 80 capacity with a reactor (rule
 `necramechSlots`). Intrinsics' +25% health and shields at rank 9 are not counted, and the
 default Pugil melee can't be modded. The Necramech goals and their targets
 (`NECRAMECH_GOAL_RULES`) are this site's own choices.
+
+## Kitguns and Zaws (authored)
+
+`data-pipeline/src/authored/modular-weapons.ts` is written by hand from the
+[Warframe Wiki](https://wiki.warframe.com/) (CC BY-SA 3.0), read on 2026-12-22. WFCD has the
+Zaw Strikes, grips and links (`Melee.json`, type "Zaw Component") without stats, and no Kitgun
+parts at all.
+
+- [Module:Modular/data](https://wiki.warframe.com/w/Module:Modular/data) rev 2826491: each
+  Chamber's damage and fire rate per grip, beam range, magazine sizes, crit and status; loaders,
+  Zaw grips, links and Strikes, and the two-handed damage factor.
+- [Module:Weapons/data/modular](https://wiki.warframe.com/w/Module:Weapons/data/modular)
+  rev 2821326: each Kitgun's class, compatibility tags, Exilus polarity, trigger and Riven
+  disposition.
+- [Zaw](https://wiki.warframe.com/w/Zaw) rev 2821328: each Strike's one- and two-handed class,
+  stance polarity and range, and that a Zaw adds its Strike's, grip's and link's stats.
+- [Kitgun](https://wiki.warframe.com/w/Kitgun) rev 2821327 and
+  [Module:Modular/data/kitgun](https://wiki.warframe.com/w/Module:Modular/data/kitgun)
+  rev 2787290: a beam Chamber's grip sets its damage and range; the generated builds give Gaze
+  and Vermisplicer 12 fire rate with every grip, which is used instead of the per-grip beam
+  numbers in Module:Modular/data.
+
+The formulas were checked against the wiki's Zaw Stats page (rev 2659550: Balla/Korb/Jai 248
+damage at 0.949 speed, Cyath/Jayap/Jai, Plague Keewar/Seekalla/Vargeet II Ruhang,
+Dokrahm/Shtung/Ekwana Ruhang II and Sepfahn/Peye/Vargeet Jai II) and the generated Kitgun builds
+(Gaze/Killstream/Haymaker, Tombfinger/Splat/Tremor, Rattleguts/Thymoid/Shrewd). A Zaw's stance
+tag is the one its class's other weapons use. The build checks fail when a WFCD Zaw part has no
+hand-written stats, or the other way round, so a new part shows up on the next data build. The
+wiki has no Zaw heavy attack, slam or slide numbers, so none are shown. The default parts
+(Ramble or Shrewd with Arcroid; Laka or Jayap with Jai) are this site's choice.
 
 ## Archon Shards (authored)
 

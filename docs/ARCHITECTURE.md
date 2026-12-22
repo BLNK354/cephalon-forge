@@ -366,6 +366,36 @@ excludedTags}` or `{kind: "unresolved"}`. `weaponModFits` and `weaponArcaneFits`
   without a heavy weapon (`necramech-without-gun`), and the loadout maker gives the Necramech
   the abilities goal when the Archwing's is abilities, survival otherwise.
 
+## Kitguns and Zaws (V0.6, step 15)
+
+- Data release v9 adds 34 weapons and `weapon-parts.json` (56). The part stats are hand-written
+  in `data-pipeline/src/authored/modular-weapons.ts`; `normalize/modular-weapons.ts` turns them
+  into weapons and parts. A Kitgun is one weapon per Chamber and slot (`catchmoon-secondary`), a
+  Zaw one per Strike and hand (`balla-dagger`); their `source.uniqueName` is the game's name plus
+  `#slot` or `#hands`, so two weapons never share one (the image importer strips the suffix). Zaw
+  Strikes in `Melee.json` are read as parts, not weapons. `buildCatalog` takes
+  `modularWeapons: false` for synthetic fixtures.
+- `WeaponSchema.modular` holds what the parts change: a Kitgun's per-grip damage, fire rate and
+  beam range, magazine per loader tier and the Chamber's crit and status; a Zaw's Strike stats,
+  hand and two-handed damage factor; and the default parts. The weapon's own `stats` are those
+  with the default parts, so the catalog, mod fitting and the weapon page need no changes.
+  `modularStats` (in `packages/shared/src/modular.ts`) does the sums; `weaponPartFits` checks a
+  part against a weapon (kind, slot for Kitgun grips, hand for Zaw grips).
+- Build configurations gain `weaponParts: {gilded, grip, loader?, link?}`, which
+  `createWeaponConfiguration` fills with the defaults. `assembleModularWeapon` swaps in the
+  parts' stats before anything else; a missing, unknown or wrong part is an error and falls back
+  to the default. `WeaponCatalog` gains `weaponParts`. A modular weapon has a second arcane slot,
+  `arcane-modular`, for arcanes with `modular` set (Kitgun or Zaw arcanes, which the usual slot
+  refuses); it and Forma need a gilded weapon (rules `modularWeaponParts`,
+  `modularWeaponGilding`). `WEAPON_CALCULATION_VERSION` is 0.4.0. The maker keeps the chosen
+  parts and fills the second slot from `MODULAR_ARCANE_PICKS`.
+- The weapon builder gets a Parts panel (`WeaponPartsPanel.tsx`) and store actions `choosePart`
+  and `toggleGilded`; clearing a build keeps its parts. `/weapons` has a Kitgun & Zaw filter.
+  Rules accept `configuration.weaponParts` (validated by `validWeaponParts`) on primary,
+  secondary and melee builds only; shared builds copy the saved configuration as before.
+- `pnpm data:images` now downloads into `apps/web/public/game.next` and replaces the art folder
+  only when every download worked, so a network error no longer leaves it half empty.
+
 ## Engine coverage
 
 Effect coverage is reported on two axes instead of one: `implementation`

@@ -93,6 +93,13 @@ export {
   type EquipmentKindInfo,
 } from "./equipment";
 export {
+  assembleModularWeapon,
+  defaultWeaponParts,
+  MODULAR_ARCANE_SLOT,
+  type ModularWeaponResult,
+  type WeaponPartsConfiguration,
+} from "./modular-weapon";
+export {
   calculateWeaponBuild,
   createWeaponConfiguration,
   isWeaponModPickable,

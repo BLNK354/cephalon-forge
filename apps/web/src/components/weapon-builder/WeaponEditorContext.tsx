@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
 import { useStore } from "zustand";
-import type { Weapon, WeaponArcane, WeaponMod } from "@cephalon-forge/shared";
+import type { Weapon, WeaponArcane, WeaponMod, WeaponPart } from "@cephalon-forge/shared";
 import {
   calculateWeaponBuild,
   makeWeaponBuilds,
@@ -27,6 +27,8 @@ interface WeaponEditorContextValue {
   modById: ReadonlyMap<string, WeaponMod>;
   arcanes: WeaponArcane[];
   arcaneById: ReadonlyMap<string, WeaponArcane>;
+  /** A Kitgun's or Zaw's parts; empty for other weapons. */
+  parts: WeaponPart[];
   gameDataVersion: string;
 }
 
@@ -37,6 +39,7 @@ export function WeaponEditorProvider(props: {
   weapon: Weapon;
   mods: WeaponMod[];
   arcanes: WeaponArcane[];
+  parts: WeaponPart[];
   gameDataVersion: string;
   children: ReactNode;
 }) {
@@ -50,14 +53,16 @@ export function WeaponEditorProvider(props: {
       modById,
       arcanes: props.arcanes,
       arcaneById,
+      parts: props.parts,
       gameDataVersion: props.gameDataVersion,
       catalog: {
         weapons: new Map([[props.weapon.id, props.weapon]]),
         weaponMods: modById,
         weaponArcanes: arcaneById,
+        weaponParts: new Map(props.parts.map((p) => [p.id, p])),
       },
     };
-  }, [store, props.mods, props.arcanes, props.weapon, props.gameDataVersion]);
+  }, [store, props.mods, props.arcanes, props.parts, props.weapon, props.gameDataVersion]);
   return <Context.Provider value={value}>{props.children}</Context.Provider>;
 }
 
@@ -76,8 +81,8 @@ export function useWeaponEditorStore(): WeaponEditorStore {
 }
 
 export function useWeaponCatalog() {
-  const { mods, modById, arcanes, arcaneById, gameDataVersion } = useWeaponContext();
-  return { mods, modById, arcanes, arcaneById, gameDataVersion };
+  const { mods, modById, arcanes, arcaneById, parts, gameDataVersion } = useWeaponContext();
+  return { mods, modById, arcanes, arcaneById, parts, gameDataVersion };
 }
 
 /** Engine result for the current configuration, recalculated on every edit. */

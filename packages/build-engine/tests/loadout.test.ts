@@ -13,6 +13,7 @@ import {
   shards,
   warframes,
   weaponArcanes,
+  weaponParts,
   weaponMods,
   weapons,
 } from "@cephalon-forge/game-data";
@@ -53,6 +54,7 @@ const catalogs: LoadoutCatalogs = {
     weapons: new Map(weapons.map((w) => [w.id, w])),
     weaponMods: new Map(weaponMods.map((m) => [m.id, m])),
     weaponArcanes: new Map(weaponArcanes.map((a) => [a.id, a])),
+    weaponParts: new Map(weaponParts.map((p) => [p.id, p])),
   },
   companion: {
     companions: new Map(companions.map((c) => [c.id, c])),

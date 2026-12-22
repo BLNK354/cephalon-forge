@@ -49,14 +49,16 @@ service cloud.firestore {
         && (!('basedOn' in d) || shortString(d.basedOn, 128))
         && (!('remix' in d) || (d.remix == true && 'basedOn' in d))
         && !('riven' in d.configuration)
-        && !('modular' in d.configuration);
+        && !('modular' in d.configuration)
+        && !('weaponParts' in d.configuration);
     }
 
     // Weapons, companions, Archwings and Necramechs have no Archon Shard slots. Credit works as
     // for Warframe builds. Companions, Archwings and Necramechs (V0.6) also have no arcanes or
     // Riven, and can't be shared alone or copied. Arch-guns and arch-melee (V0.6) have no
     // arcanes or Riven yet.
-    // Only companion builds carry `modular` (a MOA's or Hound's parts).
+    // Only companion builds carry `modular` (a MOA's or Hound's parts), and only primary,
+    // secondary and melee builds `weaponParts` (a Kitgun's or Zaw's parts, V0.6 step 15).
     function weaponBuild(d) {
       return d.keys().hasOnly(buildFields().concat(['kind', 'itemId', 'basedOn', 'remix']))
         && d.keys().hasAll(buildFields().concat(['kind', 'itemId']))
@@ -67,6 +69,7 @@ service cloud.firestore {
         && (!('remix' in d) || (d.remix == true && 'basedOn' in d))
         && d.configuration.shards.size() == 0
         && (d.kind == 'companion' || !('modular' in d.configuration))
+        && (d.kind in ['primary', 'secondary', 'melee'] || !('weaponParts' in d.configuration))
         && (!(d.kind in ['companion', 'archwing', 'necramech', 'arch-gun', 'arch-melee'])
           || (d.configuration.arcanes.size() == 0 && !('riven' in d.configuration)))
         && (!(d.kind in ['companion', 'archwing', 'necramech']) || !('basedOn' in d));
@@ -99,11 +102,25 @@ service cloud.firestore {
         && (!('stabilizer' in m) || shortString(m.stabilizer, 128));
     }
 
+    // A Kitgun's or Zaw's parts (part ids: a grip, and a loader or a link) and whether it's
+    // gilded. Which parts fit which weapon is checked by the engine.
+    function validWeaponParts(p) {
+      return p is map
+        && p.keys().hasOnly(['gilded', 'grip', 'loader', 'link'])
+        && p.keys().hasAll(['gilded', 'grip'])
+        && p.gilded is bool
+        && p.grip is string && p.grip.size() <= 128
+        && p.get('loader', '') is string && p.get('loader', '').size() <= 128
+        && p.get('link', '') is string && p.get('link', '').size() <= 128;
+    }
+
     function validConfiguration(c) {
       return c is map
-        && c.keys().hasOnly(['orokinReactor', 'slots', 'shards', 'arcanes', 'riven', 'modular'])
+        && c.keys().hasOnly(['orokinReactor', 'slots', 'shards', 'arcanes', 'riven', 'modular',
+                             'weaponParts'])
         && (!('riven' in c) || validRiven(c.riven))
         && (!('modular' in c) || validModular(c.modular))
+        && (!('weaponParts' in c) || validWeaponParts(c.weaponParts))
         && c.keys().hasAll(['orokinReactor', 'slots', 'shards', 'arcanes'])
         && c.orokinReactor is bool
         && c.slots is list && c.slots.size() <= 32
@@ -131,7 +148,9 @@ service cloud.firestore {
         && validValidation(d.validation)
         && d.visibility == 'private'
         && d.updatedAt == request.time
-        && (warframeBuild(d) || weaponBuild(d));
+        // Only Warframe builds have `warframeId`; checking just the one that applies keeps a
+        // write under the 1000-expression limit.
+        && ('warframeId' in d ? warframeBuild(d) : weaponBuild(d));
     }
 
     match /builds/{buildId} {

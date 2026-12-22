@@ -107,8 +107,14 @@ export function hasStanceSlot(weapon: CompanionWeaponInfo): boolean {
 }
 
 /** Companion weapons can't equip arcanes; arch-guns' arcane slots aren't built yet. */
-export function weaponArcaneSlots(weapon: CompanionWeaponInfo): readonly string[] {
-  return weapon.companion || isArchSlot(weapon.slot) ? [] : WEAPON_ARCANE_SLOTS;
+/** Kitguns and Zaws have a second arcane slot for their own arcanes (modular-weapon.ts). */
+const MODULAR_WEAPON_ARCANE_SLOTS: readonly string[] = [...WEAPON_ARCANE_SLOTS, "arcane-modular"];
+
+export function weaponArcaneSlots(
+  weapon: CompanionWeaponInfo & { modular?: Weapon["modular"] },
+): readonly string[] {
+  if (weapon.companion || isArchSlot(weapon.slot)) return [];
+  return weapon.modular ? MODULAR_WEAPON_ARCANE_SLOTS : WEAPON_ARCANE_SLOTS;
 }
 
 /**

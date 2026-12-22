@@ -5,6 +5,7 @@ import { isWeaponModPickable, playerMods, weaponSlotLayout } from "@cephalon-for
 import {
   getArcanesForWeapon,
   getModsForWeapon,
+  getPartsForWeapon,
   getWeapon,
   manifest,
   weapons,
@@ -57,6 +58,7 @@ async function Editor({ params }: { params: Promise<{ id: string }> }) {
       weapon={weapon}
       mods={modsFor(weapon)}
       arcanes={getArcanesForWeapon(weapon)}
+      parts={getPartsForWeapon(weapon)}
       gameDataVersion={manifest.version}
     />
   );

@@ -1,9 +1,10 @@
 import {
   isWeaponModPickable,
   modFamily,
+  MODULAR_ARCANE_SLOT,
   type WeaponCalculationResult,
 } from "@cephalon-forge/build-engine";
-import type { Weapon, WeaponMod } from "@cephalon-forge/shared";
+import type { Weapon, WeaponArcane, WeaponMod } from "@cephalon-forge/shared";
 import type { DragItem } from "@/components/builder/drag";
 
 /** Whether dropping `item` on a weapon slot would do something the game allows. */
@@ -14,10 +15,16 @@ export function canDropOnWeapon(
     result: WeaponCalculationResult;
     modById: ReadonlyMap<string, WeaponMod>;
     weapon: Weapon;
+    /** When given, Kitgun and Zaw arcanes only go in their own slot, and others only outside it. */
+    arcaneById?: ReadonlyMap<string, WeaponArcane>;
   },
 ): boolean {
   const { result, modById, weapon } = ctx;
-  if (item.type === "arcane") return result.arcanes.some((s) => s.slotId === slotId);
+  if (item.type === "arcane") {
+    if (!result.arcanes.some((s) => s.slotId === slotId)) return false;
+    const arcane = ctx.arcaneById?.get(item.id);
+    return !arcane || Boolean(arcane.modular) === (slotId === MODULAR_ARCANE_SLOT);
+  }
   if (item.type !== "mod") return false;
   const slot = result.slots.find((s) => s.slotId === slotId);
   const mod = modById.get(item.id);

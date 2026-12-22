@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Suspense, useEffect } from "react";
 import type { WeaponCalculationResult } from "@cephalon-forge/build-engine";
-import type { Weapon, WeaponArcane, WeaponMod } from "@cephalon-forge/shared";
+import type { Weapon, WeaponArcane, WeaponMod, WeaponPart } from "@cephalon-forge/shared";
 import { GameArt } from "@/components/game/GameArt";
 import { CapacityPanel, IssuesPanel } from "@/components/builder/StatusPanels";
 import { CoveragePanel } from "@/components/builder/StatsPanel";
@@ -13,6 +13,7 @@ import { WeaponRemixLoader } from "./WeaponRemixLoader";
 import { WeaponCollection } from "./WeaponCollection";
 import { WeaponDragLayer } from "./WeaponDragLayer";
 import { useWeaponCalculation, useWeaponEditor, WeaponEditorProvider } from "./WeaponEditorContext";
+import { WeaponPartsPanel } from "./WeaponPartsPanel";
 import { WeaponSaveControls } from "./WeaponSaveControls";
 import { WeaponSlotGrid } from "./WeaponSlotGrid";
 import { WeaponSlotPanel } from "./WeaponSlotPanel";
@@ -137,7 +138,10 @@ function WeaponCard() {
       </div>
       <p className="mt-2 text-center text-sm text-slate-400">
         {weapon.companion ? `${companionWeaponLabel(weapon)} · ` : ""}
-        {SLOT_LABEL[weapon.slot]} · {TYPE_LABEL[weapon.type]} · {weapon.trigger}
+        {weapon.modular ? `${weapon.modular.kind === "kitgun" ? "Kitgun" : "Zaw"} · ` : ""}
+        {SLOT_LABEL[weapon.slot]} ·{" "}
+        {weapon.slot === "melee" ? weapon.className : TYPE_LABEL[weapon.type]}
+        {weapon.trigger ? ` · ${weapon.trigger}` : ""}
       </p>
     </div>
   );
@@ -185,6 +189,7 @@ export function WeaponEditor(props: {
   weapon: Weapon;
   mods: WeaponMod[];
   arcanes: WeaponArcane[];
+  parts: WeaponPart[];
   gameDataVersion: string;
 }) {
   return (
@@ -197,6 +202,7 @@ export function WeaponEditor(props: {
           <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[20rem_minmax(0,1fr)_20rem] 2xl:grid-cols-[25rem_minmax(0,1fr)_23rem]">
             <div className="space-y-4">
               <WeaponCard />
+              <WeaponPartsPanel />
               <Panels column="left" />
             </div>
             <div className="min-w-0 space-y-4">

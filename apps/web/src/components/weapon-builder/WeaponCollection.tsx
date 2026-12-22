@@ -8,6 +8,7 @@ import {
   rivenClass,
   modDrain,
   modFamily,
+  MODULAR_ARCANE_SLOT,
   STANDARD_POLARITIES,
   type WeaponSlotKind,
 } from "@cephalon-forge/build-engine";
@@ -208,14 +209,17 @@ function ArcaneCards({ query }: { query: string }) {
   const selectedSlotId = useWeaponEditor((s) => s.selectedSlotId);
   const equipArcane = useWeaponEditor((s) => s.equipArcane);
   const { arcanes } = useWeaponCatalog();
+  // A Kitgun's or Zaw's own slot takes only Kitgun or Zaw arcanes; the usual slot the rest.
+  const own = selectedSlotId === MODULAR_ARCANE_SLOT;
   const candidates = useMemo(() => {
     const q = query.trim().toLowerCase();
     return arcanes.filter(
       (a) =>
-        a.name.toLowerCase().includes(q) ||
-        a.rankDescriptions.at(-1)!.some((t) => t.toLowerCase().includes(q)),
+        Boolean(a.modular) === own &&
+        (a.name.toLowerCase().includes(q) ||
+          a.rankDescriptions.at(-1)!.some((t) => t.toLowerCase().includes(q))),
     );
-  }, [arcanes, query]);
+  }, [arcanes, query, own]);
   return (
     <List count={candidates.length} noun="arcane" hint="effects shown at max rank">
       {candidates.map((a) => (

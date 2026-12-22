@@ -50,7 +50,7 @@ export function WeaponDragLayer({ children }: { children: ReactNode }) {
       if (item.type === "arcane" && item.from) actions.equipArcane(item.from, null);
       return;
     }
-    if (!canDropOnWeapon(item, slotId, { result, modById, weapon })) return;
+    if (!canDropOnWeapon(item, slotId, { result, modById, weapon, arcaneById })) return;
     if (item.type === "forma" || item.type === "shard" || item.from === slotId) return;
     actions.selectSlot(slotId);
     if (item.type === "mod") {

@@ -4,6 +4,7 @@ import {
   companionParts,
   companions,
   weaponArcanes,
+  weaponParts,
   weaponMods,
   weapons,
 } from "@cephalon-forge/game-data";
@@ -28,6 +29,7 @@ const weaponCatalog: WeaponCatalog = {
   weapons: new Map(weapons.map((w) => [w.id, w])),
   weaponMods: new Map(weaponMods.map((m) => [m.id, m])),
   weaponArcanes: new Map(weaponArcanes.map((a) => [a.id, a])),
+  weaponParts: new Map(weaponParts.map((p) => [p.id, p])),
 };
 
 /** Mods in slots mod-1, mod-2… at max rank unless given; null leaves a slot empty. */

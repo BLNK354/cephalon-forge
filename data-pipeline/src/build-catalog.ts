@@ -9,6 +9,7 @@ import {
   normalizeCompanionParts,
   normalizeCompanions,
 } from "./normalize/companions";
+import { normalizeModularWeapons } from "./normalize/modular-weapons";
 import { normalizeMods } from "./normalize/mods";
 import { normalizeNecramechs } from "./normalize/necramechs";
 import { normalizeWarframes } from "./normalize/warframes";
@@ -40,6 +41,11 @@ export interface RawSources {
     mods: string | null;
     companions?: string | null;
   };
+  /**
+   * Add the hand-written Kitguns and Zaws (authored/modular-weapons.ts). On unless false:
+   * synthetic fixtures turn it off, since their made-up weapons have no Zaw parts to match.
+   */
+  modularWeapons?: boolean;
 }
 
 /** Raw source JSON → normalized, checked catalog. Pure: no file access. */
@@ -60,7 +66,12 @@ export function buildCatalog(
   const mods = normalizeMods(rawMods, warframes, dataset, log);
   const arcanes = normalizeArcanes(rawArcanes, dataset, log);
   const weapons = normalizeWeapons(rawWeapons, wiki, dataset, log);
-  const weaponMods = normalizeWeaponMods(rawMods, weapons.weapons, wiki, dataset, log);
+  const modular =
+    raw.modularWeapons === false
+      ? { weapons: [], parts: [] }
+      : normalizeModularWeapons(rawWeapons, weapons.weapons, dataset, log);
+  const allWeapons = [...weapons.weapons, ...modular.weapons];
+  const weaponMods = normalizeWeaponMods(rawMods, allWeapons, wiki, dataset, log);
   const weaponArcanes = normalizeWeaponArcanes(rawArcanes, dataset, log);
   const companions = normalizeCompanions(rawCompanions, weapons.weapons, wiki, dataset, log);
   const companionMods = normalizeCompanionMods(rawMods, companions.companions, wiki, dataset, log);
@@ -78,9 +89,10 @@ export function buildCatalog(
     mods: byId(mods),
     arcanes: byId(arcanes.arcanes),
     shards: ARCHON_SHARDS,
-    weapons: [...weapons.weapons].sort((a, b) => a.name.localeCompare(b.name)),
+    weapons: [...allWeapons].sort((a, b) => a.name.localeCompare(b.name)),
     weaponMods: byId(weaponMods),
     weaponArcanes: byId(weaponArcanes.arcanes),
+    weaponParts: byId(modular.parts),
     companions: [...companions.companions].sort((a, b) => a.name.localeCompare(b.name)),
     companionMods: byId(companionMods.mods),
     companionParts: byId(companionParts),

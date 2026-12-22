@@ -9,6 +9,7 @@ export type ArtFolder =
   | "weapons"
   | "weapon-mods"
   | "weapon-arcanes"
+  | "weapon-parts"
   | "companions"
   | "companion-mods"
   | "companion-parts"

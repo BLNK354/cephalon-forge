@@ -37,9 +37,8 @@ const TYPE_BY_SOURCE: Record<string, WeaponType> = {
 const EXCLUDED_CATEGORIES: Record<string, string> = {
   OperatorAmps: "Operator amp (planned with Operator and Drifter)",
 };
-const EXCLUDED_TYPES: Record<string, string> = {
-  "Zaw Component": "Zaw part (planned with Kitguns and Zaws)",
-};
+/** Zaw Strikes, grips and links: built into Zaws by modular-weapons.ts. */
+const MODULAR_PART_TYPES = new Set(["Zaw Component"]);
 
 const COMPANION_WEAPON_CATEGORY = "SentinelWeapons";
 
@@ -116,10 +115,7 @@ export function normalizeWeapons(
       if (weapon) weapons.push(weapon);
       continue;
     }
-    if (EXCLUDED_TYPES[raw.type]) {
-      excluded.push({ name: raw.name, reason: EXCLUDED_TYPES[raw.type]! });
-      continue;
-    }
+    if (MODULAR_PART_TYPES.has(raw.type)) continue;
     if (EXCLUDED_CATEGORIES[category]) {
       excluded.push({ name: raw.name, reason: EXCLUDED_CATEGORIES[category]! });
       continue;

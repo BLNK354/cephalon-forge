@@ -246,8 +246,8 @@ Remixing shared builds ([plan](docs/plans/remix.md)):
 
 ## V0.6 milestones
 
-More equipment ([plan](docs/plans/loadouts.md)). Phases A (weapons), B (companions) and C
-(loadouts) and D (Archwing and Necramechs) are done:
+More equipment ([plan](docs/plans/loadouts.md)). Phases A (weapons), B (companions), C
+(loadouts), D (Archwing and Necramechs) and E (Kitguns and Zaws) are done:
 
 - [x] **Weapon builder:** primary, secondary and melee weapons, with arsenal stats, damage
       numbers, heavy attacks and the combo multiplier
@@ -271,7 +271,9 @@ More equipment ([plan](docs/plans/loadouts.md)). Phases A (weapons), B (companio
 - [x] **Necramechs:** Bonewidow and Voidrig with max rank stats, Necramech mods, survival and
       abilities goals and a build maker; a Necramech piece in loadouts, with its arch-gun as the
       heavy weapon
-- [ ] Phases E and F: Kitguns and Zaws, K-Drive, amps and Railjack
+- [x] **Kitguns and Zaws:** built from parts (grip and loader, or grip and link), gilded or not,
+      with their own arcane slot and Kitgun and Zaw arcanes; the weapon build maker covers them
+- [ ] Phase F: K-Drive, amps and Railjack
 
 How to become a moderator and handle reports: [docs/MODERATION.md](docs/MODERATION.md).
 
@@ -283,10 +285,12 @@ to build, and lists that need them fail until then. The emulators don't check in
 
 - Catalog covers Warframes, abilities, Warframe mods, Warframe arcanes, Archon Shards, primary,
   secondary and melee weapons with their mods and arcanes, and sentinels, MOAs, Hounds and beasts
-  with their mods and weapons, Archwings with arch-guns and arch-melee, and Necramechs. No arch
+  with their mods and weapons, Archwings with arch-guns and arch-melee, Necramechs, and Kitguns and
+  Zaws with their parts. No arch
   weapon or companion weapon Rivens, and no arch-gun arcanes, yet; companion, Archwing and
   Necramech builds can't be shared on their own yet, only inside a shared loadout. Necramech
-  stats leave out Intrinsics' bonus. MOA and Hound part stats are written by hand from the wiki. Companion goal scores
+  stats leave out Intrinsics' bonus. MOA, Hound, Kitgun and Zaw part stats are written by hand
+  from the wiki. Zaws show no heavy attack, slam or slide numbers. Companion goal scores
   count what precepts do only as this site's own points (Vacuum, Regen…), not as calculated
   effects.
 - Calculated stats: Ability Strength, Duration, Efficiency (and energy cost), Range, Sprint Speed,

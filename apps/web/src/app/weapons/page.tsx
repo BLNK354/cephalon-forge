@@ -6,7 +6,7 @@ import { WeaponCatalog, type WeaponSummary } from "@/components/weapons/WeaponCa
 export const metadata: Metadata = {
   title: "Weapons",
   description:
-    "Browse every primary, secondary, melee and companion weapon with its stats and polarities.",
+    "Browse every primary, secondary, melee and companion weapon, Kitgun and Zaw with its stats and polarities.",
 };
 
 export default function WeaponsPage() {
@@ -17,6 +17,7 @@ export default function WeaponsPage() {
     slot: w.slot,
     className: w.className,
     companion: Boolean(w.companion),
+    modular: Boolean(w.modular),
   }));
 
   return (
@@ -26,8 +27,10 @@ export default function WeaponsPage() {
       </h1>
       <p className="mt-2 max-w-2xl text-slate-400">
         Every primary, secondary and melee weapon in the current data release, the weapons of
-        companions (sentinels, MOAs, Hounds and beasts), and arch-guns and arch-melee. Pick one to
-        see its stats, attacks, polarities and the mods made for it. Kitguns and Zaws come later.
+        companions (sentinels, MOAs, Hounds and beasts), and arch-guns and arch-melee. Kitguns and
+        Zaws are listed by Chamber and slot, and by Strike and hand: pick the grip and loader or
+        link in the builder. Pick one to see its stats, attacks, polarities and the mods made for
+        it.
       </p>
       <div className="mt-8">
         <WeaponCatalog weapons={summaries} />
