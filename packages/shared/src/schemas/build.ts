@@ -53,6 +53,33 @@ export const RivenSchema = z.object({
   stats: z.array(RivenStatSchema).min(1).max(4),
 });
 
+/**
+ * One installed Railjack component (V0.6 step 18): its kind's id (house and Mk) and the stats the
+ * player typed in from their own roll, in the order of RAILJACK_COMPONENT_STATS for its kind.
+ */
+export const RailjackComponentChoiceSchema = z.object({
+  componentId: Id,
+  values: z.array(z.number().finite().min(0).max(100000)).max(3),
+});
+
+export const RailjackSetupSchema = z.object({
+  components: z.object({
+    shieldArray: RailjackComponentChoiceSchema,
+    engines: RailjackComponentChoiceSchema,
+    plating: RailjackComponentChoiceSchema,
+    reactor: RailjackComponentChoiceSchema,
+  }),
+  /** Armament ids: the pilot's turret, the two side turrets (one choice), and ordnance. */
+  armaments: z.object({
+    pilot: Id.nullable(),
+    gunner: Id.nullable(),
+    ordnance: Id.nullable(),
+  }),
+});
+
+export type RailjackComponentChoice = z.infer<typeof RailjackComponentChoiceSchema>;
+export type RailjackSetup = z.infer<typeof RailjackSetupSchema>;
+
 export const BuildConfigurationSchema = z.object({
   /** Orokin Reactor installed (doubles base mod capacity). */
   orokinReactor: z.boolean(),
@@ -94,6 +121,8 @@ export const BuildConfigurationSchema = z.object({
       focusSchool: Id.nullable(),
     })
     .optional(),
+  /** Railjack builds only (V0.6 step 18): components and armaments. Plexus mods are in slots. */
+  railjack: RailjackSetupSchema.optional(),
 });
 
 export type RivenStat = z.infer<typeof RivenStatSchema>;
@@ -153,6 +182,7 @@ export const BuildKindSchema = z.enum([
   "necramech",
   "k-drive",
   "amp",
+  "railjack",
 ]);
 export type BuildKind = z.infer<typeof BuildKindSchema>;
 export type WeaponBuildKind = (typeof WEAPON_BUILD_KINDS)[number];
@@ -215,6 +245,16 @@ export const SavedAmpBuildSchema = SavedWeaponBuildSchema.extend({
 
 export type SavedAmpBuild = z.infer<typeof SavedAmpBuildSchema>;
 
+/**
+ * A saved Railjack build (V0.6 step 18), with `itemId` "railjack". Its slots are the Plexus's,
+ * and `configuration.railjack` holds the components and armaments.
+ */
+export const SavedRailjackBuildSchema = SavedWeaponBuildSchema.extend({
+  kind: z.literal("railjack"),
+});
+
+export type SavedRailjackBuild = z.infer<typeof SavedRailjackBuildSchema>;
+
 /** Any saved build. Use `buildKind` to tell them apart. */
 export type SavedBuild =
   | SavedWarframeBuild
@@ -223,7 +263,8 @@ export type SavedBuild =
   | SavedArchwingBuild
   | SavedNecramechBuild
   | SavedKDriveBuild
-  | SavedAmpBuild;
+  | SavedAmpBuild
+  | SavedRailjackBuild;
 
 export function buildKind(build: SavedBuild): BuildKind {
   return "kind" in build ? build.kind : "warframe";
@@ -306,3 +347,13 @@ export const SaveAmpBuildRequestSchema = SavedAmpBuildSchema.pick({
 }).strict();
 
 export type SaveAmpBuildRequest = z.infer<typeof SaveAmpBuildRequestSchema>;
+
+export const SaveRailjackBuildRequestSchema = SavedRailjackBuildSchema.pick({
+  name: true,
+  kind: true,
+  itemId: true,
+  gameDataVersion: true,
+  configuration: true,
+}).strict();
+
+export type SaveRailjackBuildRequest = z.infer<typeof SaveRailjackBuildRequestSchema>;

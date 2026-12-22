@@ -14,6 +14,10 @@ import {
   AmpPartListSchema,
   FocusSchoolListSchema,
   OperatorArcaneListSchema,
+  PlexusModListSchema,
+  RailjackArmamentListSchema,
+  RailjackComponentListSchema,
+  RailjackListSchema,
   CompanionListSchema,
   CompanionModListSchema,
   CompanionPartListSchema,
@@ -48,6 +52,11 @@ import {
   focusSchools,
   getAmpPrism,
   operatorArcanes,
+  getRailjack,
+  plexusMods,
+  railjackArmaments,
+  railjackComponents,
+  railjacks,
   companionMods,
   companionParts,
   companions,
@@ -106,6 +115,14 @@ describe("current release", () => {
     expect(AmpPartListSchema.safeParse(currentRelease.ampParts).success).toBe(true);
     expect(OperatorArcaneListSchema.safeParse(currentRelease.operatorArcanes).success).toBe(true);
     expect(FocusSchoolListSchema.safeParse(currentRelease.focusSchools).success).toBe(true);
+    expect(RailjackListSchema.safeParse(currentRelease.railjacks).success).toBe(true);
+    expect(RailjackComponentListSchema.safeParse(currentRelease.railjackComponents).success).toBe(
+      true,
+    );
+    expect(RailjackArmamentListSchema.safeParse(currentRelease.railjackArmaments).success).toBe(
+      true,
+    );
+    expect(PlexusModListSchema.safeParse(currentRelease.plexusMods).success).toBe(true);
   });
 
   it("has counts matching its manifest", () => {
@@ -132,6 +149,10 @@ describe("current release", () => {
       ampParts: ampParts.length,
       operatorArcanes: operatorArcanes.length,
       focusSchools: focusSchools.length,
+      railjacks: railjacks.length,
+      railjackComponents: railjackComponents.length,
+      railjackArmaments: railjackArmaments.length,
+      plexusMods: plexusMods.length,
     });
   });
 
@@ -158,6 +179,10 @@ describe("current release", () => {
       kdriveMods,
       ampParts,
       operatorArcanes,
+      railjacks,
+      railjackComponents,
+      railjackArmaments,
+      plexusMods,
     ]) {
       expect(new Set(list.map((r) => r.id)).size).toBe(list.length);
     }
@@ -331,6 +356,44 @@ describe("Archwing facts", () => {
       "zenurik",
     ]);
     expect(focusSchools.flatMap((s) => s.nodes)).toHaveLength(105);
+  });
+
+  it("has the Railjack, its components, armaments and Plexus mods", () => {
+    expect(getRailjack("railjack")?.baseStats).toEqual({
+      shieldRechargeDelay: 5,
+      speed: 150,
+      boostMultiplier: 1.25,
+      forgeCapacity: 200,
+    });
+    // Four kinds × (Mk 0 + three Mks of four houses).
+    expect(railjackComponents).toHaveLength(4 * (1 + 3 * 4));
+    const plating = railjackComponents.find((c) => c.id === "zetki-plating-mk-3");
+    expect(plating?.stats).toEqual({
+      hull: { min: 3600, max: 4800 },
+      armor: { min: 2350, max: 2938 },
+    });
+    const slot = (s: string) => railjackArmaments.filter((a) => a.slot === s).length;
+    expect([slot("turret"), slot("ordnance"), slot("artillery")]).toEqual([141, 12, 1]);
+    expect(railjackArmaments.find((a) => a.id === "zetki-carcinnox-mk-iv")).toMatchObject({
+      house: "zetki",
+      mark: 4,
+      family: "Carcinnox",
+      damage: { puncture: 325, toxin: 439 },
+      criticalChance: 0.16,
+      fireRate: 15,
+    });
+    expect(railjackArmaments.find((a) => a.id === "tycho-seeker-mk-iii")).toMatchObject({
+      damage: { blast: 39168 },
+      ammo: 31,
+      reloadTime: 5,
+    });
+    const group = (g: string) => plexusMods.filter((m) => m.group === g).length;
+    expect([group("integrated"), group("aura"), group("battle"), group("tactical")]).toEqual([
+      25, 5, 9, 10,
+    ]);
+    const hyperstrike = plexusMods.find((m) => m.id === "hyperstrike");
+    expect(hyperstrike?.rankDescriptions?.[hyperstrike.maxRank]).toEqual(["+75% Turret Damage"]);
+    expect(plexusMods.find((m) => m.id === "void-hole")?.abilityType).toBe("super");
   });
 
   it("has arch-guns with their heavy weapon stats, and arch-melee", () => {

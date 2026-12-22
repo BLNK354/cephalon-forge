@@ -34,3 +34,6 @@ export const KDRIVE_CALCULATION_VERSION = "0.1.0";
 
 /** Amp builds (V0.6 step 17): parts, energy, damage numbers and Amp arcanes. */
 export const AMP_CALCULATION_VERSION = "0.1.0";
+
+/** Railjack builds (V0.6 step 18): the Plexus, components, stats and armament damage. */
+export const RAILJACK_CALCULATION_VERSION = "0.1.0";

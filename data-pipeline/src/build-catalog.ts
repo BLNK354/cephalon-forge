@@ -18,6 +18,12 @@ import {
   normalizeFocusSchools,
   normalizeOperatorArcanes,
 } from "./normalize/operator";
+import {
+  normalizePlexusMods,
+  normalizeRailjackArmaments,
+  railjackItems,
+} from "./normalize/railjack";
+import { railjackComponents } from "./authored/railjack";
 import { normalizeWarframes } from "./normalize/warframes";
 import { normalizeWeaponMods } from "./normalize/weapon-mods";
 import { normalizeWeapons } from "./normalize/weapons";
@@ -44,12 +50,18 @@ export interface RawSources {
   archwings?: unknown;
   /** Misc.json, for its K-Drive and Amp parts. */
   misc?: unknown;
+  /** Railjack.json: the turrets. */
+  railjack?: unknown;
   /** The wiki's Lua tables, as text. */
   wiki?: {
     weapons: string[];
     mods: string | null;
     companions?: string | null;
+    /** Module:Weapons/data/railjack: ordnance and the Tunguska Cannon. */
+    railjack?: string | null;
   };
+  /** The wiki's dataset name, for records written from it. */
+  wikiDataset?: string;
   /**
    * Add the hand-written Kitguns and Zaws (authored/modular-weapons.ts). On unless false:
    * synthetic fixtures turn it off, since their made-up weapons have no Zaw parts to match.
@@ -70,6 +82,10 @@ export function buildCatalog(
   const rawCompanions = z.array(RawCompanionSchema).parse(raw.companions ?? []);
   const rawArchwings = z.array(RawArchwingSchema).parse(raw.archwings ?? []);
   const rawMisc = z.array(RawMiscItemSchema).parse(raw.misc ?? []);
+  const rawRailjack = z.array(RawWeaponSchema).parse(raw.railjack ?? []);
+  const wikiDataset = raw.wikiDataset ?? "warframe-wiki";
+  // Synthetic fixtures have no Railjack at all.
+  const hasRailjack = rawRailjack.length > 0;
   const wiki = raw.wiki ? readWiki(raw.wiki, log) : EMPTY_WIKI;
 
   const { warframes, abilities, excluded } = normalizeWarframes(rawWarframes, dataset, log);
@@ -118,6 +134,18 @@ export function buildCatalog(
     ampParts: normalizeAmpParts(rawMisc, dataset, log),
     operatorArcanes: normalizeOperatorArcanes(rawArcanes, dataset, log),
     focusSchools: normalizeFocusSchools(rawMods, dataset, log),
+    railjacks: hasRailjack ? railjackItems(wikiDataset) : [],
+    railjackComponents: hasRailjack ? railjackComponents(wikiDataset) : [],
+    railjackArmaments: hasRailjack
+      ? normalizeRailjackArmaments(
+          rawRailjack,
+          raw.wiki?.railjack ?? null,
+          dataset,
+          wikiDataset,
+          log,
+        )
+      : [],
+    plexusMods: hasRailjack ? normalizePlexusMods(rawMods, dataset, log) : [],
   };
   checkCatalog(catalog, log);
   return {

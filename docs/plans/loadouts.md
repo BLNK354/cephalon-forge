@@ -1,8 +1,7 @@
 # Plan: all equipment and loadouts (V0.6)
 
-Status: in progress. Phases A (weapons), B (companions), C (loadouts), D (Archwing and
-Necramechs) and E (Kitguns and Zaws) done; in phase F, steps 16 (K-Drives) and 17 (Operator
-and Drifter) are done and step 18 (Railjack) is next.
+Status: done. Phases A (weapons), B (companions), C (loadouts), D (Archwing and Necramechs), E
+(Kitguns and Zaws) and F (K-Drives, Operator and Drifter, Railjack) are all done.
 
 ## The idea
 
@@ -424,6 +423,12 @@ build of its own: its gear is the Operator's.
 - Decide in this step whether a build maker is worth it. Railjack's mechanics are the least covered
   by the source.
 
+Done. Release v12 has the Railjack, its 52 components, 154 armaments and 49 Plexus mods. The
+builder counts plain Plexus bonuses, typed-in component rolls and armament damage, and lists
+conditional mods as text. Decision: no build maker, since most Plexus mods only work under a
+condition and every house component rolls its own stats. Railjack builds go in a loadout's new
+Railjack piece; the loadout maker skips it.
+
 ### At the end of every phase
 
 Update the README milestones, `ARCHITECTURE.md`, `DATA_SOURCES.md` (new files and anything written
@@ -443,7 +448,7 @@ changes to V0.6.
 | Kitguns, Zaws                           | yes     | yes, once part stats are verified    |
 | Operator amps                           | yes     | yes (Phase F)                        |
 | K-Drives                                | yes     | no: no fair score for tricks         |
-| Railjack                                | yes     | decided in step 18                   |
+| Railjack                                | yes     | no: conditional mods, rolled parts   |
 
 ## Still not planned
 

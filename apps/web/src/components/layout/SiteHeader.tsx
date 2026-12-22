@@ -56,6 +56,12 @@ export function SiteHeader() {
             Operator
           </Link>
           <Link
+            href="/builder/railjack/railjack"
+            className="text-sm text-slate-300 hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+          >
+            Railjack
+          </Link>
+          <Link
             href="/builder"
             className="text-sm text-slate-300 hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
           >

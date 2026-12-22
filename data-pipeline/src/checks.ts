@@ -18,6 +18,17 @@ import {
   KDrivePartListSchema,
   AmpPartListSchema,
   FocusSchoolListSchema,
+  PlexusModListSchema,
+  RailjackArmamentListSchema,
+  RailjackComponentListSchema,
+  RailjackListSchema,
+  RAILJACK_COMPONENT_KINDS,
+  RAILJACK_COMPONENT_STATS,
+  PLEXUS_ABILITY_TYPES,
+  type PlexusMod,
+  type Railjack,
+  type RailjackArmament,
+  type RailjackComponent,
   OperatorArcaneListSchema,
   KDRIVE_PART_KINDS,
   NecramechModListSchema,
@@ -77,6 +88,10 @@ export interface Catalog {
   ampParts: AmpPart[];
   operatorArcanes: OperatorArcane[];
   focusSchools: FocusSchool[];
+  railjacks: Railjack[];
+  railjackComponents: RailjackComponent[];
+  railjackArmaments: RailjackArmament[];
+  plexusMods: PlexusMod[];
 }
 
 /** Schema, duplicate, reference and vocabulary checks on a normalized catalog. */
@@ -104,6 +119,10 @@ export function checkCatalog(catalog: Catalog, log: IssueLog): void {
     ["ampParts", AmpPartListSchema.safeParse(catalog.ampParts)],
     ["operatorArcanes", OperatorArcaneListSchema.safeParse(catalog.operatorArcanes)],
     ["focusSchools", FocusSchoolListSchema.safeParse(catalog.focusSchools)],
+    ["railjacks", RailjackListSchema.safeParse(catalog.railjacks)],
+    ["railjackComponents", RailjackComponentListSchema.safeParse(catalog.railjackComponents)],
+    ["railjackArmaments", RailjackArmamentListSchema.safeParse(catalog.railjackArmaments)],
+    ["plexusMods", PlexusModListSchema.safeParse(catalog.plexusMods)],
   ] as const;
   for (const [name, result] of schemaChecks) {
     if (!result.success) {
@@ -166,6 +185,7 @@ export function checkCatalog(catalog: Catalog, log: IssueLog): void {
     }
   }
   checkOperator(catalog, log);
+  checkRailjack(catalog, log);
 
   for (const s of catalog.shards) {
     if (new Set(s.effects.map((e) => e.id)).size !== s.effects.length) {
@@ -362,6 +382,49 @@ function checkCompanions(catalog: Catalog, log: IssueLog): void {
     }
     if (!catalog.companions.some((c) => companionModFits(m, c))) {
       log.warn("MOD_FITS_NOTHING", `Companion mod ${m.name} (${m.id}) fits no companion`);
+    }
+  }
+}
+
+/**
+ * The Railjack needs every component kind at every Mk with the stats its kind rolls, pilot and
+ * gunner turrets, ordnance and artillery, and Plexus mods of every group and ability type.
+ */
+function checkRailjack(catalog: Catalog, log: IssueLog): void {
+  // Synthetic fixtures have no Railjack at all.
+  if (catalog.railjacks.length === 0) return;
+  for (const kind of RAILJACK_COMPONENT_KINDS) {
+    for (let mark = 0; mark <= 3; mark++) {
+      const sigma = catalog.railjackComponents.find(
+        (c) => c.kind === kind && c.mark === mark && c.house === "sigma",
+      );
+      if (!sigma) log.error("MISSING_REFERENCE", `No Sigma ${kind} Mk ${mark}`);
+    }
+  }
+  for (const c of catalog.railjackComponents) {
+    const want = [...RAILJACK_COMPONENT_STATS[c.kind]].sort().join(",");
+    if (Object.keys(c.stats).sort().join(",") !== want) {
+      log.error("MISSING_FIELD", `${c.name}: stats should be ${want}`);
+    }
+  }
+  for (const slot of ["turret", "ordnance", "artillery"] as const) {
+    if (!catalog.railjackArmaments.some((a) => a.slot === slot)) {
+      log.error("MISSING_REFERENCE", `No Railjack ${slot} in the catalog`);
+    }
+  }
+  for (const a of catalog.railjackArmaments) {
+    if (Object.keys(a.damage).length === 0) log.error("MISSING_FIELD", `${a.name} has no damage`);
+  }
+  for (const group of ["integrated", "aura"] as const) {
+    if (!catalog.plexusMods.some((m) => m.group === group)) {
+      log.error("MISSING_REFERENCE", `No ${group} Plexus mods`);
+    }
+  }
+  for (const group of ["battle", "tactical"] as const) {
+    for (const type of PLEXUS_ABILITY_TYPES) {
+      if (!catalog.plexusMods.some((m) => m.group === group && m.abilityType === type)) {
+        log.error("MISSING_REFERENCE", `No ${type} ${group} Plexus mods`);
+      }
     }
   }
 }

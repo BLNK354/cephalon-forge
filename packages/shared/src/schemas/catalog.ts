@@ -750,6 +750,106 @@ export const FocusSchoolSchema = z.object({
   source: SourceRefSchema,
 });
 
+/**
+ * Plexus mods (V0.6 step 18). Integrated mods use the Plexus's capacity and the aura adds to it;
+ * Battle and Tactical mods use none, and the Plexus takes one Defensive, one Offensive and one
+ * Super of each.
+ */
+export const PLEXUS_GROUPS = ["integrated", "aura", "battle", "tactical"] as const;
+export const PLEXUS_ABILITY_TYPES = ["defensive", "offensive", "super"] as const;
+
+export const PlexusModSchema = ModSchema.omit({ compatibility: true }).extend({
+  group: z.enum(PLEXUS_GROUPS),
+  /** Battle and Tactical mods only. */
+  abilityType: z.enum(PLEXUS_ABILITY_TYPES).nullable(),
+});
+
+/** Sigma parts are researched in the Dojo; the houses' come from wreckage with random stats. */
+export const RAILJACK_HOUSES = ["sigma", "lavan", "vidar", "zetki"] as const;
+export const RAILJACK_COMPONENT_KINDS = ["shieldArray", "engines", "plating", "reactor"] as const;
+
+/**
+ * The stats each component kind rolls. Shield recharge is a fraction of max shields a second;
+ * the delay reduction is seconds off the Railjack's 5 s; engine boost adds to its 1.25×; reactor
+ * stats are fractions (+40% = 0.4).
+ */
+export const RAILJACK_COMPONENT_STATS = {
+  shieldArray: ["shieldCapacity", "shieldRecharge", "shieldRechargeDelayReduction"],
+  engines: ["engineSpeed", "engineBoost"],
+  plating: ["hull", "armor"],
+  reactor: ["abilityStrength", "abilityDuration", "abilityRange"],
+} as const;
+
+export const RailjackStatRangeSchema = z
+  .object({ min: z.number().nonnegative(), max: z.number().nonnegative() })
+  .refine((r) => r.max >= r.min, "max below min");
+
+/**
+ * A kind of component (Lavan Shield Array Mk III…), with the range each stat rolls in. Sigma
+ * stats are fixed (min = max); Mk 0 is the Railjack's own, before any is installed.
+ */
+export const RailjackComponentSchema = z.object({
+  id: Id,
+  name: z.string().min(1),
+  kind: z.enum(RAILJACK_COMPONENT_KINDS),
+  house: z.enum(RAILJACK_HOUSES),
+  mark: z.number().int().min(0).max(3),
+  stats: z.record(z.string(), RailjackStatRangeSchema),
+  wikiUrl: z.url().nullable(),
+  source: SourceRefSchema,
+});
+
+/** The Railjack itself: what components and mods start from. */
+export const RailjackSchema = z.object({
+  id: Id,
+  name: z.string().min(1),
+  description: z.string(),
+  baseStats: z.object({
+    /** Seconds before shields recharge, before a Shield Array's reduction. */
+    shieldRechargeDelay: z.number().positive(),
+    /** m/s, before Engines. */
+    speed: z.number().positive(),
+    /** Before Engines; speed while boosting is speed times this. */
+    boostMultiplier: z.number().positive(),
+    forgeCapacity: z.number().positive(),
+  }),
+  /** The Plexus's pre-installed polarities, on its first integrated slots. */
+  plexusPolarities: z.array(PolaritySchema),
+  wikiUrl: z.url().nullable(),
+  source: SourceRefSchema,
+});
+
+/** Turrets (pilot and gunner), ordnance, and the forward artillery (the Tunguska Cannon). */
+export const RAILJACK_ARMAMENT_SLOTS = ["turret", "ordnance", "artillery"] as const;
+
+export const RailjackArmamentSchema = z.object({
+  id: Id,
+  name: z.string().min(1),
+  slot: z.enum(RAILJACK_ARMAMENT_SLOTS),
+  /** Carcinnox, Photor, Tycho Seeker… */
+  family: z.string().min(1),
+  house: z.enum(RAILJACK_HOUSES),
+  /** 0 for the Railjack's own (no Mk), then Mk I to Mk IV. */
+  mark: z.number().int().min(0).max(4),
+  description: z.string(),
+  trigger: z.string().min(1),
+  /** Shots per second. */
+  fireRate: z.number().positive(),
+  /** Seconds to charge a shot (the Tunguska Cannon). */
+  chargeTime: z.number().positive().nullable(),
+  multishot: z.number().positive(),
+  damage: DamageSchema,
+  criticalChance: z.number().nonnegative(),
+  criticalMultiplier: z.number().positive(),
+  statusChance: z.number().nonnegative(),
+  /** Munitions (ordnance) or Dome Charges (artillery). Null for turrets, which overheat. */
+  ammo: z.number().int().positive().nullable(),
+  /** Seconds. */
+  reloadTime: z.number().positive().nullable(),
+  wikiUrl: z.url().nullable(),
+  source: SourceRefSchema,
+});
+
 export type Polarity = z.infer<typeof PolaritySchema>;
 export type WarframeVariant = z.infer<typeof WarframeVariantSchema>;
 export type Warframe = z.infer<typeof WarframeSchema>;
@@ -804,6 +904,15 @@ export type FocusSchoolId = (typeof FOCUS_SCHOOLS)[number];
 export type FocusNodeGroup = (typeof FOCUS_NODE_GROUPS)[number];
 export type FocusNode = z.infer<typeof FocusNodeSchema>;
 export type FocusSchool = z.infer<typeof FocusSchoolSchema>;
+export type PlexusGroup = (typeof PLEXUS_GROUPS)[number];
+export type PlexusAbilityType = (typeof PLEXUS_ABILITY_TYPES)[number];
+export type PlexusMod = z.infer<typeof PlexusModSchema>;
+export type RailjackHouse = (typeof RAILJACK_HOUSES)[number];
+export type RailjackComponentKind = (typeof RAILJACK_COMPONENT_KINDS)[number];
+export type RailjackComponent = z.infer<typeof RailjackComponentSchema>;
+export type Railjack = z.infer<typeof RailjackSchema>;
+export type RailjackArmamentSlot = (typeof RAILJACK_ARMAMENT_SLOTS)[number];
+export type RailjackArmament = z.infer<typeof RailjackArmamentSchema>;
 
 /** Whether a weapon swings (melee, arch-melee) rather than shoots. */
 export function isMeleeSlot(slot: WeaponSlot): boolean {
@@ -888,3 +997,7 @@ export const KDriveModListSchema = z.array(KDriveModSchema);
 export const AmpPartListSchema = z.array(AmpPartSchema);
 export const OperatorArcaneListSchema = z.array(OperatorArcaneSchema);
 export const FocusSchoolListSchema = z.array(FocusSchoolSchema);
+export const PlexusModListSchema = z.array(PlexusModSchema);
+export const RailjackListSchema = z.array(RailjackSchema);
+export const RailjackComponentListSchema = z.array(RailjackComponentSchema);
+export const RailjackArmamentListSchema = z.array(RailjackArmamentSchema);

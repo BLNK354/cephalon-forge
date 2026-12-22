@@ -1,0 +1,534 @@
+[
+  {
+    "id": "adlet-core",
+    "name": "Adlet Core",
+    "modular": "hound",
+    "part": "core",
+    "description": "",
+    "baseStats": {
+      "health": 350,
+      "shield": 450,
+      "armor": 350
+    },
+    "statBonus": {
+      "health": 0,
+      "shield": 0,
+      "armor": 0
+    },
+    "polarity": null,
+    "preceptModId": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Hound_(Companion)",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartBodyA"
+    }
+  },
+  {
+    "id": "aegron-gyro",
+    "name": "Aegron Gyro",
+    "modular": "moa",
+    "part": "gyro",
+    "description": "",
+    "baseStats": null,
+    "statBonus": {
+      "health": -0.025,
+      "shield": 0.025,
+      "armor": 0.05
+    },
+    "polarity": null,
+    "preceptModId": null,
+    "wikiUrl": "https://wiki.warframe.com/w/MOA_(Companion)",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetPayloadAegron"
+    }
+  },
+  {
+    "id": "alcrom-core",
+    "name": "Alcrom Core",
+    "modular": "moa",
+    "part": "core",
+    "description": "",
+    "baseStats": null,
+    "statBonus": {
+      "health": 0.05,
+      "shield": 0.05,
+      "armor": 0.05
+    },
+    "polarity": null,
+    "preceptModId": null,
+    "wikiUrl": "https://wiki.warframe.com/w/MOA_(Companion)",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetEngineArcotek"
+    }
+  },
+  {
+    "id": "atheca-gyro",
+    "name": "Atheca Gyro",
+    "modular": "moa",
+    "part": "gyro",
+    "description": "",
+    "baseStats": null,
+    "statBonus": {
+      "health": 0.1,
+      "shield": -0.025,
+      "armor": -0.025
+    },
+    "polarity": null,
+    "preceptModId": null,
+    "wikiUrl": "https://wiki.warframe.com/w/MOA_(Companion)",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetPayloadThermocor"
+    }
+  },
+  {
+    "id": "cela-bracket",
+    "name": "Cela Bracket",
+    "modular": "hound",
+    "part": "bracket",
+    "description": "",
+    "baseStats": null,
+    "statBonus": {
+      "health": 0.1,
+      "shield": 0.15,
+      "armor": -0.05
+    },
+    "polarity": null,
+    "preceptModId": "reflex-denial",
+    "wikiUrl": "https://wiki.warframe.com/w/Hound_(Companion)",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartLegsA"
+    }
+  },
+  {
+    "id": "drex-core",
+    "name": "Drex Core",
+    "modular": "moa",
+    "part": "core",
+    "description": "",
+    "baseStats": null,
+    "statBonus": {
+      "health": 0.05,
+      "shield": 0.075,
+      "armor": 0.025
+    },
+    "polarity": null,
+    "preceptModId": null,
+    "wikiUrl": "https://wiki.warframe.com/w/MOA_(Companion)",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetEngineThricore"
+    }
+  },
+  {
+    "id": "drimper-bracket",
+    "name": "Drimper Bracket",
+    "modular": "moa",
+    "part": "bracket",
+    "description": "",
+    "baseStats": null,
+    "statBonus": {
+      "health": 0,
+      "shield": 0,
+      "armor": 0
+    },
+    "polarity": null,
+    "preceptModId": null,
+    "wikiUrl": "https://wiki.warframe.com/w/MOA_(Companion)",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetLegA"
+    }
+  },
+  {
+    "id": "frak-stabilizer",
+    "name": "Frak Stabilizer",
+    "modular": "hound",
+    "part": "stabilizer",
+    "description": "",
+    "baseStats": null,
+    "statBonus": {
+      "health": 0,
+      "shield": 0,
+      "armor": 0
+    },
+    "polarity": "vazarin",
+    "preceptModId": "focused-prospectus",
+    "wikiUrl": "https://wiki.warframe.com/w/Hound_(Companion)",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartTailC"
+    }
+  },
+  {
+    "id": "garmr-core",
+    "name": "Garmr Core",
+    "modular": "hound",
+    "part": "core",
+    "description": "",
+    "baseStats": {
+      "health": 350,
+      "shield": 350,
+      "armor": 450
+    },
+    "statBonus": {
+      "health": 0,
+      "shield": 0,
+      "armor": 0
+    },
+    "polarity": null,
+    "preceptModId": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Hound_(Companion)",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartBodyB"
+    }
+  },
+  {
+    "id": "gauth-bracket",
+    "name": "Gauth Bracket",
+    "modular": "moa",
+    "part": "bracket",
+    "description": "",
+    "baseStats": null,
+    "statBonus": {
+      "health": 0,
+      "shield": 0,
+      "armor": 0
+    },
+    "polarity": "naramon",
+    "preceptModId": null,
+    "wikiUrl": "https://wiki.warframe.com/w/MOA_(Companion)",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetLegD"
+    }
+  },
+  {
+    "id": "harpen-gyro",
+    "name": "Harpen Gyro",
+    "modular": "moa",
+    "part": "gyro",
+    "description": "",
+    "baseStats": null,
+    "statBonus": {
+      "health": 0.025,
+      "shield": 0.05,
+      "armor": -0.025
+    },
+    "polarity": null,
+    "preceptModId": null,
+    "wikiUrl": "https://wiki.warframe.com/w/MOA_(Companion)",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetPayloadDarta"
+    }
+  },
+  {
+    "id": "hextra-gyro",
+    "name": "Hextra Gyro",
+    "modular": "moa",
+    "part": "gyro",
+    "description": "",
+    "baseStats": null,
+    "statBonus": {
+      "health": 0.05,
+      "shield": 0.025,
+      "armor": -0.025
+    },
+    "polarity": null,
+    "preceptModId": null,
+    "wikiUrl": "https://wiki.warframe.com/w/MOA_(Companion)",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetPayloadHextra"
+    }
+  },
+  {
+    "id": "hinta-stabilizer",
+    "name": "Hinta Stabilizer",
+    "modular": "hound",
+    "part": "stabilizer",
+    "description": "",
+    "baseStats": null,
+    "statBonus": {
+      "health": 0,
+      "shield": 0,
+      "armor": 0
+    },
+    "polarity": "madurai",
+    "preceptModId": "synergized-prospectus",
+    "wikiUrl": "https://wiki.warframe.com/w/Hound_(Companion)",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartTailB"
+    }
+  },
+  {
+    "id": "hona-bracket",
+    "name": "Hona Bracket",
+    "modular": "moa",
+    "part": "bracket",
+    "description": "",
+    "baseStats": null,
+    "statBonus": {
+      "health": 0,
+      "shield": 0,
+      "armor": 0
+    },
+    "polarity": "naramon",
+    "preceptModId": null,
+    "wikiUrl": "https://wiki.warframe.com/w/MOA_(Companion)",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetLegMelee"
+    }
+  },
+  {
+    "id": "jonsin-bracket",
+    "name": "Jonsin Bracket",
+    "modular": "moa",
+    "part": "bracket",
+    "description": "",
+    "baseStats": null,
+    "statBonus": {
+      "health": 0,
+      "shield": 0,
+      "armor": 0
+    },
+    "polarity": "madurai",
+    "preceptModId": null,
+    "wikiUrl": "https://wiki.warframe.com/w/MOA_(Companion)",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetLegC"
+    }
+  },
+  {
+    "id": "krisys-core",
+    "name": "Krisys Core",
+    "modular": "moa",
+    "part": "core",
+    "description": "",
+    "baseStats": null,
+    "statBonus": {
+      "health": 0.05,
+      "shield": 0.025,
+      "armor": 0.075
+    },
+    "polarity": null,
+    "preceptModId": null,
+    "wikiUrl": "https://wiki.warframe.com/w/MOA_(Companion)",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetEngineKrisys"
+    }
+  },
+  {
+    "id": "lehan-core",
+    "name": "Lehan Core",
+    "modular": "moa",
+    "part": "core",
+    "description": "",
+    "baseStats": null,
+    "statBonus": {
+      "health": 0.075,
+      "shield": 0,
+      "armor": 0.075
+    },
+    "polarity": null,
+    "preceptModId": null,
+    "wikiUrl": "https://wiki.warframe.com/w/MOA_(Companion)",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MeleeMoaPetEngine"
+    }
+  },
+  {
+    "id": "munit-gyro",
+    "name": "Munit Gyro",
+    "modular": "moa",
+    "part": "gyro",
+    "description": "",
+    "baseStats": null,
+    "statBonus": {
+      "health": 0.05,
+      "shield": -0.025,
+      "armor": 0.025
+    },
+    "polarity": null,
+    "preceptModId": null,
+    "wikiUrl": "https://wiki.warframe.com/w/MOA_(Companion)",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetPayloadMunitron"
+    }
+  },
+  {
+    "id": "phazor-gyro",
+    "name": "Phazor Gyro",
+    "modular": "moa",
+    "part": "gyro",
+    "description": "",
+    "baseStats": null,
+    "statBonus": {
+      "health": -0.025,
+      "shield": 0.05,
+      "armor": 0.025
+    },
+    "polarity": null,
+    "preceptModId": null,
+    "wikiUrl": "https://wiki.warframe.com/w/MOA_(Companion)",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetPayloadTazron"
+    }
+  },
+  {
+    "id": "raiju-core",
+    "name": "Raiju Core",
+    "modular": "hound",
+    "part": "core",
+    "description": "",
+    "baseStats": {
+      "health": 450,
+      "shield": 350,
+      "armor": 350
+    },
+    "statBonus": {
+      "health": 0,
+      "shield": 0,
+      "armor": 0
+    },
+    "polarity": null,
+    "preceptModId": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Hound_(Companion)",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartBodyC"
+    }
+  },
+  {
+    "id": "tian-bracket",
+    "name": "Tian Bracket",
+    "modular": "moa",
+    "part": "bracket",
+    "description": "",
+    "baseStats": null,
+    "statBonus": {
+      "health": 0,
+      "shield": 0,
+      "armor": 0
+    },
+    "polarity": "vazarin",
+    "preceptModId": null,
+    "wikiUrl": "https://wiki.warframe.com/w/MOA_(Companion)",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetLegB"
+    }
+  },
+  {
+    "id": "trux-gyro",
+    "name": "Trux Gyro",
+    "modular": "moa",
+    "part": "gyro",
+    "description": "",
+    "baseStats": null,
+    "statBonus": {
+      "health": 0.025,
+      "shield": -0.025,
+      "armor": 0.05
+    },
+    "polarity": null,
+    "preceptModId": null,
+    "wikiUrl": "https://wiki.warframe.com/w/MOA_(Companion)",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MoaPetPayloadCryoxion"
+    }
+  },
+  {
+    "id": "tyli-gyro",
+    "name": "Tyli Gyro",
+    "modular": "moa",
+    "part": "gyro",
+    "description": "",
+    "baseStats": null,
+    "statBonus": {
+      "health": 0.05,
+      "shield": -0.05,
+      "armor": 0.05
+    },
+    "polarity": null,
+    "preceptModId": null,
+    "wikiUrl": "https://wiki.warframe.com/w/MOA_(Companion)",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/MoaPets/MoaPetParts/MeleeMoaPetPayload"
+    }
+  },
+  {
+    "id": "urga-bracket",
+    "name": "Urga Bracket",
+    "modular": "hound",
+    "part": "bracket",
+    "description": "",
+    "baseStats": null,
+    "statBonus": {
+      "health": 0.15,
+      "shield": -0.05,
+      "armor": 0.1
+    },
+    "polarity": null,
+    "preceptModId": "diversified-denial",
+    "wikiUrl": "https://wiki.warframe.com/w/Hound_(Companion)",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartLegsB"
+    }
+  },
+  {
+    "id": "wanz-stabilizer",
+    "name": "Wanz Stabilizer",
+    "modular": "hound",
+    "part": "stabilizer",
+    "description": "",
+    "baseStats": null,
+    "statBonus": {
+      "health": 0,
+      "shield": 0,
+      "armor": 0
+    },
+    "polarity": "naramon",
+    "preceptModId": "aerial-prospectus",
+    "wikiUrl": "https://wiki.warframe.com/w/Hound_(Companion)",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartTailA"
+    }
+  },
+  {
+    "id": "zubb-bracket",
+    "name": "Zubb Bracket",
+    "modular": "hound",
+    "part": "bracket",
+    "description": "",
+    "baseStats": null,
+    "statBonus": {
+      "health": -0.05,
+      "shield": 0.1,
+      "armor": 0.15
+    },
+    "polarity": null,
+    "preceptModId": "evasive-denial",
+    "wikiUrl": "https://wiki.warframe.com/w/Hound_(Companion)",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Friendly/Pets/ZanukaPets/ZanukaPetParts/ZanukaPetPartLegsC"
+    }
+  }
+]

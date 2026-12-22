@@ -89,7 +89,7 @@ export function renderReport(input: {
     "## Not in this release",
     "",
     "- Machine-readable mod effects and drain-per-rank rules (authored and verified in Milestones C/D).",
-    "- Railjack (V0.6 step 18).",
+    "- Railjack turret heat, house armaments' and Mk III components' random extra traits, Railjack Intrinsics, and Plexus mods' conditional effects (shown as text). Component stats are typed in by the player within the wiki's ranges.",
     "- Operator arcane and Focus node effects as numbers (shown as text). Amp numbers count the brace, Madurai's Amp energy passives and Amp arcanes at full strength.",
     "- K-Drive double jump height (0 at base, so Poppin' Vert's bonus isn't a number) and trick effects.",
     "- Zaw heavy attack, slam and slide numbers (the wiki has none), and Kitgun art (the source has none).",

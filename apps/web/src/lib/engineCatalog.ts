@@ -6,6 +6,7 @@ import type {
   KDriveCatalog,
   LoadoutCatalogs,
   NecramechCatalog,
+  RailjackCatalog,
   WeaponCatalog,
 } from "@cephalon-forge/build-engine";
 import {
@@ -23,6 +24,10 @@ import {
   necramechs,
   kdriveMods,
   kdrives,
+  plexusMods,
+  railjackArmaments,
+  railjackComponents,
+  railjacks,
   shards,
   warframes,
   weaponArcanes,
@@ -77,6 +82,14 @@ export const ampEngineCatalog: AmpCatalog = {
   parts: new Map(ampParts.map((p) => [p.id, p])),
   arcanes: new Map(operatorArcanes.map((a) => [a.id, a])),
   schools: new Map(focusSchools.map((s) => [s.id, s])),
+};
+
+/** The Railjack, its components, armaments and Plexus mods. Small enough to send to browsers. */
+export const railjackEngineCatalog: RailjackCatalog = {
+  railjacks: new Map(railjacks.map((r) => [r.id, r])),
+  mods: new Map(plexusMods.map((m) => [m.id, m])),
+  components: new Map(railjackComponents.map((c) => [c.id, c])),
+  armaments: new Map(railjackArmaments.map((a) => [a.id, a])),
 };
 
 /** Everything a loadout can hold. Server only. */

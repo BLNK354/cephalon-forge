@@ -1,0 +1,23 @@
+[
+  {
+    "id": "railjack",
+    "name": "Railjack",
+    "description": "The Tenno's Sigma Series interceptor. Its components set its hull, armor, shields, speed and Battle ability stats; the Plexus holds your Railjack mods.",
+    "baseStats": {
+      "shieldRechargeDelay": 5,
+      "speed": 150,
+      "boostMultiplier": 1.25,
+      "forgeCapacity": 200
+    },
+    "plexusPolarities": [
+      "vazarin",
+      "madurai",
+      "naramon"
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Railjack",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "/Lotus/Types/Game/CrewShip/Ships/RailJack"
+    }
+  }
+]

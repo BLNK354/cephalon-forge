@@ -88,6 +88,7 @@ const ALICE_BUILDS = {
   necramech: saved("a-nm", "alice", "necramech", "voidrig"),
   kdrive: saved("a-kd", "alice", "k-drive", "bad-baby"),
   operator: saved("a-op", "alice", "amp", "raplak-prism"),
+  railjack: saved("a-rj", "alice", "railjack", "railjack"),
 };
 
 const piece = (b: ReturnType<typeof saved>) => ({
@@ -181,7 +182,7 @@ describe("loadouts", () => {
     await assertFails(getDocs(collection(db("bob"), "loadouts")));
   });
 
-  it("are created with a name and a build id for any of the thirteen pieces", async () => {
+  it("are created with a name and a build id for any of the fourteen pieces", async () => {
     const builds = Object.fromEntries(LOADOUT_SLOTS.map((s) => [s, ALICE_BUILDS[s].id]));
     await assertSucceeds(setDoc(doc(db("alice"), "loadouts/l1"), loadout("l1", "alice")));
     await assertSucceeds(
@@ -198,7 +199,7 @@ describe("loadouts", () => {
       ["x2", loadout("other", "alice")],
       ["x3", loadout("x3", "alice", { name: "   " })],
       ["x4", loadout("x4", "alice", { name: "x".repeat(81) })],
-      ["x5", loadout("x5", "alice", { builds: { railjack: "a-wf" } })],
+      ["x5", loadout("x5", "alice", { builds: { plexus: "a-wf" } })],
       ["x6", loadout("x6", "alice", { builds: { warframe: "" } })],
       ["x7", loadout("x7", "alice", { builds: { warframe: 5 } })],
       ["x8", loadout("x8", "alice", { builds: "a-wf" })],
@@ -274,8 +275,8 @@ describe("shared loadouts", () => {
       Object.fromEntries(
         slots.map((slot) => [slot, { ...piece(ALICE_BUILDS[slot]), configuration: full }]),
       );
-    // All thirteen: six in the loadout; the heavy weapon, vehicle and Operator pieces in
-    // more/pieces. That's the most reads one batch makes: eighteen of the twenty rules allow.
+    // All fourteen: six in the loadout; the heavy weapon, vehicle, Operator and Railjack pieces
+    // in more/pieces. That's the most reads one batch makes: nineteen of the twenty rules allow.
     await assertSucceeds(
       share(db("alice"), "a-old", "alice", { pieces: pieces(LOADOUT_MAIN_SLOTS) }, true, {
         pieces: pieces(LOADOUT_MORE_SLOTS),

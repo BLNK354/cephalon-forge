@@ -464,6 +464,72 @@ describe("companion builds", () => {
     await assertSucceeds(create({}));
   });
 
+  it("saves a Railjack build with its components and armaments, but no arcanes, Riven or credit", async () => {
+    const component = (componentId: string, values: number[]) => ({ componentId, values });
+    const railjack = {
+      components: {
+        shieldArray: component("lavan-shield-array-mk-3", [1800, 0.2, 2]),
+        engines: component("vidar-engines-mk-3", [55, 0.15]),
+        plating: component("zetki-plating-mk-3", [4500, 2800]),
+        reactor: component("sigma-reactor-mk-3", [0.15, 0.15, 0.15]),
+      },
+      armaments: { pilot: "zetki-carcinnox-mk-iv", gunner: null, ordnance: "tycho-seeker-mk-iii" },
+    };
+    const slots = [{ slotId: "mod-2", modId: "hyperstrike", rank: 5 }];
+    const railjackBuild = (overrides: Record<string, unknown> = {}) =>
+      companionBuild("alice", "rj", {
+        name: "Turret boat",
+        kind: "railjack",
+        itemId: "railjack",
+        configuration: config({ slots, railjack }),
+        ...overrides,
+      });
+    const ref = doc(db("alice"), "builds/rj");
+    await assertSucceeds(setDoc(ref, railjackBuild()));
+    await assertFails(updateDoc(ref, { kind: "archwing", updatedAt: serverTimestamp() }));
+    // A new document each time, so each refusal is about the field, not overwriting.
+    const create = (overrides: Record<string, unknown>) =>
+      setDoc(doc(db("alice"), "builds/rj-x"), railjackBuild({ id: "rj-x", ...overrides }));
+    const { shieldArray, engines, plating } = railjack.components;
+    const threeParts = { shieldArray, engines, plating };
+    // A missing component, too many stats, an odd armament slot, a Railjack on another kind of
+    // build, arcanes, a Riven, credit.
+    await assertFails(
+      create({ configuration: config({ railjack: { ...railjack, components: threeParts } }) }),
+    );
+    await assertFails(
+      create({
+        configuration: config({
+          railjack: {
+            ...railjack,
+            components: { ...railjack.components, plating: component("x", [1, 2, 3, 4]) },
+          },
+        }),
+      }),
+    );
+    await assertFails(
+      create({
+        configuration: config({
+          railjack: { ...railjack, armaments: { ...railjack.armaments, artillery: "tunguska" } },
+        }),
+      }),
+    );
+    await assertFails(create({ kind: "archwing", configuration: config({ railjack }) }));
+    await assertFails(
+      setDoc(
+        doc(db("alice"), "builds/wf-rj"),
+        build("alice", "wf-rj", { configuration: config({ railjack }) }),
+      ),
+    );
+    const arcanes = [{ slotId: "arcane-1", arcaneId: "arcane-grace", rank: 5 }];
+    await assertFails(create({ configuration: config({ railjack, arcanes }) }));
+    const riven = { polarity: "madurai", rank: 8, drain: 18, stats: [{ statId: "x", value: 1 }] };
+    await assertFails(create({ configuration: config({ railjack, riven }) }));
+    await assertFails(create({ basedOn: "shared-1" }));
+    // The same document is fine without them.
+    await assertSucceeds(create({}));
+  });
+
   it("saves a MOA's parts and gilding, and refuses malformed ones", async () => {
     const ref = doc(db("alice"), "builds/moa");
     const modular = {

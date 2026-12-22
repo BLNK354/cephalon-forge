@@ -1,0 +1,2361 @@
+[
+  {
+    "id": "artillery-cheap-shot",
+    "name": "Artillery Cheap Shot",
+    "polarity": "naramon",
+    "rarity": "Rare",
+    "baseDrain": 2,
+    "maxRank": 5,
+    "group": "integrated",
+    "abilityType": null,
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Forward Artillery has a +10% chance to not consume Dome Charges"
+      ],
+      [
+        "Forward Artillery has a +20% chance to not consume Dome Charges"
+      ],
+      [
+        "Forward Artillery has a +30% chance to not consume Dome Charges"
+      ],
+      [
+        "Forward Artillery has a +40% chance to not consume Dome Charges"
+      ],
+      [
+        "Forward Artillery has a +50% chance to not consume Dome Charges"
+      ],
+      [
+        "Forward Artillery has a +60% chance to not consume Dome Charges"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Artillery_Cheap_Shot",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Gunnery/ZektiFreeSuperWeaponAmmo"
+    }
+  },
+  {
+    "id": "battle-forge",
+    "name": "Battle Forge",
+    "polarity": "universal",
+    "rarity": "Uncommon",
+    "baseDrain": 0,
+    "maxRank": 5,
+    "group": "tactical",
+    "abilityType": "super",
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Reduce Forge Cooldown by 30s",
+        "Cooldown: 480s"
+      ],
+      [
+        "Reduce Forge Cooldown by 35s",
+        "Cooldown: 480s"
+      ],
+      [
+        "Reduce Forge Cooldown by 40s",
+        "Cooldown: 480s"
+      ],
+      [
+        "Reduce Forge Cooldown by 60s",
+        "Cooldown: 480s"
+      ],
+      [
+        "Reduce Forge Cooldown by 80s",
+        "Cooldown: 480s"
+      ],
+      [
+        "Reduce Forge Cooldown by 100s",
+        "Cooldown: 480s"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Battle_Forge",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Tactical/CrewShipBattleCraftingAbilityCard"
+    }
+  },
+  {
+    "id": "battle-stations",
+    "name": "Battle Stations",
+    "polarity": "universal",
+    "rarity": "Uncommon",
+    "baseDrain": 0,
+    "maxRank": 5,
+    "group": "tactical",
+    "abilityType": "offensive",
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Boost Turret Damage by 20% for 16s",
+        "Cooldown: 240s"
+      ],
+      [
+        "Boost Turret Damage by 30% for 18s",
+        "Cooldown: 240s"
+      ],
+      [
+        "Boost Turret Damage by 50% for 20s",
+        "Cooldown: 240s"
+      ],
+      [
+        "Boost Turret Damage by 55% for 22s",
+        "Cooldown: 240s"
+      ],
+      [
+        "Boost Turret Damage by 60% for 24s",
+        "Cooldown: 240s"
+      ],
+      [
+        "Boost Turret Damage by 65% for 26s",
+        "Cooldown: 240s"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Battle_Stations",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Tactical/CrewShipQuadDamageAbilityCard"
+    }
+  },
+  {
+    "id": "blackout-pulse",
+    "name": "Blackout Pulse",
+    "polarity": "universal",
+    "rarity": "Rare",
+    "baseDrain": 0,
+    "maxRank": 10,
+    "group": "battle",
+    "abilityType": "defensive",
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Electro-Magnetic Pulse that damages enemies and disables them temporarily."
+      ],
+      [
+        "Electro-Magnetic Pulse that damages enemies and disables them temporarily."
+      ],
+      [
+        "Electro-Magnetic Pulse that damages enemies and disables them temporarily."
+      ],
+      [
+        "Electro-Magnetic Pulse that damages enemies and disables them temporarily."
+      ],
+      [
+        "Electro-Magnetic Pulse that damages enemies and disables them temporarily."
+      ],
+      [
+        "Electro-Magnetic Pulse that damages enemies and disables them temporarily."
+      ],
+      [
+        "Electro-Magnetic Pulse that damages enemies and disables them temporarily."
+      ],
+      [
+        "Electro-Magnetic Pulse that damages enemies and disables them temporarily."
+      ],
+      [
+        "Electro-Magnetic Pulse that damages enemies and disables them temporarily."
+      ],
+      [
+        "Electro-Magnetic Pulse that damages enemies and disables them temporarily."
+      ],
+      [
+        "Electro-Magnetic Pulse that damages enemies and disables them temporarily."
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Blackout_Pulse",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipEMPAbilityCard"
+    }
+  },
+  {
+    "id": "breach-quanta",
+    "name": "Breach Quanta",
+    "polarity": "universal",
+    "rarity": "Common",
+    "baseDrain": 0,
+    "maxRank": 5,
+    "group": "tactical",
+    "abilityType": "defensive",
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Temporarily stall Hull Breach for 20s",
+        "Cooldown: 300s"
+      ],
+      [
+        "Temporarily stall Hull Breach for 25s",
+        "Cooldown: 300s"
+      ],
+      [
+        "Temporarily stall Hull Breach for 30s",
+        "Cooldown: 300s"
+      ],
+      [
+        "Temporarily stall Hull Breach for 35s",
+        "Cooldown: 300s"
+      ],
+      [
+        "Temporarily stall Hull Breach for 40s",
+        "Cooldown: 300s"
+      ],
+      [
+        "Temporarily stall Hull Breach for 45s",
+        "Cooldown: 300s"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Breach_Quanta",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Tactical/BreachRepair"
+    }
+  },
+  {
+    "id": "conic-nozzle",
+    "name": "Conic Nozzle",
+    "polarity": "vazarin",
+    "rarity": "Rare",
+    "baseDrain": 6,
+    "maxRank": 5,
+    "group": "integrated",
+    "abilityType": null,
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+4.3% Railjack Speed"
+      ],
+      [
+        "+8.5% Railjack Speed"
+      ],
+      [
+        "+12.8% Railjack Speed"
+      ],
+      [
+        "+17% Railjack Speed"
+      ],
+      [
+        "+21.3% Railjack Speed"
+      ],
+      [
+        "+25.5% Railjack Speed"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Conic_Nozzle",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Piloting/ZektiSpeed"
+    }
+  },
+  {
+    "id": "countermeasures",
+    "name": "Countermeasures",
+    "polarity": "universal",
+    "rarity": "Common",
+    "baseDrain": 0,
+    "maxRank": 3,
+    "group": "battle",
+    "abilityType": "defensive",
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Flares that distract enemy guided projectiles."
+      ],
+      [
+        "Flares that distract enemy guided projectiles."
+      ],
+      [
+        "Flares that distract enemy guided projectiles."
+      ],
+      [
+        "Flares that distract enemy guided projectiles."
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Countermeasures",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipFlaresAbilityCard"
+    }
+  },
+  {
+    "id": "crimson-fugue",
+    "name": "Crimson Fugue",
+    "polarity": "madurai",
+    "rarity": "Rare",
+    "baseDrain": 10,
+    "maxRank": 10,
+    "group": "integrated",
+    "abilityType": null,
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+2.5% Turret Damage per enemy destroyed, for 8s (Maximum 5 stacks)"
+      ],
+      [
+        "+5% Turret Damage per enemy destroyed, for 8s (Maximum 5 stacks)"
+      ],
+      [
+        "+7.5% Turret Damage per enemy destroyed, for 8s (Maximum 5 stacks)"
+      ],
+      [
+        "+10% Turret Damage per enemy destroyed, for 8s (Maximum 5 stacks)"
+      ],
+      [
+        "+12.5% Turret Damage per enemy destroyed, for 8s (Maximum 5 stacks)"
+      ],
+      [
+        "+15% Turret Damage per enemy destroyed, for 8s (Maximum 5 stacks)"
+      ],
+      [
+        "+17.5% Turret Damage per enemy destroyed, for 8s (Maximum 5 stacks)"
+      ],
+      [
+        "+20% Turret Damage per enemy destroyed, for 8s (Maximum 5 stacks)"
+      ],
+      [
+        "+22.5% Turret Damage per enemy destroyed, for 8s (Maximum 5 stacks)"
+      ],
+      [
+        "+25% Turret Damage per enemy destroyed, for 8s (Maximum 5 stacks)"
+      ],
+      [
+        "+27.5% Turret Damage per enemy destroyed, for 8s (Maximum 5 stacks)"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Crimson_Fugue",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Gunnery/LavanDamageOnKill"
+    }
+  },
+  {
+    "id": "cruising-speed",
+    "name": "Cruising Speed",
+    "polarity": "naramon",
+    "rarity": "Uncommon",
+    "baseDrain": 4,
+    "maxRank": 10,
+    "group": "integrated",
+    "abilityType": null,
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+10% Railjack Speed when no enemies within 3000m"
+      ],
+      [
+        "+20% Railjack Speed when no enemies within 3000m"
+      ],
+      [
+        "+30% Railjack Speed when no enemies within 3000m"
+      ],
+      [
+        "+40% Railjack Speed when no enemies within 3000m"
+      ],
+      [
+        "+50% Railjack Speed when no enemies within 3000m"
+      ],
+      [
+        "+60% Railjack Speed when no enemies within 3000m"
+      ],
+      [
+        "+70% Railjack Speed when no enemies within 3000m"
+      ],
+      [
+        "+80% Railjack Speed when no enemies within 3000m"
+      ],
+      [
+        "+90% Railjack Speed when no enemies within 3000m"
+      ],
+      [
+        "+100% Railjack Speed when no enemies within 3000m"
+      ],
+      [
+        "+110% Railjack Speed when no enemies within 3000m"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Cruising_Speed",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Piloting/ZektiNonCombatSpeed"
+    }
+  },
+  {
+    "id": "death-blossom",
+    "name": "Death Blossom",
+    "polarity": "universal",
+    "rarity": "Rare",
+    "baseDrain": 0,
+    "maxRank": 5,
+    "group": "tactical",
+    "abilityType": "offensive",
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Turret Cooldowns removed for 10s",
+        "Cooldown: 300s"
+      ],
+      [
+        "Turret Cooldowns removed for 15s",
+        "Cooldown: 300s"
+      ],
+      [
+        "Turret Cooldowns removed for 17s",
+        "Cooldown: 300s"
+      ],
+      [
+        "Turret Cooldowns removed for 20s",
+        "Cooldown: 300s"
+      ],
+      [
+        "Turret Cooldowns removed for 23s",
+        "Cooldown: 300s"
+      ],
+      [
+        "Turret Cooldowns removed for 25s",
+        "Cooldown: 300s"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Death_Blossom",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Tactical/CrewShipDeathBlossomAbilityCard"
+    }
+  },
+  {
+    "id": "defensive-fire",
+    "name": "Defensive Fire",
+    "polarity": "vazarin",
+    "rarity": "Rare",
+    "baseDrain": 6,
+    "maxRank": 5,
+    "group": "integrated",
+    "abilityType": null,
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+1.5% Maximum Shields per enemy killed for 10s (Maximum 10 stacks)"
+      ],
+      [
+        "+3% Maximum Shields per enemy killed for 10s (Maximum 10 stacks)"
+      ],
+      [
+        "+4.5% Maximum Shields per enemy killed for 10s (Maximum 10 stacks)"
+      ],
+      [
+        "+6% Maximum Shields per enemy killed for 10s (Maximum 10 stacks)"
+      ],
+      [
+        "+7.5% Maximum Shields per enemy killed for 10s (Maximum 10 stacks)"
+      ],
+      [
+        "+9% Maximum Shields per enemy killed for 10s (Maximum 10 stacks)"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Defensive_Fire",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Engineering/LavanMaxShieldOnKill"
+    }
+  },
+  {
+    "id": "fire-suppression",
+    "name": "Fire Suppression",
+    "polarity": "universal",
+    "rarity": "Common",
+    "baseDrain": 0,
+    "maxRank": 5,
+    "group": "tactical",
+    "abilityType": "super",
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Extinguish 1 fire",
+        "Cooldown: 300s"
+      ],
+      [
+        "Extinguish 1 fire",
+        "Cooldown: 290s"
+      ],
+      [
+        "Extinguish 1 fire",
+        "Cooldown: 275s"
+      ],
+      [
+        "Extinguish 1 fire",
+        "Cooldown: 260s"
+      ],
+      [
+        "Extinguish 1 fire",
+        "Cooldown: 245s"
+      ],
+      [
+        "Extinguish 1 fire",
+        "Cooldown: 230s"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Fire_Suppression",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Tactical/FireExtinguish"
+    }
+  },
+  {
+    "id": "flow-burn",
+    "name": "Flow Burn",
+    "polarity": "universal",
+    "rarity": "Uncommon",
+    "baseDrain": 0,
+    "maxRank": 10,
+    "group": "tactical",
+    "abilityType": "super",
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+12% Speed and Boost Speed for 5s",
+        "Cooldown: 240s"
+      ],
+      [
+        "+15% Speed and Boost Speed for 5s",
+        "Cooldown: 240s"
+      ],
+      [
+        "+17% Speed and Boost Speed for 5s",
+        "Cooldown: 240s"
+      ],
+      [
+        "+20% Speed and Boost Speed for 6s",
+        "Cooldown: 240s"
+      ],
+      [
+        "+23% Speed and Boost Speed for 7s",
+        "Cooldown: 240s"
+      ],
+      [
+        "+25% Speed and Boost Speed for 8s",
+        "Cooldown: 240s"
+      ],
+      [
+        "+28% Speed and Boost Speed for 9s",
+        "Cooldown: 240s"
+      ],
+      [
+        "+30% Speed and Boost Speed for 10s",
+        "Cooldown: 240s"
+      ],
+      [
+        "+33% Speed and Boost Speed for 11s",
+        "Cooldown: 240s"
+      ],
+      [
+        "+35% Speed and Boost Speed for 12s",
+        "Cooldown: 240s"
+      ],
+      [
+        "+38% Speed and Boost Speed for 13s",
+        "Cooldown: 240s"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Flow_Burn",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Tactical/CrewShipAfterBurnersAbilityCard"
+    }
+  },
+  {
+    "id": "form-up",
+    "name": "Form Up",
+    "polarity": "universal",
+    "rarity": "Uncommon",
+    "baseDrain": 0,
+    "maxRank": 5,
+    "group": "tactical",
+    "abilityType": "defensive",
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Recall all Crew Members to the Railjack and Heal them for 25%",
+        "Cooldown: 240s"
+      ],
+      [
+        "Recall all Crew Members to the Railjack and Heal them for 35%",
+        "Cooldown: 240s"
+      ],
+      [
+        "Recall all Crew Members to the Railjack and Heal them for 45%",
+        "Cooldown: 240s"
+      ],
+      [
+        "Recall all Crew Members to the Railjack and Heal them for 55%",
+        "Cooldown: 240s"
+      ],
+      [
+        "Recall all Crew Members to the Railjack and Heal them for 65%",
+        "Cooldown: 240s"
+      ],
+      [
+        "Recall all Crew Members to the Railjack and Heal them for 75%",
+        "Cooldown: 240s"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Form_Up",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Tactical/CrewShipMassRecallAbilityCard"
+    }
+  },
+  {
+    "id": "fortifying-fire",
+    "name": "Fortifying Fire",
+    "polarity": "vazarin",
+    "rarity": "Rare",
+    "baseDrain": 6,
+    "maxRank": 5,
+    "group": "integrated",
+    "abilityType": null,
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "ON CRITICAL HIT:",
+        "Replenish 0.5% of Shields"
+      ],
+      [
+        "ON CRITICAL HIT:",
+        "Replenish 1% of Shields"
+      ],
+      [
+        "ON CRITICAL HIT:",
+        "Replenish 1.5% of Shields"
+      ],
+      [
+        "ON CRITICAL HIT:",
+        "Replenish 2% of Shields"
+      ],
+      [
+        "ON CRITICAL HIT:",
+        "Replenish 2.5% of Shields"
+      ],
+      [
+        "ON CRITICAL HIT:",
+        "Replenish 3% of Shields"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Fortifying_Fire",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Engineering/LavanShieldOnCrit"
+    }
+  },
+  {
+    "id": "forward-artillery",
+    "name": "Forward Artillery",
+    "polarity": "madurai",
+    "rarity": "Rare",
+    "baseDrain": 6,
+    "maxRank": 10,
+    "group": "integrated",
+    "abilityType": null,
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+9.1% Forward Artillery Damage"
+      ],
+      [
+        "+18.2% Forward Artillery Damage"
+      ],
+      [
+        "+27.3% Forward Artillery Damage"
+      ],
+      [
+        "+36.4% Forward Artillery Damage"
+      ],
+      [
+        "+45.5% Forward Artillery Damage"
+      ],
+      [
+        "+54.5% Forward Artillery Damage"
+      ],
+      [
+        "+63.6% Forward Artillery Damage"
+      ],
+      [
+        "+72.7% Forward Artillery Damage"
+      ],
+      [
+        "+81.8% Forward Artillery Damage"
+      ],
+      [
+        "+90.9% Forward Artillery Damage"
+      ],
+      [
+        "+100% Forward Artillery Damage"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Forward_Artillery",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Gunnery/ZektiSuperWeaponDamage"
+    }
+  },
+  {
+    "id": "granums-nemesis",
+    "name": "Granum's Nemesis",
+    "polarity": "madurai",
+    "rarity": "Rare",
+    "baseDrain": 4,
+    "maxRank": 5,
+    "group": "integrated",
+    "abilityType": null,
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "x1.05 Turret Damage vs Corpus"
+      ],
+      [
+        "x1.09 Turret Damage vs Corpus"
+      ],
+      [
+        "x1.14 Turret Damage vs Corpus"
+      ],
+      [
+        "x1.18 Turret Damage vs Corpus"
+      ],
+      [
+        "x1.23 Turret Damage vs Corpus"
+      ],
+      [
+        "x1.27 Turret Damage vs Corpus"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Granum's_Nemesis",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Gunnery/VidarCorpusKiller"
+    }
+  },
+  {
+    "id": "hyperstrike",
+    "name": "Hyperstrike",
+    "polarity": "madurai",
+    "rarity": "Common",
+    "baseDrain": 10,
+    "maxRank": 5,
+    "group": "integrated",
+    "abilityType": null,
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+12.5% Turret Damage"
+      ],
+      [
+        "+25% Turret Damage"
+      ],
+      [
+        "+37.5% Turret Damage"
+      ],
+      [
+        "+50% Turret Damage"
+      ],
+      [
+        "+62.5% Turret Damage"
+      ],
+      [
+        "+75% Turret Damage"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Hyperstrike",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Gunnery/VidarGunnerWeaponDamage"
+    }
+  },
+  {
+    "id": "indomitable-matrix",
+    "name": "Indomitable Matrix",
+    "polarity": "naramon",
+    "rarity": "Uncommon",
+    "baseDrain": -2,
+    "maxRank": 5,
+    "group": "aura",
+    "abilityType": null,
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "-2% Breach Chance",
+        "+2% Shield Recharge during Breach",
+        "+30% Armor when below 6% Hull"
+      ],
+      [
+        "-4% Breach Chance",
+        "+5% Shield Recharge during Breach",
+        "+30% Armor when below 12% Hull"
+      ],
+      [
+        "-6% Breach Chance",
+        "+7% Shield Recharge during Breach",
+        "+30% Armor when below 18% Hull"
+      ],
+      [
+        "-8% Breach Chance",
+        "+10% Shield Recharge during Breach",
+        "+30% Armor when below 24% Hull"
+      ],
+      [
+        "-9% Breach Chance",
+        "+12% Shield Recharge during Breach",
+        "+30% Armor when below 29% Hull"
+      ],
+      [
+        "-12% Breach Chance",
+        "+15% Shield Recharge during Breach",
+        "+30% Armor when below 36% Hull"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Indomitable_Matrix",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Piloting/ZektiSiegeMatrixAura"
+    }
+  },
+  {
+    "id": "intruder-stasis",
+    "name": "Intruder Stasis",
+    "polarity": "universal",
+    "rarity": "Uncommon",
+    "baseDrain": 0,
+    "maxRank": 5,
+    "group": "tactical",
+    "abilityType": "defensive",
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Freeze all Enemy Boarding Parties for 10s",
+        "Cooldown: 300s"
+      ],
+      [
+        "Freeze all Enemy Boarding Parties for 15s",
+        "Cooldown: 300s"
+      ],
+      [
+        "Freeze all Enemy Boarding Parties for 20s",
+        "Cooldown: 300s"
+      ],
+      [
+        "Freeze all Enemy Boarding Parties for 25s",
+        "Cooldown: 300s"
+      ],
+      [
+        "Freeze all Enemy Boarding Parties for 30s",
+        "Cooldown: 300s"
+      ],
+      [
+        "Freeze all Enemy Boarding Parties for 35s",
+        "Cooldown: 300s"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Intruder_Stasis",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Tactical/CrewShipStasisAbilityCard"
+    }
+  },
+  {
+    "id": "ion-burn",
+    "name": "Ion Burn",
+    "polarity": "vazarin",
+    "rarity": "Common",
+    "baseDrain": 4,
+    "maxRank": 5,
+    "group": "integrated",
+    "abilityType": null,
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+7.5% Railjack Boost Speed"
+      ],
+      [
+        "+15% Railjack Boost Speed"
+      ],
+      [
+        "+22.5% Railjack Boost Speed"
+      ],
+      [
+        "+30% Railjack Boost Speed"
+      ],
+      [
+        "+37.5% Railjack Boost Speed"
+      ],
+      [
+        "+45% Railjack Boost Speed"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Ion_Burn",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Piloting/ZektiBoostSpeed"
+    }
+  },
+  {
+    "id": "ironclad-matrix",
+    "name": "Ironclad Matrix",
+    "polarity": "vazarin",
+    "rarity": "Uncommon",
+    "baseDrain": -2,
+    "maxRank": 5,
+    "group": "aura",
+    "abilityType": null,
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+3.75% Hull and Armor",
+        "+4.25% Max Shields and Shield Recharge"
+      ],
+      [
+        "+7.5% Hull and Armor",
+        "+8.5% Max Shields and Shield Recharge"
+      ],
+      [
+        "+11.25% Hull and Armor",
+        "+12.75% Max Shields and Shield Recharge"
+      ],
+      [
+        "+15% Hull and Armor",
+        "+17% Max Shields and Shield Recharge"
+      ],
+      [
+        "+18.75% Hull and Armor",
+        "+21.25% Max Shields and Shield Recharge"
+      ],
+      [
+        "+22.5% Hull and Armor",
+        "+25.5% Max Shields and Shield Recharge"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Ironclad_Matrix",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Engineering/VidarDefensiveMatrix"
+    }
+  },
+  {
+    "id": "munitions-vortex",
+    "name": "Munitions Vortex",
+    "polarity": "universal",
+    "rarity": "Uncommon",
+    "baseDrain": 0,
+    "maxRank": 5,
+    "group": "battle",
+    "abilityType": "defensive",
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Vortex that absorbs incoming fire and detonates, releasing damage."
+      ],
+      [
+        "Vortex that absorbs incoming fire and detonates, releasing damage."
+      ],
+      [
+        "Vortex that absorbs incoming fire and detonates, releasing damage."
+      ],
+      [
+        "Vortex that absorbs incoming fire and detonates, releasing damage."
+      ],
+      [
+        "Vortex that absorbs incoming fire and detonates, releasing damage."
+      ],
+      [
+        "Vortex that absorbs incoming fire and detonates, releasing damage."
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Munitions_Vortex",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipAttractorAbilityCard"
+    }
+  },
+  {
+    "id": "onslaught-matrix",
+    "name": "Onslaught Matrix",
+    "polarity": "madurai",
+    "rarity": "Uncommon",
+    "baseDrain": -2,
+    "maxRank": 5,
+    "group": "aura",
+    "abilityType": null,
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+2% Turret Damage while 100% Hull",
+        "20% chance to Reflect 4% Damage while over 80% Shields",
+        "+1% Battle Mod Efficiency"
+      ],
+      [
+        "+5% Turret Damage while 100% Hull",
+        "20% chance to Reflect 8% Damage while over 80% Shields",
+        "+2% Battle Mod Efficiency"
+      ],
+      [
+        "+7% Turret Damage while 100% Hull",
+        "20% chance to Reflect 12% Damage while over 80% Shields",
+        "+3% Battle Mod Efficiency"
+      ],
+      [
+        "+10% Turret Damage while 100% Hull",
+        "20% chance to Reflect 17% Damage while over 80% Shields",
+        "+4% Battle Mod Efficiency"
+      ],
+      [
+        "+12% Turret Damage while 100% Hull",
+        "20% chance to Reflect 21% Damage while over 80% Shields",
+        "+4% Battle Mod Efficiency"
+      ],
+      [
+        "+15% Turret Damage while 100% Hull",
+        "20% chance to Reflect 25% Damage while over 80% Shields",
+        "+6% Battle Mod Efficiency"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Onslaught_Matrix",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Gunnery/VidarOffensiveMatrix"
+    }
+  },
+  {
+    "id": "ordnance-cheap-shot",
+    "name": "Ordnance Cheap Shot",
+    "polarity": "naramon",
+    "rarity": "Rare",
+    "baseDrain": 2,
+    "maxRank": 5,
+    "group": "integrated",
+    "abilityType": null,
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Ordnance weapons have a +10% chance to not consume Munitions"
+      ],
+      [
+        "Ordnance weapons have a +20% chance to not consume Munitions"
+      ],
+      [
+        "Ordnance weapons have a +30% chance to not consume Munitions"
+      ],
+      [
+        "Ordnance weapons have a +40% chance to not consume Munitions"
+      ],
+      [
+        "Ordnance weapons have a +50% chance to not consume Munitions"
+      ],
+      [
+        "Ordnance weapons have a +60% chance to not consume Munitions"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Ordnance_Cheap_Shot",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Gunnery/LavanFreeOrdnanceAmmo"
+    }
+  },
+  {
+    "id": "ordnance-velocity",
+    "name": "Ordnance Velocity",
+    "polarity": "madurai",
+    "rarity": "Rare",
+    "baseDrain": 4,
+    "maxRank": 5,
+    "group": "integrated",
+    "abilityType": null,
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+10% Ordnance Projectile Speed"
+      ],
+      [
+        "+20% Ordnance Projectile Speed"
+      ],
+      [
+        "+30% Ordnance Projectile Speed"
+      ],
+      [
+        "+40% Ordnance Projectile Speed"
+      ],
+      [
+        "+50% Ordnance Projectile Speed"
+      ],
+      [
+        "+60% Ordnance Projectile Speed"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Ordnance_Velocity",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Gunnery/LavanOrdnanceSpeed"
+    }
+  },
+  {
+    "id": "orgone-tuning-matrix",
+    "name": "Orgone Tuning Matrix",
+    "polarity": "naramon",
+    "rarity": "Uncommon",
+    "baseDrain": -2,
+    "maxRank": 5,
+    "group": "aura",
+    "abilityType": null,
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+3.75% Forge Capacity",
+        "-2.5% Forge Cooldown",
+        "+2.5% Elemental Resistance",
+        "+3% Turret Heat Capacity"
+      ],
+      [
+        "+7.5% Forge Capacity",
+        "-5% Forge Cooldown",
+        "+5% Elemental Resistance",
+        "+6% Turret Heat Capacity"
+      ],
+      [
+        "+11.25% Forge Capacity",
+        "-7.5% Forge Cooldown",
+        "+7.5% Elemental Resistance",
+        "+9% Turret Heat Capacity"
+      ],
+      [
+        "+15% Forge Capacity",
+        "-10% Forge Cooldown",
+        "+10% Elemental Resistance",
+        "+12% Turret Heat Capacity"
+      ],
+      [
+        "+18.75% Forge Capacity",
+        "-12.5% Forge Cooldown",
+        "+12.5% Elemental Resistance",
+        "+15% Turret Heat Capacity"
+      ],
+      [
+        "+22.5% Forge Capacity",
+        "-15% Forge Cooldown",
+        "+15% Elemental Resistance",
+        "+18% Turret Heat Capacity"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Orgone_Tuning_Matrix",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Engineering/LavanEngineerMatrix"
+    }
+  },
+  {
+    "id": "overloader",
+    "name": "Overloader",
+    "polarity": "naramon",
+    "rarity": "Common",
+    "baseDrain": 2,
+    "maxRank": 3,
+    "group": "integrated",
+    "abilityType": null,
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+12% Maximum Ordnance Munitions"
+      ],
+      [
+        "+25% Maximum Ordnance Munitions"
+      ],
+      [
+        "+37% Maximum Ordnance Munitions"
+      ],
+      [
+        "+50% Maximum Ordnance Munitions"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Overloader",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Gunnery/LavanMaxOrdnanceMunitions"
+    }
+  },
+  {
+    "id": "particle-ram",
+    "name": "Particle Ram",
+    "polarity": "universal",
+    "rarity": "Rare",
+    "baseDrain": 0,
+    "maxRank": 10,
+    "group": "battle",
+    "abilityType": "offensive",
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Railjack Ram that deals damage to anything it touches when moving forward."
+      ],
+      [
+        "Railjack Ram that deals damage to anything it touches when moving forward."
+      ],
+      [
+        "Railjack Ram that deals damage to anything it touches when moving forward."
+      ],
+      [
+        "Railjack Ram that deals damage to anything it touches when moving forward."
+      ],
+      [
+        "Railjack Ram that deals damage to anything it touches when moving forward."
+      ],
+      [
+        "Railjack Ram that deals damage to anything it touches when moving forward."
+      ],
+      [
+        "Railjack Ram that deals damage to anything it touches when moving forward."
+      ],
+      [
+        "Railjack Ram that deals damage to anything it touches when moving forward."
+      ],
+      [
+        "Railjack Ram that deals damage to anything it touches when moving forward."
+      ],
+      [
+        "Railjack Ram that deals damage to anything it touches when moving forward."
+      ],
+      [
+        "Railjack Ram that deals damage to anything it touches when moving forward."
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Particle_Ram",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipRamAbilityCard"
+    }
+  },
+  {
+    "id": "phoenix-blaze",
+    "name": "Phoenix Blaze",
+    "polarity": "universal",
+    "rarity": "Uncommon",
+    "baseDrain": 0,
+    "maxRank": 10,
+    "group": "battle",
+    "abilityType": "super",
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Wreathes the Railjack in fire, increasing Turret Damage and Speed."
+      ],
+      [
+        "Wreathes the Railjack in fire, increasing Turret Damage and Speed."
+      ],
+      [
+        "Wreathes the Railjack in fire, increasing Turret Damage and Speed."
+      ],
+      [
+        "Wreathes the Railjack in fire, increasing Turret Damage and Speed."
+      ],
+      [
+        "Wreathes the Railjack in fire, increasing Turret Damage and Speed."
+      ],
+      [
+        "Wreathes the Railjack in fire, increasing Turret Damage and Speed."
+      ],
+      [
+        "Wreathes the Railjack in fire, increasing Turret Damage and Speed."
+      ],
+      [
+        "Wreathes the Railjack in fire, increasing Turret Damage and Speed."
+      ],
+      [
+        "Wreathes the Railjack in fire, increasing Turret Damage and Speed."
+      ],
+      [
+        "Wreathes the Railjack in fire, increasing Turret Damage and Speed."
+      ],
+      [
+        "Wreathes the Railjack in fire, increasing Turret Damage and Speed."
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Phoenix_Blaze",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipPhoenixAbilityCard"
+    }
+  },
+  {
+    "id": "predator",
+    "name": "Predator",
+    "polarity": "madurai",
+    "rarity": "Uncommon",
+    "baseDrain": 6,
+    "maxRank": 5,
+    "group": "integrated",
+    "abilityType": null,
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+8.3% Turret Critical Chance"
+      ],
+      [
+        "+16.7% Turret Critical Chance"
+      ],
+      [
+        "+25% Turret Critical Chance"
+      ],
+      [
+        "+33.3% Turret Critical Chance"
+      ],
+      [
+        "+41.7% Turret Critical Chance"
+      ],
+      [
+        "+50% Turret Critical Chance"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Predator",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Gunnery/VidarGunnerWeaponCritChance"
+    }
+  },
+  {
+    "id": "protective-shots",
+    "name": "Protective Shots",
+    "polarity": "madurai",
+    "rarity": "Uncommon",
+    "baseDrain": 2,
+    "maxRank": 5,
+    "group": "integrated",
+    "abilityType": null,
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+5% Turret Damage when Shields are above 75%"
+      ],
+      [
+        "+10% Turret Damage when Shields are above 75%"
+      ],
+      [
+        "+15% Turret Damage when Shields are above 75%"
+      ],
+      [
+        "+20% Turret Damage when Shields are above 75%"
+      ],
+      [
+        "+25% Turret Damage when Shields are above 75%"
+      ],
+      [
+        "+30% Turret Damage when Shields are above 75%"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Protective_Shots",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Gunnery/LavanProtectiveShots"
+    }
+  },
+  {
+    "id": "quicklock",
+    "name": "Quicklock",
+    "polarity": "naramon",
+    "rarity": "Common",
+    "baseDrain": 2,
+    "maxRank": 5,
+    "group": "integrated",
+    "abilityType": null,
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "-12.5% Ordnance Lock-On Time"
+      ],
+      [
+        "-25% Ordnance Lock-On Time"
+      ],
+      [
+        "-37.5% Ordnance Lock-On Time"
+      ],
+      [
+        "-50% Ordnance Lock-On Time"
+      ],
+      [
+        "-62.5% Ordnance Lock-On Time"
+      ],
+      [
+        "-75% Ordnance Lock-On Time"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Quicklock",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Gunnery/LavanFastOrdnanceLock"
+    }
+  },
+  {
+    "id": "raider-matrix",
+    "name": "Raider Matrix",
+    "polarity": "madurai",
+    "rarity": "Uncommon",
+    "baseDrain": -2,
+    "maxRank": 5,
+    "group": "aura",
+    "abilityType": null,
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+2% Archwing Speed and Damage",
+        "+4% Archwing Shield and Armor",
+        "+7% Captured Crewship Speed and Damage"
+      ],
+      [
+        "+5% Archwing Speed and Damage",
+        "+8% Archwing Shield and Armor",
+        "+15% Captured Crewship Speed and Damage"
+      ],
+      [
+        "+7% Archwing Speed and Damage",
+        "+12% Archwing Shield and Armor",
+        "+22% Captured Crewship Speed and Damage"
+      ],
+      [
+        "+10% Archwing Speed and Damage",
+        "+16% Archwing Shield and Armor",
+        "+30% Captured Crewship Speed and Damage"
+      ],
+      [
+        "+12% Archwing Speed and Damage",
+        "+19% Archwing Shield and Armor",
+        "+37% Captured Crewship Speed and Damage"
+      ],
+      [
+        "+15% Archwing Speed and Damage",
+        "+24% Archwing Shield and Armor",
+        "+45% Captured Crewship Speed and Damage"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Raider_Matrix",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Piloting/LavanHijackMatrixAura"
+    }
+  },
+  {
+    "id": "revo-reducer",
+    "name": "Revo Reducer",
+    "polarity": "naramon",
+    "rarity": "Rare",
+    "baseDrain": 2,
+    "maxRank": 5,
+    "group": "integrated",
+    "abilityType": null,
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "-6.8% Omni Revolite Consumption"
+      ],
+      [
+        "-13.5% Omni Revolite Consumption"
+      ],
+      [
+        "-20.3% Omni Revolite Consumption"
+      ],
+      [
+        "-27% Omni Revolite Consumption"
+      ],
+      [
+        "-33.8% Omni Revolite Consumption"
+      ],
+      [
+        "-40.5% Omni Revolite Consumption"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Revo_Reducer",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Piloting/LavanMultiToolPower"
+    }
+  },
+  {
+    "id": "ripload",
+    "name": "Ripload",
+    "polarity": "naramon",
+    "rarity": "Common",
+    "baseDrain": 6,
+    "maxRank": 5,
+    "group": "integrated",
+    "abilityType": null,
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "-7% Ordnance Reload Time"
+      ],
+      [
+        "-14% Ordnance Reload Time"
+      ],
+      [
+        "-21% Ordnance Reload Time"
+      ],
+      [
+        "-28% Ordnance Reload Time"
+      ],
+      [
+        "-35% Ordnance Reload Time"
+      ],
+      [
+        "-42% Ordnance Reload Time"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Ripload",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Gunnery/LavanReducedOrdnanceReload"
+    }
+  },
+  {
+    "id": "scourging-warheads",
+    "name": "Scourging Warheads",
+    "polarity": "madurai",
+    "rarity": "Uncommon",
+    "baseDrain": 4,
+    "maxRank": 5,
+    "group": "integrated",
+    "abilityType": null,
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+8.5% chance for Ordnance to ignore enemy Shields"
+      ],
+      [
+        "+17% chance for Ordnance to ignore enemy Shields"
+      ],
+      [
+        "+25.5% chance for Ordnance to ignore enemy Shields"
+      ],
+      [
+        "+34% chance for Ordnance to ignore enemy Shields"
+      ],
+      [
+        "+42.5% chance for Ordnance to ignore enemy Shields"
+      ],
+      [
+        "+51% chance for Ordnance to ignore enemy Shields"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Scourging_Warheads",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Gunnery/LavanBypassShieldOrdnance"
+    }
+  },
+  {
+    "id": "section-density",
+    "name": "Section Density",
+    "polarity": "madurai",
+    "rarity": "Uncommon",
+    "baseDrain": 10,
+    "maxRank": 5,
+    "group": "integrated",
+    "abilityType": null,
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+8.3% Turret Critical Damage"
+      ],
+      [
+        "+16.7% Turret Critical Damage"
+      ],
+      [
+        "+25% Turret Critical Damage"
+      ],
+      [
+        "+33.3% Turret Critical Damage"
+      ],
+      [
+        "+41.7% Turret Critical Damage"
+      ],
+      [
+        "+50% Turret Critical Damage"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Section_Density",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Gunnery/VidarGunnerWeaponCritDamage"
+    }
+  },
+  {
+    "id": "seeker-volley",
+    "name": "Seeker Volley",
+    "polarity": "universal",
+    "rarity": "Uncommon",
+    "baseDrain": 0,
+    "maxRank": 10,
+    "group": "battle",
+    "abilityType": "super",
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Fires a volley of homing missiles."
+      ],
+      [
+        "Fires a volley of homing missiles."
+      ],
+      [
+        "Fires a volley of homing missiles."
+      ],
+      [
+        "Fires a volley of homing missiles."
+      ],
+      [
+        "Fires a volley of homing missiles."
+      ],
+      [
+        "Fires a volley of homing missiles."
+      ],
+      [
+        "Fires a volley of homing missiles."
+      ],
+      [
+        "Fires a volley of homing missiles."
+      ],
+      [
+        "Fires a volley of homing missiles."
+      ],
+      [
+        "Fires a volley of homing missiles."
+      ],
+      [
+        "Fires a volley of homing missiles."
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Seeker_Volley",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipAttackAbilityCard"
+    }
+  },
+  {
+    "id": "sentient-scalpel",
+    "name": "Sentient Scalpel",
+    "polarity": "madurai",
+    "rarity": "Rare",
+    "baseDrain": 6,
+    "maxRank": 5,
+    "group": "integrated",
+    "abilityType": null,
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "x1.05 Turret Damage vs Sentients"
+      ],
+      [
+        "x1.09 Turret Damage vs Sentients"
+      ],
+      [
+        "x1.14 Turret Damage vs Sentients"
+      ],
+      [
+        "x1.18 Turret Damage vs Sentients"
+      ],
+      [
+        "x1.23 Turret Damage vs Sentients"
+      ],
+      [
+        "x1.27 Turret Damage vs Sentients"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Sentient_Scalpel",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Gunnery/VidarSentientKiller"
+    }
+  },
+  {
+    "id": "shatter-burst",
+    "name": "Shatter Burst",
+    "polarity": "universal",
+    "rarity": "Common",
+    "baseDrain": 0,
+    "maxRank": 5,
+    "group": "battle",
+    "abilityType": "offensive",
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Delivers a barrage of explosions across a large area."
+      ],
+      [
+        "Delivers a barrage of explosions across a large area."
+      ],
+      [
+        "Delivers a barrage of explosions across a large area."
+      ],
+      [
+        "Delivers a barrage of explosions across a large area."
+      ],
+      [
+        "Delivers a barrage of explosions across a large area."
+      ],
+      [
+        "Delivers a barrage of explosions across a large area."
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Shatter_Burst",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipThumperAbilityCard"
+    }
+  },
+  {
+    "id": "squad-renew",
+    "name": "Squad Renew",
+    "polarity": "universal",
+    "rarity": "Rare",
+    "baseDrain": 0,
+    "maxRank": 5,
+    "group": "tactical",
+    "abilityType": "defensive",
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Heal all Railjack squad members by 50%.",
+        "Cooldown: 300s"
+      ],
+      [
+        "Heal all Railjack squad members by 55%.",
+        "Cooldown: 300s"
+      ],
+      [
+        "Heal all Railjack squad members by 60%.",
+        "Cooldown: 300s"
+      ],
+      [
+        "Heal all Railjack squad members by 65%.",
+        "Cooldown: 300s"
+      ],
+      [
+        "Heal all Railjack squad members by 70%.",
+        "Cooldown: 300s"
+      ],
+      [
+        "Heal all Railjack squad members by 75%.",
+        "Cooldown: 300s"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Squad_Renew",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Tactical/CrewShipRenewAbilityCard"
+    }
+  },
+  {
+    "id": "tether",
+    "name": "Tether",
+    "polarity": "universal",
+    "rarity": "Uncommon",
+    "baseDrain": 0,
+    "maxRank": 5,
+    "group": "battle",
+    "abilityType": "offensive",
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Ensnares enemies, increasing vulnerability to Railjack weaponry."
+      ],
+      [
+        "Ensnares enemies, increasing vulnerability to Railjack weaponry."
+      ],
+      [
+        "Ensnares enemies, increasing vulnerability to Railjack weaponry."
+      ],
+      [
+        "Ensnares enemies, increasing vulnerability to Railjack weaponry."
+      ],
+      [
+        "Ensnares enemies, increasing vulnerability to Railjack weaponry."
+      ],
+      [
+        "Ensnares enemies, increasing vulnerability to Railjack weaponry."
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Tether",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipTetherAbilityCard"
+    }
+  },
+  {
+    "id": "turret-velocity",
+    "name": "Turret Velocity",
+    "polarity": "madurai",
+    "rarity": "Rare",
+    "baseDrain": 6,
+    "maxRank": 10,
+    "group": "integrated",
+    "abilityType": null,
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+2.3% Turret Range",
+        "+5% Turret Projectile Speed"
+      ],
+      [
+        "+4.6% Turret Range",
+        "+10% Turret Projectile Speed"
+      ],
+      [
+        "+6.9% Turret Range",
+        "+15% Turret Projectile Speed"
+      ],
+      [
+        "+9.2% Turret Range",
+        "+20% Turret Projectile Speed"
+      ],
+      [
+        "+11.5% Turret Range",
+        "+25% Turret Projectile Speed"
+      ],
+      [
+        "+13.8% Turret Range",
+        "+30% Turret Projectile Speed"
+      ],
+      [
+        "+16.1% Turret Range",
+        "+35% Turret Projectile Speed"
+      ],
+      [
+        "+18.4% Turret Range",
+        "+40% Turret Projectile Speed"
+      ],
+      [
+        "+20.7% Turret Range",
+        "+45% Turret Projectile Speed"
+      ],
+      [
+        "+23% Turret Range",
+        "+50% Turret Projectile Speed"
+      ],
+      [
+        "+25.3% Turret Range",
+        "+55% Turret Projectile Speed"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Turret_Velocity",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Gunnery/VidarTurretRangeAndSpeed"
+    }
+  },
+  {
+    "id": "void-cloak",
+    "name": "Void Cloak",
+    "polarity": "universal",
+    "rarity": "Common",
+    "baseDrain": 0,
+    "maxRank": 5,
+    "group": "tactical",
+    "abilityType": "super",
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Cloak from Enemies for 10s",
+        "Engine Speed reduced to 5%",
+        "Cooldown: 120s"
+      ],
+      [
+        "Cloak from Enemies for 15s",
+        "Engine Speed reduced to 10%",
+        "Cooldown: 120s"
+      ],
+      [
+        "Cloak from Enemies for 20s",
+        "Engine Speed reduced to 15%",
+        "Cooldown: 120s"
+      ],
+      [
+        "Cloak from Enemies for 25s",
+        "Engine Speed reduced to 20%",
+        "Cooldown: 120s"
+      ],
+      [
+        "Cloak from Enemies for 30s",
+        "Engine Speed reduced to 25%",
+        "Cooldown: 120s"
+      ],
+      [
+        "Cloak from Enemies for 35s",
+        "Engine Speed reduced to 30%",
+        "Cooldown: 120s"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Void_Cloak",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Tactical/VoidCloak"
+    }
+  },
+  {
+    "id": "void-hole",
+    "name": "Void Hole",
+    "polarity": "universal",
+    "rarity": "Rare",
+    "baseDrain": 0,
+    "maxRank": 10,
+    "group": "battle",
+    "abilityType": "super",
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "A black hole that draws in enemies, dealing damage."
+      ],
+      [
+        "A black hole that draws in enemies, dealing damage."
+      ],
+      [
+        "A black hole that draws in enemies, dealing damage."
+      ],
+      [
+        "A black hole that draws in enemies, dealing damage."
+      ],
+      [
+        "A black hole that draws in enemies, dealing damage."
+      ],
+      [
+        "A black hole that draws in enemies, dealing damage."
+      ],
+      [
+        "A black hole that draws in enemies, dealing damage."
+      ],
+      [
+        "A black hole that draws in enemies, dealing damage."
+      ],
+      [
+        "A black hole that draws in enemies, dealing damage."
+      ],
+      [
+        "A black hole that draws in enemies, dealing damage."
+      ],
+      [
+        "A black hole that draws in enemies, dealing damage."
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Void_Hole",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Abilities/CrewShipBlackHoleAbilityCard"
+    }
+  },
+  {
+    "id": "warhead",
+    "name": "Warhead",
+    "polarity": "madurai",
+    "rarity": "Uncommon",
+    "baseDrain": 6,
+    "maxRank": 10,
+    "group": "integrated",
+    "abilityType": null,
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+9.1% Ordnance Damage"
+      ],
+      [
+        "+18.2% Ordnance Damage"
+      ],
+      [
+        "+27.3% Ordnance Damage"
+      ],
+      [
+        "+36.4% Ordnance Damage"
+      ],
+      [
+        "+45.5% Ordnance Damage"
+      ],
+      [
+        "+54.5% Ordnance Damage"
+      ],
+      [
+        "+63.6% Ordnance Damage"
+      ],
+      [
+        "+72.7% Ordnance Damage"
+      ],
+      [
+        "+81.8% Ordnance Damage"
+      ],
+      [
+        "+90.9% Ordnance Damage"
+      ],
+      [
+        "+100% Ordnance Damage"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Warhead",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Gunnery/LavanOrdnanceDamage"
+    }
+  },
+  {
+    "id": "waveband-disruptor",
+    "name": "Waveband Disruptor",
+    "polarity": "madurai",
+    "rarity": "Uncommon",
+    "baseDrain": 4,
+    "maxRank": 5,
+    "group": "integrated",
+    "abilityType": null,
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+8.5% chance for Turret Critical Hits to ignore enemy Shields"
+      ],
+      [
+        "+17% chance for Turret Critical Hits to ignore enemy Shields"
+      ],
+      [
+        "+25.5% chance for Turret Critical Hits to ignore enemy Shields"
+      ],
+      [
+        "+34% chance for Turret Critical Hits to ignore enemy Shields"
+      ],
+      [
+        "+42.5% chance for Turret Critical Hits to ignore enemy Shields"
+      ],
+      [
+        "+51% chance for Turret Critical Hits to ignore enemy Shields"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Waveband_Disruptor",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Gunnery/LavanCritBypassShieldTurret"
+    }
+  },
+  {
+    "id": "worms-torment",
+    "name": "Worm's Torment",
+    "polarity": "madurai",
+    "rarity": "Rare",
+    "baseDrain": 4,
+    "maxRank": 5,
+    "group": "integrated",
+    "abilityType": null,
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "x1.05 Turret Damage vs Grineer"
+      ],
+      [
+        "x1.09 Turret Damage vs Grineer"
+      ],
+      [
+        "x1.14 Turret Damage vs Grineer"
+      ],
+      [
+        "x1.18 Turret Damage vs Grineer"
+      ],
+      [
+        "x1.23 Turret Damage vs Grineer"
+      ],
+      [
+        "x1.27 Turret Damage vs Grineer"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Worm's_Torment",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Railjack/Gunnery/VidarGrineerKiller"
+    }
+  }
+]

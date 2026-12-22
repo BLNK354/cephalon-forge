@@ -4,6 +4,7 @@ import {
   companions,
   kdrives,
   necramechs,
+  railjacks,
   warframes,
   weapons,
 } from "@cephalon-forge/game-data";
@@ -22,6 +23,7 @@ export function loadoutItemNames(): ItemNames {
     amp: Object.fromEntries(
       ampParts.filter((p) => p.part === "prism").map((p) => [p.id, ampName(p.name)]),
     ),
+    railjack: Object.fromEntries(railjacks.map((r) => [r.id, r.name])),
     companionWeaponIds: weapons.filter((w) => w.companion).map((w) => w.id),
   };
 }

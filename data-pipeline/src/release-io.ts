@@ -28,6 +28,10 @@ export const CATALOG_FILES = {
   ampParts: "amp-parts.json",
   operatorArcanes: "operator-arcanes.json",
   focusSchools: "focus-schools.json",
+  railjacks: "railjacks.json",
+  railjackComponents: "railjack-components.json",
+  railjackArmaments: "railjack-armaments.json",
+  plexusMods: "plexus-mods.json",
 } as const satisfies Record<keyof Catalog, string>;
 
 export function sha256(data: string | Buffer): string {

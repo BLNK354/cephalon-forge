@@ -30,13 +30,9 @@ export interface MakeLoadoutReply {
 
 /** Server only: makes one build per item for the goal, with the current game data. */
 export function makeLoadoutReply(request: MakeLoadoutRequest): MakeLoadoutReply {
-  const made = makeLoadout(
-    request.items,
-    loadoutCatalogs,
-    request.goal,
-    manifest.version,
-    { maxForma: request.maxForma },
-  );
+  const made = makeLoadout(request.items, loadoutCatalogs, request.goal, manifest.version, {
+    maxForma: request.maxForma,
+  });
   const modName = (piece: MadeLoadoutPiece, id: string) =>
     (piece.kind === "warframe"
       ? engineCatalog.mods.get(id)?.name

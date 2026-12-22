@@ -1,0 +1,4134 @@
+[
+  {
+    "id": "apoc",
+    "name": "Apoc",
+    "slot": "turret",
+    "house": "sigma",
+    "mark": 0,
+    "family": "Apoc",
+    "description": "Rapid-fire autocannon: launches high-velocity projectiles, puncturing and shredding the armor of enemy ships.",
+    "trigger": "Auto",
+    "fireRate": 8.33333,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 88.2,
+      "slash": 37.8
+    },
+    "criticalChance": 0.1,
+    "criticalMultiplier": 2,
+    "statusChance": 0.05,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Apoc",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/AutoCannon"
+    }
+  },
+  {
+    "id": "apoc-mk-i",
+    "name": "Apoc Mk I",
+    "slot": "turret",
+    "house": "sigma",
+    "mark": 1,
+    "family": "Apoc",
+    "description": "Rapid-fire autocannon: launches high-velocity projectiles, puncturing and shredding the armor of enemy ships.",
+    "trigger": "Auto",
+    "fireRate": 8.33333,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 158.9,
+      "slash": 68.1
+    },
+    "criticalChance": 0.1,
+    "criticalMultiplier": 2,
+    "statusChance": 0.05,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Apoc",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/AutoCannonTierA"
+    }
+  },
+  {
+    "id": "apoc-mk-ii",
+    "name": "Apoc Mk II",
+    "slot": "turret",
+    "house": "sigma",
+    "mark": 2,
+    "family": "Apoc",
+    "description": "Rapid-fire autocannon: launches high-velocity projectiles, puncturing and shredding the armor of enemy ships.",
+    "trigger": "Auto",
+    "fireRate": 8.33333,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 270.2,
+      "slash": 115.8
+    },
+    "criticalChance": 0.14,
+    "criticalMultiplier": 2,
+    "statusChance": 0.07,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Apoc",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/AutoCannonTierB"
+    }
+  },
+  {
+    "id": "apoc-mk-iii",
+    "name": "Apoc Mk III",
+    "slot": "turret",
+    "house": "sigma",
+    "mark": 3,
+    "family": "Apoc",
+    "description": "Rapid-fire autocannon: launches high-velocity projectiles, puncturing and shredding the armor of enemy ships.",
+    "trigger": "Auto",
+    "fireRate": 8.33333,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 432.6,
+      "slash": 185.4
+    },
+    "criticalChance": 0.2,
+    "criticalMultiplier": 2,
+    "statusChance": 0.1,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Apoc",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/AutoCannonTierC"
+    }
+  },
+  {
+    "id": "carcinnox",
+    "name": "Carcinnox",
+    "slot": "turret",
+    "house": "sigma",
+    "mark": 0,
+    "family": "Carcinnox",
+    "description": "Rapid-fire toxin cannon: damages enemy vessels with a toxic sludge that can penetrate hulls and cause crews to become confused, turning on their allies.",
+    "trigger": "Auto",
+    "fireRate": 15,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 35,
+      "toxin": 45
+    },
+    "criticalChance": 0.06,
+    "criticalMultiplier": 2,
+    "statusChance": 0.12,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Carcinnox",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Blaster/Blaster"
+    }
+  },
+  {
+    "id": "carcinnox-mk-i",
+    "name": "Carcinnox Mk I",
+    "slot": "turret",
+    "house": "sigma",
+    "mark": 1,
+    "family": "Carcinnox",
+    "description": "Rapid-fire toxin cannon: damages enemy vessels with a toxic sludge that can penetrate hulls and cause crews to become confused, turning on their allies.",
+    "trigger": "Auto",
+    "fireRate": 15,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 57,
+      "toxin": 87
+    },
+    "criticalChance": 0.06,
+    "criticalMultiplier": 2,
+    "statusChance": 0.12,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Carcinnox",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Blaster/BlasterTierA"
+    }
+  },
+  {
+    "id": "carcinnox-mk-ii",
+    "name": "Carcinnox Mk II",
+    "slot": "turret",
+    "house": "sigma",
+    "mark": 2,
+    "family": "Carcinnox",
+    "description": "Rapid-fire toxin cannon: damages enemy vessels with a toxic sludge that can penetrate hulls and cause crews to become confused, turning on their allies.",
+    "trigger": "Auto",
+    "fireRate": 15,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 102,
+      "toxin": 143
+    },
+    "criticalChance": 0.09,
+    "criticalMultiplier": 2,
+    "statusChance": 0.17,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Carcinnox",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Blaster/BlasterTierB"
+    }
+  },
+  {
+    "id": "carcinnox-mk-iii",
+    "name": "Carcinnox Mk III",
+    "slot": "turret",
+    "house": "sigma",
+    "mark": 3,
+    "family": "Carcinnox",
+    "description": "Rapid-fire toxin cannon: damages enemy vessels with a toxic sludge that can penetrate hulls and cause crews to become confused, turning on their allies.",
+    "trigger": "Auto",
+    "fireRate": 15,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 130,
+      "toxin": 262
+    },
+    "criticalChance": 0.13,
+    "criticalMultiplier": 2,
+    "statusChance": 0.24,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Carcinnox",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Blaster/BlasterTierC"
+    }
+  },
+  {
+    "id": "cryophon",
+    "name": "Cryophon",
+    "slot": "turret",
+    "house": "sigma",
+    "mark": 0,
+    "family": "Cryophon",
+    "description": "Ice wave generator: slams enemy ships with waves of frozen particulate freezing enemy propulsion systems and slowing them to a standstill.",
+    "trigger": "Auto",
+    "fireRate": 1,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "cold": 972
+    },
+    "criticalChance": 0.1,
+    "criticalMultiplier": 1.5,
+    "statusChance": 0.15,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Cryophon",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Blaster/BlasterShotgun"
+    }
+  },
+  {
+    "id": "cryophon-mk-i",
+    "name": "Cryophon Mk I",
+    "slot": "turret",
+    "house": "sigma",
+    "mark": 1,
+    "family": "Cryophon",
+    "description": "Ice wave generator: slams enemy ships with waves of frozen particulate freezing enemy propulsion systems and slowing them to a standstill.",
+    "trigger": "Auto",
+    "fireRate": 1,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "cold": 1750
+    },
+    "criticalChance": 0.1,
+    "criticalMultiplier": 1.5,
+    "statusChance": 0.15,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Cryophon",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Blaster/BlasterShotgunTierA"
+    }
+  },
+  {
+    "id": "cryophon-mk-ii",
+    "name": "Cryophon Mk II",
+    "slot": "turret",
+    "house": "sigma",
+    "mark": 2,
+    "family": "Cryophon",
+    "description": "Ice wave generator: slams enemy ships with waves of frozen particulate freezing enemy propulsion systems and slowing them to a standstill.",
+    "trigger": "Auto",
+    "fireRate": 1,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "cold": 2975
+    },
+    "criticalChance": 0.14,
+    "criticalMultiplier": 1.5,
+    "statusChance": 0.21,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Cryophon",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Blaster/BlasterShotgunTierB"
+    }
+  },
+  {
+    "id": "cryophon-mk-iii",
+    "name": "Cryophon Mk III",
+    "slot": "turret",
+    "house": "sigma",
+    "mark": 3,
+    "family": "Cryophon",
+    "description": "Ice wave generator: slams enemy ships with waves of frozen particulate freezing enemy propulsion systems and slowing them to a standstill.",
+    "trigger": "Auto",
+    "fireRate": 1,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "cold": 4760
+    },
+    "criticalChance": 0.2,
+    "criticalMultiplier": 1.5,
+    "statusChance": 0.3,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Cryophon",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Blaster/BlasterShotgunTierC"
+    }
+  },
+  {
+    "id": "glazio-mk-i",
+    "name": "Glazio Mk I",
+    "slot": "turret",
+    "house": "sigma",
+    "mark": 1,
+    "family": "Glazio",
+    "description": "Ship-mounted ice driver: delivers heavy icicle bombardment, causing severe damage to enemy weak points.",
+    "trigger": "Auto",
+    "fireRate": 1.5,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "impact": 210,
+      "puncture": 210,
+      "cold": 354
+    },
+    "criticalChance": 0.16,
+    "criticalMultiplier": 2.5,
+    "statusChance": 0.1,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Glazio",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/IceSniper/IceSniperCannonTierA"
+    }
+  },
+  {
+    "id": "glazio-mk-ii",
+    "name": "Glazio Mk II",
+    "slot": "turret",
+    "house": "sigma",
+    "mark": 2,
+    "family": "Glazio",
+    "description": "Ship-mounted ice driver: delivers heavy icicle bombardment, causing severe damage to enemy weak points.",
+    "trigger": "Auto",
+    "fireRate": 1.5,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "impact": 308,
+      "puncture": 308,
+      "cold": 700
+    },
+    "criticalChance": 0.23,
+    "criticalMultiplier": 2.5,
+    "statusChance": 0.14,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Glazio",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/IceSniper/IceSniperCannonTierB"
+    }
+  },
+  {
+    "id": "glazio-mk-iii",
+    "name": "Glazio Mk III",
+    "slot": "turret",
+    "house": "sigma",
+    "mark": 3,
+    "family": "Glazio",
+    "description": "Ship-mounted ice driver: delivers heavy icicle bombardment, causing severe damage to enemy weak points.",
+    "trigger": "Auto",
+    "fireRate": 1.5,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "impact": 503,
+      "puncture": 503,
+      "cold": 1100
+    },
+    "criticalChance": 0.33,
+    "criticalMultiplier": 2.5,
+    "statusChance": 0.2,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Glazio",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/IceSniper/IceSniperCannonTierC"
+    }
+  },
+  {
+    "id": "laith",
+    "name": "Laith",
+    "slot": "turret",
+    "house": "sigma",
+    "mark": 0,
+    "family": "Laith",
+    "description": "Repeat shrapnel blaster: launches high-velocity abrasive fragments, ripping enemy hulls and armor apart.",
+    "trigger": "Auto",
+    "fireRate": 2.5,
+    "chargeTime": null,
+    "multishot": 8,
+    "damage": {
+      "impact": 14.4,
+      "puncture": 28.8,
+      "slash": 28.8
+    },
+    "criticalChance": 0.12,
+    "criticalMultiplier": 2,
+    "statusChance": 0.045,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Laith",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/ShrapnelShotgun/ShrapnelShotgun"
+    }
+  },
+  {
+    "id": "laith-mk-i",
+    "name": "Laith Mk I",
+    "slot": "turret",
+    "house": "sigma",
+    "mark": 1,
+    "family": "Laith",
+    "description": "Repeat shrapnel blaster: launches high-velocity abrasive fragments, ripping enemy hulls and armor apart.",
+    "trigger": "Auto",
+    "fireRate": 2.5,
+    "chargeTime": null,
+    "multishot": 8,
+    "damage": {
+      "impact": 26,
+      "puncture": 52,
+      "slash": 52
+    },
+    "criticalChance": 0.12,
+    "criticalMultiplier": 2,
+    "statusChance": 0.045,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Laith",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/ShrapnelShotgun/ShrapnelShotgunTierA"
+    }
+  },
+  {
+    "id": "laith-mk-ii",
+    "name": "Laith Mk II",
+    "slot": "turret",
+    "house": "sigma",
+    "mark": 2,
+    "family": "Laith",
+    "description": "Repeat shrapnel blaster: launches high-velocity abrasive fragments, ripping enemy hulls and armor apart.",
+    "trigger": "Auto",
+    "fireRate": 2.5,
+    "chargeTime": null,
+    "multishot": 8,
+    "damage": {
+      "impact": 44.2,
+      "puncture": 88.4,
+      "slash": 88.4
+    },
+    "criticalChance": 0.17,
+    "criticalMultiplier": 2,
+    "statusChance": 0.06375,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Laith",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/ShrapnelShotgun/ShrapnelShotgunTierB"
+    }
+  },
+  {
+    "id": "laith-mk-iii",
+    "name": "Laith Mk III",
+    "slot": "turret",
+    "house": "sigma",
+    "mark": 3,
+    "family": "Laith",
+    "description": "Repeat shrapnel blaster: launches high-velocity abrasive fragments, ripping enemy hulls and armor apart.",
+    "trigger": "Auto",
+    "fireRate": 2.5,
+    "chargeTime": null,
+    "multishot": 8,
+    "damage": {
+      "impact": 70.8,
+      "puncture": 141.6,
+      "slash": 141.6
+    },
+    "criticalChance": 0.24,
+    "criticalMultiplier": 2,
+    "statusChance": 0.09,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Laith",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/ShrapnelShotgun/ShrapnelShotgunTierC"
+    }
+  },
+  {
+    "id": "lavan-apoc-mk-i",
+    "name": "Lavan Apoc Mk I",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 1,
+    "family": "Apoc",
+    "description": "Rapid-fire autocannon: launches high-velocity projectiles, puncturing and shredding the armor of enemy ships.",
+    "trigger": "Auto",
+    "fireRate": 8.33333,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 170.1,
+      "slash": 72.9
+    },
+    "criticalChance": 0.1,
+    "criticalMultiplier": 2,
+    "statusChance": 0.07,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Apoc",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/LavanAutoCannonTierA"
+    }
+  },
+  {
+    "id": "lavan-apoc-mk-ii",
+    "name": "Lavan Apoc Mk II",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 2,
+    "family": "Apoc",
+    "description": "Rapid-fire autocannon: launches high-velocity projectiles, puncturing and shredding the armor of enemy ships.",
+    "trigger": "Auto",
+    "fireRate": 8.33333,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 289.8,
+      "slash": 124.2
+    },
+    "criticalChance": 0.14,
+    "criticalMultiplier": 2,
+    "statusChance": 0.1,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Apoc",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/LavanAutoCannonTierB"
+    }
+  },
+  {
+    "id": "lavan-apoc-mk-iii",
+    "name": "Lavan Apoc Mk III",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 3,
+    "family": "Apoc",
+    "description": "Rapid-fire autocannon: launches high-velocity projectiles, puncturing and shredding the armor of enemy ships.",
+    "trigger": "Auto",
+    "fireRate": 8.33333,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 463.4,
+      "slash": 198.6
+    },
+    "criticalChance": 0.2,
+    "criticalMultiplier": 2,
+    "statusChance": 0.14,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Apoc",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/LavanAutoCannonTierC"
+    }
+  },
+  {
+    "id": "lavan-apoc-mk-iv",
+    "name": "Lavan Apoc Mk IV",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 4,
+    "family": "Apoc",
+    "description": "Rapid-fire autocannon: launches high-velocity projectiles, puncturing and shredding the armor of enemy ships.",
+    "trigger": "Auto",
+    "fireRate": 8.33333,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 695.1,
+      "slash": 297.9
+    },
+    "criticalChance": 0.22,
+    "criticalMultiplier": 2,
+    "statusChance": 0.18,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Apoc",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/LavanAutoCannonTierD"
+    }
+  },
+  {
+    "id": "lavan-carcinnox-mk-i",
+    "name": "Lavan Carcinnox Mk I",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 1,
+    "family": "Carcinnox",
+    "description": "Rapid-fire toxin cannon: damages enemy vessels with a toxic sludge that can penetrate hulls and cause crews to become confused, turning on their allies.",
+    "trigger": "Auto",
+    "fireRate": 15,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 57,
+      "toxin": 98
+    },
+    "criticalChance": 0.06,
+    "criticalMultiplier": 2,
+    "statusChance": 0.17,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Carcinnox",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Blaster/LavanBlasterTierA"
+    }
+  },
+  {
+    "id": "lavan-carcinnox-mk-ii",
+    "name": "Lavan Carcinnox Mk II",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 2,
+    "family": "Carcinnox",
+    "description": "Rapid-fire toxin cannon: damages enemy vessels with a toxic sludge that can penetrate hulls and cause crews to become confused, turning on their allies.",
+    "trigger": "Auto",
+    "fireRate": 15,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 94,
+      "toxin": 169
+    },
+    "criticalChance": 0.09,
+    "criticalMultiplier": 2,
+    "statusChance": 0.24,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Carcinnox",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Blaster/LavanBlasterTierB"
+    }
+  },
+  {
+    "id": "lavan-carcinnox-mk-iii",
+    "name": "Lavan Carcinnox Mk III",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 3,
+    "family": "Carcinnox",
+    "description": "Rapid-fire toxin cannon: damages enemy vessels with a toxic sludge that can penetrate hulls and cause crews to become confused, turning on their allies.",
+    "trigger": "Auto",
+    "fireRate": 15,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 163,
+      "toxin": 257
+    },
+    "criticalChance": 0.13,
+    "criticalMultiplier": 2,
+    "statusChance": 0.34,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Carcinnox",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Blaster/LavanBlasterTierC"
+    }
+  },
+  {
+    "id": "lavan-carcinnox-mk-iv",
+    "name": "Lavan Carcinnox Mk IV",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 4,
+    "family": "Carcinnox",
+    "description": "Rapid-fire toxin cannon: damages enemy vessels with a toxic sludge that can penetrate hulls and cause crews to become confused, turning on their allies.",
+    "trigger": "Auto",
+    "fireRate": 15,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 244,
+      "toxin": 386
+    },
+    "criticalChance": 0.15,
+    "criticalMultiplier": 2,
+    "statusChance": 0.38,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Carcinnox",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Blaster/LavanBlasterTierD"
+    }
+  },
+  {
+    "id": "lavan-cryophon-mk-i",
+    "name": "Lavan Cryophon Mk I",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 1,
+    "family": "Cryophon",
+    "description": "Ice wave generator: slams enemy ships with waves of frozen particulate freezing enemy propulsion systems and slowing them to a standstill.",
+    "trigger": "Auto",
+    "fireRate": 1,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "cold": 1873
+    },
+    "criticalChance": 0.1,
+    "criticalMultiplier": 1.5,
+    "statusChance": 0.21,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Cryophon",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Blaster/LavanBlasterShotgunTierA"
+    }
+  },
+  {
+    "id": "lavan-cryophon-mk-ii",
+    "name": "Lavan Cryophon Mk II",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 2,
+    "family": "Cryophon",
+    "description": "Ice wave generator: slams enemy ships with waves of frozen particulate freezing enemy propulsion systems and slowing them to a standstill.",
+    "trigger": "Auto",
+    "fireRate": 1,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "cold": 3184
+    },
+    "criticalChance": 0.14,
+    "criticalMultiplier": 1.5,
+    "statusChance": 0.3,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Cryophon",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Blaster/LavanBlasterShotgunTierB"
+    }
+  },
+  {
+    "id": "lavan-cryophon-mk-iii",
+    "name": "Lavan Cryophon Mk III",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 3,
+    "family": "Cryophon",
+    "description": "Ice wave generator: slams enemy ships with waves of frozen particulate freezing enemy propulsion systems and slowing them to a standstill.",
+    "trigger": "Auto",
+    "fireRate": 1,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "cold": 5094
+    },
+    "criticalChance": 0.2,
+    "criticalMultiplier": 1.5,
+    "statusChance": 0.42,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Cryophon",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Blaster/LavanBlasterShotgunTierC"
+    }
+  },
+  {
+    "id": "lavan-cryophon-mk-iv",
+    "name": "Lavan Cryophon Mk IV",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 4,
+    "family": "Cryophon",
+    "description": "Ice wave generator: slams enemy ships with waves of frozen particulate freezing enemy propulsion systems and slowing them to a standstill.",
+    "trigger": "Auto",
+    "fireRate": 1,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "cold": 7640
+    },
+    "criticalChance": 0.22,
+    "criticalMultiplier": 1.5,
+    "statusChance": 0.45,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Cryophon",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Blaster/LavanBlasterShotgunTierD"
+    }
+  },
+  {
+    "id": "lavan-glazio-mk-i",
+    "name": "Lavan Glazio Mk I",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 1,
+    "family": "Glazio",
+    "description": "Ship-mounted ice driver: delivers heavy icicle bombardment, causing severe damage to enemy weak points.",
+    "trigger": "Auto",
+    "fireRate": 1.5,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "impact": 240,
+      "puncture": 240,
+      "cold": 372
+    },
+    "criticalChance": 0.16,
+    "criticalMultiplier": 2.5,
+    "statusChance": 0.14,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Glazio",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/IceSniper/LavanIceSniperCannonTierA"
+    }
+  },
+  {
+    "id": "lavan-glazio-mk-ii",
+    "name": "Lavan Glazio Mk II",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 2,
+    "family": "Glazio",
+    "description": "Ship-mounted ice driver: delivers heavy icicle bombardment, causing severe damage to enemy weak points.",
+    "trigger": "Auto",
+    "fireRate": 1.5,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "impact": 350,
+      "puncture": 350,
+      "cold": 748
+    },
+    "criticalChance": 0.23,
+    "criticalMultiplier": 2.5,
+    "statusChance": 0.2,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Glazio",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/IceSniper/LavanIceSniperCannonTierB"
+    }
+  },
+  {
+    "id": "lavan-glazio-mk-iii",
+    "name": "Lavan Glazio Mk III",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 3,
+    "family": "Glazio",
+    "description": "Ship-mounted ice driver: delivers heavy icicle bombardment, causing severe damage to enemy weak points.",
+    "trigger": "Auto",
+    "fireRate": 1.5,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "impact": 540,
+      "puncture": 540,
+      "cold": 1237
+    },
+    "criticalChance": 0.33,
+    "criticalMultiplier": 2.5,
+    "statusChance": 0.28,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Glazio",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/IceSniper/LavanIceSniperCannonTierC"
+    }
+  },
+  {
+    "id": "lavan-glazio-mk-iv",
+    "name": "Lavan Glazio Mk IV",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 4,
+    "family": "Glazio",
+    "description": "Ship-mounted ice driver: delivers heavy icicle bombardment, causing severe damage to enemy weak points.",
+    "trigger": "Auto",
+    "fireRate": 1.5,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "impact": 810,
+      "puncture": 810,
+      "cold": 1856
+    },
+    "criticalChance": 0.35,
+    "criticalMultiplier": 2.5,
+    "statusChance": 0.32,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Glazio",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/IceSniper/LavanIceSniperCannonTierD"
+    }
+  },
+  {
+    "id": "lavan-laith-mk-i",
+    "name": "Lavan Laith Mk I",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 1,
+    "family": "Laith",
+    "description": "Repeat shrapnel blaster: launches high-velocity abrasive fragments, ripping enemy hulls and armor apart.",
+    "trigger": "Auto",
+    "fireRate": 2.5,
+    "chargeTime": null,
+    "multishot": 8,
+    "damage": {
+      "impact": 28.6,
+      "puncture": 57.2,
+      "slash": 57.2
+    },
+    "criticalChance": 0.12,
+    "criticalMultiplier": 2,
+    "statusChance": 0.06375,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Laith",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/ShrapnelShotgun/LavanShrapnelShotgunTierA"
+    }
+  },
+  {
+    "id": "lavan-laith-mk-ii",
+    "name": "Lavan Laith Mk II",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 2,
+    "family": "Laith",
+    "description": "Repeat shrapnel blaster: launches high-velocity abrasive fragments, ripping enemy hulls and armor apart.",
+    "trigger": "Auto",
+    "fireRate": 2.5,
+    "chargeTime": null,
+    "multishot": 8,
+    "damage": {
+      "impact": 48.8,
+      "puncture": 97.6,
+      "slash": 97.6
+    },
+    "criticalChance": 0.17,
+    "criticalMultiplier": 2,
+    "statusChance": 0.09,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Laith",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/ShrapnelShotgun/LavanShrapnelShotgunTierB"
+    }
+  },
+  {
+    "id": "lavan-laith-mk-iii",
+    "name": "Lavan Laith Mk III",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 3,
+    "family": "Laith",
+    "description": "Repeat shrapnel blaster: launches high-velocity abrasive fragments, ripping enemy hulls and armor apart.",
+    "trigger": "Auto",
+    "fireRate": 2.5,
+    "chargeTime": null,
+    "multishot": 8,
+    "damage": {
+      "impact": 78,
+      "puncture": 156,
+      "slash": 156
+    },
+    "criticalChance": 0.24,
+    "criticalMultiplier": 2,
+    "statusChance": 0.12625,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Laith",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/ShrapnelShotgun/LavanShrapnelShotgunTierC"
+    }
+  },
+  {
+    "id": "lavan-laith-mk-iv",
+    "name": "Lavan Laith Mk IV",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 4,
+    "family": "Laith",
+    "description": "Repeat shrapnel blaster: launches high-velocity abrasive fragments, ripping enemy hulls and armor apart.",
+    "trigger": "Auto",
+    "fireRate": 2.5,
+    "chargeTime": null,
+    "multishot": 8,
+    "damage": {
+      "impact": 104.6,
+      "puncture": 209.2,
+      "slash": 209.2
+    },
+    "criticalChance": 0.31,
+    "criticalMultiplier": 2,
+    "statusChance": 0.16875,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Laith",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/ShrapnelShotgun/LavanShrapnelShotgunTierD"
+    }
+  },
+  {
+    "id": "lavan-photor-mk-i",
+    "name": "Lavan Photor Mk I",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 1,
+    "family": "Photor",
+    "description": "Photon lance: two focused beams instantly sear enemy ships, often engulfing them in flame.",
+    "trigger": "Held",
+    "fireRate": 12,
+    "chargeTime": null,
+    "multishot": 2,
+    "damage": {
+      "puncture": 21,
+      "heat": 32
+    },
+    "criticalChance": 0.07,
+    "criticalMultiplier": 2,
+    "statusChance": 0.05,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Photor",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Beam/LavanRailJackBeamWeaponTierA"
+    }
+  },
+  {
+    "id": "lavan-photor-mk-ii",
+    "name": "Lavan Photor Mk II",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 2,
+    "family": "Photor",
+    "description": "Photon lance: two focused beams instantly sear enemy ships, often engulfing them in flame.",
+    "trigger": "Held",
+    "fireRate": 12,
+    "chargeTime": null,
+    "multishot": 2,
+    "damage": {
+      "puncture": 27,
+      "heat": 63
+    },
+    "criticalChance": 0.09,
+    "criticalMultiplier": 2,
+    "statusChance": 0.065,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Photor",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Beam/LavanRailJackBeamWeaponTierB"
+    }
+  },
+  {
+    "id": "lavan-photor-mk-iii",
+    "name": "Lavan Photor Mk III",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 3,
+    "family": "Photor",
+    "description": "Photon lance: two focused beams instantly sear enemy ships, often engulfing them in flame.",
+    "trigger": "Held",
+    "fireRate": 12,
+    "chargeTime": null,
+    "multishot": 2,
+    "damage": {
+      "puncture": 35,
+      "heat": 110
+    },
+    "criticalChance": 0.12,
+    "criticalMultiplier": 2,
+    "statusChance": 0.085,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Photor",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Beam/LavanRailJackBeamWeaponTierC"
+    }
+  },
+  {
+    "id": "lavan-photor-mk-iv",
+    "name": "Lavan Photor Mk IV",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 4,
+    "family": "Photor",
+    "description": "Photon lance: two focused beams instantly sear enemy ships, often engulfing them in flame.",
+    "trigger": "Held",
+    "fireRate": 12,
+    "chargeTime": null,
+    "multishot": 2,
+    "damage": {
+      "puncture": 53,
+      "heat": 165
+    },
+    "criticalChance": 0.14,
+    "criticalMultiplier": 2,
+    "statusChance": 0.105,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Photor",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Beam/LavanRailJackBeamWeaponTierD"
+    }
+  },
+  {
+    "id": "lavan-pulsar-mk-i",
+    "name": "Lavan Pulsar Mk I",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 1,
+    "family": "Pulsar",
+    "description": "Electron pulse cannon: deadly accurate electrical pulses fry ships and occupants alike. Can wreak havoc on flight control systems.",
+    "trigger": "Burst",
+    "fireRate": 7.40741,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 86,
+      "electricity": 146
+    },
+    "criticalChance": 0.08,
+    "criticalMultiplier": 2,
+    "statusChance": 0.13,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Pulsar",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/PulseLaser/LavanPulseLaserTierA"
+    }
+  },
+  {
+    "id": "lavan-pulsar-mk-ii",
+    "name": "Lavan Pulsar Mk II",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 2,
+    "family": "Pulsar",
+    "description": "Electron pulse cannon: deadly accurate electrical pulses fry ships and occupants alike. Can wreak havoc on flight control systems.",
+    "trigger": "Burst",
+    "fireRate": 7.40741,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 166,
+      "electricity": 228
+    },
+    "criticalChance": 0.12,
+    "criticalMultiplier": 2,
+    "statusChance": 0.19,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Pulsar",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/PulseLaser/LavanPulseLaserTierB"
+    }
+  },
+  {
+    "id": "lavan-pulsar-mk-iii",
+    "name": "Lavan Pulsar Mk III",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 3,
+    "family": "Pulsar",
+    "description": "Electron pulse cannon: deadly accurate electrical pulses fry ships and occupants alike. Can wreak havoc on flight control systems.",
+    "trigger": "Burst",
+    "fireRate": 7.40741,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 288,
+      "electricity": 343
+    },
+    "criticalChance": 0.17,
+    "criticalMultiplier": 2,
+    "statusChance": 0.27,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Pulsar",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/PulseLaser/LavanPulseLaserTierC"
+    }
+  },
+  {
+    "id": "lavan-pulsar-mk-iv",
+    "name": "Lavan Pulsar Mk IV",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 4,
+    "family": "Pulsar",
+    "description": "Electron pulse cannon: deadly accurate electrical pulses fry ships and occupants alike. Can wreak havoc on flight control systems.",
+    "trigger": "Burst",
+    "fireRate": 7.40741,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 432,
+      "electricity": 514
+    },
+    "criticalChance": 0.19,
+    "criticalMultiplier": 2,
+    "statusChance": 0.31,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Pulsar",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/PulseLaser/LavanPulseLaserTierD"
+    }
+  },
+  {
+    "id": "lavan-talyn-mk-i",
+    "name": "Lavan Talyn Mk I",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 1,
+    "family": "Talyn",
+    "description": "Rapid-fire laser cannon: burns targets with instantaneous beams. Fire rate builds with continuous use.",
+    "trigger": "Auto",
+    "fireRate": 16.6667,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "heat": 116
+    },
+    "criticalChance": 0.06,
+    "criticalMultiplier": 2,
+    "statusChance": 0.14,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Talyn",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/GatlingLaser/LavanGatlingLaserTierA"
+    }
+  },
+  {
+    "id": "lavan-talyn-mk-ii",
+    "name": "Lavan Talyn Mk II",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 2,
+    "family": "Talyn",
+    "description": "Rapid-fire laser cannon: burns targets with instantaneous beams. Fire rate builds with continuous use.",
+    "trigger": "Auto",
+    "fireRate": 16.6667,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "heat": 197
+    },
+    "criticalChance": 0.09,
+    "criticalMultiplier": 2,
+    "statusChance": 0.2,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Talyn",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/GatlingLaser/LavanGatlingLaserTierB"
+    }
+  },
+  {
+    "id": "lavan-talyn-mk-iii",
+    "name": "Lavan Talyn Mk III",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 3,
+    "family": "Talyn",
+    "description": "Rapid-fire laser cannon: burns targets with instantaneous beams. Fire rate builds with continuous use.",
+    "trigger": "Auto",
+    "fireRate": 16.6667,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "heat": 316
+    },
+    "criticalChance": 0.13,
+    "criticalMultiplier": 2,
+    "statusChance": 0.28,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Talyn",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/GatlingLaser/LavanGatlingLaserTierC"
+    }
+  },
+  {
+    "id": "lavan-talyn-mk-iv",
+    "name": "Lavan Talyn Mk IV",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 4,
+    "family": "Talyn",
+    "description": "Rapid-fire laser cannon: burns targets with instantaneous beams. Fire rate builds with continuous use.",
+    "trigger": "Auto",
+    "fireRate": 16.6667,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "heat": 474
+    },
+    "criticalChance": 0.15,
+    "criticalMultiplier": 2,
+    "statusChance": 0.32,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Talyn",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/GatlingLaser/LavanGatlingLaserTierD"
+    }
+  },
+  {
+    "id": "lavan-vort-mk-i",
+    "name": "Lavan Vort Mk I",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 1,
+    "family": "Vort",
+    "description": "Electrical pulse projector: emits a volley of wide charged arcs that can knock out enemy systems.",
+    "trigger": "Auto",
+    "fireRate": 5,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "electricity": 482
+    },
+    "criticalChance": 0.08,
+    "criticalMultiplier": 2,
+    "statusChance": 0.14,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Vort",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/ElectricTether/LavanElectricTetherCannonTierA"
+    }
+  },
+  {
+    "id": "lavan-vort-mk-ii",
+    "name": "Lavan Vort Mk II",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 2,
+    "family": "Vort",
+    "description": "Electrical pulse projector: emits a volley of wide charged arcs that can knock out enemy systems.",
+    "trigger": "Auto",
+    "fireRate": 5,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "electricity": 819
+    },
+    "criticalChance": 0.12,
+    "criticalMultiplier": 2,
+    "statusChance": 0.2,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Vort",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/ElectricTether/LavanElectricTetherCannonTierB"
+    }
+  },
+  {
+    "id": "lavan-vort-mk-iii",
+    "name": "Lavan Vort Mk III",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 3,
+    "family": "Vort",
+    "description": "Electrical pulse projector: emits a volley of wide charged arcs that can knock out enemy systems.",
+    "trigger": "Auto",
+    "fireRate": 5,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "electricity": 1310
+    },
+    "criticalChance": 0.17,
+    "criticalMultiplier": 2,
+    "statusChance": 0.28,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Vort",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/ElectricTether/LavanElectricTetherCannonTierC"
+    }
+  },
+  {
+    "id": "lavan-vort-mk-iv",
+    "name": "Lavan Vort Mk IV",
+    "slot": "turret",
+    "house": "lavan",
+    "mark": 4,
+    "family": "Vort",
+    "description": "Electrical pulse projector: emits a volley of wide charged arcs that can knock out enemy systems.",
+    "trigger": "Auto",
+    "fireRate": 5,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "electricity": 1965
+    },
+    "criticalChance": 0.19,
+    "criticalMultiplier": 2,
+    "statusChance": 0.32,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Vort",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/ElectricTether/LavanElectricTetherCannonTierD"
+    }
+  },
+  {
+    "id": "photor",
+    "name": "Photor",
+    "slot": "turret",
+    "house": "sigma",
+    "mark": 0,
+    "family": "Photor",
+    "description": "Photon lance: two focused beams instantly sear enemy ships, often engulfing them in flame.",
+    "trigger": "Held",
+    "fireRate": 12,
+    "chargeTime": null,
+    "multishot": 2,
+    "damage": {
+      "puncture": 8,
+      "heat": 19
+    },
+    "criticalChance": 0.07,
+    "criticalMultiplier": 2,
+    "statusChance": 0.035,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Photor",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Beam/RailJackBeamWeapon"
+    }
+  },
+  {
+    "id": "photor-mk-i",
+    "name": "Photor Mk I",
+    "slot": "turret",
+    "house": "sigma",
+    "mark": 1,
+    "family": "Photor",
+    "description": "Photon lance: two focused beams instantly sear enemy ships, often engulfing them in flame.",
+    "trigger": "Held",
+    "fireRate": 12,
+    "chargeTime": null,
+    "multishot": 2,
+    "damage": {
+      "puncture": 15,
+      "heat": 34
+    },
+    "criticalChance": 0.07,
+    "criticalMultiplier": 2,
+    "statusChance": 0.035,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Photor",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Beam/RailJackBeamWeaponTierA"
+    }
+  },
+  {
+    "id": "photor-mk-ii",
+    "name": "Photor Mk II",
+    "slot": "turret",
+    "house": "sigma",
+    "mark": 2,
+    "family": "Photor",
+    "description": "Photon lance: two focused beams instantly sear enemy ships, often engulfing them in flame.",
+    "trigger": "Held",
+    "fireRate": 12,
+    "chargeTime": null,
+    "multishot": 2,
+    "damage": {
+      "puncture": 21,
+      "heat": 63
+    },
+    "criticalChance": 0.09,
+    "criticalMultiplier": 2,
+    "statusChance": 0.045,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Photor",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Beam/RailJackBeamWeaponTierB"
+    }
+  },
+  {
+    "id": "photor-mk-iii",
+    "name": "Photor Mk III",
+    "slot": "turret",
+    "house": "sigma",
+    "mark": 3,
+    "family": "Photor",
+    "description": "Photon lance: two focused beams instantly sear enemy ships, often engulfing them in flame.",
+    "trigger": "Held",
+    "fireRate": 12,
+    "chargeTime": null,
+    "multishot": 2,
+    "damage": {
+      "puncture": 28,
+      "heat": 107
+    },
+    "criticalChance": 0.12,
+    "criticalMultiplier": 2,
+    "statusChance": 0.06,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Photor",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Beam/RailJackBeamWeaponTierC"
+    }
+  },
+  {
+    "id": "pulsar",
+    "name": "Pulsar",
+    "slot": "turret",
+    "house": "sigma",
+    "mark": 0,
+    "family": "Pulsar",
+    "description": "Electron pulse cannon: deadly accurate electrical pulses fry ships and occupants alike. Can wreak havoc on flight control systems.",
+    "trigger": "Burst",
+    "fireRate": 7.40741,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 50,
+      "electricity": 70
+    },
+    "criticalChance": 0.08,
+    "criticalMultiplier": 2,
+    "statusChance": 0.09,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Pulsar",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/PulseLaser/PulseLaser"
+    }
+  },
+  {
+    "id": "pulsar-mk-i",
+    "name": "Pulsar Mk I",
+    "slot": "turret",
+    "house": "sigma",
+    "mark": 1,
+    "family": "Pulsar",
+    "description": "Electron pulse cannon: deadly accurate electrical pulses fry ships and occupants alike. Can wreak havoc on flight control systems.",
+    "trigger": "Burst",
+    "fireRate": 7.40741,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 84,
+      "electricity": 132
+    },
+    "criticalChance": 0.08,
+    "criticalMultiplier": 2,
+    "statusChance": 0.09,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Pulsar",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/PulseLaser/PulseLaserTierA"
+    }
+  },
+  {
+    "id": "pulsar-mk-ii",
+    "name": "Pulsar Mk II",
+    "slot": "turret",
+    "house": "sigma",
+    "mark": 2,
+    "family": "Pulsar",
+    "description": "Electron pulse cannon: deadly accurate electrical pulses fry ships and occupants alike. Can wreak havoc on flight control systems.",
+    "trigger": "Burst",
+    "fireRate": 7.40741,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 162,
+      "electricity": 206
+    },
+    "criticalChance": 0.12,
+    "criticalMultiplier": 2,
+    "statusChance": 0.13,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Pulsar",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/PulseLaser/PulseLaserTierB"
+    }
+  },
+  {
+    "id": "pulsar-mk-iii",
+    "name": "Pulsar Mk III",
+    "slot": "turret",
+    "house": "sigma",
+    "mark": 3,
+    "family": "Pulsar",
+    "description": "Electron pulse cannon: deadly accurate electrical pulses fry ships and occupants alike. Can wreak havoc on flight control systems.",
+    "trigger": "Burst",
+    "fireRate": 7.40741,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 267,
+      "electricity": 322
+    },
+    "criticalChance": 0.17,
+    "criticalMultiplier": 2,
+    "statusChance": 0.19,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Pulsar",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/PulseLaser/PulseLaserTierC"
+    }
+  },
+  {
+    "id": "talyn-mk-i",
+    "name": "Talyn Mk I",
+    "slot": "turret",
+    "house": "sigma",
+    "mark": 1,
+    "family": "Talyn",
+    "description": "Rapid-fire laser cannon: burns targets with instantaneous beams. Fire rate builds with continuous use.",
+    "trigger": "Auto",
+    "fireRate": 16.6667,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "heat": 108
+    },
+    "criticalChance": 0.06,
+    "criticalMultiplier": 2,
+    "statusChance": 0.1,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Talyn",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/GatlingLaser/GatlingLaserTierA"
+    }
+  },
+  {
+    "id": "talyn-mk-ii",
+    "name": "Talyn Mk II",
+    "slot": "turret",
+    "house": "sigma",
+    "mark": 2,
+    "family": "Talyn",
+    "description": "Rapid-fire laser cannon: burns targets with instantaneous beams. Fire rate builds with continuous use.",
+    "trigger": "Auto",
+    "fireRate": 16.6667,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "heat": 184
+    },
+    "criticalChance": 0.09,
+    "criticalMultiplier": 2,
+    "statusChance": 0.14,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Talyn",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/GatlingLaser/GatlingLaserTierB"
+    }
+  },
+  {
+    "id": "talyn-mk-iii",
+    "name": "Talyn Mk III",
+    "slot": "turret",
+    "house": "sigma",
+    "mark": 3,
+    "family": "Talyn",
+    "description": "Rapid-fire laser cannon: burns targets with instantaneous beams. Fire rate builds with continuous use.",
+    "trigger": "Auto",
+    "fireRate": 16.6667,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "heat": 295
+    },
+    "criticalChance": 0.13,
+    "criticalMultiplier": 2,
+    "statusChance": 0.2,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Talyn",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/GatlingLaser/GatlingLaserTierC"
+    }
+  },
+  {
+    "id": "vidar-apoc-mk-i",
+    "name": "Vidar Apoc Mk I",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 1,
+    "family": "Apoc",
+    "description": "Rapid-fire autocannon: launches high-velocity projectiles, puncturing and shredding the armor of enemy ships.",
+    "trigger": "Auto",
+    "fireRate": 8.33333,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 158.9,
+      "slash": 68.1
+    },
+    "criticalChance": 0.14,
+    "criticalMultiplier": 2,
+    "statusChance": 0.05,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Apoc",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/VidarAutoCannonTierA"
+    }
+  },
+  {
+    "id": "vidar-apoc-mk-ii",
+    "name": "Vidar Apoc Mk II",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 2,
+    "family": "Apoc",
+    "description": "Rapid-fire autocannon: launches high-velocity projectiles, puncturing and shredding the armor of enemy ships.",
+    "trigger": "Auto",
+    "fireRate": 8.33333,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 270.2,
+      "slash": 115.8
+    },
+    "criticalChance": 0.2,
+    "criticalMultiplier": 2,
+    "statusChance": 0.07,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Apoc",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/VidarAutoCannonTierB"
+    }
+  },
+  {
+    "id": "vidar-apoc-mk-iii",
+    "name": "Vidar Apoc Mk III",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 3,
+    "family": "Apoc",
+    "description": "Rapid-fire autocannon: launches high-velocity projectiles, puncturing and shredding the armor of enemy ships.",
+    "trigger": "Auto",
+    "fireRate": 8.33333,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 432.6,
+      "slash": 185.4
+    },
+    "criticalChance": 0.28,
+    "criticalMultiplier": 2,
+    "statusChance": 0.1,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Apoc",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/VidarAutoCannonTierC"
+    }
+  },
+  {
+    "id": "vidar-apoc-mk-iv",
+    "name": "Vidar Apoc Mk IV",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 4,
+    "family": "Apoc",
+    "description": "Rapid-fire autocannon: launches high-velocity projectiles, puncturing and shredding the armor of enemy ships.",
+    "trigger": "Auto",
+    "fireRate": 8.33333,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 648.9,
+      "slash": 278.1
+    },
+    "criticalChance": 0.32,
+    "criticalMultiplier": 2,
+    "statusChance": 0.12,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Apoc",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/VidarAutoCannonTierD"
+    }
+  },
+  {
+    "id": "vidar-carcinnox-mk-i",
+    "name": "Vidar Carcinnox Mk I",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 1,
+    "family": "Carcinnox",
+    "description": "Rapid-fire toxin cannon: damages enemy vessels with a toxic sludge that can penetrate hulls and cause crews to become confused, turning on their allies.",
+    "trigger": "Auto",
+    "fireRate": 15,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 57,
+      "toxin": 87
+    },
+    "criticalChance": 0.09,
+    "criticalMultiplier": 2,
+    "statusChance": 0.12,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Carcinnox",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Blaster/VidarBlasterTierA"
+    }
+  },
+  {
+    "id": "vidar-carcinnox-mk-ii",
+    "name": "Vidar Carcinnox Mk II",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 2,
+    "family": "Carcinnox",
+    "description": "Rapid-fire toxin cannon: damages enemy vessels with a toxic sludge that can penetrate hulls and cause crews to become confused, turning on their allies.",
+    "trigger": "Auto",
+    "fireRate": 15,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 102,
+      "toxin": 143
+    },
+    "criticalChance": 0.13,
+    "criticalMultiplier": 2,
+    "statusChance": 0.17,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Carcinnox",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Blaster/VidarBlasterTierB"
+    }
+  },
+  {
+    "id": "vidar-carcinnox-mk-iii",
+    "name": "Vidar Carcinnox Mk III",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 3,
+    "family": "Carcinnox",
+    "description": "Rapid-fire toxin cannon: damages enemy vessels with a toxic sludge that can penetrate hulls and cause crews to become confused, turning on their allies.",
+    "trigger": "Auto",
+    "fireRate": 15,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 130,
+      "toxin": 262
+    },
+    "criticalChance": 0.19,
+    "criticalMultiplier": 2,
+    "statusChance": 0.24,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Carcinnox",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Blaster/VidarBlasterTierC"
+    }
+  },
+  {
+    "id": "vidar-carcinnox-mk-iv",
+    "name": "Vidar Carcinnox Mk IV",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 4,
+    "family": "Carcinnox",
+    "description": "Rapid-fire toxin cannon: damages enemy vessels with a toxic sludge that can penetrate hulls and cause crews to become confused, turning on their allies.",
+    "trigger": "Auto",
+    "fireRate": 15,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 195,
+      "toxin": 393
+    },
+    "criticalChance": 0.23,
+    "criticalMultiplier": 2,
+    "statusChance": 0.26,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Carcinnox",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Blaster/VidarBlasterTierD"
+    }
+  },
+  {
+    "id": "vidar-cryophon-mk-i",
+    "name": "Vidar Cryophon Mk I",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 1,
+    "family": "Cryophon",
+    "description": "Ice wave generator: slams enemy ships with waves of frozen particulate freezing enemy propulsion systems and slowing them to a standstill.",
+    "trigger": "Auto",
+    "fireRate": 1,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "cold": 1750
+    },
+    "criticalChance": 0.14,
+    "criticalMultiplier": 1.5,
+    "statusChance": 0.15,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Cryophon",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Blaster/VidarBlasterShotgunTierA"
+    }
+  },
+  {
+    "id": "vidar-cryophon-mk-ii",
+    "name": "Vidar Cryophon Mk II",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 2,
+    "family": "Cryophon",
+    "description": "Ice wave generator: slams enemy ships with waves of frozen particulate freezing enemy propulsion systems and slowing them to a standstill.",
+    "trigger": "Auto",
+    "fireRate": 1,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "cold": 2975
+    },
+    "criticalChance": 0.2,
+    "criticalMultiplier": 1.5,
+    "statusChance": 0.21,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Cryophon",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Blaster/VidarBlasterShotgunTierB"
+    }
+  },
+  {
+    "id": "vidar-cryophon-mk-iii",
+    "name": "Vidar Cryophon Mk III",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 3,
+    "family": "Cryophon",
+    "description": "Ice wave generator: slams enemy ships with waves of frozen particulate freezing enemy propulsion systems and slowing them to a standstill.",
+    "trigger": "Auto",
+    "fireRate": 1,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "cold": 4760
+    },
+    "criticalChance": 0.28,
+    "criticalMultiplier": 1.5,
+    "statusChance": 0.3,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Cryophon",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Blaster/VidarBlasterShotgunTierC"
+    }
+  },
+  {
+    "id": "vidar-cryophon-mk-iv",
+    "name": "Vidar Cryophon Mk IV",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 4,
+    "family": "Cryophon",
+    "description": "Ice wave generator: slams enemy ships with waves of frozen particulate freezing enemy propulsion systems and slowing them to a standstill.",
+    "trigger": "Auto",
+    "fireRate": 1,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "cold": 7140
+    },
+    "criticalChance": 0.32,
+    "criticalMultiplier": 1.5,
+    "statusChance": 0.32,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Cryophon",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Blaster/VidarBlasterShotgunTierD"
+    }
+  },
+  {
+    "id": "vidar-glazio-mk-i",
+    "name": "Vidar Glazio Mk I",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 1,
+    "family": "Glazio",
+    "description": "Ship-mounted ice driver: delivers heavy icicle bombardment, causing severe damage to enemy weak points.",
+    "trigger": "Auto",
+    "fireRate": 1.5,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "impact": 210,
+      "puncture": 210,
+      "cold": 354
+    },
+    "criticalChance": 0.23,
+    "criticalMultiplier": 2.5,
+    "statusChance": 0.1,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Glazio",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/IceSniper/VidarIceSniperCannonTierA"
+    }
+  },
+  {
+    "id": "vidar-glazio-mk-ii",
+    "name": "Vidar Glazio Mk II",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 2,
+    "family": "Glazio",
+    "description": "Ship-mounted ice driver: delivers heavy icicle bombardment, causing severe damage to enemy weak points.",
+    "trigger": "Auto",
+    "fireRate": 1.5,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "impact": 308,
+      "puncture": 308,
+      "cold": 700
+    },
+    "criticalChance": 0.33,
+    "criticalMultiplier": 2.5,
+    "statusChance": 0.14,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Glazio",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/IceSniper/VidarIceSniperCannonTierB"
+    }
+  },
+  {
+    "id": "vidar-glazio-mk-iii",
+    "name": "Vidar Glazio Mk III",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 3,
+    "family": "Glazio",
+    "description": "Ship-mounted ice driver: delivers heavy icicle bombardment, causing severe damage to enemy weak points.",
+    "trigger": "Auto",
+    "fireRate": 1.5,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "impact": 503,
+      "puncture": 503,
+      "cold": 1100
+    },
+    "criticalChance": 0.47,
+    "criticalMultiplier": 2.5,
+    "statusChance": 0.2,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Glazio",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/IceSniper/VidarIceSniperCannonTierC"
+    }
+  },
+  {
+    "id": "vidar-glazio-mk-iv",
+    "name": "Vidar Glazio Mk IV",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 4,
+    "family": "Glazio",
+    "description": "Ship-mounted ice driver: delivers heavy icicle bombardment, causing severe damage to enemy weak points.",
+    "trigger": "Auto",
+    "fireRate": 1.5,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "impact": 810,
+      "puncture": 810,
+      "cold": 1856
+    },
+    "criticalChance": 0.51,
+    "criticalMultiplier": 2.5,
+    "statusChance": 0.22,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Glazio",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/IceSniper/VidarIceSniperCannonTierD"
+    }
+  },
+  {
+    "id": "vidar-laith-mk-i",
+    "name": "Vidar Laith Mk I",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 1,
+    "family": "Laith",
+    "description": "Repeat shrapnel blaster: launches high-velocity abrasive fragments, ripping enemy hulls and armor apart.",
+    "trigger": "Auto",
+    "fireRate": 2.5,
+    "chargeTime": null,
+    "multishot": 8,
+    "damage": {
+      "impact": 26,
+      "puncture": 52,
+      "slash": 52
+    },
+    "criticalChance": 0.2,
+    "criticalMultiplier": 2,
+    "statusChance": 0.045,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Laith",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/ShrapnelShotgun/VidarShrapnelShotgunTierA"
+    }
+  },
+  {
+    "id": "vidar-laith-mk-ii",
+    "name": "Vidar Laith Mk II",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 2,
+    "family": "Laith",
+    "description": "Repeat shrapnel blaster: launches high-velocity abrasive fragments, ripping enemy hulls and armor apart.",
+    "trigger": "Auto",
+    "fireRate": 2.5,
+    "chargeTime": null,
+    "multishot": 8,
+    "damage": {
+      "impact": 44.2,
+      "puncture": 88.4,
+      "slash": 88.4
+    },
+    "criticalChance": 0.28,
+    "criticalMultiplier": 2,
+    "statusChance": 0.06375,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Laith",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/ShrapnelShotgun/VidarShrapnelShotgunTierB"
+    }
+  },
+  {
+    "id": "vidar-laith-mk-iii",
+    "name": "Vidar Laith Mk III",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 3,
+    "family": "Laith",
+    "description": "Repeat shrapnel blaster: launches high-velocity abrasive fragments, ripping enemy hulls and armor apart.",
+    "trigger": "Auto",
+    "fireRate": 2.5,
+    "chargeTime": null,
+    "multishot": 8,
+    "damage": {
+      "impact": 70.8,
+      "puncture": 141.6,
+      "slash": 141.6
+    },
+    "criticalChance": 0.39,
+    "criticalMultiplier": 2,
+    "statusChance": 0.09,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Laith",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/ShrapnelShotgun/VidarShrapnelShotgunTierC"
+    }
+  },
+  {
+    "id": "vidar-laith-mk-iv",
+    "name": "Vidar Laith Mk IV",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 4,
+    "family": "Laith",
+    "description": "Repeat shrapnel blaster: launches high-velocity abrasive fragments, ripping enemy hulls and armor apart.",
+    "trigger": "Auto",
+    "fireRate": 2.5,
+    "chargeTime": null,
+    "multishot": 8,
+    "damage": {
+      "impact": 96.6,
+      "puncture": 193.2,
+      "slash": 193.2
+    },
+    "criticalChance": 0.48,
+    "criticalMultiplier": 2,
+    "statusChance": 0.10375,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Laith",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/ShrapnelShotgun/VidarShrapnelShotgunTierD"
+    }
+  },
+  {
+    "id": "vidar-photor-mk-i",
+    "name": "Vidar Photor Mk I",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 1,
+    "family": "Photor",
+    "description": "Photon lance: two focused beams instantly sear enemy ships, often engulfing them in flame.",
+    "trigger": "Held",
+    "fireRate": 12,
+    "chargeTime": null,
+    "multishot": 2,
+    "damage": {
+      "puncture": 15,
+      "heat": 34
+    },
+    "criticalChance": 0.1,
+    "criticalMultiplier": 2,
+    "statusChance": 0.035,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Photor",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Beam/VidarRailJackBeamWeaponTierA"
+    }
+  },
+  {
+    "id": "vidar-photor-mk-ii",
+    "name": "Vidar Photor Mk II",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 2,
+    "family": "Photor",
+    "description": "Photon lance: two focused beams instantly sear enemy ships, often engulfing them in flame.",
+    "trigger": "Held",
+    "fireRate": 12,
+    "chargeTime": null,
+    "multishot": 2,
+    "damage": {
+      "puncture": 21,
+      "heat": 63
+    },
+    "criticalChance": 0.13,
+    "criticalMultiplier": 2,
+    "statusChance": 0.045,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Photor",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Beam/VidarRailJackBeamWeaponTierB"
+    }
+  },
+  {
+    "id": "vidar-photor-mk-iii",
+    "name": "Vidar Photor Mk III",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 3,
+    "family": "Photor",
+    "description": "Photon lance: two focused beams instantly sear enemy ships, often engulfing them in flame.",
+    "trigger": "Held",
+    "fireRate": 12,
+    "chargeTime": null,
+    "multishot": 2,
+    "damage": {
+      "puncture": 28,
+      "heat": 107
+    },
+    "criticalChance": 0.17,
+    "criticalMultiplier": 2,
+    "statusChance": 0.06,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Photor",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Beam/VidarRailJackBeamWeaponTierC"
+    }
+  },
+  {
+    "id": "vidar-photor-mk-iv",
+    "name": "Vidar Photor Mk IV",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 4,
+    "family": "Photor",
+    "description": "Photon lance: two focused beams instantly sear enemy ships, often engulfing them in flame.",
+    "trigger": "Held",
+    "fireRate": 12,
+    "chargeTime": null,
+    "multishot": 2,
+    "damage": {
+      "puncture": 42,
+      "heat": 161
+    },
+    "criticalChance": 0.21,
+    "criticalMultiplier": 2,
+    "statusChance": 0.07,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Photor",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Beam/VidarRailJackBeamWeaponTierD"
+    }
+  },
+  {
+    "id": "vidar-pulsar-mk-i",
+    "name": "Vidar Pulsar Mk I",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 1,
+    "family": "Pulsar",
+    "description": "Electron pulse cannon: deadly accurate electrical pulses fry ships and occupants alike. Can wreak havoc on flight control systems.",
+    "trigger": "Burst",
+    "fireRate": 7.40741,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 84,
+      "electricity": 132
+    },
+    "criticalChance": 0.11,
+    "criticalMultiplier": 2,
+    "statusChance": 0.09,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Pulsar",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/PulseLaser/VidarPulseLaserTierA"
+    }
+  },
+  {
+    "id": "vidar-pulsar-mk-ii",
+    "name": "Vidar Pulsar Mk II",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 2,
+    "family": "Pulsar",
+    "description": "Electron pulse cannon: deadly accurate electrical pulses fry ships and occupants alike. Can wreak havoc on flight control systems.",
+    "trigger": "Burst",
+    "fireRate": 7.40741,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 162,
+      "electricity": 206
+    },
+    "criticalChance": 0.17,
+    "criticalMultiplier": 2,
+    "statusChance": 0.13,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Pulsar",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/PulseLaser/VidarPulseLaserTierB"
+    }
+  },
+  {
+    "id": "vidar-pulsar-mk-iii",
+    "name": "Vidar Pulsar Mk III",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 3,
+    "family": "Pulsar",
+    "description": "Electron pulse cannon: deadly accurate electrical pulses fry ships and occupants alike. Can wreak havoc on flight control systems.",
+    "trigger": "Burst",
+    "fireRate": 7.40741,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 267,
+      "electricity": 322
+    },
+    "criticalChance": 0.24,
+    "criticalMultiplier": 2,
+    "statusChance": 0.19,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Pulsar",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/PulseLaser/VidarPulseLaserTierC"
+    }
+  },
+  {
+    "id": "vidar-pulsar-mk-iv",
+    "name": "Vidar Pulsar Mk IV",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 4,
+    "family": "Pulsar",
+    "description": "Electron pulse cannon: deadly accurate electrical pulses fry ships and occupants alike. Can wreak havoc on flight control systems.",
+    "trigger": "Burst",
+    "fireRate": 7.40741,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 400,
+      "electricity": 483
+    },
+    "criticalChance": 0.28,
+    "criticalMultiplier": 2,
+    "statusChance": 0.21,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Pulsar",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/PulseLaser/VidarPulseLaserTierD"
+    }
+  },
+  {
+    "id": "vidar-talyn-mk-i",
+    "name": "Vidar Talyn Mk I",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 1,
+    "family": "Talyn",
+    "description": "Rapid-fire laser cannon: burns targets with instantaneous beams. Fire rate builds with continuous use.",
+    "trigger": "Auto",
+    "fireRate": 16.6667,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "heat": 108
+    },
+    "criticalChance": 0.08,
+    "criticalMultiplier": 2,
+    "statusChance": 0.1,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Talyn",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/GatlingLaser/VidarGatlingLaserTierA"
+    }
+  },
+  {
+    "id": "vidar-talyn-mk-ii",
+    "name": "Vidar Talyn Mk II",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 2,
+    "family": "Talyn",
+    "description": "Rapid-fire laser cannon: burns targets with instantaneous beams. Fire rate builds with continuous use.",
+    "trigger": "Auto",
+    "fireRate": 16.6667,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "heat": 184
+    },
+    "criticalChance": 0.13,
+    "criticalMultiplier": 2,
+    "statusChance": 0.14,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Talyn",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/GatlingLaser/VidarGatlingLaserTierB"
+    }
+  },
+  {
+    "id": "vidar-talyn-mk-iii",
+    "name": "Vidar Talyn Mk III",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 3,
+    "family": "Talyn",
+    "description": "Rapid-fire laser cannon: burns targets with instantaneous beams. Fire rate builds with continuous use.",
+    "trigger": "Auto",
+    "fireRate": 16.6667,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "heat": 295
+    },
+    "criticalChance": 0.18,
+    "criticalMultiplier": 2,
+    "statusChance": 0.2,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Talyn",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/GatlingLaser/VidarGatlingLaserTierC"
+    }
+  },
+  {
+    "id": "vidar-talyn-mk-iv",
+    "name": "Vidar Talyn Mk IV",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 4,
+    "family": "Talyn",
+    "description": "Rapid-fire laser cannon: burns targets with instantaneous beams. Fire rate builds with continuous use.",
+    "trigger": "Auto",
+    "fireRate": 16.6667,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "heat": 442
+    },
+    "criticalChance": 0.22,
+    "criticalMultiplier": 2,
+    "statusChance": 0.22,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Talyn",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/GatlingLaser/VidarGatlingLaserTierD"
+    }
+  },
+  {
+    "id": "vidar-vort-mk-i",
+    "name": "Vidar Vort Mk I",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 1,
+    "family": "Vort",
+    "description": "Electrical pulse projector: emits a volley of wide charged arcs that can knock out enemy systems.",
+    "trigger": "Auto",
+    "fireRate": 5,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "electricity": 450
+    },
+    "criticalChance": 0.12,
+    "criticalMultiplier": 2,
+    "statusChance": 0.1,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Vort",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/ElectricTether/VidarElectricTetherCannonTierA"
+    }
+  },
+  {
+    "id": "vidar-vort-mk-ii",
+    "name": "Vidar Vort Mk II",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 2,
+    "family": "Vort",
+    "description": "Electrical pulse projector: emits a volley of wide charged arcs that can knock out enemy systems.",
+    "trigger": "Auto",
+    "fireRate": 5,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "electricity": 765
+    },
+    "criticalChance": 0.17,
+    "criticalMultiplier": 2,
+    "statusChance": 0.14,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Vort",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/ElectricTether/VidarElectricTetherCannonTierB"
+    }
+  },
+  {
+    "id": "vidar-vort-mk-iii",
+    "name": "Vidar Vort Mk III",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 3,
+    "family": "Vort",
+    "description": "Electrical pulse projector: emits a volley of wide charged arcs that can knock out enemy systems.",
+    "trigger": "Auto",
+    "fireRate": 5,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "electricity": 1224
+    },
+    "criticalChance": 0.24,
+    "criticalMultiplier": 2,
+    "statusChance": 0.2,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Vort",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/ElectricTether/VidarElectricTetherCannonTierC"
+    }
+  },
+  {
+    "id": "vidar-vort-mk-iv",
+    "name": "Vidar Vort Mk IV",
+    "slot": "turret",
+    "house": "vidar",
+    "mark": 4,
+    "family": "Vort",
+    "description": "Electrical pulse projector: emits a volley of wide charged arcs that can knock out enemy systems.",
+    "trigger": "Auto",
+    "fireRate": 5,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "electricity": 1836
+    },
+    "criticalChance": 0.28,
+    "criticalMultiplier": 2,
+    "statusChance": 0.22,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Vort",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/ElectricTether/VidarElectricTetherCannonTierD"
+    }
+  },
+  {
+    "id": "vort-mk-i",
+    "name": "Vort Mk I",
+    "slot": "turret",
+    "house": "sigma",
+    "mark": 1,
+    "family": "Vort",
+    "description": "Electrical pulse projector: emits a volley of wide charged arcs that can knock out enemy systems.",
+    "trigger": "Auto",
+    "fireRate": 5,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "electricity": 450
+    },
+    "criticalChance": 0.08,
+    "criticalMultiplier": 2,
+    "statusChance": 0.12,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Vort",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/ElectricTether/ElectricTetherCannonTierA"
+    }
+  },
+  {
+    "id": "vort-mk-ii",
+    "name": "Vort Mk II",
+    "slot": "turret",
+    "house": "sigma",
+    "mark": 2,
+    "family": "Vort",
+    "description": "Electrical pulse projector: emits a volley of wide charged arcs that can knock out enemy systems.",
+    "trigger": "Auto",
+    "fireRate": 5,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "electricity": 765
+    },
+    "criticalChance": 0.12,
+    "criticalMultiplier": 2,
+    "statusChance": 0.14,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Vort",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/ElectricTether/ElectricTetherCannonTierB"
+    }
+  },
+  {
+    "id": "vort-mk-iii",
+    "name": "Vort Mk III",
+    "slot": "turret",
+    "house": "sigma",
+    "mark": 3,
+    "family": "Vort",
+    "description": "Electrical pulse projector: emits a volley of wide charged arcs that can knock out enemy systems.",
+    "trigger": "Auto",
+    "fireRate": 5,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "electricity": 1224
+    },
+    "criticalChance": 0.2,
+    "criticalMultiplier": 2,
+    "statusChance": 0.17,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Vort",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/ElectricTether/ElectricTetherCannonTierC"
+    }
+  },
+  {
+    "id": "zetki-apoc-mk-i",
+    "name": "Zetki Apoc Mk I",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 1,
+    "family": "Apoc",
+    "description": "Rapid-fire autocannon: launches high-velocity projectiles, puncturing and shredding the armor of enemy ships.",
+    "trigger": "Auto",
+    "fireRate": 8.33333,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 192.5,
+      "slash": 82.5
+    },
+    "criticalChance": 0.15,
+    "criticalMultiplier": 2,
+    "statusChance": 0.05,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Apoc",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/ZektiAutoCannonTierA"
+    }
+  },
+  {
+    "id": "zetki-apoc-mk-ii",
+    "name": "Zetki Apoc Mk II",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 2,
+    "family": "Apoc",
+    "description": "Rapid-fire autocannon: launches high-velocity projectiles, puncturing and shredding the armor of enemy ships.",
+    "trigger": "Auto",
+    "fireRate": 8.33333,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 327.6,
+      "slash": 140.4
+    },
+    "criticalChance": 0.21,
+    "criticalMultiplier": 2,
+    "statusChance": 0.07,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Apoc",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/ZektiAutoCannonTierB"
+    }
+  },
+  {
+    "id": "zetki-apoc-mk-iii",
+    "name": "Zetki Apoc Mk III",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 3,
+    "family": "Apoc",
+    "description": "Rapid-fire autocannon: launches high-velocity projectiles, puncturing and shredding the armor of enemy ships.",
+    "trigger": "Auto",
+    "fireRate": 8.33333,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 523.6,
+      "slash": 224.4
+    },
+    "criticalChance": 0.3,
+    "criticalMultiplier": 2,
+    "statusChance": 0.1,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Apoc",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/ZektiAutoCannonTierC"
+    }
+  },
+  {
+    "id": "zetki-apoc-mk-iv",
+    "name": "Zetki Apoc Mk IV",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 4,
+    "family": "Apoc",
+    "description": "Rapid-fire autocannon: launches high-velocity projectiles, puncturing and shredding the armor of enemy ships.",
+    "trigger": "Auto",
+    "fireRate": 8.33333,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 785.4,
+      "slash": 336.6
+    },
+    "criticalChance": 0.33,
+    "criticalMultiplier": 2,
+    "statusChance": 0.13,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Apoc",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/MassDriver/AutoCannon/ZektiAutoCannonTierD"
+    }
+  },
+  {
+    "id": "zetki-carcinnox-mk-i",
+    "name": "Zetki Carcinnox Mk I",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 1,
+    "family": "Carcinnox",
+    "description": "Rapid-fire toxin cannon: damages enemy vessels with a toxic sludge that can penetrate hulls and cause crews to become confused, turning on their allies.",
+    "trigger": "Auto",
+    "fireRate": 15,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 80,
+      "toxin": 107
+    },
+    "criticalChance": 0.06,
+    "criticalMultiplier": 2,
+    "statusChance": 0.18,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Carcinnox",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Blaster/ZektiBlasterTierA"
+    }
+  },
+  {
+    "id": "zetki-carcinnox-mk-ii",
+    "name": "Zetki Carcinnox Mk II",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 2,
+    "family": "Carcinnox",
+    "description": "Rapid-fire toxin cannon: damages enemy vessels with a toxic sludge that can penetrate hulls and cause crews to become confused, turning on their allies.",
+    "trigger": "Auto",
+    "fireRate": 15,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 110,
+      "toxin": 209
+    },
+    "criticalChance": 0.09,
+    "criticalMultiplier": 2,
+    "statusChance": 0.26,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Carcinnox",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Blaster/ZektiBlasterTierB"
+    }
+  },
+  {
+    "id": "zetki-carcinnox-mk-iii",
+    "name": "Zetki Carcinnox Mk III",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 3,
+    "family": "Carcinnox",
+    "description": "Rapid-fire toxin cannon: damages enemy vessels with a toxic sludge that can penetrate hulls and cause crews to become confused, turning on their allies.",
+    "trigger": "Auto",
+    "fireRate": 15,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 217,
+      "toxin": 293
+    },
+    "criticalChance": 0.13,
+    "criticalMultiplier": 2,
+    "statusChance": 0.36,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Carcinnox",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Blaster/ZektiBlasterTierC"
+    }
+  },
+  {
+    "id": "zetki-carcinnox-mk-iv",
+    "name": "Zetki Carcinnox Mk IV",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 4,
+    "family": "Carcinnox",
+    "description": "Rapid-fire toxin cannon: damages enemy vessels with a toxic sludge that can penetrate hulls and cause crews to become confused, turning on their allies.",
+    "trigger": "Auto",
+    "fireRate": 15,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 325,
+      "toxin": 439
+    },
+    "criticalChance": 0.16,
+    "criticalMultiplier": 2,
+    "statusChance": 0.39,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Carcinnox",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Blaster/ZektiBlasterTierD"
+    }
+  },
+  {
+    "id": "zetki-cryophon-mk-i",
+    "name": "Zetki Cryophon Mk I",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 1,
+    "family": "Cryophon",
+    "description": "Ice wave generator: slams enemy ships with waves of frozen particulate freezing enemy propulsion systems and slowing them to a standstill.",
+    "trigger": "Auto",
+    "fireRate": 1,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "cold": 2275
+    },
+    "criticalChance": 0.1,
+    "criticalMultiplier": 2,
+    "statusChance": 0.23,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Cryophon",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Blaster/ZektiBlasterShotgunTierA"
+    }
+  },
+  {
+    "id": "zetki-cryophon-mk-ii",
+    "name": "Zetki Cryophon Mk II",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 2,
+    "family": "Cryophon",
+    "description": "Ice wave generator: slams enemy ships with waves of frozen particulate freezing enemy propulsion systems and slowing them to a standstill.",
+    "trigger": "Auto",
+    "fireRate": 1,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "cold": 3868
+    },
+    "criticalChance": 0.14,
+    "criticalMultiplier": 2,
+    "statusChance": 0.32,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Cryophon",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Blaster/ZektiBlasterShotgunTierB"
+    }
+  },
+  {
+    "id": "zetki-cryophon-mk-iii",
+    "name": "Zetki Cryophon Mk III",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 3,
+    "family": "Cryophon",
+    "description": "Ice wave generator: slams enemy ships with waves of frozen particulate freezing enemy propulsion systems and slowing them to a standstill.",
+    "trigger": "Auto",
+    "fireRate": 1,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "cold": 6188
+    },
+    "criticalChance": 0.2,
+    "criticalMultiplier": 2,
+    "statusChance": 0.45,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Cryophon",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Blaster/ZektiBlasterShotgunTierC"
+    }
+  },
+  {
+    "id": "zetki-cryophon-mk-iv",
+    "name": "Zetki Cryophon Mk IV",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 4,
+    "family": "Cryophon",
+    "description": "Ice wave generator: slams enemy ships with waves of frozen particulate freezing enemy propulsion systems and slowing them to a standstill.",
+    "trigger": "Auto",
+    "fireRate": 1,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "cold": 9282
+    },
+    "criticalChance": 0.23,
+    "criticalMultiplier": 2,
+    "statusChance": 0.48,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Cryophon",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Blaster/ZektiBlasterShotgunTierD"
+    }
+  },
+  {
+    "id": "zetki-glazio-mk-i",
+    "name": "Zetki Glazio Mk I",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 1,
+    "family": "Glazio",
+    "description": "Ship-mounted ice driver: delivers heavy icicle bombardment, causing severe damage to enemy weak points.",
+    "trigger": "Auto",
+    "fireRate": 1.5,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "impact": 200,
+      "puncture": 200,
+      "cold": 607
+    },
+    "criticalChance": 0.24,
+    "criticalMultiplier": 2.5,
+    "statusChance": 0.1,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Glazio",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/IceSniper/ZektiIceSniperCannonTierA"
+    }
+  },
+  {
+    "id": "zetki-glazio-mk-ii",
+    "name": "Zetki Glazio Mk II",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 2,
+    "family": "Glazio",
+    "description": "Ship-mounted ice driver: delivers heavy icicle bombardment, causing severe damage to enemy weak points.",
+    "trigger": "Auto",
+    "fireRate": 1.5,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "impact": 400,
+      "puncture": 400,
+      "cold": 911
+    },
+    "criticalChance": 0.35,
+    "criticalMultiplier": 2.5,
+    "statusChance": 0.14,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Glazio",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/IceSniper/ZektiIceSniperCannonTierB"
+    }
+  },
+  {
+    "id": "zetki-glazio-mk-iii",
+    "name": "Zetki Glazio Mk III",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 3,
+    "family": "Glazio",
+    "description": "Ship-mounted ice driver: delivers heavy icicle bombardment, causing severe damage to enemy weak points.",
+    "trigger": "Auto",
+    "fireRate": 1.5,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "impact": 600,
+      "puncture": 600,
+      "cold": 1538
+    },
+    "criticalChance": 0.5,
+    "criticalMultiplier": 2.5,
+    "statusChance": 0.2,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Glazio",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/IceSniper/ZektiIceSniperCannonTierC"
+    }
+  },
+  {
+    "id": "zetki-glazio-mk-iv",
+    "name": "Zetki Glazio Mk IV",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 4,
+    "family": "Glazio",
+    "description": "Ship-mounted ice driver: delivers heavy icicle bombardment, causing severe damage to enemy weak points.",
+    "trigger": "Auto",
+    "fireRate": 1.5,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "impact": 810,
+      "puncture": 810,
+      "cold": 1856
+    },
+    "criticalChance": 0.53,
+    "criticalMultiplier": 2.5,
+    "statusChance": 0.23,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Glazio",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/IceSniper/ZektiIceSniperCannonTierD"
+    }
+  },
+  {
+    "id": "zetki-laith-mk-i",
+    "name": "Zetki Laith Mk I",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 1,
+    "family": "Laith",
+    "description": "Repeat shrapnel blaster: launches high-velocity abrasive fragments, ripping enemy hulls and armor apart.",
+    "trigger": "Auto",
+    "fireRate": 2.5,
+    "chargeTime": null,
+    "multishot": 8,
+    "damage": {
+      "impact": 33.8,
+      "puncture": 67.6,
+      "slash": 67.6
+    },
+    "criticalChance": 0.12,
+    "criticalMultiplier": 2,
+    "statusChance": 0.0675,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Laith",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/ShrapnelShotgun/ZektiShrapnelShotgunTierA"
+    }
+  },
+  {
+    "id": "zetki-laith-mk-ii",
+    "name": "Zetki Laith Mk II",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 2,
+    "family": "Laith",
+    "description": "Repeat shrapnel blaster: launches high-velocity abrasive fragments, ripping enemy hulls and armor apart.",
+    "trigger": "Auto",
+    "fireRate": 2.5,
+    "chargeTime": null,
+    "multishot": 8,
+    "damage": {
+      "impact": 57.4,
+      "puncture": 114.8,
+      "slash": 114.8
+    },
+    "criticalChance": 0.17,
+    "criticalMultiplier": 2,
+    "statusChance": 0.09625,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Laith",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/ShrapnelShotgun/ZektiShrapnelShotgunTierB"
+    }
+  },
+  {
+    "id": "zetki-laith-mk-iii",
+    "name": "Zetki Laith Mk III",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 3,
+    "family": "Laith",
+    "description": "Repeat shrapnel blaster: launches high-velocity abrasive fragments, ripping enemy hulls and armor apart.",
+    "trigger": "Auto",
+    "fireRate": 2.5,
+    "chargeTime": null,
+    "multishot": 8,
+    "damage": {
+      "impact": 92,
+      "puncture": 184,
+      "slash": 184
+    },
+    "criticalChance": 0.24,
+    "criticalMultiplier": 2,
+    "statusChance": 0.135,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Laith",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/ShrapnelShotgun/ZektiShrapnelShotgunTierC"
+    }
+  },
+  {
+    "id": "zetki-laith-mk-iv",
+    "name": "Zetki Laith Mk IV",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 4,
+    "family": "Laith",
+    "description": "Repeat shrapnel blaster: launches high-velocity abrasive fragments, ripping enemy hulls and armor apart.",
+    "trigger": "Auto",
+    "fireRate": 2.5,
+    "chargeTime": null,
+    "multishot": 8,
+    "damage": {
+      "impact": 132,
+      "puncture": 264,
+      "slash": 264
+    },
+    "criticalChance": 0.24,
+    "criticalMultiplier": 2,
+    "statusChance": 0.18875,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Laith",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/ShrapnelShotgun/ZektiShrapnelShotgunTierD"
+    }
+  },
+  {
+    "id": "zetki-photor-mk-i",
+    "name": "Zetki Photor Mk I",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 1,
+    "family": "Photor",
+    "description": "Photon lance: two focused beams instantly sear enemy ships, often engulfing them in flame.",
+    "trigger": "Held",
+    "fireRate": 12,
+    "chargeTime": null,
+    "multishot": 2,
+    "damage": {
+      "puncture": 19,
+      "heat": 40
+    },
+    "criticalChance": 0.11,
+    "criticalMultiplier": 2,
+    "statusChance": 0.055,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Photor",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Beam/ZektiRailJackBeamWeaponTierA"
+    }
+  },
+  {
+    "id": "zetki-photor-mk-ii",
+    "name": "Zetki Photor Mk II",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 2,
+    "family": "Photor",
+    "description": "Photon lance: two focused beams instantly sear enemy ships, often engulfing them in flame.",
+    "trigger": "Held",
+    "fireRate": 12,
+    "chargeTime": null,
+    "multishot": 2,
+    "damage": {
+      "puncture": 21,
+      "heat": 80
+    },
+    "criticalChance": 0.14,
+    "criticalMultiplier": 2,
+    "statusChance": 0.07,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Photor",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Beam/ZektiRailJackBeamWeaponTierB"
+    }
+  },
+  {
+    "id": "zetki-photor-mk-iii",
+    "name": "Zetki Photor Mk III",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 3,
+    "family": "Photor",
+    "description": "Photon lance: two focused beams instantly sear enemy ships, often engulfing them in flame.",
+    "trigger": "Held",
+    "fireRate": 12,
+    "chargeTime": null,
+    "multishot": 2,
+    "damage": {
+      "puncture": 52,
+      "heat": 110
+    },
+    "criticalChance": 0.18,
+    "criticalMultiplier": 2,
+    "statusChance": 0.09,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Photor",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Beam/ZektiRailJackBeamWeaponTierC"
+    }
+  },
+  {
+    "id": "zetki-photor-mk-iv",
+    "name": "Zetki Photor Mk IV",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 4,
+    "family": "Photor",
+    "description": "Photon lance: two focused beams instantly sear enemy ships, often engulfing them in flame.",
+    "trigger": "Held",
+    "fireRate": 12,
+    "chargeTime": null,
+    "multishot": 2,
+    "damage": {
+      "puncture": 78,
+      "heat": 165
+    },
+    "criticalChance": 0.21,
+    "criticalMultiplier": 2,
+    "statusChance": 0.105,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Photor",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/Beam/ZektiRailJackBeamWeaponTierD"
+    }
+  },
+  {
+    "id": "zetki-pulsar-mk-i",
+    "name": "Zetki Pulsar Mk I",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 1,
+    "family": "Pulsar",
+    "description": "Electron pulse cannon: deadly accurate electrical pulses fry ships and occupants alike. Can wreak havoc on flight control systems.",
+    "trigger": "Burst",
+    "fireRate": 7.40741,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 120,
+      "electricity": 161
+    },
+    "criticalChance": 0.08,
+    "criticalMultiplier": 2,
+    "statusChance": 0.14,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Pulsar",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/PulseLaser/ZektiPulseLaserTierA"
+    }
+  },
+  {
+    "id": "zetki-pulsar-mk-ii",
+    "name": "Zetki Pulsar Mk II",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 2,
+    "family": "Pulsar",
+    "description": "Electron pulse cannon: deadly accurate electrical pulses fry ships and occupants alike. Can wreak havoc on flight control systems.",
+    "trigger": "Burst",
+    "fireRate": 7.40741,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 199,
+      "electricity": 279
+    },
+    "criticalChance": 0.12,
+    "criticalMultiplier": 2,
+    "statusChance": 0.2,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Pulsar",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/PulseLaser/ZektiPulseLaserTierB"
+    }
+  },
+  {
+    "id": "zetki-pulsar-mk-iii",
+    "name": "Zetki Pulsar Mk III",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 3,
+    "family": "Pulsar",
+    "description": "Electron pulse cannon: deadly accurate electrical pulses fry ships and occupants alike. Can wreak havoc on flight control systems.",
+    "trigger": "Burst",
+    "fireRate": 7.40741,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 323,
+      "electricity": 443
+    },
+    "criticalChance": 0.17,
+    "criticalMultiplier": 2,
+    "statusChance": 0.29,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Pulsar",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/PulseLaser/ZektiPulseLaserTierC"
+    }
+  },
+  {
+    "id": "zetki-pulsar-mk-iv",
+    "name": "Zetki Pulsar Mk IV",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 4,
+    "family": "Pulsar",
+    "description": "Electron pulse cannon: deadly accurate electrical pulses fry ships and occupants alike. Can wreak havoc on flight control systems.",
+    "trigger": "Burst",
+    "fireRate": 7.40741,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "puncture": 484,
+      "electricity": 665
+    },
+    "criticalChance": 0.2,
+    "criticalMultiplier": 2,
+    "statusChance": 0.32,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Pulsar",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/PulseLaser/ZektiPulseLaserTierD"
+    }
+  },
+  {
+    "id": "zetki-talyn-mk-i",
+    "name": "Zetki Talyn Mk I",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 1,
+    "family": "Talyn",
+    "description": "Rapid-fire laser cannon: burns targets with instantaneous beams. Fire rate builds with continuous use.",
+    "trigger": "Auto",
+    "fireRate": 16.6667,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "heat": 140
+    },
+    "criticalChance": 0.06,
+    "criticalMultiplier": 2,
+    "statusChance": 0.15,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Talyn",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/GatlingLaser/ZektiGatlingLaserTierA"
+    }
+  },
+  {
+    "id": "zetki-talyn-mk-ii",
+    "name": "Zetki Talyn Mk II",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 2,
+    "family": "Talyn",
+    "description": "Rapid-fire laser cannon: burns targets with instantaneous beams. Fire rate builds with continuous use.",
+    "trigger": "Auto",
+    "fireRate": 16.6667,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "heat": 239
+    },
+    "criticalChance": 0.09,
+    "criticalMultiplier": 2,
+    "statusChance": 0.21,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Talyn",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/GatlingLaser/ZektiGatlingLaserTierB"
+    }
+  },
+  {
+    "id": "zetki-talyn-mk-iii",
+    "name": "Zetki Talyn Mk III",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 3,
+    "family": "Talyn",
+    "description": "Rapid-fire laser cannon: burns targets with instantaneous beams. Fire rate builds with continuous use.",
+    "trigger": "Auto",
+    "fireRate": 16.6667,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "heat": 384
+    },
+    "criticalChance": 0.13,
+    "criticalMultiplier": 2,
+    "statusChance": 0.3,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Talyn",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/GatlingLaser/ZektiGatlingLaserTierC"
+    }
+  },
+  {
+    "id": "zetki-talyn-mk-iv",
+    "name": "Zetki Talyn Mk IV",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 4,
+    "family": "Talyn",
+    "description": "Rapid-fire laser cannon: burns targets with instantaneous beams. Fire rate builds with continuous use.",
+    "trigger": "Auto",
+    "fireRate": 16.6667,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "heat": 576
+    },
+    "criticalChance": 0.16,
+    "criticalMultiplier": 2,
+    "statusChance": 0.33,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Talyn",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/GatlingLaser/ZektiGatlingLaserTierD"
+    }
+  },
+  {
+    "id": "zetki-vort-mk-i",
+    "name": "Zetki Vort Mk I",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 1,
+    "family": "Vort",
+    "description": "Electrical pulse projector: emits a volley of wide charged arcs that can knock out enemy systems.",
+    "trigger": "Auto",
+    "fireRate": 5,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "electricity": 585
+    },
+    "criticalChance": 0.12,
+    "criticalMultiplier": 2,
+    "statusChance": 0.05,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Vort",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/ElectricTether/ZektiElectricTetherCannonTierA"
+    }
+  },
+  {
+    "id": "zetki-vort-mk-ii",
+    "name": "Zetki Vort Mk II",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 2,
+    "family": "Vort",
+    "description": "Electrical pulse projector: emits a volley of wide charged arcs that can knock out enemy systems.",
+    "trigger": "Auto",
+    "fireRate": 5,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "electricity": 995
+    },
+    "criticalChance": 0.18,
+    "criticalMultiplier": 2,
+    "statusChance": 0.07,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Vort",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/ElectricTether/ZektiElectricTetherCannonTierB"
+    }
+  },
+  {
+    "id": "zetki-vort-mk-iii",
+    "name": "Zetki Vort Mk III",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 3,
+    "family": "Vort",
+    "description": "Electrical pulse projector: emits a volley of wide charged arcs that can knock out enemy systems.",
+    "trigger": "Auto",
+    "fireRate": 5,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "electricity": 1592
+    },
+    "criticalChance": 0.26,
+    "criticalMultiplier": 2,
+    "statusChance": 0.1,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Vort",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/ElectricTether/ZektiElectricTetherCannonTierC"
+    }
+  },
+  {
+    "id": "zetki-vort-mk-iv",
+    "name": "Zetki Vort Mk IV",
+    "slot": "turret",
+    "house": "zetki",
+    "mark": 4,
+    "family": "Vort",
+    "description": "Electrical pulse projector: emits a volley of wide charged arcs that can knock out enemy systems.",
+    "trigger": "Auto",
+    "fireRate": 5,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "electricity": 2388
+    },
+    "criticalChance": 0.29,
+    "criticalMultiplier": 2,
+    "statusChance": 0.13,
+    "ammo": null,
+    "reloadTime": null,
+    "wikiUrl": "https://wiki.warframe.com/w/Vort",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Weapons/CrewShip/ElectricTether/ZektiElectricTetherCannonTierD"
+    }
+  },
+  {
+    "id": "galvarc",
+    "name": "Galvarc",
+    "slot": "ordnance",
+    "house": "sigma",
+    "mark": 0,
+    "family": "Galvarc",
+    "description": "",
+    "trigger": "Semi-Auto",
+    "fireRate": 12,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "heat": 375
+    },
+    "criticalChance": 0,
+    "criticalMultiplier": 2,
+    "statusChance": 0.1,
+    "ammo": 9,
+    "reloadTime": 5,
+    "wikiUrl": "https://wiki.warframe.com/w/Galvarc",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Missiles/MissleLauncherEMPWeapon"
+    }
+  },
+  {
+    "id": "galvarc-mk-i",
+    "name": "Galvarc Mk I",
+    "slot": "ordnance",
+    "house": "sigma",
+    "mark": 1,
+    "family": "Galvarc",
+    "description": "",
+    "trigger": "Semi-Auto",
+    "fireRate": 12,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "heat": 675
+    },
+    "criticalChance": 0,
+    "criticalMultiplier": 2,
+    "statusChance": 0.2,
+    "ammo": 11,
+    "reloadTime": 5,
+    "wikiUrl": "https://wiki.warframe.com/w/Galvarc",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Missiles/MissleLauncherEMPWeaponTierA"
+    }
+  },
+  {
+    "id": "galvarc-mk-ii",
+    "name": "Galvarc Mk II",
+    "slot": "ordnance",
+    "house": "sigma",
+    "mark": 2,
+    "family": "Galvarc",
+    "description": "",
+    "trigger": "Semi-Auto",
+    "fireRate": 12,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "heat": 1188
+    },
+    "criticalChance": 0,
+    "criticalMultiplier": 2,
+    "statusChance": 0.26,
+    "ammo": 15,
+    "reloadTime": 5,
+    "wikiUrl": "https://wiki.warframe.com/w/Galvarc",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Missiles/MissleLauncherEMPWeaponTierB"
+    }
+  },
+  {
+    "id": "galvarc-mk-iii",
+    "name": "Galvarc Mk III",
+    "slot": "ordnance",
+    "house": "sigma",
+    "mark": 3,
+    "family": "Galvarc",
+    "description": "",
+    "trigger": "Semi-Auto",
+    "fireRate": 12,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "heat": 1901
+    },
+    "criticalChance": 0,
+    "criticalMultiplier": 2,
+    "statusChance": 0.3,
+    "ammo": 21,
+    "reloadTime": 5,
+    "wikiUrl": "https://wiki.warframe.com/w/Galvarc",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Missiles/MissleLauncherEMPWeaponTierC"
+    }
+  },
+  {
+    "id": "milati",
+    "name": "Milati",
+    "slot": "ordnance",
+    "house": "sigma",
+    "mark": 0,
+    "family": "Milati",
+    "description": "",
+    "trigger": "Semi-Auto",
+    "fireRate": 1,
+    "chargeTime": null,
+    "multishot": 12,
+    "damage": {
+      "blast": 900
+    },
+    "criticalChance": 0.1,
+    "criticalMultiplier": 2,
+    "statusChance": 0,
+    "ammo": 11,
+    "reloadTime": 2,
+    "wikiUrl": "https://wiki.warframe.com/w/Milati",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Missiles/MultiMissileLauncherWeapon"
+    }
+  },
+  {
+    "id": "milati-mk-i",
+    "name": "Milati Mk I",
+    "slot": "ordnance",
+    "house": "sigma",
+    "mark": 1,
+    "family": "Milati",
+    "description": "",
+    "trigger": "Semi-Auto",
+    "fireRate": 1,
+    "chargeTime": null,
+    "multishot": 12,
+    "damage": {
+      "blast": 1620
+    },
+    "criticalChance": 0.2,
+    "criticalMultiplier": 2,
+    "statusChance": 0,
+    "ammo": 13,
+    "reloadTime": 2,
+    "wikiUrl": "https://wiki.warframe.com/w/Milati",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Missiles/MultiMissileLauncherWeaponTierA"
+    }
+  },
+  {
+    "id": "milati-mk-ii",
+    "name": "Milati Mk II",
+    "slot": "ordnance",
+    "house": "sigma",
+    "mark": 2,
+    "family": "Milati",
+    "description": "",
+    "trigger": "Semi-Auto",
+    "fireRate": 1,
+    "chargeTime": null,
+    "multishot": 12,
+    "damage": {
+      "blast": 2754
+    },
+    "criticalChance": 0.26,
+    "criticalMultiplier": 2,
+    "statusChance": 0,
+    "ammo": 16,
+    "reloadTime": 2,
+    "wikiUrl": "https://wiki.warframe.com/w/Milati",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Missiles/MultiMissileLauncherWeaponTierB"
+    }
+  },
+  {
+    "id": "milati-mk-iii",
+    "name": "Milati Mk III",
+    "slot": "ordnance",
+    "house": "sigma",
+    "mark": 3,
+    "family": "Milati",
+    "description": "",
+    "trigger": "Semi-Auto",
+    "fireRate": 1,
+    "chargeTime": null,
+    "multishot": 12,
+    "damage": {
+      "blast": 4407
+    },
+    "criticalChance": 0.3,
+    "criticalMultiplier": 2,
+    "statusChance": 0,
+    "ammo": 21,
+    "reloadTime": 2,
+    "wikiUrl": "https://wiki.warframe.com/w/Milati",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Missiles/MultiMissileLauncherWeaponTierC"
+    }
+  },
+  {
+    "id": "tycho-seeker",
+    "name": "Tycho Seeker",
+    "slot": "ordnance",
+    "house": "sigma",
+    "mark": 0,
+    "family": "Tycho Seeker",
+    "description": "",
+    "trigger": "Semi-Auto",
+    "fireRate": 1,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "blast": 8000
+    },
+    "criticalChance": 0.2,
+    "criticalMultiplier": 2,
+    "statusChance": 0,
+    "ammo": 13,
+    "reloadTime": 5,
+    "wikiUrl": "https://wiki.warframe.com/w/Tycho_Seeker",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Missiles/MissleLauncherWeapon"
+    }
+  },
+  {
+    "id": "tycho-seeker-mk-i",
+    "name": "Tycho Seeker Mk I",
+    "slot": "ordnance",
+    "house": "sigma",
+    "mark": 1,
+    "family": "Tycho Seeker",
+    "description": "",
+    "trigger": "Semi-Auto",
+    "fireRate": 1,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "blast": 14400
+    },
+    "criticalChance": 0.3,
+    "criticalMultiplier": 2,
+    "statusChance": 0,
+    "ammo": 16,
+    "reloadTime": 5,
+    "wikiUrl": "https://wiki.warframe.com/w/Tycho_Seeker",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Missiles/MissleLauncherWeaponTierA"
+    }
+  },
+  {
+    "id": "tycho-seeker-mk-ii",
+    "name": "Tycho Seeker Mk II",
+    "slot": "ordnance",
+    "house": "sigma",
+    "mark": 2,
+    "family": "Tycho Seeker",
+    "description": "",
+    "trigger": "Semi-Auto",
+    "fireRate": 1,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "blast": 24480
+    },
+    "criticalChance": 0.4,
+    "criticalMultiplier": 2,
+    "statusChance": 0,
+    "ammo": 21,
+    "reloadTime": 5,
+    "wikiUrl": "https://wiki.warframe.com/w/Tycho_Seeker",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Missiles/MissleLauncherWeaponTierB"
+    }
+  },
+  {
+    "id": "tycho-seeker-mk-iii",
+    "name": "Tycho Seeker Mk III",
+    "slot": "ordnance",
+    "house": "sigma",
+    "mark": 3,
+    "family": "Tycho Seeker",
+    "description": "",
+    "trigger": "Semi-Auto",
+    "fireRate": 1,
+    "chargeTime": null,
+    "multishot": 1,
+    "damage": {
+      "blast": 39168
+    },
+    "criticalChance": 0.5,
+    "criticalMultiplier": 2,
+    "statusChance": 0,
+    "ammo": 31,
+    "reloadTime": 5,
+    "wikiUrl": "https://wiki.warframe.com/w/Tycho_Seeker",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Missiles/MissleLauncherWeaponTierC"
+    }
+  },
+  {
+    "id": "tunguska-cannon",
+    "name": "Tunguska Cannon",
+    "slot": "artillery",
+    "house": "sigma",
+    "mark": 0,
+    "family": "Tunguska Cannon",
+    "description": "",
+    "trigger": "Charge",
+    "fireRate": 1,
+    "chargeTime": 4,
+    "multishot": 1,
+    "damage": {
+      "impact": 5650,
+      "puncture": 48025,
+      "slash": 2825
+    },
+    "criticalChance": 3,
+    "criticalMultiplier": 2,
+    "statusChance": 0,
+    "ammo": 2,
+    "reloadTime": 1,
+    "wikiUrl": "https://wiki.warframe.com/w/Tunguska_Cannon",
+    "source": {
+      "dataset": "warframe-wiki",
+      "uniqueName": "/Lotus/Weapons/CrewShip/Laser/MegaLaser"
+    }
+  }
+]

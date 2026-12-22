@@ -48,8 +48,7 @@ export const findArchwing = (name: string): Named | null => archwingIds.get(key(
 
 const necramechIds = byName(necramechs.map((n) => ({ id: n.id, name: n.name })));
 export const NECRAMECH_NAMES = necramechs.map((n) => n.name);
-export const findNecramech = (name: string): Named | null =>
-  necramechIds.get(key(name)) ?? null;
+export const findNecramech = (name: string): Named | null => necramechIds.get(key(name)) ?? null;
 export const WEAPON_NAMES = weapons.map((w) => w.name);
 
 export const findWarframe = (name: string): Named | null => warframeIds.get(key(name)) ?? null;

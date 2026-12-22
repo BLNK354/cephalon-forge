@@ -8,6 +8,10 @@ import {
   type AmpPart,
   type FocusSchool,
   type OperatorArcane,
+  type PlexusMod,
+  type Railjack,
+  type RailjackArmament,
+  type RailjackComponent,
   type Arcane,
   type Archwing,
   type ArchwingMod,
@@ -58,6 +62,11 @@ export const kdriveMods = currentRelease.kdriveMods as unknown as KDriveMod[];
 export const ampParts = currentRelease.ampParts as unknown as AmpPart[];
 export const operatorArcanes = currentRelease.operatorArcanes as unknown as OperatorArcane[];
 export const focusSchools = currentRelease.focusSchools as unknown as FocusSchool[];
+export const railjacks = currentRelease.railjacks as unknown as Railjack[];
+export const railjackComponents =
+  currentRelease.railjackComponents as unknown as RailjackComponent[];
+export const railjackArmaments = currentRelease.railjackArmaments as unknown as RailjackArmament[];
+export const plexusMods = currentRelease.plexusMods as unknown as PlexusMod[];
 
 const warframeById = new Map(warframes.map((w) => [w.id, w]));
 const abilityById = new Map(abilities.map((a) => [a.id, a]));
@@ -67,6 +76,7 @@ const archwingById = new Map(archwings.map((a) => [a.id, a]));
 const necramechById = new Map(necramechs.map((n) => [n.id, n]));
 const kdriveById = new Map(kdrives.map((k) => [k.id, k]));
 const ampPartById = new Map(ampParts.map((p) => [p.id, p]));
+const railjackById = new Map(railjacks.map((r) => [r.id, r]));
 
 export function getWarframe(id: string): Warframe | undefined {
   return warframeById.get(id);
@@ -172,6 +182,11 @@ export function getModsForKDrive(kdrive: KDrive): KDriveMod[] {
 
 export function getAmpPart(id: string): AmpPart | undefined {
   return ampPartById.get(id);
+}
+
+/** The Railjack, as the item a Railjack build is for. */
+export function getRailjack(id: string): Railjack | undefined {
+  return railjackById.get(id);
 }
 
 /** A prism, as the item an Amp build is for. */

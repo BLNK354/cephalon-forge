@@ -184,6 +184,21 @@ Plaga 2655176, Certus 2779470); and [Mote Amp](https://wiki.warframe.com/w/Mote_
 2798752: no second fire and no brace bonus). Madurai's Inner Gaze (+40% Amp energy) and Eternal
 Gaze (+60% recharge) are counted at full rank when Madurai is chosen.
 
+**Railjack (V0.6, step 18):** turrets come from WFCD's `Railjack.json` and Plexus mods from
+`Mods.json` (the CrewShip folders). Ordnance and the Tunguska Cannon come from the Warframe Wiki's
+[Module:Weapons/data/railjack](https://wiki.warframe.com/w/Module:Weapons/data/railjack) (rev
+2817340, CC BY-SA 3.0, saved as `wiki-railjack.lua`). The Railjack's own stats and its
+components' ranges are written by hand in `data-pipeline/src/authored/railjack.ts`, read
+2026-12-22: [Railjack/Main](https://wiki.warframe.com/w/Railjack/Main) (rev 2827316),
+[Engines](https://wiki.warframe.com/w/Engines) (rev 2786980), [Shield
+Array](https://wiki.warframe.com/w/Shield_Array) (rev 2825987),
+[Plating](https://wiki.warframe.com/w/Plating) (rev 2790258),
+[Reactor](https://wiki.warframe.com/w/Reactor) (rev 2825978),
+[Railjack/Components](https://wiki.warframe.com/w/Railjack/Components) (rev 2827317),
+[Plexus](https://wiki.warframe.com/w/Plexus) (rev 2827319) and [Plexus
+Mods](https://wiki.warframe.com/w/Plexus_Mods) (rev 2790133). Turret heat, house and Mk III
+traits, Intrinsics and Plexus effects with a condition aren't counted.
+
 ## Kitguns and Zaws (authored)
 
 `data-pipeline/src/authored/modular-weapons.ts` is written by hand from the

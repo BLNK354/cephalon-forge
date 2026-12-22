@@ -21,7 +21,10 @@ export type ArtFolder =
   | "kdrive-parts"
   | "kdrive-mods"
   | "amp-parts"
-  | "operator-arcanes";
+  | "operator-arcanes"
+  | "railjacks"
+  | "plexus-mods"
+  | "railjack-armaments";
 
 /**
  * Set NEXT_PUBLIC_GAME_ART=off to run the site without any of Digital Extremes' art.

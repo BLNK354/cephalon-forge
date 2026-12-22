@@ -30,5 +30,7 @@ export function makerItems(): MakerItems {
     kdrive: [],
     // Amps are made on their own builder page, where the goal can be chosen.
     operator: [],
+    // No Railjack builds are made: most Plexus mods are conditional and components are rolls.
+    railjack: [],
   };
 }

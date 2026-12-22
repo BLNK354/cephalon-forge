@@ -16,6 +16,7 @@ import {
 import {
   VEHICLES,
   AMP_CALCULATION_VERSION,
+  RAILJACK_CALCULATION_VERSION,
   blockingSaveErrors,
   CALCULATION_VERSION,
   COMPANION_CALCULATION_VERSION,
@@ -35,6 +36,8 @@ import {
   SaveKDriveBuildRequestSchema,
   SaveAmpBuildRequestSchema,
   SavedAmpBuildSchema,
+  SaveRailjackBuildRequestSchema,
+  SavedRailjackBuildSchema,
   SavedWarframeBuildSchema,
   SavedWeaponBuildSchema,
   SaveWeaponBuildRequestSchema,
@@ -50,6 +53,7 @@ import {
   type SaveKDriveBuildRequest,
   type SaveAmpBuildRequest,
   type SavedAmpBuild,
+  type SaveRailjackBuildRequest,
   type SavedWarframeBuild,
   type SavedWeaponBuild,
   type SaveWeaponBuildRequest,
@@ -329,6 +333,51 @@ export async function updateAmpBuild(
   await updateDoc(doc(getFirebase().db, BUILDS, buildId), storedAmpFields(checked, result));
 }
 
+function checkRailjackBeforeSave(request: SaveRailjackBuildRequest, result: SaveCheck) {
+  const parsed = SaveRailjackBuildRequestSchema.safeParse(request);
+  if (!parsed.success) throw new SaveRejected("The build data is malformed.");
+  if (!parsed.data.name.trim()) throw new SaveRejected("Give the build a name first.");
+  const blocking = blockingSaveErrors(result);
+  if (blocking.length > 0) throw new SaveRejected(blocking.map((e) => e.message).join(" "));
+  return parsed.data;
+}
+
+function storedRailjackFields(request: SaveRailjackBuildRequest, result: SaveCheck) {
+  return {
+    ...storedFields({ ...request, warframeId: request.itemId }, result),
+    calculationVersion: RAILJACK_CALCULATION_VERSION,
+  };
+}
+
+/** Creates a new private Railjack build owned by `uid`. Returns its id. */
+export async function createRailjackBuild(
+  uid: string,
+  request: SaveRailjackBuildRequest,
+  result: SaveCheck,
+): Promise<string> {
+  const checked = checkRailjackBeforeSave(request, result);
+  const ref = doc(collection(getFirebase().db, BUILDS));
+  await setDoc(ref, {
+    ...storedRailjackFields(checked, result),
+    id: ref.id,
+    ownerId: uid,
+    kind: "railjack",
+    itemId: checked.itemId,
+    createdAt: serverTimestamp(),
+  });
+  return ref.id;
+}
+
+/** Overwrites the editable fields of a Railjack build. Rules keep owner, id, kind and item fixed. */
+export async function updateRailjackBuild(
+  buildId: string,
+  request: SaveRailjackBuildRequest,
+  result: SaveCheck,
+): Promise<void> {
+  const checked = checkRailjackBeforeSave(request, result);
+  await updateDoc(doc(getFirebase().db, BUILDS, buildId), storedRailjackFields(checked, result));
+}
+
 /** Deletes a build together with its public copy, if it was shared. */
 export async function deleteBuild(buildId: string): Promise<void> {
   const { db } = getFirebase();
@@ -365,7 +414,9 @@ function toAnyModel(data: DocumentData): SavedBuild | null {
             ? SavedKDriveBuildSchema
             : data.kind === "amp"
               ? SavedAmpBuildSchema
-              : SavedWeaponBuildSchema;
+              : data.kind === "railjack"
+                ? SavedRailjackBuildSchema
+                : SavedWeaponBuildSchema;
   const parsed = schema.safeParse(withMillis(data));
   return parsed.success ? parsed.data : null;
 }

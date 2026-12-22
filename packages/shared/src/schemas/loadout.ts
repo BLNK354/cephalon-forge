@@ -14,6 +14,7 @@ const Id = z.string().min(1).max(128);
  * normal missions; the Archwing carries its own arch-gun and arch-melee (V0.6, step 13). A
  * Necramech (step 14) fights with the heavy weapon, so it has no weapon piece of its own. The
  * Operator piece (step 17) is an Amp build, which also holds the Focus school and Operator arcanes.
+ * The Railjack piece (step 18) is a Railjack build.
  */
 export const LOADOUT_SLOTS = [
   "warframe",
@@ -29,6 +30,7 @@ export const LOADOUT_SLOTS = [
   "necramech",
   "kdrive",
   "operator",
+  "railjack",
 ] as const;
 
 /**
@@ -52,6 +54,7 @@ export const LOADOUT_MORE_SLOTS = [
   "necramech",
   "kdrive",
   "operator",
+  "railjack",
 ] as const;
 
 export type LoadoutSlot = (typeof LOADOUT_SLOTS)[number];
@@ -70,6 +73,7 @@ export const LOADOUT_SLOT_LABELS: Record<LoadoutSlot, string> = {
   necramech: "Necramech",
   kdrive: "K-Drive",
   operator: "Operator and Amp",
+  railjack: "Railjack",
 };
 
 /** Saved build id for each piece. Pieces left out are empty. */

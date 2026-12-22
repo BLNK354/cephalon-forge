@@ -37,6 +37,8 @@ export const WFCD_SOURCE = {
     "Arch-Melee.json",
     // K-Drive parts (type "K-Drive Component"; V0.6 step 16).
     "Misc.json",
+    // Railjack turrets (V0.6 step 18).
+    "Railjack.json",
   ] as const,
   fileUrl: (version: string, file: string) =>
     `https://raw.githubusercontent.com/WFCD/warframe-items/${version}/data/json/${file}`,
@@ -58,13 +60,14 @@ export const SHARD_ATTRIBUTION =
  * tags, matched by DE's internal name. Read 2026-12-17. Companions (types and
  * mod tags) and companion weapons (classes, and beast claws, which the source
  * doesn't list) added 2026-12-18. Arch-guns and arch-melee (classes, and arch-guns' stats as
- * heavy weapons, which the source doesn't have) added 2026-12-21.
+ * heavy weapons, which the source doesn't have) added 2026-12-21. Railjack ordnance and the
+ * Tunguska Cannon added 2026-12-22.
  */
 export const WIKI_SOURCE = {
   dataset: "warframe-wiki",
   license: "CC BY-NC-SA 3.0 (Warframe Wiki). Game data © Digital Extremes Ltd.",
   attribution:
-    "Weapon classes, companion types, beast claws, arch-gun heavy weapon stats and compatibility tags from the Warframe Wiki (https://wiki.warframe.com), CC BY-NC-SA 3.0.",
+    "Weapon classes, companion types, beast claws, arch-gun heavy weapon stats, Railjack ordnance and compatibility tags from the Warframe Wiki (https://wiki.warframe.com), CC BY-NC-SA 3.0.",
   modules: [
     { file: "wiki-weapons-primary.lua", title: "Module:Weapons/data/primary", revision: 2830076 },
     {
@@ -85,6 +88,8 @@ export const WIKI_SOURCE = {
       title: "Module:Weapons/data/archwing",
       revision: 2822807,
     },
+    // Railjack ordnance and the Tunguska Cannon, which the source lacks (V0.6 step 18).
+    { file: "wiki-railjack.lua", title: "Module:Weapons/data/railjack", revision: 2817340 },
   ] as const,
   fileUrl: (title: string, revision: number) =>
     `https://wiki.warframe.com/index.php?title=${encodeURIComponent(title)}&oldid=${revision}&action=raw`,

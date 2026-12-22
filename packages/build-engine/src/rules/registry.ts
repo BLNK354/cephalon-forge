@@ -389,6 +389,57 @@ export const RULES = {
     notes:
       "Values come from each arcane's rank text in the source. Critical and status chance bonuses multiply the Amp's chance like mods do; this is assumed, the wiki doesn't say.",
   },
+  railjackSlots: {
+    id: "railjack-slots",
+    summary:
+      "The Plexus has 8 integrated mod slots and an aura slot that share its capacity (60: rank 30 with its built-in Orokin Reactor; the aura adds to it), and takes one Defensive, one Offensive and one Super each of Battle and Tactical mods, which use no capacity.",
+    status: "verified",
+    sources: [`${WIKI}/Plexus`, `${WIKI}/Plexus_Mods`],
+    notes:
+      "Plexus rev 2827319: 'nine Integrated mod slots (including one Aura slot)', rank 30, comes with an Orokin Reactor and Vazarin, Madurai and Naramon polarities, which can be changed with Forma. The page doesn't say which slots have them; the builder puts them on the first three. Plexus Mods rev 2790133 lists which Battle and Tactical mods are Defensive, Offensive and Super. Drain and the aura bonus work as on Warframes.",
+  },
+  railjackComponents: {
+    id: "railjack-components",
+    summary:
+      "Shield Arrays, Engines, Plating and Reactors come as Sigma parts with fixed stats, or as Lavan, Vidar and Zetki parts with stats rolled in a range for their Mk; the player types in their own roll.",
+    status: "verified",
+    sources: [
+      `${WIKI}/Railjack/Components`,
+      `${WIKI}/Shield_Array`,
+      `${WIKI}/Engines`,
+      `${WIKI}/Plating`,
+      `${WIKI}/Reactor`,
+    ],
+    notes:
+      "Ranges from each page's tier table (read 2026-12-22). Mk III house parts also roll a random extra trait, which isn't modelled.",
+  },
+  railjackStats: {
+    id: "railjack-stats",
+    summary:
+      "A Railjack's hull and armor come from its Plating, shields from its Shield Array, speed and boost from its Engines, and Battle ability strength, duration and range from its Reactor; Plexus mods add percentages.",
+    status: "conflicting",
+    sources: [`${WIKI}/Railjack/Main`, `${WIKI}/Engines`, `${WIKI}/Plating`],
+    notes:
+      "Speed = (150 + Engines speed) × (1 + Conic Nozzle); boost = (1.25 + Engines boost) × (1 + Ion Burn); boost speed = speed × boost (Engines rev 2786980). Effective hull = hull × (1 + armor ÷ 300): Sigma Plating Mk III (2450 hull, 1625 armor) gives the Plating page's 15721. Railjack/Main lists a ×1.3 boost, but the Engines formula starts from 1.25, which is used. Shields recharge a share of max shields a second after 5 s, less the Shield Array's reduction. Forge capacity 200.",
+  },
+  railjackMods: {
+    id: "railjack-mods",
+    summary:
+      "Integrated mods with a plain bonus (Hyperstrike, Predator, Section Density, Conic Nozzle, Ion Burn, Warhead, Overloader, Ripload, Forward Artillery, the Ironclad and Orgone Tuning auras) are counted; bonuses with a condition (while, when, per kill, vs a faction) are shown as text.",
+    status: "unverified",
+    sources: [`${WIKI}/Plexus_Mods`],
+    notes:
+      "Read from each mod's rank text in the source. Percent bonuses add to the base stat (+75% Turret Damage multiplies turret damage by 1.75), as Warframe mods do; this is assumed for Railjack.",
+  },
+  railjackArmaments: {
+    id: "railjack-armaments",
+    summary:
+      "Turret, ordnance and Tunguska Cannon damage is shown without enemies: a shot's damage (times multishot), its average with critical hits, and turret damage per second while firing, before heat.",
+    status: "unverified",
+    sources: [`${WIKI}/Railjack/Armaments`, `${WIKI}/Module:Weapons/data/railjack`],
+    notes:
+      "Turret stats from the source (Railjack.json), ordnance and the Tunguska Cannon from Module:Weapons/data/railjack rev 2817340. Average hit = damage × (1 + critical chance × (critical multiplier − 1)). Turret heat and overheating, Intrinsics and house traits are left out.",
+  },
   heavyWeaponStats: {
     id: "heavy-weapon-stats",
     summary:

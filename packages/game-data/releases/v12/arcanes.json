@@ -1,0 +1,2422 @@
+[
+  {
+    "id": "arcane-acceleration",
+    "name": "Arcane Acceleration",
+    "rarity": "Uncommon",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Critical Hit:\n30% chance for +15% Fire Rate to Primary Weapons (Excludes Shotguns) for 9s"
+      ],
+      [
+        "On Critical Hit:\n30% chance for +30% Fire Rate to Primary Weapons (Excludes Shotguns) for 9s"
+      ],
+      [
+        "On Critical Hit:\n30% chance for +45% Fire Rate to Primary Weapons (Excludes Shotguns) for 9s"
+      ],
+      [
+        "On Critical Hit:\n30% chance for +60% Fire Rate to Primary Weapons (Excludes Shotguns) for 9s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Critical Hit:\n30% chance for +75% Fire Rate to Primary Weapons (Excludes Shotguns) for 9s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Critical Hit:\n30% chance for +90% Fire Rate to Primary Weapons (Excludes Shotguns) for 9s",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Acceleration",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongGunSpeedOnCrit"
+    }
+  },
+  {
+    "id": "arcane-aegis",
+    "name": "Arcane Aegis",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Shield Damaged:\n3% chance for +5% Shield Recharge for 12s"
+      ],
+      [
+        "On Shield Damaged:\n3% chance for +10% Shield Recharge for 12s"
+      ],
+      [
+        "On Shield Damaged:\n3% chance for +15% Shield Recharge for 12s"
+      ],
+      [
+        "On Shield Damaged:\n3% chance for +20% Shield Recharge for 12s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Shield Damaged:\n3% chance for +25% Shield Recharge for 12s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Shield Damaged:\n3% chance for +30% Shield Recharge for 12s",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Aegis",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/GolemArcaneShieldRegenOnDamage"
+    }
+  },
+  {
+    "id": "arcane-agility",
+    "name": "Arcane Agility",
+    "rarity": "Uncommon",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Damaged:\n60% chance for +10% Parkour Velocity for 18s"
+      ],
+      [
+        "On Damaged:\n60% chance for +20% Parkour Velocity for 18s"
+      ],
+      [
+        "On Damaged:\n60% chance for +30% Parkour Velocity for 18s"
+      ],
+      [
+        "On Damaged:\n60% chance for +40% Parkour Velocity for 18s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Damaged:\n60% chance for +50% Parkour Velocity for 18s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Damaged:\n60% chance for +60% Parkour Velocity for 18s",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Agility",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/SpeedOnDamage"
+    }
+  },
+  {
+    "id": "arcane-arachne",
+    "name": "Arcane Arachne",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Wall Latch:\n+25% Damage to Primary and Secondary weapons for 30s"
+      ],
+      [
+        "On Wall Latch:\n+50% Damage to Primary and Secondary weapons for 30s"
+      ],
+      [
+        "On Wall Latch:\n+75% Damage to Primary and Secondary weapons for 30s"
+      ],
+      [
+        "On Wall Latch:\n+100% Damage to Primary and Secondary weapons for 30s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Wall Latch:\n+125% Damage to Primary and Secondary weapons for 30s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Wall Latch:\n+150% Damage to Primary and Secondary weapons for 30s",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Arachne",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/GolemArcaneBonusDamageOnWallLatch"
+    }
+  },
+  {
+    "id": "arcane-avenger",
+    "name": "Arcane Avenger",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Damaged:\n21% chance for +7.5% Critical Chance for 12s"
+      ],
+      [
+        "On Damaged:\n21% chance for +15% Critical Chance for 12s"
+      ],
+      [
+        "On Damaged:\n21% chance for +22.5% Critical Chance for 12s"
+      ],
+      [
+        "On Damaged:\n21% chance for +30% Critical Chance for 12s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Damaged:\n21% chance for +37.5% Critical Chance for 12s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Damaged:\n21% chance for +45% Critical Chance for 12s",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Avenger",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/CritChanceOnDamage"
+    }
+  },
+  {
+    "id": "arcane-awakening",
+    "name": "Arcane Awakening",
+    "rarity": "Uncommon",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Reload:\n60% chance for +25% Damage to Pistols for 24s"
+      ],
+      [
+        "On Reload:\n60% chance for +50% Damage to Pistols for 24s"
+      ],
+      [
+        "On Reload:\n60% chance for +75% Damage to Pistols for 24s"
+      ],
+      [
+        "On Reload:\n60% chance for +100% Damage to Pistols for 24s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Reload:\n60% chance for +125% Damage to Pistols for 24s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Reload:\n60% chance for +150% Damage to Pistols for 24s",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Awakening",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/PistolDamageOnReload"
+    }
+  },
+  {
+    "id": "arcane-barricade",
+    "name": "Arcane Barricade",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "While Exalted Weapon is equipped: Set Damage Reduction to 20%. Ignores other sources of Damage Reduction."
+      ],
+      [
+        "While Exalted Weapon is equipped: Set Damage Reduction to 30%. Ignores other sources of Damage Reduction."
+      ],
+      [
+        "While Exalted Weapon is equipped: Set Damage Reduction to 40%. Ignores other sources of Damage Reduction."
+      ],
+      [
+        "While Exalted Weapon is equipped: Set Damage Reduction to 50%. Ignores other sources of Damage Reduction.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "While Exalted Weapon is equipped: Set Damage Reduction to 60%. Ignores other sources of Damage Reduction.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "While Exalted Weapon is equipped: Set Damage Reduction to 70%. Ignores other sources of Damage Reduction.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Barricade",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/DamageReductionWhileExalted"
+    }
+  },
+  {
+    "id": "arcane-barrier",
+    "name": "Arcane Barrier",
+    "rarity": "Legendary",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Shield Damaged:\n1% chance to instantly restore all Shields\n1s cooldown"
+      ],
+      [
+        "On Shield Damaged:\n2% chance to instantly restore all Shields\n2s cooldown"
+      ],
+      [
+        "On Shield Damaged:\n3% chance to instantly restore all Shields\n3s cooldown"
+      ],
+      [
+        "On Shield Damaged:\n4% chance to instantly restore all Shields\n4s cooldown",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Shield Damaged:\n5% chance to instantly restore all Shields\n5s cooldown",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Shield Damaged:\n6% chance to instantly restore all Shields\n6s cooldown",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Barrier",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/InstantShieldOnDamage"
+    }
+  },
+  {
+    "id": "arcane-battery",
+    "name": "Arcane Battery",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "Gain 0.05 maximum Energy per Armor point, up to 1000 Energy."
+      ],
+      [
+        "Gain 0.10 maximum Energy per Armor point, up to 1000 Energy."
+      ],
+      [
+        "Gain 0.15 maximum Energy per Armor point, up to 1000 Energy."
+      ],
+      [
+        "Gain 0.20 maximum Energy per Armor point, up to 1000 Energy.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "Gain 0.25 maximum Energy per Armor point, up to 1000 Energy.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "Gain 0.30 maximum Energy per Armor point, up to 1000 Energy.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Battery",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MaxEnergyForArmor"
+    }
+  },
+  {
+    "id": "arcane-bellicose",
+    "name": "Arcane Bellicose",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "Gain 1% Ability Strength for every 250 Max Health up to 12%."
+      ],
+      [
+        "Gain 2% Ability Strength for every 250 Max Health up to 24%."
+      ],
+      [
+        "Gain 3% Ability Strength for every 250 Max Health up to 36%."
+      ],
+      [
+        "Gain 4% Ability Strength for every 250 Max Health up to 48%.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "Gain 5% Ability Strength for every 250 Max Health up to 60%.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "Gain 6% Ability Strength for every 250 Max Health up to 72%.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Bellicose",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AbilityStrengthForMaxHealth"
+    }
+  },
+  {
+    "id": "arcane-blade-charger",
+    "name": "Arcane Blade Charger",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Primary Weapon Kill:\n30% chance for +50% Melee Damage for 12s"
+      ],
+      [
+        "On Primary Weapon Kill:\n30% chance for +100% Melee Damage for 12s"
+      ],
+      [
+        "On Primary Weapon Kill:\n30% chance for +150% Melee Damage for 12s"
+      ],
+      [
+        "On Primary Weapon Kill:\n30% chance for +200% Melee Damage for 12s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Primary Weapon Kill:\n30% chance for +250% Melee Damage for 12s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Primary Weapon Kill:\n30% chance for +300% Melee Damage for 12s",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Blade_Charger",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeDmgOnRifleKill"
+    }
+  },
+  {
+    "id": "arcane-blessing",
+    "name": "Arcane Blessing",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Health Pickup:\n+4 Max Health. Stacks up to 50x."
+      ],
+      [
+        "On Health Pickup:\n+8 Max Health. Stacks up to 50x."
+      ],
+      [
+        "On Health Pickup:\n+12 Max Health. Stacks up to 50x."
+      ],
+      [
+        "On Health Pickup:\n+16 Max Health. Stacks up to 50x.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Health Pickup:\n+20 Max Health. Stacks up to 50x.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Health Pickup:\n+24 Max Health. Stacks up to 50x.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Blessing",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/IncreaseMaxHealthOnHealthPickup"
+    }
+  },
+  {
+    "id": "arcane-bodyguard",
+    "name": "Arcane Bodyguard",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On 6 Melee Kills within 30s:\nHeal Companion for 150"
+      ],
+      [
+        "On 6 Melee Kills within 30s:\nHeal Companion for 300"
+      ],
+      [
+        "On 6 Melee Kills within 30s:\nHeal Companion for 450"
+      ],
+      [
+        "On 6 Melee Kills within 30s:\nHeal Companion for 600",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On 6 Melee Kills within 30s:\nHeal Companion for 750",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On 6 Melee Kills within 30s:\nHeal Companion for 900",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Bodyguard",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealCompanionOnSixMeleeKills"
+    }
+  },
+  {
+    "id": "arcane-camisado",
+    "name": "Arcane Camisado",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "Attacks from summoned minions increase Ability Strength by 1% up to 10% on the next Ability Cast."
+      ],
+      [
+        "Attacks from summoned minions increase Ability Strength by 2% up to 20% on the next Ability Cast."
+      ],
+      [
+        "Attacks from summoned minions increase Ability Strength by 3% up to 30% on the next Ability Cast."
+      ],
+      [
+        "Attacks from summoned minions increase Ability Strength by 4% up to 40% on the next Ability Cast.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "Attacks from summoned minions increase Ability Strength by 5% up to 50% on the next Ability Cast.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "Attacks from summoned minions increase Ability Strength by 6% up to 60% on the next Ability Cast. Summons gain 20% Movement Speed.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Camisado",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AbilityStrengthOnSummonAttack"
+    }
+  },
+  {
+    "id": "arcane-circumvent",
+    "name": "Arcane Circumvent",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "Roll through enemies to steal 25% of their defenses for yourself. Stolen Armor lasts 15s."
+      ],
+      [
+        "Roll through enemies to steal 30% of their defenses for yourself. Stolen Armor lasts 15s."
+      ],
+      [
+        "Roll through enemies to steal 35% of their defenses for yourself. Stolen Armor lasts 15s."
+      ],
+      [
+        "Roll through enemies to steal 40% of their defenses for yourself. Stolen Armor lasts 15s.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "Roll through enemies to steal 45% of their defenses for yourself. Stolen Armor lasts 15s.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "Roll through enemies to steal 50% of their defenses for yourself. Stolen Armor lasts 15s.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Circumvent",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/StealDefensiveStatsOnRoll"
+    }
+  },
+  {
+    "id": "arcane-concentration",
+    "name": "Arcane Concentration",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Ability Cast:\n+10% Ability Duration for 3s"
+      ],
+      [
+        "On Ability Cast:\n+20% Ability Duration for 3s"
+      ],
+      [
+        "On Ability Cast:\n+30% Ability Duration for 3s"
+      ],
+      [
+        "On Ability Cast:\n+40% Ability Duration for 3s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Ability Cast:\n+50% Ability Duration for 3s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Ability Cast:\n+60% Ability Duration for 3s",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Concentration",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/AbilityDurationOnCast"
+    }
+  },
+  {
+    "id": "arcane-consequence",
+    "name": "Arcane Consequence",
+    "rarity": "Common",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Headshot:\n+10% Parkour Velocity for 18s"
+      ],
+      [
+        "On Headshot:\n+20% Parkour Velocity for 18s"
+      ],
+      [
+        "On Headshot:\n+30% Parkour Velocity for 18s"
+      ],
+      [
+        "On Headshot:\n+40% Parkour Velocity for 18s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Headshot:\n+50% Parkour Velocity for 18s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Headshot:\n+60% Parkour Velocity for 18s",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Consequence",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/GolemArcaneAimGlideOnHeadshot"
+    }
+  },
+  {
+    "id": "arcane-crepuscular",
+    "name": "Arcane Crepuscular",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "While invisible, gain +5% Ability Strength and +1x Final Critical Damage."
+      ],
+      [
+        "While invisible, gain +10% Ability Strength and +1x Final Critical Damage."
+      ],
+      [
+        "While invisible, gain +15% Ability Strength and +2x Final Critical Damage."
+      ],
+      [
+        "While invisible, gain +20% Ability Strength and +2x Final Critical Damage.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "While invisible, gain +25% Ability Strength and +3x Final Critical Damage.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "While invisible, gain +30% Ability Strength and +3x Final Critical Damage.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Crepuscular",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/AbilityStrengthAndCritDamageWhenInvisible"
+    }
+  },
+  {
+    "id": "arcane-deflection",
+    "name": "Arcane Deflection",
+    "rarity": "Uncommon",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "+17% chance to resist a Slash Status effect."
+      ],
+      [
+        "+34% chance to resist a Slash Status effect."
+      ],
+      [
+        "+51% chance to resist a Slash Status effect."
+      ],
+      [
+        "+68% chance to resist a Slash Status effect.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "+85% chance to resist a Slash Status effect.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "+102% chance to resist a Slash Status effect.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Deflection",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/SlashProcResist"
+    }
+  },
+  {
+    "id": "arcane-double-back",
+    "name": "Arcane Double Back",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "Gain +5% damage resistance for 4s per Dodge, Double Jump and Bullet Jump. Stacks up to 3x."
+      ],
+      [
+        "Gain +9% damage resistance for 4s per Dodge, Double Jump and Bullet Jump. Stacks up to 3x."
+      ],
+      [
+        "Gain +13% damage resistance for 4s per Dodge, Double Jump and Bullet Jump. Stacks up to 3x."
+      ],
+      [
+        "Gain +17% damage resistance for 4s per Dodge, Double Jump and Bullet Jump. Stacks up to 3x.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "Gain +21% damage resistance for 4s per Dodge, Double Jump and Bullet Jump. Stacks up to 3x.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "Gain +25% damage resistance for 4s per Dodge, Double Jump and Bullet Jump. Stacks up to 3x.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Double_Back",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/DamageResistanceStacksOverTime"
+    }
+  },
+  {
+    "id": "arcane-energize",
+    "name": "Arcane Energize",
+    "rarity": "Legendary",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Energy Pickup:\n60% chance to replenish 25 Energy to self and allies within 15m\n15s cooldown"
+      ],
+      [
+        "On Energy Pickup:\n60% chance to replenish 50 Energy to self and allies within 15m\n15s cooldown"
+      ],
+      [
+        "On Energy Pickup:\n60% chance to replenish 75 Energy to self and allies within 15m\n15s cooldown"
+      ],
+      [
+        "On Energy Pickup:\n60% chance to replenish 100 Energy to self and allies within 15m\n15s cooldown",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Energy Pickup:\n60% chance to replenish 125 Energy to self and allies within 15m\n15s cooldown",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Energy Pickup:\n60% chance to replenish 150 Energy to self and allies within 15m\n15s cooldown",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Energize",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/GolemArcaneRadialEnergyOnEnergyPickup"
+    }
+  },
+  {
+    "id": "arcane-eruption",
+    "name": "Arcane Eruption",
+    "rarity": "Uncommon",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Energy Pickup:\n17% chance to Knockdown nearby enemies"
+      ],
+      [
+        "On Energy Pickup:\n34% chance to Knockdown nearby enemies"
+      ],
+      [
+        "On Energy Pickup:\n51% chance to Knockdown nearby enemies"
+      ],
+      [
+        "On Energy Pickup:\n68% chance to Knockdown nearby enemies",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Energy Pickup:\n85% chance to Knockdown nearby enemies",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Energy Pickup:\n100% chance to Knockdown nearby enemies",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Eruption",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/RadialKnockdownOnEnergyPickup"
+    }
+  },
+  {
+    "id": "arcane-escapist",
+    "name": "Arcane Escapist",
+    "rarity": "Legendary",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Mercy Kill: Gain a stack of Escapist, up to 9x. On taking fatal damage, consume 3 stacks to avoid death and become invulnerable for 2s."
+      ],
+      [
+        "On Mercy Kill: Gain a stack of Escapist, up to 9x. On taking fatal damage, consume 3 stacks to avoid death and become invulnerable for 4s."
+      ],
+      [
+        "On Mercy Kill: Gain a stack of Escapist, up to 9x. On taking fatal damage, consume 3 stacks to avoid death and become invulnerable for 6s."
+      ],
+      [
+        "On Mercy Kill: Gain a stack of Escapist, up to 9x. On taking fatal damage, consume 3 stacks to avoid death and become invulnerable for 8s.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Mercy Kill: Gain a stack of Escapist, up to 9x. On taking fatal damage, consume 3 stacks to avoid death and become invulnerable for 10s.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Mercy Kill: Gain a stack of Escapist, up to 9x. On taking fatal damage, consume 3 stacks to avoid death and become invulnerable for 12s.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Escapist",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/InvulnerabilityOnDeathOnMercyKill"
+    }
+  },
+  {
+    "id": "arcane-excision",
+    "name": "Arcane Excision",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Ability Slash Damage: Gain +2% Health Regeneration/s for 6s."
+      ],
+      [
+        "On Ability Slash Damage: Gain +4% Health Regeneration/s for 6s."
+      ],
+      [
+        "On Ability Slash Damage: Gain +6% Health Regeneration/s for 6s."
+      ],
+      [
+        "On Ability Slash Damage: Gain +8% Health Regeneration/s for 6s.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Ability Slash Damage: Gain +10% Health Regeneration/s for 6s.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Ability Slash Damage: Gain +12% Health Regeneration/s for 6s.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Excision",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnAbilitySlash"
+    }
+  },
+  {
+    "id": "arcane-expertise",
+    "name": "Arcane Expertise",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "50% of Ability Strength modifiers are also applied to Max Shields."
+      ],
+      [
+        "60% of Ability Strength modifiers are also applied to Max Shields."
+      ],
+      [
+        "70% of Ability Strength modifiers are also applied to Max Shields."
+      ],
+      [
+        "80% of Ability Strength modifiers are also applied to Max Shields.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "90% of Ability Strength modifiers are also applied to Max Shields.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "100% of Ability Strength modifiers are also applied to Max Shields.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Expertise",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ShieldMaxForAbilityStrength"
+    }
+  },
+  {
+    "id": "arcane-fury",
+    "name": "Arcane Fury",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Critical Hit:\n60% chance for +30% Melee Damage to Melee Weapons for 18s"
+      ],
+      [
+        "On Critical Hit:\n60% chance for +60% Melee Damage to Melee Weapons for 18s"
+      ],
+      [
+        "On Critical Hit:\n60% chance for +90% Melee Damage to Melee Weapons for 18s"
+      ],
+      [
+        "On Critical Hit:\n60% chance for +120% Melee Damage to Melee Weapons for 18s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Critical Hit:\n60% chance for +150% Melee Damage to Melee Weapons for 18s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Critical Hit:\n60% chance for +180% Melee Damage to Melee Weapons for 18s",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Fury",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneMeleeDamageOnCrit"
+    }
+  },
+  {
+    "id": "arcane-glacier",
+    "name": "Arcane Glacier",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Ability Cold Status:\n+10% Ability Damage on targets affected by Cold Status. for 7s"
+      ],
+      [
+        "On Ability Cold Status:\n+20% Ability Damage on targets affected by Cold Status. for 7s"
+      ],
+      [
+        "On Ability Cold Status:\n+30% Ability Damage on targets affected by Cold Status. for 7s"
+      ],
+      [
+        "On Ability Cold Status:\n+40% Ability Damage on targets affected by Cold Status. for 7s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Ability Cold Status:\n+50% Ability Damage on targets affected by Cold Status. for 7s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Ability Cold Status:\n+60% Ability Damage on targets affected by Cold Status. for 7s",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Glacier",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OnColdVulnerabilityAndDamage"
+    }
+  },
+  {
+    "id": "arcane-grace",
+    "name": "Arcane Grace",
+    "rarity": "Legendary",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Health Damaged:\n9% chance for +1% Health Regeneration/s for 9s"
+      ],
+      [
+        "On Health Damaged:\n9% chance for +2% Health Regeneration/s for 9s"
+      ],
+      [
+        "On Health Damaged:\n9% chance for +3% Health Regeneration/s for 9s"
+      ],
+      [
+        "On Health Damaged:\n9% chance for +4% Health Regeneration/s for 9s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Health Damaged:\n9% chance for +5% Health Regeneration/s for 9s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Health Damaged:\n9% chance for +6% Health Regeneration/s for 9s",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Grace",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/HealthRegenOnDamage"
+    }
+  },
+  {
+    "id": "arcane-guardian",
+    "name": "Arcane Guardian",
+    "rarity": "Uncommon",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Damaged:\n15% chance for +150 Armor for 20s"
+      ],
+      [
+        "On Damaged:\n15% chance for +300 Armor for 20s"
+      ],
+      [
+        "On Damaged:\n15% chance for +450 Armor for 20s"
+      ],
+      [
+        "On Damaged:\n15% chance for +600 Armor for 20s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Damaged:\n15% chance for +750 Armor for 20s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Damaged:\n15% chance for +900 Armor for 20s",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Guardian",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ArmourOnDamage"
+    }
+  },
+  {
+    "id": "arcane-healing",
+    "name": "Arcane Healing",
+    "rarity": "Uncommon",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "+17% chance to resist a Radiation Status effect."
+      ],
+      [
+        "+34% chance to resist a Radiation Status effect."
+      ],
+      [
+        "+51% chance to resist a Radiation Status effect."
+      ],
+      [
+        "+68% chance to resist a Radiation Status effect.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "+85% chance to resist a Radiation Status effect.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "+102% chance to resist a Radiation Status effect.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Healing",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/RadiationProcResist"
+    }
+  },
+  {
+    "id": "arcane-hot-shot",
+    "name": "Arcane Hot Shot",
+    "rarity": "Legendary",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "Gain 1% weapon Critical Chance for 10s, when using abilities to inflict Heat Status effect on enemies. Maximum 50x stacks."
+      ],
+      [
+        "Gain 2% weapon Critical Chance for 10s, when using abilities to inflict Heat Status effect on enemies. Maximum 50x stacks."
+      ],
+      [
+        "Gain 3% weapon Critical Chance for 10s, when using abilities to inflict Heat Status effect on enemies. Maximum 50x stacks."
+      ],
+      [
+        "Gain 4% weapon Critical Chance for 10s, when using abilities to inflict Heat Status effect on enemies. Maximum 50x stacks.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "Gain 5% weapon Critical Chance for 10s, when using abilities to inflict Heat Status effect on enemies. Maximum 50x stacks.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "Gain 6% weapon Critical Chance for 10s, when using abilities to inflict Heat Status effect on enemies. Maximum 50x stacks.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Hot_Shot",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AbilityHeatProcsGiveCritChance"
+    }
+  },
+  {
+    "id": "arcane-ice",
+    "name": "Arcane Ice",
+    "rarity": "Common",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "+17% chance to resist a Heat Status effect."
+      ],
+      [
+        "+34% chance to resist a Heat Status effect."
+      ],
+      [
+        "+51% chance to resist a Heat Status effect."
+      ],
+      [
+        "+68% chance to resist a Heat Status effect.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "+85% chance to resist a Heat Status effect.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "+102% chance to resist a Heat Status effect.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Ice",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/FireProcResist"
+    }
+  },
+  {
+    "id": "arcane-ice-storm",
+    "name": "Arcane Ice Storm",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Enemy Frozen: Gain +2% Ability Strength and +2% Ability Duration for 15s. Stacks up to 10x."
+      ],
+      [
+        "On Enemy Frozen: Gain +2% Ability Strength and +2% Ability Duration for 15s. Stacks up to 12x."
+      ],
+      [
+        "On Enemy Frozen: Gain +2% Ability Strength and +2% Ability Duration for 15s. Stacks up to 14x."
+      ],
+      [
+        "On Enemy Frozen: Gain +2% Ability Strength and +2% Ability Duration for 15s. Stacks up to 16x.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Enemy Frozen: Gain +2% Ability Strength and +2% Ability Duration for 15s. Stacks up to 18x.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Enemy Frozen: Gain +2% Ability Strength and +2% Ability Duration for 15s. Stacks up to 20x.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Ice_Storm",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AbilityPowerOnFreeze"
+    }
+  },
+  {
+    "id": "arcane-impetus",
+    "name": "Arcane Impetus",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "Unique Status Effects from Abilities grant +1% Ability Strength and +0.5% Ability Efficiency for 20s."
+      ],
+      [
+        "Unique Status Effects from Abilities grant +2% Ability Strength and +1% Ability Efficiency for 20s."
+      ],
+      [
+        "Unique Status Effects from Abilities grant +3% Ability Strength and +1.5% Ability Efficiency for 20s."
+      ],
+      [
+        "Unique Status Effects from Abilities grant +4% Ability Strength and +2% Ability Efficiency for 20s.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "Unique Status Effects from Abilities grant +5% Ability Strength and +2.5% Ability Efficiency for 20s.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "Unique Status Effects from Abilities grant +6% Ability Strength and +3% Ability Efficiency for 20s.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Impetus",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/AbilityStatusProcsGiveAbilityStrengthAndEfficiency"
+    }
+  },
+  {
+    "id": "arcane-intention",
+    "name": "Arcane Intention",
+    "rarity": "Uncommon",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "Gain +40 Max Health per active channeled ability."
+      ],
+      [
+        "Gain +80 Max Health per active channeled ability."
+      ],
+      [
+        "Gain +120 Max Health per active channeled ability."
+      ],
+      [
+        "Gain +160 Max Health per active channeled ability.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "Gain +200 Max Health per active channeled ability.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "Gain +250 Max Health per active channeled ability.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Intention",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/HealthWhileUsingChanneledAbilities"
+    }
+  },
+  {
+    "id": "arcane-investment",
+    "name": "Arcane Investment",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Energy Pickup: increases max Energy by 2, max 100."
+      ],
+      [
+        "On Energy Pickup: increases max Energy by 4, max 200."
+      ],
+      [
+        "On Energy Pickup: increases max Energy by 6, max 300."
+      ],
+      [
+        "On Energy Pickup: increases max Energy by 8, max 400.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Energy Pickup: increases max Energy by 10, max 500.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Energy Pickup: increases max Energy by 12, max 600.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Investment",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/EnergyPickupIncreaseMaxEnergy"
+    }
+  },
+  {
+    "id": "arcane-momentum",
+    "name": "Arcane Momentum",
+    "rarity": "Common",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Critical Hit:\n60% chance for +25% Reload Speed to Sniper Rifles for 12s"
+      ],
+      [
+        "On Critical Hit:\n60% chance for +50% Reload Speed to Sniper Rifles for 12s"
+      ],
+      [
+        "On Critical Hit:\n60% chance for +75% Reload Speed to Sniper Rifles for 12s"
+      ],
+      [
+        "On Critical Hit:\n60% chance for +100% Reload Speed to Sniper Rifles for 12s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Critical Hit:\n60% chance for +125% Reload Speed to Sniper Rifles for 12s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Critical Hit:\n60% chance for +150% Reload Speed to Sniper Rifles for 12s",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Momentum",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneSniperSpeedOnCrit"
+    }
+  },
+  {
+    "id": "arcane-nullifier",
+    "name": "Arcane Nullifier",
+    "rarity": "Common",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "+17% chance to resist a Magnetic Status effect."
+      ],
+      [
+        "+34% chance to resist a Magnetic Status effect."
+      ],
+      [
+        "+51% chance to resist a Magnetic Status effect."
+      ],
+      [
+        "+68% chance to resist a Magnetic Status effect.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "+85% chance to resist a Magnetic Status effect.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "+102% chance to resist a Magnetic Status effect.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Nullifier",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/MagneticProcResist"
+    }
+  },
+  {
+    "id": "arcane-persistence",
+    "name": "Arcane Persistence",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "Remove all Shields. If Armor is above 700: Cannot be hit for more than 750 Damage/s. Magnetic Status and Ability Nullifying Effects disable this protection."
+      ],
+      [
+        "Remove all Shields. If Armor is above 700: Cannot be hit for more than 700 Damage/s. Magnetic Status and Ability Nullifying Effects disable this protection."
+      ],
+      [
+        "Remove all Shields. If Armor is above 700: Cannot be hit for more than 650 Damage/s. Magnetic Status and Ability Nullifying Effects disable this protection."
+      ],
+      [
+        "Remove all Shields. If Armor is above 700: Cannot be hit for more than 600 Damage/s. Magnetic Status and Ability Nullifying Effects disable this protection.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "Remove all Shields. If Armor is above 700: Cannot be hit for more than 550 Damage/s. Magnetic Status and Ability Nullifying Effects disable this protection.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "Remove all Shields. If Armor is above 700: Cannot be hit for more than 500 Damage/s. Magnetic Status and Ability Nullifying Effects disable this protection.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Persistence",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/MaxDPSTakenForArmour"
+    }
+  },
+  {
+    "id": "arcane-phantasm",
+    "name": "Arcane Phantasm",
+    "rarity": "Uncommon",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Block:\n45% chance for +10% Speed for 18s"
+      ],
+      [
+        "On Block:\n45% chance for +20% Speed for 18s"
+      ],
+      [
+        "On Block:\n45% chance for +30% Speed for 18s"
+      ],
+      [
+        "On Block:\n45% chance for +40% Speed for 18s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Block:\n45% chance for +50% Speed for 18s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Block:\n45% chance for +60% Speed for 18s",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Phantasm",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/SpeedOnParry"
+    }
+  },
+  {
+    "id": "arcane-pistoleer",
+    "name": "Arcane Pistoleer",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Pistol Weak Point Kill:\n10% chance for Infinite Ammo for 12s"
+      ],
+      [
+        "On Pistol Weak Point Kill:\n20% chance for Infinite Ammo for 12s"
+      ],
+      [
+        "On Pistol Weak Point Kill:\n30% chance for Infinite Ammo for 12s"
+      ],
+      [
+        "On Pistol Weak Point Kill:\n40% chance for Infinite Ammo for 12s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Pistol Weak Point Kill:\n50% chance for Infinite Ammo for 12s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Pistol Weak Point Kill:\n60% chance for Infinite Ammo for 12s",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Pistoleer",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AmmoEfficiencyOnPistolHeadshot"
+    }
+  },
+  {
+    "id": "arcane-power-ramp",
+    "name": "Arcane Power Ramp",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Ability Cast: Next Ability cast gains +2% Ability Strength, stacking up to 4x. Resets when the same ability is recast consecutively."
+      ],
+      [
+        "On Ability Cast: Next Ability cast gains +3% Ability Strength, stacking up to 4x. Resets when the same ability is recast consecutively."
+      ],
+      [
+        "On Ability Cast: Next Ability cast gains +4.5% Ability Strength, stacking up to 4x. Resets when the same ability is recast consecutively."
+      ],
+      [
+        "On Ability Cast: Next Ability cast gains +6% Ability Strength, stacking up to 4x. Resets when the same ability is recast consecutively.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Ability Cast: Next Ability cast gains +7.5% Ability Strength, stacking up to 4x. Resets when the same ability is recast consecutively.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Ability Cast: Next Ability cast gains +9% Ability Strength, stacking up to 4x. Resets when the same ability is recast consecutively.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Power_Ramp",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/AbilityStrengthOnCast"
+    }
+  },
+  {
+    "id": "arcane-precision",
+    "name": "Arcane Precision",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Weak Point Hit:\n+50% Damage for 18s on Secondary Weapon"
+      ],
+      [
+        "On Weak Point Hit:\n+100% Damage for 18s on Secondary Weapon"
+      ],
+      [
+        "On Weak Point Hit:\n+150% Damage for 18s on Secondary Weapon"
+      ],
+      [
+        "On Weak Point Hit:\n+200% Damage for 18s on Secondary Weapon",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Weak Point Hit:\n+250% Damage for 18s on Secondary Weapon",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Weak Point Hit:\n+300% Damage for 18s on Secondary Weapon",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Precision",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcanePistolDamageOnHeadshot"
+    }
+  },
+  {
+    "id": "arcane-primary-charger",
+    "name": "Arcane Primary Charger",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Melee Kill:\n30% chance for +50% Primary Weapon Damage for 12s"
+      ],
+      [
+        "On Melee Kill:\n30% chance for +100% Primary Weapon Damage for 12s"
+      ],
+      [
+        "On Melee Kill:\n30% chance for +150% Primary Weapon Damage for 12s"
+      ],
+      [
+        "On Melee Kill:\n30% chance for +200% Primary Weapon Damage for 12s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Melee Kill:\n30% chance for +250% Primary Weapon Damage for 12s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Melee Kill:\n30% chance for +300% Primary Weapon Damage for 12s",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Primary_Charger",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PrimaryDmgOnMeleeKill"
+    }
+  },
+  {
+    "id": "arcane-pulse",
+    "name": "Arcane Pulse",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Health Pickup:\n60% chance to restore 50 Health to allies within 25m\n15s cooldown"
+      ],
+      [
+        "On Health Pickup:\n60% chance to restore 100 Health to allies within 25m\n15s cooldown"
+      ],
+      [
+        "On Health Pickup:\n60% chance to restore 200 Health to allies within 25m\n15s cooldown"
+      ],
+      [
+        "On Health Pickup:\n60% chance to restore 300 Health to allies within 25m\n15s cooldown",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Health Pickup:\n60% chance to restore 400 Health to allies within 25m\n15s cooldown",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Health Pickup:\n60% chance to restore 500 Health to allies within 25m\n15s cooldown",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Pulse",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/RadialHealOnHealthPickup"
+    }
+  },
+  {
+    "id": "arcane-rage",
+    "name": "Arcane Rage",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Headshot:\n15% chance for +30% Damage to Primary Weapons for 24s"
+      ],
+      [
+        "On Headshot:\n15% chance for +60% Damage to Primary Weapons for 24s"
+      ],
+      [
+        "On Headshot:\n15% chance for +90% Damage to Primary Weapons for 24s"
+      ],
+      [
+        "On Headshot:\n15% chance for +120% Damage to Primary Weapons for 24s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Headshot:\n15% chance for +150% Damage to Primary Weapons for 24s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Headshot:\n15% chance for +180% Damage to Primary Weapons for 24s",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Rage",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/LongGunDamageOnHeadshot"
+    }
+  },
+  {
+    "id": "arcane-rapport",
+    "name": "Arcane Rapport",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Ability Blast Damage: Companion Weapon damage increased by 50% for 5s."
+      ],
+      [
+        "On Ability Blast Damage: Companion Weapon damage increased by 100% for 5s."
+      ],
+      [
+        "On Ability Blast Damage: Companion Weapon damage increased by 150% for 5s."
+      ],
+      [
+        "On Ability Blast Damage: Companion Weapon damage increased by 200% for 5s.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Ability Blast Damage: Companion Weapon damage increased by 250% for 5s.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Ability Blast Damage: Companion Weapon damage increased by 300% for 5s.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Rapport",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnAbilityBlast"
+    }
+  },
+  {
+    "id": "arcane-reaper",
+    "name": "Arcane Reaper",
+    "rarity": "Legendary",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Melee Kill:\n+4 Health Regen/s and +110 Armor for 10s."
+      ],
+      [
+        "On Melee Kill:\n+8 Health Regen/s and +220 Armor for 10s."
+      ],
+      [
+        "On Melee Kill:\n+12 Health Regen/s and +330 Armor for 10s."
+      ],
+      [
+        "On Melee Kill:\n+16 Health Regen/s and +440 Armor for 10s.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Melee Kill:\n+20 Health Regen/s and +550 Armor for 10s.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Melee Kill:\n+24 Health Regen/s and +660 Armor for 10s.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Reaper",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HealthRegenAndArmorOnMeleeKill"
+    }
+  },
+  {
+    "id": "arcane-resistance",
+    "name": "Arcane Resistance",
+    "rarity": "Uncommon",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "+17% chance to resist a Toxin Status effect."
+      ],
+      [
+        "+34% chance to resist a Toxin Status effect."
+      ],
+      [
+        "+51% chance to resist a Toxin Status effect."
+      ],
+      [
+        "+68% chance to resist a Toxin Status effect.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "+85% chance to resist a Toxin Status effect.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "+102% chance to resist a Toxin Status effect.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Resistance",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/ElectricityProcResist"
+    }
+  },
+  {
+    "id": "arcane-rise",
+    "name": "Arcane Rise",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Reload:\n60% chance for +25% Damage to Primary Weapons for 24s"
+      ],
+      [
+        "On Reload:\n60% chance for +50% Damage to Primary Weapons for 24s"
+      ],
+      [
+        "On Reload:\n60% chance for +75% Damage to Primary Weapons for 24s"
+      ],
+      [
+        "On Reload:\n60% chance for +100% Damage to Primary Weapons for 24s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Reload:\n60% chance for +125% Damage to Primary Weapons for 24s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Reload:\n60% chance for +150% Damage to Primary Weapons for 24s",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Rise",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/LongGunDamageOnReload"
+    }
+  },
+  {
+    "id": "arcane-sculptor",
+    "name": "Arcane Sculptor",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On creating an object with abilities: casts have 125% Ability Efficiency for 12s."
+      ],
+      [
+        "On creating an object with abilities: casts have 135% Ability Efficiency for 12s."
+      ],
+      [
+        "On creating an object with abilities: casts have 145% Ability Efficiency for 12s."
+      ],
+      [
+        "On creating an object with abilities: casts have 155% Ability Efficiency for 12s.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On creating an object with abilities: casts have 165% Ability Efficiency for 12s.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On creating an object with abilities: casts have 175% Ability Efficiency for 12s.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Sculptor",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/AbilityEfficiencyOnAbilityObjectCreation"
+    }
+  },
+  {
+    "id": "arcane-steadfast",
+    "name": "Arcane Steadfast",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Ability Cast: 5% chance that the next three Abilities will not cost Energy."
+      ],
+      [
+        "On Ability Cast: 8% chance that the next three Abilities will not cost Energy."
+      ],
+      [
+        "On Ability Cast: 11% chance that the next three Abilities will not cost Energy."
+      ],
+      [
+        "On Ability Cast: 14% chance that the next three Abilities will not cost Energy.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Ability Cast: 17% chance that the next three Abilities will not cost Energy.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Ability Cast: 20% chance that the next three Abilities will not cost Energy.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Steadfast",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/NoCostCastChanceOnCast"
+    }
+  },
+  {
+    "id": "arcane-strike",
+    "name": "Arcane Strike",
+    "rarity": "Uncommon",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Hit:\n15% chance for +10% Attack Speed to Melee Weapons for 18s"
+      ],
+      [
+        "On Hit:\n15% chance for +20% Attack Speed to Melee Weapons for 18s"
+      ],
+      [
+        "On Hit:\n15% chance for +30% Attack Speed to Melee Weapons for 18s"
+      ],
+      [
+        "On Hit:\n15% chance for +40% Attack Speed to Melee Weapons for 18s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Hit:\n15% chance for +50% Attack Speed to Melee Weapons for 18s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Hit:\n15% chance for +60% Attack Speed to Melee Weapons for 18s",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Strike",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/MeleeSpeedOnHit"
+    }
+  },
+  {
+    "id": "arcane-tanker",
+    "name": "Arcane Tanker",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Archgun Equipped:\n+200 Armor for 60s"
+      ],
+      [
+        "On Archgun Equipped:\n+400 Armor for 60s"
+      ],
+      [
+        "On Archgun Equipped:\n+600 Armor for 60s"
+      ],
+      [
+        "On Archgun Equipped:\n+800 Armor for 60s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Archgun Equipped:\n+1,000 Armor for 60s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Archgun Equipped:\n+1,200 Armor for 60s",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Tanker",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/ArmorOnHeavyGunEquipped"
+    }
+  },
+  {
+    "id": "arcane-tempo",
+    "name": "Arcane Tempo",
+    "rarity": "Common",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Critical Hit:\n15% chance for +15% Fire Rate to Shotguns for 12s"
+      ],
+      [
+        "On Critical Hit:\n15% chance for +30% Fire Rate to Shotguns for 12s"
+      ],
+      [
+        "On Critical Hit:\n15% chance for +45% Fire Rate to Shotguns for 12s"
+      ],
+      [
+        "On Critical Hit:\n15% chance for +60% Fire Rate to Shotguns for 12s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Critical Hit:\n15% chance for +75% Fire Rate to Shotguns for 12s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Critical Hit:\n15% chance for +90% Fire Rate to Shotguns for 12s",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Tempo",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneShotgunSpeedOnCrit"
+    }
+  },
+  {
+    "id": "arcane-thermodynamic",
+    "name": "Arcane Thermodynamic",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Energy Pickup:\n+4% Weapon Cold Damage. Stacks up to 10x. for 20s",
+        "On Health Pickup:\n+4% Weapon Heat Damage. Stacks up to 10x. for 20s"
+      ],
+      [
+        "On Energy Pickup:\n+8% Weapon Cold Damage. Stacks up to 10x. for 20s",
+        "On Health Pickup:\n+8% Weapon Heat Damage. Stacks up to 10x. for 20s"
+      ],
+      [
+        "On Energy Pickup:\n+12% Weapon Cold Damage. Stacks up to 10x. for 20s",
+        "On Health Pickup:\n+12% Weapon Heat Damage. Stacks up to 10x. for 20s"
+      ],
+      [
+        "On Energy Pickup:\n+16% Weapon Cold Damage. Stacks up to 10x. for 20s",
+        "On Health Pickup:\n+16% Weapon Heat Damage. Stacks up to 10x. for 20s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Energy Pickup:\n+20% Weapon Cold Damage. Stacks up to 10x. for 20s",
+        "On Health Pickup:\n+20% Weapon Heat Damage. Stacks up to 10x. for 20s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Energy Pickup:\n+24% Weapon Cold Damage. Stacks up to 10x. for 20s",
+        "On Health Pickup:\n+24% Weapon Heat Damage. Stacks up to 10x. for 20s",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Thermodynamic",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PickupOrbDmgBuff"
+    }
+  },
+  {
+    "id": "arcane-transposition",
+    "name": "Arcane Transposition",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "When Health is Above 1000: Convert Health into Energy at a rate of 1/s."
+      ],
+      [
+        "When Health is Above 1000: Convert Health into Energy at a rate of 2/s."
+      ],
+      [
+        "When Health is Above 1000: Convert Health into Energy at a rate of 3/s."
+      ],
+      [
+        "When Health is Above 1000: Convert Health into Energy at a rate of 4/s.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "When Health is Above 1000: Convert Health into Energy at a rate of 5/s.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "When Health is Above 1000: Convert Health into Energy at a rate of 6/s.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Transposition",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/ConvertHealthIntoEnergy"
+    }
+  },
+  {
+    "id": "arcane-trickery",
+    "name": "Arcane Trickery",
+    "rarity": "Uncommon",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Finisher Kill:\n15% chance to become invisible for 5s"
+      ],
+      [
+        "On Finisher Kill:\n15% chance to become invisible for 10s"
+      ],
+      [
+        "On Finisher Kill:\n15% chance to become invisible for 15s"
+      ],
+      [
+        "On Finisher Kill:\n15% chance to become invisible for 20s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Finisher Kill:\n15% chance to become invisible for 25s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Finisher Kill:\n15% chance to become invisible for 30s",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Trickery",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/InvisibilityOnFinisher"
+    }
+  },
+  {
+    "id": "arcane-truculence",
+    "name": "Arcane Truculence",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "When gaining 3,000 or more Overguard threshold, release a 5m Radial Attack that applies max Viral Status stacks."
+      ],
+      [
+        "When gaining 3,000 or more Overguard threshold, release a 10m Radial Attack that applies max Viral Status stacks."
+      ],
+      [
+        "When gaining 3,000 or more Overguard threshold, release a 15m Radial Attack that applies max Viral Status stacks."
+      ],
+      [
+        "When gaining 3,000 or more Overguard threshold, release a 20m Radial Attack that applies max Viral Status stacks.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "When gaining 3,000 or more Overguard threshold, release a 25m Radial Attack that applies max Viral Status stacks.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "When gaining 3,000 or more Overguard threshold, release a 30m Radial Attack that applies max Viral Status stacks.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Truculence",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/RadialViralAttackOnOverguardGain"
+    }
+  },
+  {
+    "id": "arcane-ultimatum",
+    "name": "Arcane Ultimatum",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Finisher Kill:\n+200 Armor for 45s"
+      ],
+      [
+        "On Finisher Kill:\n+400 Armor for 45s"
+      ],
+      [
+        "On Finisher Kill:\n+600 Armor for 45s"
+      ],
+      [
+        "On Finisher Kill:\n+800 Armor for 45s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Finisher Kill:\n+1,000 Armor for 45s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Finisher Kill:\n+1,200 Armor for 45s",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Ultimatum",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcaneArmorOnFinisher"
+    }
+  },
+  {
+    "id": "arcane-universal-fallout",
+    "name": "Arcane Universal Fallout",
+    "rarity": "Legendary",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "Each Radiation Status Effect inflicted on enemies by Abilities gives a 1% chance to drop a Universal Orb on enemy death."
+      ],
+      [
+        "Each Radiation Status Effect inflicted on enemies by Abilities gives a 2% chance to drop a Universal Orb on enemy death."
+      ],
+      [
+        "Each Radiation Status Effect inflicted on enemies by Abilities gives a 3% chance to drop a Universal Orb on enemy death."
+      ],
+      [
+        "Each Radiation Status Effect inflicted on enemies by Abilities gives a 4% chance to drop a Universal Orb on enemy death.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "Each Radiation Status Effect inflicted on enemies by Abilities gives a 5% chance to drop a Universal Orb on enemy death.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "Each Radiation Status Effect inflicted on enemies by Abilities gives a 6% chance to drop a Universal Orb on enemy death.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Universal_Fallout",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/AbilityRadiationProcsCreateUniversalOrbsOnKill"
+    }
+  },
+  {
+    "id": "arcane-velocity",
+    "name": "Arcane Velocity",
+    "rarity": "Uncommon",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Critical Hit:\n90% chance for +20% Fire Rate to Pistols for 9s"
+      ],
+      [
+        "On Critical Hit:\n90% chance for +40% Fire Rate to Pistols for 9s"
+      ],
+      [
+        "On Critical Hit:\n90% chance for +60% Fire Rate to Pistols for 9s"
+      ],
+      [
+        "On Critical Hit:\n90% chance for +80% Fire Rate to Pistols for 9s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Critical Hit:\n90% chance for +100% Fire Rate to Pistols for 9s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Critical Hit:\n90% chance for +120% Fire Rate to Pistols for 9s",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Velocity",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/GolemArcanePistolSpeedOnCrit"
+    }
+  },
+  {
+    "id": "arcane-victory",
+    "name": "Arcane Victory",
+    "rarity": "Uncommon",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Headshot Kill:\n75% chance for +0.5% Health Regeneration/s for 9s"
+      ],
+      [
+        "On Headshot Kill:\n75% chance for +1% Health Regeneration/s for 9s"
+      ],
+      [
+        "On Headshot Kill:\n75% chance for +1.5% Health Regeneration/s for 9s"
+      ],
+      [
+        "On Headshot Kill:\n75% chance for +2% Health Regeneration/s for 9s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Headshot Kill:\n75% chance for +2.5% Health Regeneration/s for 9s",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Headshot Kill:\n75% chance for +3% Health Regeneration/s for 9s",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Victory",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/HealthRegenOnHeadshot"
+    }
+  },
+  {
+    "id": "arcane-warmth",
+    "name": "Arcane Warmth",
+    "rarity": "Common",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "+17% chance to resist a Cold Status effect."
+      ],
+      [
+        "+34% chance to resist a Cold Status effect."
+      ],
+      [
+        "+51% chance to resist a Cold Status effect."
+      ],
+      [
+        "+68% chance to resist a Cold Status effect.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "+85% chance to resist a Cold Status effect.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "+102% chance to resist a Cold Status effect.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Arcane_Warmth",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Defensive/FreezeProcResist"
+    }
+  },
+  {
+    "id": "molt-augmented",
+    "name": "Molt Augmented",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Kill:\n+0.04% Ability Strength. Stacks up to 250x."
+      ],
+      [
+        "On Kill:\n+0.08% Ability Strength. Stacks up to 250x."
+      ],
+      [
+        "On Kill:\n+0.12% Ability Strength. Stacks up to 250x."
+      ],
+      [
+        "On Kill:\n+0.16% Ability Strength. Stacks up to 250x.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Kill:\n+0.2% Ability Strength. Stacks up to 250x.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Kill:\n+0.24% Ability Strength. Stacks up to 250x.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Molt_Augmented",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/PowerStrengthOnKill"
+    }
+  },
+  {
+    "id": "molt-efficiency",
+    "name": "Molt Efficiency",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "While Shields are Active: Gain 1% Ability Duration per second, up to a maximum of 6%"
+      ],
+      [
+        "While Shields are Active: Gain 2% Ability Duration per second, up to a maximum of 12%"
+      ],
+      [
+        "While Shields are Active: Gain 3% Ability Duration per second, up to a maximum of 18%"
+      ],
+      [
+        "While Shields are Active: Gain 4% Ability Duration per second, up to a maximum of 24%",
+        "+1 Arcane Revive"
+      ],
+      [
+        "While Shields are Active: Gain 5% Ability Duration per second, up to a maximum of 30%",
+        "+1 Arcane Revive"
+      ],
+      [
+        "While Shields are Active: Gain 6% Ability Duration per second, up to a maximum of 36%",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Molt_Efficiency",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/WarframeOnShieldUptimePowerDuration"
+    }
+  },
+  {
+    "id": "molt-reconstruct",
+    "name": "Molt Reconstruct",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "Heal yourself and allies within Affinity Range 1 Health for each Energy point spent on the initial casting cost of abilities."
+      ],
+      [
+        "Heal yourself and allies within Affinity Range 2 Health for each Energy point spent on the initial casting cost of abilities."
+      ],
+      [
+        "Heal yourself and allies within Affinity Range 3 Health for each Energy point spent on the initial casting cost of abilities."
+      ],
+      [
+        "Heal yourself and allies within Affinity Range 4 Health for each Energy point spent on the initial casting cost of abilities.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "Heal yourself and allies within Affinity Range 5 Health for each Energy point spent on the initial casting cost of abilities.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "Heal yourself and allies within Affinity Range 6 Health for each Energy point spent on the initial casting cost of abilities.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Molt_Reconstruct",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Utility/HealAlliesOnEnergySpent"
+    }
+  },
+  {
+    "id": "molt-vigor",
+    "name": "Molt Vigor",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Operator Ability:\n15% Ability Strength on next Warframe Ability Cast"
+      ],
+      [
+        "On Operator Ability:\n21% Ability Strength on next Warframe Ability Cast"
+      ],
+      [
+        "On Operator Ability:\n27% Ability Strength on next Warframe Ability Cast"
+      ],
+      [
+        "On Operator Ability:\n33% Ability Strength on next Warframe Ability Cast",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Operator Ability:\n39% Ability Strength on next Warframe Ability Cast",
+        "+1 Arcane Revive"
+      ],
+      [
+        "On Operator Ability:\n45% Ability Strength on next Warframe Ability Cast",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Molt_Vigor",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/WarframeOnOperatorAbilityPowerStrength"
+    }
+  },
+  {
+    "id": "theorem-contagion",
+    "name": "Theorem Contagion",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "Standing in a zone created by a Residual Arcane creates a globe that orbits the player every 2s. The globes will strike the nearest enemy within 15m dealing 150 damage increasing their vulnerability to the globe's damage type by 25% for 6s. Globes will persist for 30s upon leaving the zone."
+      ],
+      [
+        "Standing in a zone created by a Residual Arcane creates a globe that orbits the player every 2s. The globes will strike the nearest enemy within 15m dealing 150 damage increasing their vulnerability to the globe's damage type by 50% for 6s. Globes will persist for 30s upon leaving the zone."
+      ],
+      [
+        "Standing in a zone created by a Residual Arcane creates a globe that orbits the player every 2s. The globes will strike the nearest enemy within 15m dealing 150 damage increasing their vulnerability to the globe's damage type by 75% for 6s. Globes will persist for 30s upon leaving the zone."
+      ],
+      [
+        "Standing in a zone created by a Residual Arcane creates a globe that orbits the player every 2s. The globes will strike the nearest enemy within 15m dealing 150 damage increasing their vulnerability to the globe's damage type by 100% for 6s. Globes will persist for 30s upon leaving the zone.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "Standing in a zone created by a Residual Arcane creates a globe that orbits the player every 2s. The globes will strike the nearest enemy within 15m dealing 150 damage increasing their vulnerability to the globe's damage type by 150% for 6s. Globes will persist for 30s upon leaving the zone.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "Standing in a zone created by a Residual Arcane creates a globe that orbits the player every 2s. The globes will strike the nearest enemy within 15m dealing 150 damage increasing their vulnerability to the globe's damage type by 200% for 6s. Globes will persist for 30s upon leaving the zone.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Theorem_Contagion",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OrbsOnResidualContact"
+    }
+  },
+  {
+    "id": "theorem-demulcent",
+    "name": "Theorem Demulcent",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "Standing in a zone created by a Residual Arcane increases weapon damage by 2%/s stacking up to 15x. Effect persists for 20s upon leaving the zone."
+      ],
+      [
+        "Standing in a zone created by a Residual Arcane increases weapon damage by 4%/s stacking up to 15x. Effect persists for 20s upon leaving the zone."
+      ],
+      [
+        "Standing in a zone created by a Residual Arcane increases weapon damage by 6%/s stacking up to 15x. Effect persists for 20s upon leaving the zone."
+      ],
+      [
+        "Standing in a zone created by a Residual Arcane increases weapon damage by 8%/s stacking up to 15x. Effect persists for 20s upon leaving the zone.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "Standing in a zone created by a Residual Arcane increases weapon damage by 10%/s stacking up to 15x. Effect persists for 20s upon leaving the zone.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "Standing in a zone created by a Residual Arcane increases weapon damage by 12%/s stacking up to 15x. Effect persists for 20s upon leaving the zone.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Theorem_Demulcent",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/WeaponDamageOnResidualContact"
+    }
+  },
+  {
+    "id": "theorem-infection",
+    "name": "Theorem Infection",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "Standing in a zone created by a Residual Arcane increases damage of companions and summoned allies within 90m by 4%/s stacking up to 15x. Effect persists for 20s upon leaving the zone."
+      ],
+      [
+        "Standing in a zone created by a Residual Arcane increases damage of companions and summoned allies within 90m by 8%/s stacking up to 15x. Effect persists for 20s upon leaving the zone."
+      ],
+      [
+        "Standing in a zone created by a Residual Arcane increases damage of companions and summoned allies within 90m by 12%/s stacking up to 15x. Effect persists for 20s upon leaving the zone."
+      ],
+      [
+        "Standing in a zone created by a Residual Arcane increases damage of companions and summoned allies within 90m by 16%/s stacking up to 15x. Effect persists for 20s upon leaving the zone.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "Standing in a zone created by a Residual Arcane increases damage of companions and summoned allies within 90m by 20%/s stacking up to 15x. Effect persists for 20s upon leaving the zone.",
+        "+1 Arcane Revive"
+      ],
+      [
+        "Standing in a zone created by a Residual Arcane increases damage of companions and summoned allies within 90m by 24%/s stacking up to 15x. Effect persists for 20s upon leaving the zone.",
+        "+1 Arcane Revive"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Theorem_Infection",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/CompanionDamageOnResidualContact"
+    }
+  }
+]

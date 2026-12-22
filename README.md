@@ -246,9 +246,9 @@ Remixing shared builds ([plan](docs/plans/remix.md)):
 
 ## V0.6 milestones
 
-More equipment ([plan](docs/plans/loadouts.md)). Phases A (weapons), B (companions), C
-(loadouts), D (Archwing and Necramechs) and E (Kitguns and Zaws) are done, and phase F has
-started:
+More equipment ([plan](docs/plans/loadouts.md)). All six phases are done: A (weapons), B
+(companions), C (loadouts), D (Archwing and Necramechs), E (Kitguns and Zaws) and F (K-Drives,
+Operator and Railjack).
 
 - [x] **Weapon builder:** primary, secondary and melee weapons, with arsenal stats, damage
       numbers, heavy attacks and the combo multiplier
@@ -280,7 +280,10 @@ started:
 - [x] **Operator and Amps:** Amps built from a prism, scaffold and brace with damage and Amp
       energy numbers, the Focus school and Operator and Amp arcanes, and an Amp maker; an Operator
       and Amp piece in loadouts
-- [ ] Phase F: Railjack
+- [x] **Railjack:** Plexus mods (integrated, aura, battle and tactical) with capacity and Forma,
+      components whose rolled stats you type in, turrets and ordnance with damage numbers, and
+      hull, shields and speed; a Railjack piece in loadouts (no maker: most Plexus mods only
+      work under a condition and every component rolls its own stats)
 
 How to become a moderator and handle reports: [docs/MODERATION.md](docs/MODERATION.md).
 

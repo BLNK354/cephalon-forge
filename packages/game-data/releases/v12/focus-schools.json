@@ -1,0 +1,1212 @@
+[
+  {
+    "id": "madurai",
+    "name": "Madurai",
+    "description": "Damage: Operator and Amp damage, and more Amp energy.",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Focus/Attack"
+    },
+    "nodes": [
+      {
+        "id": "phoenix-spirit",
+        "name": "Phoenix Spirit",
+        "group": "waybound",
+        "maxRank": 3,
+        "description": "Elemental Damage increased.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Attack/Residual/ElementalDamageFocusUpgrade"
+        }
+      },
+      {
+        "id": "phoenix-talons",
+        "name": "Phoenix Talons",
+        "group": "waybound",
+        "maxRank": 3,
+        "description": "Physical Damage and Operator Damage increased by 30%.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Attack/Residual/PhysicalDamageFocusUpgrade"
+        }
+      },
+      {
+        "id": "power-transfer",
+        "name": "Power Transfer",
+        "group": "waybound",
+        "maxRank": 3,
+        "description": "100% Amp Critical Damage for 20s on switching to Operator. 50% Casting Speed on switching to Warframe.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Attack/Residual/PowerSnapFocusUpgrade"
+        }
+      },
+      {
+        "id": "eternal-gaze",
+        "name": "Eternal Gaze",
+        "group": "passive",
+        "maxRank": 3,
+        "description": "Increase Energy Regeneration Rate for Amps and Void Beam by 60%.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Attack/Stats/RegenAmmoFocusUpgrade"
+        }
+      },
+      {
+        "id": "inner-gaze",
+        "name": "Inner Gaze",
+        "group": "passive",
+        "maxRank": 3,
+        "description": "Increase Energy for Amps and Void Beam by 40%.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Attack/Stats/MoreAmmoFocusUpgrade"
+        }
+      },
+      {
+        "id": "blazing-dash",
+        "name": "Blazing Dash",
+        "group": "ability",
+        "maxRank": 5,
+        "description": "Void Sling leaves a trail of fire that deals 1000 Damage/s over 14s. Void Sling will now stun enemies instead of displacing them.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Attack/Active/DashFireFocusUpgrade"
+        }
+      },
+      {
+        "id": "chained-sling",
+        "name": "Chained Sling",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "50% Energy Efficiency on Consecutive Void Slings.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Attack/Active/ConsecutiveEfficienyUpgrade"
+        }
+      },
+      {
+        "id": "contamination-wave",
+        "name": "Contamination Wave",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Second Ability emits a Void wave lasting 2s that drenches enemies with Void Contamination making them 50% more vulnerable to Operator Damage for 20s.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Attack/Active/GhostWaveUpgrade"
+        }
+      },
+      {
+        "id": "distilled-contamination",
+        "name": "Distilled Contamination",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Killing an enemy affected by Contamination Wave makes all affected enemies 50% more vulnerable, while also making the effect last 10s longer. Maximum 2 stacks.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Attack/Active/GhostlyTouchUpgrade"
+        }
+      },
+      {
+        "id": "flame-blast",
+        "name": "Flame Blast",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Void Blast releases a ball of fire that deals 250% of the Void Blast damage and explodes after 0.6s.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Attack/Active/BlastFireballFocusUpgrade"
+        }
+      },
+      {
+        "id": "meteoric-dash",
+        "name": "Meteoric Dash",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Void Sling deals 400 Extra Damage to enemies.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Attack/Active/DashDamageFocusUpgrade"
+        }
+      },
+      {
+        "id": "rising-blast",
+        "name": "Rising Blast",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Increases Void Blast Damage by 200% and it can now be charged to deal additional damage.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Attack/Active/BlastChargeFocusUpgrade"
+        }
+      },
+      {
+        "id": "sling-strength",
+        "name": "Sling Strength",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Switching to Warframe after a Chained Sling adds 40% Ability Strength for 20s.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Attack/Active/ConsecutivePowerUpgrade"
+        }
+      },
+      {
+        "id": "void-fuel",
+        "name": "Void Fuel",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "40% Weapon Efficiency for Operator and Warframe while Void Strike is active.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Attack/Active/AttackEfficiencyFocusUpgrade"
+        }
+      },
+      {
+        "id": "void-radiance",
+        "name": "Void Radiance",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Consumes 50 Energy on leaving Void Mode to blind enemies within 10m for 5s.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Attack/Active/CloakBlindFocusUpgrade"
+        }
+      },
+      {
+        "id": "void-strike",
+        "name": "Void Strike",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "First Ability consumes all energy to increase damage for 8s. Deal 10% additional damage for every percentage of energy consumed. 40s cooldown.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Attack/Active/CloakAttackChargeFocusUpgrade"
+        }
+      },
+      {
+        "id": "downpour",
+        "name": "Downpour",
+        "group": "tauron",
+        "maxRank": 3,
+        "description": "Rain of Arrows will also target 4 additional enemies within 10m.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Attack/Ultimate/AttackUltimateDoubleUpgrade"
+        }
+      },
+      {
+        "id": "overwhelming-power",
+        "name": "Overwhelming Power",
+        "group": "tauron",
+        "maxRank": 3,
+        "description": "Gain +5% Ability Strength for each enemy hit by the initial Tauron Strike for 30s. Max +50%.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Attack/Ultimate/AttackUltimateStrengthUpgrade"
+        }
+      },
+      {
+        "id": "rain-of-arrows",
+        "name": "Rain Of Arrows",
+        "group": "tauron",
+        "maxRank": 3,
+        "description": "On dealing damage, fire an arrow at an enemy with 0.35s cooldown between arrows. 30s duration.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Attack/Ultimate/AttackUltimateCooldownUpgrade"
+        }
+      },
+      {
+        "id": "surging-storm",
+        "name": "Surging Storm",
+        "group": "tauron",
+        "maxRank": 3,
+        "description": "Increase Rain of Arrows radius to 5m.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Attack/Ultimate/AttackUltimateRadiusUpgrade"
+        }
+      },
+      {
+        "id": "thara-tauron-strike",
+        "name": "Thara Tauron Strike",
+        "group": "tauron",
+        "maxRank": 3,
+        "description": "Summon forth Thara from the Void and fire the great bow into the air, blanketing the area with a rain of explosive arrows for 7s.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Attack/Ultimate/AttackUltimateUpgrade"
+        }
+      }
+    ]
+  },
+  {
+    "id": "vazarin",
+    "name": "Vazarin",
+    "description": "Protection: healing, and guarding allies from death.",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Focus/Defense"
+    },
+    "nodes": [
+      {
+        "id": "mending-soul",
+        "name": "Mending Soul",
+        "group": "waybound",
+        "maxRank": 3,
+        "description": "The first 4 revives are instantaneous. Additional revives are 100% faster.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Defense/Residual/InstantReviveFocusUpgrade"
+        }
+      },
+      {
+        "id": "mending-unity",
+        "name": "Mending Unity",
+        "group": "waybound",
+        "maxRank": 3,
+        "description": "Increases Affinity Radius by 25m.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Defense/Residual/RadialXpFocusUpgrade"
+        }
+      },
+      {
+        "id": "enduring-tides",
+        "name": "Enduring Tides",
+        "group": "passive",
+        "maxRank": 3,
+        "description": "Increases Operator Health and Armor by 200%.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Defense/Stats/HealthMaxFocusUpgrade"
+        }
+      },
+      {
+        "id": "rejuvenating-tides",
+        "name": "Rejuvenating Tides",
+        "group": "passive",
+        "maxRank": 3,
+        "description": "Operator Health Regeneration is increased by 6/s, and is doubled while controlling the Warframe.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Defense/Stats/HealthRegenFocusUpgrade"
+        }
+      },
+      {
+        "id": "guardian-blast",
+        "name": "Guardian Blast",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Void Blast consumes 25 Energy for each ally hit within 8m and grants them 160 Shields.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Defense/Active/BlastAllyShieldFocusUpgrade"
+        }
+      },
+      {
+        "id": "guardian-break",
+        "name": "Guardian Break",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "When the Guardian Shell breaks, Warframe Shield Regeneration rate is increased by 150% and Regeneration Delay is reduced by 80%, for 12s.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Defense/Active/DefenseShieldBreakFocusUpgrade"
+        }
+      },
+      {
+        "id": "guardian-shell",
+        "name": "Guardian Shell",
+        "group": "ability",
+        "maxRank": 5,
+        "description": "Void Blast can be charged to manifest a shield that drains Energy for every 400 Damage absorbed.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Defense/Active/BlastSelfShieldFocusUpgrade"
+        }
+      },
+      {
+        "id": "guardian-shell",
+        "name": "Guardian Shell",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Use your first Ability to manifest a barrier on the Operator and allies in Affinity Range. It is invulnerable for 4s when first created and damage inflicted while it's invulnerable will be added to its base health of 500.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Defense/Active/DefenseShieldFocusUpgrade"
+        }
+      },
+      {
+        "id": "protective-sling",
+        "name": "Protective Sling",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Allies touched by Void Sling are granted immunity from damage for 5s and healed 60% over 5s for 10 energy cost.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Defense/Active/DashImmunityFocusUpgrade"
+        }
+      },
+      {
+        "id": "sonic-dash",
+        "name": "Sonic Dash",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Void Sling no longer displaces enemies, instead it emits a shockwave 14m wide and travels 8m stunning any enemy it hits.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Defense/Active/DashShockwaveFocusUpgrade"
+        }
+      },
+      {
+        "id": "squad-regen",
+        "name": "Squad Regen",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "When Void Regen reaches its maximum, it is applied to squad members within Affinity Range for 60s.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Defense/Active/CloakHealOthersFocusUpgrade"
+        }
+      },
+      {
+        "id": "void-aegis",
+        "name": "Void Aegis",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Void Mode creates a shield that grows up to 12m over 5s. This ability costs an additional 2 Energy/s.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Defense/Active/CloakShieldFocusUpgrade"
+        }
+      },
+      {
+        "id": "void-regen",
+        "name": "Void Regen",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Void Mode starts healing at +10 Health per second, increasing by 10 per second up to a maximum of 50.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Defense/Active/CloakHealFocusUpgrade"
+        }
+      },
+      {
+        "id": "void-snare",
+        "name": "Void Snare",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Second Ability Launches a projectile that spins up a vortex trap on impact, or tap again to detonate in-flight. Trap lasts 8s. Void Sling through trapped enemies to grant allies within Affinity Range 100 Health.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Defense/Active/SonicDissipationUpgrade"
+        }
+      },
+      {
+        "id": "deathless-currents",
+        "name": "Deathless Currents",
+        "group": "tauron",
+        "maxRank": 3,
+        "description": "Vortex heals allies for 250 health/s. Downed players inside the vortex will be instantly revived, and dead players will be resummoned.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Defense/Ultimate/DefenseUltimateHealUpgrade"
+        }
+      },
+      {
+        "id": "eroding-rapids",
+        "name": "Eroding Rapids",
+        "group": "tauron",
+        "maxRank": 3,
+        "description": "Vortex applies 100% status vulnerability to all enemies within it.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Defense/Ultimate/DefenseUltimateProcVulnUpgrade"
+        }
+      },
+      {
+        "id": "nidri-tauron-strike",
+        "name": "Nidri Tauron Strike",
+        "group": "tauron",
+        "maxRank": 3,
+        "description": "Summon forth Nidri from the Void and plant the noble staff into the ground, creating a titanic splash of water that becomes a lingering vortex for 20s. 50% of damage dealt to enemies caught in the vortex is also inflicted upon all other enemies within it.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Defense/Ultimate/DefenseUltimateUpgrade"
+        }
+      },
+      {
+        "id": "rift-waters",
+        "name": "Rift Waters",
+        "group": "tauron",
+        "maxRank": 3,
+        "description": "Vortex strips enemy Overguard 25% per second.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Defense/Ultimate/DefenseUltimateElementalUpgrade"
+        }
+      },
+      {
+        "id": "swelling-deluge",
+        "name": "Swelling Deluge",
+        "group": "tauron",
+        "maxRank": 3,
+        "description": "Increase vortex duration to 40s.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Defense/Ultimate/DefenseUltimateDurationUpgrade"
+        }
+      }
+    ]
+  },
+  {
+    "id": "naramon",
+    "name": "Naramon",
+    "description": "Melee and stealth: combo upkeep, and unseen Void Mode.",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Focus/Tactic"
+    },
+    "nodes": [
+      {
+        "id": "affinity-spike",
+        "name": "Affinity Spike",
+        "group": "waybound",
+        "maxRank": 3,
+        "description": "Kills from Melee Attacks grant 45% more Melee Affinity.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Tactic/Residual/MeleeXpFocusUpgrade"
+        }
+      },
+      {
+        "id": "power-spike",
+        "name": "Power Spike",
+        "group": "waybound",
+        "maxRank": 3,
+        "description": "Melee Combo Counter now decays while out of combat by 5 every few seconds, instead of depleting completely.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Tactic/Residual/MeleeComboFocusUpgrade"
+        }
+      },
+      {
+        "id": "mind-sprint",
+        "name": "Mind Sprint",
+        "group": "passive",
+        "maxRank": 5,
+        "description": "Increases Void Sling Speed by 120%.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Tactic/Stats/DashSpeedFocusUpgrade"
+        }
+      },
+      {
+        "id": "mind-step",
+        "name": "Mind Step",
+        "group": "passive",
+        "maxRank": 3,
+        "description": "Increases Operator Movement Speed by 30%.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Tactic/Stats/MoveSpeedFocusUpgrade"
+        }
+      },
+      {
+        "id": "amp-spike",
+        "name": "Amp Spike",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Transfer to Operator with 8x Combo Multiplier to increase AMP damage by 100% for 40s.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Tactic/Active/ComboAmpDamageFocusUpgrade"
+        }
+      },
+      {
+        "id": "astral-cut",
+        "name": "Astral Cut",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Tauron Strike slash size is increased by 80%.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Tactic/Active/TacticUltimateSizeUpgrade"
+        }
+      },
+      {
+        "id": "disarming-blast",
+        "name": "Disarming Blast",
+        "group": "ability",
+        "maxRank": 5,
+        "description": "Enemies hit by Void Blast have a 50% chance to be disarmed.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Tactic/Active/BlastDisarmFocusUpgrade"
+        }
+      },
+      {
+        "id": "disorienting-blast",
+        "name": "Disorienting Blast",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Void Blast has a 50% chance of confusing enemies for 16s, causing them to be unable to distinguish friend from foe.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Tactic/Active/BlastConfuseFocusUpgrade"
+        }
+      },
+      {
+        "id": "executing-dash",
+        "name": "Executing Dash",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Void Sling no longer displaces enemies, instead it will open them up to Finishers and increase Finisher Damage taken by 35%.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Tactic/Active/DashFinisherFocusUpgrade"
+        }
+      },
+      {
+        "id": "far-sling",
+        "name": "Far Sling",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Increases maximum Void Sling distance by 30%.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Tactic/Active/ProjectionStretchUpgrade"
+        }
+      },
+      {
+        "id": "flowing-strikes",
+        "name": "Flowing Strikes",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Increase the range of spectral melee attacks to 26m.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Tactic/Active/TacticUltimateRangeUpgrade"
+        }
+      },
+      {
+        "id": "hungering-blades",
+        "name": "Hungering Blades",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Spectral weapons have a 100% chance to attack the same enemy a second time.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Tactic/Active/TacticUltimateDoubleUpgrade"
+        }
+      },
+      {
+        "id": "killers-rush",
+        "name": "Killer's Rush",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Initiating a finisher as Operator switches to Warframe, increasing melee Critical Chance by 50% for 40s.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Tactic/Active/FinisherTransferenceUpgrade"
+        }
+      },
+      {
+        "id": "lethal-levitation",
+        "name": "Lethal Levitation",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Additional 50% Weapon Damage per Lifted enemy attacked by Operator. Lasts for 60s, stacks up to 4x.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Tactic/Active/LiftHitDamageUpgrade"
+        }
+      },
+      {
+        "id": "opening-slam",
+        "name": "Opening Slam",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Performing a Slam as Operator switches to Warframe and grants double Combo gain for 20s.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Tactic/Active/SlamComboFocusUpgrade"
+        }
+      },
+      {
+        "id": "sling-stun",
+        "name": "Sling Stun",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Second Ability increases the width of the next Void Sling by 200% and enemies hit are vulnerable to Finishers, taking 30% more finisher damage.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Tactic/Active/ProjectionExecutionUpgrade"
+        }
+      },
+      {
+        "id": "spectral-blades",
+        "name": "Spectral Blades",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Summon 4 spectral swords that are copies of equipped melee weapon. Melee attacks will simultaneously trigger spectral attacks on any enemies within 10m for 30s. Spectral sword hits increase Combo Count and grant extra Tauron Strike Charge. Spectral swords are granted to all players in Affinity Range.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Tactic/Active/TacticUltimateNumberUpgrade"
+        }
+      },
+      {
+        "id": "surging-dash",
+        "name": "Surging Dash",
+        "group": "ability",
+        "maxRank": 5,
+        "description": "Creates a wave while dashing, increasing the Damage by 30% and the area of effect around the Operator by 12m.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Tactic/Active/DashWaveFocusUpgrade"
+        }
+      },
+      {
+        "id": "vexoric-tauron-strike",
+        "name": "Vexoric Tauron Strike",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Summon forth Vexoric from the Void and swing the colossal sword, unleashing a wave of devastating energy. Gain +8 Melee Combo from each enemy hit.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Tactic/Active/TacticUltimateUpgrade"
+        }
+      },
+      {
+        "id": "void-hunter",
+        "name": "Void Hunter",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Void Mode reveals enemies within 25m through walls. This range gradually decreases over 5s when the Operator leaves Void Mode. This ability costs an additional 1 Energy/s.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Tactic/Active/CloakRevealFocusUpgrade"
+        }
+      },
+      {
+        "id": "void-levitation",
+        "name": "Void Levitation",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "First Ability creates a 6m wide shockwave lasting 4s, that inflicts Lift Status on all enemies it touches.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Tactic/Active/LiftHitWaveUpgrade"
+        }
+      },
+      {
+        "id": "void-stalker",
+        "name": "Void Stalker",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Void Mode increases Critical Chance of melee attacks by up to 50% over 5s. This chance gradually decreases over 20s when the Operator leaves Void Mode. This ability costs an additional 4 Energy/s.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Tactic/Active/CloakMeleeCritFocusUpgrade"
+        }
+      }
+    ]
+  },
+  {
+    "id": "unairu",
+    "name": "Unairu",
+    "description": "Toughness: armour, and stripping enemy defences.",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Focus/Ward"
+    },
+    "nodes": [
+      {
+        "id": "last-gasp",
+        "name": "Last Gasp",
+        "group": "waybound",
+        "maxRank": 3,
+        "description": "Revive your Warframe by transferring to Operator and killing 3 enemies before 15s elapse and the Revive Meter begins to drain.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Ward/Residual/SecondChanceFocusUpgrade"
+        }
+      },
+      {
+        "id": "stone-skin",
+        "name": "Stone Skin",
+        "group": "waybound",
+        "maxRank": 3,
+        "description": "Increases Armor for Warframe and Operator by 200.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Ward/Residual/ArmourBuffFocusUpgrade"
+        }
+      },
+      {
+        "id": "vengeance",
+        "name": "Vengeance",
+        "group": "waybound",
+        "maxRank": 3,
+        "description": "During Last Gasp, Operator Damage is increased by 100% plus an additional 25% per second.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Ward/Residual/SecondChanceDamageBuffFocusUpgrade"
+        }
+      },
+      {
+        "id": "void-spines",
+        "name": "Void Spines",
+        "group": "waybound",
+        "maxRank": 5,
+        "description": "100% Damage taken is returned to the attacker.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Ward/Residual/ReflectDamageFocusUpgrade"
+        }
+      },
+      {
+        "id": "basilisk-gaze",
+        "name": "Basilisk Gaze",
+        "group": "passive",
+        "maxRank": 3,
+        "description": "Increases Void Blast radius by 60%.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Ward/Stats/BlastRadiusFocusUpgrade"
+        }
+      },
+      {
+        "id": "basilisk-scales",
+        "name": "Basilisk Scales",
+        "group": "passive",
+        "maxRank": 3,
+        "description": "Increases Operator Armor by 200%.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Ward/Stats/ArmourIncreaseFocusUpgrade"
+        }
+      },
+      {
+        "id": "caustic-strike",
+        "name": "Caustic Strike",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Second Ability launches an energy bomb that explodes with a 8m radius, stripping 100% of enemy armor. Tap again to detonate in-flight.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Ward/Active/SunderingDissipationUpgrade"
+        }
+      },
+      {
+        "id": "crippling-dash",
+        "name": "Crippling Dash",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Using Void Sling through an enemy will reduce their Damage by 50%.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Ward/Active/DashReduceDamageFocusUpgrade"
+        }
+      },
+      {
+        "id": "magnetic-blast",
+        "name": "Magnetic Blast",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Enemies hit by Void Blast are affected by Magnetize for 10s.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Ward/Active/BlastBulletAttractorFocusUpgrade"
+        }
+      },
+      {
+        "id": "magnetic-boost",
+        "name": "Magnetic Boost",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Void Sling out of a Magnetic Flare to refresh its duration and increase its radius by 100%.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Ward/Active/MagneticExtensionUpgrade"
+        }
+      },
+      {
+        "id": "magnetic-flare",
+        "name": "Magnetic Flare",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Use your first Ability to create a 8m radius field that lasts for 30s and disables the shields of any enemy that enters it.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Ward/Active/MagneticFieldFocusUpgrade"
+        }
+      },
+      {
+        "id": "poise",
+        "name": "Poise",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Gain immunity to slow, stagger, and knockdown effects for 40s after transferring between Operator or Warframe.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Ward/Active/KnockdownImmunityFocusUpgrade"
+        }
+      },
+      {
+        "id": "reinforced-return",
+        "name": "Reinforced Return",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Warframe is invulnerable for 4s after Operator is downed. Tap as Operator falls to bring the Warframe to the Operator’s location.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Ward/Active/InvulnerableReturnFocusUpgrade"
+        }
+      },
+      {
+        "id": "static-purge",
+        "name": "Static Purge",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "100% chance to clear Transference Static on kill while Reinforced Return is active.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Ward/Active/ClearStaticOnKillFocusUpgrade"
+        }
+      },
+      {
+        "id": "sundering-dash",
+        "name": "Sundering Dash",
+        "group": "ability",
+        "maxRank": 5,
+        "description": "Using Void Sling through an enemy will reduce their Armor by 75%.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Ward/Active/DashReduceArmourFocusUpgrade"
+        }
+      },
+      {
+        "id": "unairu-wisp",
+        "name": "Unairu Wisp",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Void Blast has a 100% chance to summon a Wisp when it damages an enemy. The Wisp can be picked up by allies to increase Operator Damage by 100% for 12s.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Ward/Active/BlastDamagePickupFocusUpgrade"
+        }
+      },
+      {
+        "id": "unairu-wisp",
+        "name": "Unairu Wisp",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "100% chance to summon an Unairu Wisp per enemy hit by Caustic Strike. The Wisp will seek out the nearest ally within Affinity Range, increasing Operator damage by 100% for 20s.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Ward/Active/UnairuWispFocusUpgrade"
+        }
+      },
+      {
+        "id": "void-chrysalis",
+        "name": "Void Chrysalis",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Void Mode reduces damage taken by invisible allies within 25m by 80%. This ability costs an additional 4 Energy/s.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Ward/Active/CloakReduceDamageFocusUpgrade"
+        }
+      },
+      {
+        "id": "void-shadow",
+        "name": "Void Shadow",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Void Mode now renders allies within 40m invisible. This ability costs an additional 4 Energy/s per ally cloaked.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Ward/Active/CloakAllyCloakFocusUpgrade"
+        }
+      },
+      {
+        "id": "cogron-tauron-strike",
+        "name": "Cogron Tauron Strike",
+        "group": "tauron",
+        "maxRank": 3,
+        "description": "Summon forth Cogron from the Void and brandish the mighty hammer, slamming it into the ground to create a cataclysmic shockwave that ripples 4 times.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Ward/Ultimate/WardUltimateUpgrade"
+        }
+      },
+      {
+        "id": "great-quake",
+        "name": "Great Quake",
+        "group": "tauron",
+        "maxRank": 3,
+        "description": "Increase shockwave radius by +40%.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Ward/Ultimate/WardUltimateRadiusUpgrade"
+        }
+      },
+      {
+        "id": "seismic-impact",
+        "name": "Seismic Impact",
+        "group": "tauron",
+        "maxRank": 3,
+        "description": "Cogron Tauron Strikes enable their shockwave effect for the next 4 aerial Melee slam attacks.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Ward/Ultimate/WardUltimateSlamUpgrade"
+        }
+      },
+      {
+        "id": "sundered-bounty",
+        "name": "Sundered Bounty",
+        "group": "tauron",
+        "maxRank": 3,
+        "description": "Shockwaves generate 5 pickups, in the form of Universal Orbs or Ammo.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Ward/Ultimate/WardUltimateChanceUpgrade"
+        }
+      },
+      {
+        "id": "tempered-benison",
+        "name": "Tempered Benison",
+        "group": "tauron",
+        "maxRank": 3,
+        "description": "Shockwaves create 5 Armor Motes that grant +450 temporary Armor. Max 5.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Ward/Ultimate/WardUltimateArmorUpgrade"
+        }
+      }
+    ]
+  },
+  {
+    "id": "zenurik",
+    "name": "Zenurik",
+    "description": "Energy: Warframe energy regeneration and ability efficiency.",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Focus/Power"
+    },
+    "nodes": [
+      {
+        "id": "energy-pulse",
+        "name": "Energy Pulse",
+        "group": "waybound",
+        "maxRank": 3,
+        "description": "Energy pickups grant 50% additional Energy over 5s.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Power/Residual/EnergyOverTimeFocusUpgrade"
+        }
+      },
+      {
+        "id": "inner-might",
+        "name": "Inner Might",
+        "group": "waybound",
+        "maxRank": 3,
+        "description": "Allows Abilities to be cast without using Energy or Shields but requires 60s to recharge.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Power/Residual/FreeAbilityCastsFocusUpgrade"
+        }
+      },
+      {
+        "id": "temporal-shot",
+        "name": "Temporal Shot",
+        "group": "waybound",
+        "maxRank": 3,
+        "description": "Precision head shot damage increased by 100% on enemies afflicted with Temporal Drag.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Power/Residual/SlowHeadshotDamageFocusUpgrade"
+        }
+      },
+      {
+        "id": "void-flow",
+        "name": "Void Flow",
+        "group": "passive",
+        "maxRank": 3,
+        "description": "Increases Operator Energy by 90%.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Power/Stats/EnergyPoolFocusUpgrade"
+        }
+      },
+      {
+        "id": "void-siphon",
+        "name": "Void Siphon",
+        "group": "passive",
+        "maxRank": 3,
+        "description": "Increases Operator Energy Regeneration by 90%.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Power/Stats/EnergyRestoreFocusUpgrade"
+        }
+      },
+      {
+        "id": "disarming-sling",
+        "name": "Disarming Sling",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Slinging through enemies has a 50% chance to disarm them.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Power/Active/DisarmingProjectionUpgrade"
+        }
+      },
+      {
+        "id": "hardened-wellspring",
+        "name": "Hardened Wellspring",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Use your first Ability inside a Wellspring to increase its size, boost its duration by 20s, and grant 20% Ability Strength to those inside.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Power/Active/PowerFieldFocusUpgrade"
+        }
+      },
+      {
+        "id": "lightning-dash",
+        "name": "Lightning Dash",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Manifests ball lightning after a Void Sling that travels slowly and zaps enemies within 16m for 800 Damage. Costs 10 Energy.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Power/Active/DashElectricityFocusUpgrade"
+        }
+      },
+      {
+        "id": "no-quarter",
+        "name": "No Quarter",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Killing a disarmed enemy increases Operator energy regen rate by 10% for 10s. 4 Max Stacks.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Power/Active/DisarmedEnergyUpgrade"
+        }
+      },
+      {
+        "id": "temporal-drag",
+        "name": "Temporal Drag",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Second Ability emits a radial burst slowing any enemy it touches by 80% for 10s.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Power/Active/BlastSlowFocusUpgrade"
+        }
+      },
+      {
+        "id": "void-singularity",
+        "name": "Void Singularity",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Void Mode pulls enemies within 20m towards the Operator, and costs an additional 2 Energy/s.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Power/Active/CloakPullFocusUpgrade"
+        }
+      },
+      {
+        "id": "void-static",
+        "name": "Void Static",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Void Mode emits a pulse that deals 500 Damage/s over 15m, and costs an additional 1 Energy/s.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Power/Active/CloakStaticFocusUpgrade"
+        }
+      },
+      {
+        "id": "voltaic-blast",
+        "name": "Voltaic Blast",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "Void Blast creates a surge of electricity, zapping enemies within 10m for 200% Damage.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Power/Active/BlastBurstFocusUpgrade"
+        }
+      },
+      {
+        "id": "wellspring",
+        "name": "Wellspring",
+        "group": "ability",
+        "maxRank": 3,
+        "description": "First Ability creates a well of energy for 8s. Allies passing through the well gain 5 Energy/s for 30s.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Power/Active/DashBubbleFocusUpgrade"
+        }
+      },
+      {
+        "id": "boundless-energy",
+        "name": "Boundless Energy",
+        "group": "tauron",
+        "maxRank": 3,
+        "description": "Ability strength, duration, and cast speed granted by spectral pages increased by 40%.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Power/Ultimate/PowerUltimateBuffUpgrade"
+        }
+      },
+      {
+        "id": "brilliant-insight",
+        "name": "Brilliant Insight",
+        "group": "tauron",
+        "maxRank": 3,
+        "description": "Spectral pages also fire off beams that blind enemies within 16m.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Power/Ultimate/PowerUltimateBlindUpgrade"
+        }
+      },
+      {
+        "id": "lorak-tauron-strike",
+        "name": "Lorak Tauron Strike",
+        "group": "tauron",
+        "maxRank": 3,
+        "description": "Summon forth Lorak from the Void and conjure its ruinous spells, calling forth a beam of energy from within. Enemies pierced by the beam have a 100% chance to drop Energy Orbs if killed within 10s.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Power/Ultimate/PowerUltimateUpgrade"
+        }
+      },
+      {
+        "id": "prismatic-beam",
+        "name": "Prismatic Beam",
+        "group": "tauron",
+        "maxRank": 3,
+        "description": "Enemies struck by the Tauron Strike fire off smaller beams at other enemies within 20m.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Power/Ultimate/PowerUltimateChainUpgrade"
+        }
+      },
+      {
+        "id": "spectral-pages",
+        "name": "Spectral Pages",
+        "group": "tauron",
+        "maxRank": 3,
+        "description": "Create 4 spectral pages granting an additional 10% Cast Speed, Ability Strength, Duration, and 100 bonus Energy per page.",
+        "source": {
+          "dataset": "wfcd-warframe-items",
+          "uniqueName": "/Lotus/Upgrades/Focus/Power/Ultimate/PowerUltimateNumberUpgrade"
+        }
+      }
+    ]
+  }
+]

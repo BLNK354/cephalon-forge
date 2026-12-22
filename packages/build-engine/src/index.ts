@@ -6,6 +6,7 @@ export {
   NECRAMECH_CALCULATION_VERSION,
   KDRIVE_CALCULATION_VERSION,
   AMP_CALCULATION_VERSION,
+  RAILJACK_CALCULATION_VERSION,
   WEAPON_CALCULATION_VERSION,
 } from "./version";
 export {
@@ -324,3 +325,24 @@ export {
   type AmpMakerResult,
   type AmpResult,
 } from "./amp";
+export {
+  PLEXUS_CAPACITY,
+  calculateRailjackBuild,
+  componentDefaults,
+  createRailjackConfiguration,
+  emptyPlexusBonuses,
+  parsePlexusLine,
+  plexusModFits,
+  plexusSlotLayout,
+  type PlexusBonuses,
+  type PlexusModLine,
+  type PlexusSlotDefinition,
+  type PlexusSlotGroup,
+  type PlexusSlotResult,
+  type RailjackArmamentResult,
+  type RailjackCatalog,
+  type RailjackComponentResult,
+  type RailjackEngineInput,
+  type RailjackResult,
+  type RailjackStats,
+} from "./railjack";

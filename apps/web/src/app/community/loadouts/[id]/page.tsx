@@ -7,6 +7,7 @@ import {
   calculateNecramechBuild,
   calculateKDriveBuild,
   calculateAmpBuild,
+  calculateRailjackBuild,
   vehicleCatalog,
   calculateBuild,
   calculateCompanionBuild,
@@ -17,6 +18,7 @@ import {
   getNecramech,
   getKDrive,
   getAmpPrism,
+  getRailjack,
   getCompanion,
   getWarframe,
   getWeapon,
@@ -44,12 +46,14 @@ import {
   necramechEngineCatalog,
   kdriveEngineCatalog,
   ampEngineCatalog,
+  railjackEngineCatalog,
   companionEngineCatalog,
   engineCatalog,
   weaponEngineCatalog,
 } from "@/lib/engineCatalog";
 import { ampName } from "@/features/operator/ampName";
 import { SharedAmp } from "@/features/operator/SharedAmp";
+import { SharedRailjack } from "@/features/railjack/SharedRailjack";
 import { LoadoutSummaryPanel } from "@/features/loadouts/LoadoutSummaryPanel";
 import { loadoutSummary } from "@/lib/loadoutSummary";
 import { getSharedLoadout } from "@/services/publishedLoadout";
@@ -176,7 +180,14 @@ function pieceView(
   piece: PublishedLoadoutPiece,
 ): {
   folder:
-    "warframes" | "weapons" | "companions" | "archwings" | "necramechs" | "kdrives" | "amp-parts";
+    | "warframes"
+    | "weapons"
+    | "companions"
+    | "archwings"
+    | "necramechs"
+    | "kdrives"
+    | "amp-parts"
+    | "railjacks";
   itemName: string | undefined;
   forma: number | null;
   body: React.ReactNode;
@@ -278,6 +289,21 @@ function pieceView(
       itemName: ampName(prism.name),
       forma: null,
       body: <SharedAmp result={result} />,
+    };
+  }
+  if (piece.kind === "railjack") {
+    const railjack = getRailjack(piece.itemId);
+    const folder = "railjacks";
+    if (!railjack) return { folder, itemName: undefined, forma: null, body: null };
+    const result = calculateRailjackBuild(
+      { railjackId: railjack.id, configuration: piece.configuration },
+      railjackEngineCatalog,
+    );
+    return {
+      folder,
+      itemName: railjack.name,
+      forma: result.forma.total,
+      body: <SharedRailjack result={result} />,
     };
   }
   const weapon = getWeapon(piece.itemId);

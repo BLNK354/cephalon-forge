@@ -83,6 +83,8 @@ const { catalog, excluded } = buildCatalog(
     ],
     archwings: (rawFiles["Archwing.json"] as unknown[] | undefined) ?? [],
     misc: (rawFiles["Misc.json"] as unknown[] | undefined) ?? [],
+    railjack: (rawFiles["Railjack.json"] as unknown[] | undefined) ?? [],
+    wikiDataset: WIKI_SOURCE.dataset,
     wiki: {
       weapons: WIKI_SOURCE.modules
         .filter((m) => m.file.startsWith("wiki-weapons-"))
@@ -90,6 +92,7 @@ const { catalog, excluded } = buildCatalog(
         .filter((text): text is string => typeof text === "string"),
       mods: (rawFiles["wiki-mods.lua"] as string | undefined) ?? null,
       companions: (rawFiles["wiki-companions.lua"] as string | undefined) ?? null,
+      railjack: (rawFiles["wiki-railjack.lua"] as string | undefined) ?? null,
     },
   },
   WFCD_SOURCE.dataset,
@@ -118,7 +121,7 @@ const manifest = {
   source: {
     dataset: WFCD_SOURCE.dataset,
     sourceVersion,
-    license: `${WFCD_SOURCE.license} Weapon classes, companion types, beast claws, heavy weapon stats and tags: ${WIKI_SOURCE.license}`,
+    license: `${WFCD_SOURCE.license} Weapon classes, companion types, beast claws, heavy weapon stats, Railjack ordnance and tags: ${WIKI_SOURCE.license}`,
     attribution: `${WFCD_SOURCE.attribution} ${SHARD_ATTRIBUTION} ${WIKI_SOURCE.attribution}`,
   },
   files: { ...CATALOG_FILES },

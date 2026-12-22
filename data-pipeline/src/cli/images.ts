@@ -54,6 +54,8 @@ const weaponImages = new Map([
   ...imageByUniqueName("Arch-Melee.json"),
 ]);
 const archwingImages = imageByUniqueName("Archwing.json");
+// Railjack turrets (V0.6 step 18). Ordnance comes from the wiki and has no art in the source.
+const railjackImages = imageByUniqueName("Railjack.json");
 const companionImages = new Map([
   ...imageByUniqueName("Sentinels.json"),
   ...imageByUniqueName("Pets.json"),
@@ -188,6 +190,24 @@ const jobs: Job[] = [
     folder: "operator-arcanes",
     id: a.id,
     imageName: arcanes.get(a.source.uniqueName),
+    size: 192,
+  })),
+  ...catalog.railjacks.map((r) => ({
+    folder: "railjacks",
+    id: r.id,
+    imageName: miscImages.get(r.source.uniqueName),
+    size: 512,
+  })),
+  ...catalog.plexusMods.map((m) => ({
+    folder: "plexus-mods",
+    id: m.id,
+    imageName: mods.get(m.source.uniqueName),
+    size: 192,
+  })),
+  ...catalog.railjackArmaments.map((a) => ({
+    folder: "railjack-armaments",
+    id: a.id,
+    imageName: railjackImages.get(a.source.uniqueName),
     size: 192,
   })),
   ...catalog.shards.map((s) => ({

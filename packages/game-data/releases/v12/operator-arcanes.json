@@ -1,0 +1,1094 @@
+[
+  {
+    "id": "emergence-dissipate",
+    "name": "Emergence Dissipate",
+    "equips": "operator",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "WHILE IN VOID SLING: Press to dissipate the endpoint in a 10m radius. Enemies hit create a short lived Void Mote that replenishes 5 Energy on pick up."
+      ],
+      [
+        "WHILE IN VOID SLING: Press to dissipate the endpoint in a 10m radius. Enemies hit create a short lived Void Mote that replenishes 6 Energy on pick up."
+      ],
+      [
+        "WHILE IN VOID SLING: Press to dissipate the endpoint in a 10m radius. Enemies hit create a short lived Void Mote that replenishes 7 Energy on pick up."
+      ],
+      [
+        "WHILE IN VOID SLING: Press to dissipate the endpoint in a 10m radius. Enemies hit create a short lived Void Mote that replenishes 8 Energy on pick up."
+      ],
+      [
+        "WHILE IN VOID SLING: Press to dissipate the endpoint in a 10m radius. Enemies hit create a short lived Void Mote that replenishes 9 Energy on pick up."
+      ],
+      [
+        "WHILE IN VOID SLING: Press to dissipate the endpoint in a 10m radius. Enemies hit create a short lived Void Mote that replenishes 10 Energy on pick up."
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Emergence_Dissipate",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/EnergyOnGhostDissipate"
+    }
+  },
+  {
+    "id": "emergence-renewed",
+    "name": "Emergence Renewed",
+    "equips": "operator",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Energy Depleted:\nIncrease Energy Regeneration by 50% over 5s. Cooldown: 30s"
+      ],
+      [
+        "On Energy Depleted:\nIncrease Energy Regeneration by 100% over 5s. Cooldown: 30s"
+      ],
+      [
+        "On Energy Depleted:\nIncrease Energy Regeneration by 150% over 5s. Cooldown: 30s"
+      ],
+      [
+        "On Energy Depleted:\nIncrease Energy Regeneration by 200% over 5s. Cooldown: 30s"
+      ],
+      [
+        "On Energy Depleted:\nIncrease Energy Regeneration by 250% over 5s. Cooldown: 30s"
+      ],
+      [
+        "On Energy Depleted:\nIncrease Energy Regeneration by 300% over 5s. Cooldown: 30s"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Emergence_Renewed",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/OperatorOnEnergyDepletedRegenEnergy"
+    }
+  },
+  {
+    "id": "emergence-savior",
+    "name": "Emergence Savior",
+    "equips": "operator",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Lethal Damage:\nBecome invulnerable for 5s and recover 10% Health. Cooldown: 90s"
+      ],
+      [
+        "On Lethal Damage:\nBecome invulnerable for 5s and recover 20% Health. Cooldown: 90s"
+      ],
+      [
+        "On Lethal Damage:\nBecome invulnerable for 5s and recover 30% Health. Cooldown: 90s"
+      ],
+      [
+        "On Lethal Damage:\nBecome invulnerable for 5s and recover 40% Health. Cooldown: 90s"
+      ],
+      [
+        "On Lethal Damage:\nBecome invulnerable for 5s and recover 50% Health. Cooldown: 90s"
+      ],
+      [
+        "On Lethal Damage:\nBecome invulnerable for 5s and recover 60% Health. Cooldown: 90s"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Emergence_Savior",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/OperatorOnDeathInvulnerability"
+    }
+  },
+  {
+    "id": "eternal-eradicate",
+    "name": "Eternal Eradicate",
+    "equips": "amp",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Operator Ability:\n+10% Damage to Amps for 8s"
+      ],
+      [
+        "On Operator Ability:\n+20% Damage to Amps for 8s"
+      ],
+      [
+        "On Operator Ability:\n+30% Damage to Amps for 8s"
+      ],
+      [
+        "On Operator Ability:\n+40% Damage to Amps for 8s"
+      ],
+      [
+        "On Operator Ability:\n+50% Damage to Amps for 8s"
+      ],
+      [
+        "On Operator Ability:\n+60% Damage to Amps for 8s"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Eternal_Eradicate",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/OperatorOnOperatorAbilityIncreaseDamage"
+    }
+  },
+  {
+    "id": "eternal-logistics",
+    "name": "Eternal Logistics",
+    "equips": "amp",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Void Sling:\n+12.5% Amp Ammo Efficiency for 8s"
+      ],
+      [
+        "On Void Sling:\n+25% Amp Ammo Efficiency for 8s"
+      ],
+      [
+        "On Void Sling:\n+37.5% Amp Ammo Efficiency for 8s"
+      ],
+      [
+        "On Void Sling:\n+50% Amp Ammo Efficiency for 8s"
+      ],
+      [
+        "On Void Sling:\n+62.5% Amp Ammo Efficiency for 8s"
+      ],
+      [
+        "On Void Sling:\n+75% Amp Ammo Efficiency for 8s"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Eternal_Logistics",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/AmpOnVoidSlingAmpAmmoEfficiency"
+    }
+  },
+  {
+    "id": "eternal-onslaught",
+    "name": "Eternal Onslaught",
+    "equips": "amp",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Energy Depleted:\n30% Critical Chance for 8s"
+      ],
+      [
+        "On Energy Depleted:\n60% Critical Chance for 8s"
+      ],
+      [
+        "On Energy Depleted:\n90% Critical Chance for 8s"
+      ],
+      [
+        "On Energy Depleted:\n120% Critical Chance for 8s"
+      ],
+      [
+        "On Energy Depleted:\n150% Critical Chance for 8s"
+      ],
+      [
+        "On Energy Depleted:\n180% Critical Chance for 8s"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Eternal_Onslaught",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Zariman/AmpOnEnergyDepletedCritChance"
+    }
+  },
+  {
+    "id": "magus-accelerant",
+    "name": "Magus Accelerant",
+    "equips": "operator",
+    "rarity": "Common",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Void Sling:\nReduce Enemy Resistance to Heat Damage by 12%."
+      ],
+      [
+        "On Void Sling:\nReduce Enemy Resistance to Heat Damage by 25%."
+      ],
+      [
+        "On Void Sling:\nReduce Enemy Resistance to Heat Damage by 37%."
+      ],
+      [
+        "On Void Sling:\nReduce Enemy Resistance to Heat Damage by 50%."
+      ],
+      [
+        "On Void Sling:\nReduce Enemy Resistance to Heat Damage by 60%."
+      ],
+      [
+        "On Void Sling:\nReduce Enemy Resistance to Heat Damage by 65%."
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Magus_Accelerant",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HeatResistOnBlast"
+    }
+  },
+  {
+    "id": "magus-aggress",
+    "name": "Magus Aggress",
+    "equips": "operator",
+    "rarity": "Uncommon",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Warframe Melee Transference: Heavy Blades deal +50% Critical Damage for 4 consecutive attacks. Cooldown 20s."
+      ],
+      [
+        "On Warframe Melee Transference: Heavy Blades deal +100% Critical Damage for 4 consecutive attacks. Cooldown 20s."
+      ],
+      [
+        "On Warframe Melee Transference: Heavy Blades deal +150% Critical Damage for 4 consecutive attacks. Cooldown 20s."
+      ],
+      [
+        "On Warframe Melee Transference: Heavy Blades deal +200% Critical Damage for 4 consecutive attacks. Cooldown 20s."
+      ],
+      [
+        "On Warframe Melee Transference: Heavy Blades deal +250% Critical Damage for 4 consecutive attacks. Cooldown 20s."
+      ],
+      [
+        "On Warframe Melee Transference: Heavy Blades deal +300% Critical Damage for 4 consecutive attacks. Cooldown 20s."
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Magus_Aggress",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/Offensive/OperatorHeavyMeleeDamageOnTransference"
+    }
+  },
+  {
+    "id": "magus-anomaly",
+    "name": "Magus Anomaly",
+    "equips": "operator",
+    "rarity": "Common",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Transference In:\nEnemies within 5m are pulled towards Warframe."
+      ],
+      [
+        "On Transference In:\nEnemies within 10m are pulled towards Warframe."
+      ],
+      [
+        "On Transference In:\nEnemies within 15m are pulled towards Warframe."
+      ],
+      [
+        "On Transference In:\nEnemies within 20m are pulled towards Warframe."
+      ],
+      [
+        "On Transference In:\nEnemies within 25m are pulled towards Warframe."
+      ],
+      [
+        "On Transference In:\nEnemies within 30m are pulled towards Warframe."
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Magus_Anomaly",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/PullOnTransferenceIn"
+    }
+  },
+  {
+    "id": "magus-cadence",
+    "name": "Magus Cadence",
+    "equips": "operator",
+    "rarity": "Uncommon",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Void Sling:\n+15% Sprint Speed for 12s"
+      ],
+      [
+        "On Void Sling:\n+30% Sprint Speed for 12s"
+      ],
+      [
+        "On Void Sling:\n+45% Sprint Speed for 12s"
+      ],
+      [
+        "On Void Sling:\n+60% Sprint Speed for 12s"
+      ],
+      [
+        "On Void Sling:\n+75% Sprint Speed for 12s"
+      ],
+      [
+        "On Void Sling:\n+90% Sprint Speed for 12s"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Magus_Cadence",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/SpeedOnVoidDash"
+    }
+  },
+  {
+    "id": "magus-cloud",
+    "name": "Magus Cloud",
+    "equips": "operator",
+    "rarity": "Uncommon",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Void Mode:\n+50% Void Sling Radius for 6s"
+      ],
+      [
+        "On Void Mode:\n+100% Void Sling Radius for 6s"
+      ],
+      [
+        "On Void Mode:\n+150% Void Sling Radius for 6s"
+      ],
+      [
+        "On Void Mode:\n+200% Void Sling Radius for 6s"
+      ],
+      [
+        "On Void Mode:\n+250% Void Sling Radius for 6s"
+      ],
+      [
+        "On Void Mode:\n+300% Void Sling Radius for 6s"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Magus_Cloud",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/ImmunityFallDamageOnVoidDash"
+    }
+  },
+  {
+    "id": "magus-destruct",
+    "name": "Magus Destruct",
+    "equips": "operator",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Void Sling:\nReduce Enemy Resistance to Puncture Damage by 12%."
+      ],
+      [
+        "On Void Sling:\nReduce Enemy Resistance to Puncture Damage by 25%."
+      ],
+      [
+        "On Void Sling:\nReduce Enemy Resistance to Puncture Damage by 37%."
+      ],
+      [
+        "On Void Sling:\nReduce Enemy Resistance to Puncture Damage by 50%."
+      ],
+      [
+        "On Void Sling:\nReduce Enemy Resistance to Puncture Damage by 60%."
+      ],
+      [
+        "On Void Sling:\nReduce Enemy Resistance to Puncture Damage by 65%."
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Magus_Destruct",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/ProcResistOnBlast"
+    }
+  },
+  {
+    "id": "magus-drive",
+    "name": "Magus Drive",
+    "equips": "operator",
+    "rarity": "Common",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Transference In:\nIncrease K-Drive Speed by 25% for 30s."
+      ],
+      [
+        "On Transference In:\nIncrease K-Drive Speed by 50% for 30s."
+      ],
+      [
+        "On Transference In:\nIncrease K-Drive Speed by 75% for 30s."
+      ],
+      [
+        "On Transference In:\nIncrease K-Drive Speed by 100% for 30s."
+      ],
+      [
+        "On Transference In:\nIncrease K-Drive Speed by 125% for 30s."
+      ],
+      [
+        "On Transference In:\nIncrease K-Drive Speed by 150% for 30s."
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Magus_Drive",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HoverboardSpeedOnTransferenceIn"
+    }
+  },
+  {
+    "id": "magus-elevate",
+    "name": "Magus Elevate",
+    "equips": "operator",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Transference In:\n95% chance to restore 50 Health to Warframe"
+      ],
+      [
+        "On Transference In:\n95% chance to restore 100 Health to Warframe"
+      ],
+      [
+        "On Transference In:\n95% chance to restore 150 Health to Warframe"
+      ],
+      [
+        "On Transference In:\n95% chance to restore 200 Health to Warframe"
+      ],
+      [
+        "On Transference In:\n95% chance to restore 250 Health to Warframe"
+      ],
+      [
+        "On Transference In:\n95% chance to restore 300 Health to Warframe"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Magus_Elevate",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HealOnTransferenceIn"
+    }
+  },
+  {
+    "id": "magus-firewall",
+    "name": "Magus Firewall",
+    "equips": "operator",
+    "rarity": "Common",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Void Mode:\nGenerate Void Particles every 1s up to 6 particles, each granting 12.5% Damage Reduction for 10s. Taking damage consumes a particle."
+      ],
+      [
+        "On Void Mode:\nGenerate Void Particles every 1s up to 6 particles, each granting 12.5% Damage Reduction for 20s. Taking damage consumes a particle."
+      ],
+      [
+        "On Void Mode:\nGenerate Void Particles every 1s up to 6 particles, each granting 12.5% Damage Reduction for 30s. Taking damage consumes a particle."
+      ],
+      [
+        "On Void Mode:\nGenerate Void Particles every 1s up to 6 particles, each granting 12.5% Damage Reduction for 40s. Taking damage consumes a particle."
+      ],
+      [
+        "On Void Mode:\nGenerate Void Particles every 1s up to 6 particles, each granting 12.5% Damage Reduction for 50s. Taking damage consumes a particle."
+      ],
+      [
+        "On Void Mode:\nGenerate Void Particles every 1s up to 6 particles, each granting 12.5% Damage Reduction for 60s. Taking damage consumes a particle."
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Magus_Firewall",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/DamageReductionOnVoidMode"
+    }
+  },
+  {
+    "id": "magus-glitch",
+    "name": "Magus Glitch",
+    "equips": "operator",
+    "rarity": "Uncommon",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Transference Static:\n17% chance to negate Transference Static."
+      ],
+      [
+        "On Transference Static:\n34% chance to negate Transference Static."
+      ],
+      [
+        "On Transference Static:\n51% chance to negate Transference Static."
+      ],
+      [
+        "On Transference Static:\n68% chance to negate Transference Static."
+      ],
+      [
+        "On Transference Static:\n85% chance to negate Transference Static."
+      ],
+      [
+        "On Transference Static:\n102% chance to negate Transference Static."
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Magus_Glitch",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/NoPenaltyOnDeath"
+    }
+  },
+  {
+    "id": "magus-husk",
+    "name": "Magus Husk",
+    "equips": "operator",
+    "rarity": "Common",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Transference Out:\n+50 Armor"
+      ],
+      [
+        "On Transference Out:\n+100 Armor"
+      ],
+      [
+        "On Transference Out:\n+150 Armor"
+      ],
+      [
+        "On Transference Out:\n+200 Armor"
+      ],
+      [
+        "On Transference Out:\n+250 Armor"
+      ],
+      [
+        "On Transference Out:\n+300 Armor"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Magus_Husk",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/ArmourOnOperatorMode"
+    }
+  },
+  {
+    "id": "magus-lockdown",
+    "name": "Magus Lockdown",
+    "equips": "operator",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Void Sling:\nDrop a mine that tethers up to 10 enemies in 3m for 4s."
+      ],
+      [
+        "On Void Sling:\nDrop a mine that tethers up to 10 enemies in 6m for 4s."
+      ],
+      [
+        "On Void Sling:\nDrop a mine that tethers up to 10 enemies in 9m for 4s."
+      ],
+      [
+        "On Void Sling:\nDrop a mine that tethers up to 10 enemies in 12m for 4s."
+      ],
+      [
+        "On Void Sling:\nDrop a mine that tethers up to 10 enemies in 13m for 4s."
+      ],
+      [
+        "On Void Sling:\nDrop a mine that tethers up to 10 enemies in 15m for 4s."
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Magus_Lockdown",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/TetherMineOnDash"
+    }
+  },
+  {
+    "id": "magus-melt",
+    "name": "Magus Melt",
+    "equips": "operator",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Void Sling:\nIncrease Heat Damage in Operator Mode by 30% for 15s, stacking up to 2x."
+      ],
+      [
+        "On Void Sling:\nIncrease Heat Damage in Operator Mode by 30% for 15s, stacking up to 3x."
+      ],
+      [
+        "On Void Sling:\nIncrease Heat Damage in Operator Mode by 30% for 15s, stacking up to 4x."
+      ],
+      [
+        "On Void Sling:\nIncrease Heat Damage in Operator Mode by 30% for 15s, stacking up to 5x."
+      ],
+      [
+        "On Void Sling:\nIncrease Heat Damage in Operator Mode by 30% for 15s, stacking up to 6x."
+      ],
+      [
+        "On Void Sling:\nIncrease Heat Damage in Operator Mode by 30% for 15s, stacking up to 7x."
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Magus_Melt",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HeatDamageOnDash"
+    }
+  },
+  {
+    "id": "magus-nourish",
+    "name": "Magus Nourish",
+    "equips": "operator",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "While An Operator:\nRestores 10 Health/s to Warframe."
+      ],
+      [
+        "While An Operator:\nRestores 15 Health/s to Warframe."
+      ],
+      [
+        "While An Operator:\nRestores 20 Health/s to Warframe."
+      ],
+      [
+        "While An Operator:\nRestores 25 Health/s to Warframe."
+      ],
+      [
+        "While An Operator:\nRestores 30 Health/s to Warframe."
+      ],
+      [
+        "While An Operator:\nRestores 35 Health/s to Warframe."
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Magus_Nourish",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HealOnTransferenceOut"
+    }
+  },
+  {
+    "id": "magus-overload",
+    "name": "Magus Overload",
+    "equips": "operator",
+    "rarity": "Common",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Void Sling:\nStun robotic enemies for 3s, which then discharge Electricity Damage dealing 15% of their Max Health to anyone within 25m."
+      ],
+      [
+        "On Void Sling:\nStun robotic enemies for 3s, which then discharge Electricity Damage dealing 30% of their Max Health to anyone within 25m."
+      ],
+      [
+        "On Void Sling:\nStun robotic enemies for 3s, which then discharge Electricity Damage dealing 45% of their Max Health to anyone within 25m."
+      ],
+      [
+        "On Void Sling:\nStun robotic enemies for 3s, which then discharge Electricity Damage dealing 60% of their Max Health to anyone within 25m."
+      ],
+      [
+        "On Void Sling:\nStun robotic enemies for 3s, which then discharge Electricity Damage dealing 75% of their Max Health to anyone within 25m."
+      ],
+      [
+        "On Void Sling:\nStun robotic enemies for 3s, which then discharge Electricity Damage dealing 80% of their Max Health to anyone within 25m."
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Magus_Overload",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/RobotStunOnBlast"
+    }
+  },
+  {
+    "id": "magus-phase",
+    "name": "Magus Phase",
+    "equips": "operator",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Void Sling: Each enemy passed through deals Damage equal to 1% of max Health per stack of Impact Status on the victim to other enemies within 15m."
+      ],
+      [
+        "On Void Sling: Each enemy passed through deals Damage equal to 2% of max Health per stack of Impact Status on the victim to other enemies within 15m."
+      ],
+      [
+        "On Void Sling: Each enemy passed through deals Damage equal to 3% of max Health per stack of Impact Status on the victim to other enemies within 15m."
+      ],
+      [
+        "On Void Sling: Each enemy passed through deals Damage equal to 4% of max Health per stack of Impact Status on the victim to other enemies within 15m."
+      ],
+      [
+        "On Void Sling: Each enemy passed through deals Damage equal to 5% of max Health per stack of Impact Status on the victim to other enemies within 15m."
+      ],
+      [
+        "On Void Sling: Each enemy passed through deals Damage equal to 6% of max Health per stack of Impact Status on the victim to other enemies within 15m."
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Magus_Phase",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/VoidSlingDamageImpact"
+    }
+  },
+  {
+    "id": "magus-repair",
+    "name": "Magus Repair",
+    "equips": "operator",
+    "rarity": "Uncommon",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Void Mode:\nHeal Warframes within 30m by 5% Health/s."
+      ],
+      [
+        "On Void Mode:\nHeal Warframes within 30m by 10% Health/s."
+      ],
+      [
+        "On Void Mode:\nHeal Warframes within 30m by 15% Health/s."
+      ],
+      [
+        "On Void Mode:\nHeal Warframes within 30m by 20% Health/s."
+      ],
+      [
+        "On Void Mode:\nHeal Warframes within 30m by 22% Health/s."
+      ],
+      [
+        "On Void Mode:\nHeal Warframes within 30m by 25% Health/s."
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Magus_Repair",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HealOnVoidMode"
+    }
+  },
+  {
+    "id": "magus-replenish",
+    "name": "Magus Replenish",
+    "equips": "operator",
+    "rarity": "Uncommon",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Void Sling:\nHeal 5% Health"
+      ],
+      [
+        "On Void Sling:\nHeal 10% Health"
+      ],
+      [
+        "On Void Sling:\nHeal 15% Health"
+      ],
+      [
+        "On Void Sling:\nHeal 20% Health"
+      ],
+      [
+        "On Void Sling:\nHeal 25% Health"
+      ],
+      [
+        "On Void Sling:\nHeal 30% Health"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Magus_Replenish",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HealOnVoidDash"
+    }
+  },
+  {
+    "id": "magus-revert",
+    "name": "Magus Revert",
+    "equips": "operator",
+    "rarity": "Rare",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Void Sling:\nUse again within 3s, to return the Operator to their original position at no energy cost. Restores 10 Health. 3s cooldown."
+      ],
+      [
+        "On Void Sling:\nUse again within 3s, to return the Operator to their original position at no energy cost. Restores 20 Health. 3s cooldown."
+      ],
+      [
+        "On Void Sling:\nUse again within 3s, to return the Operator to their original position at no energy cost. Restores 30 Health. 3s cooldown."
+      ],
+      [
+        "On Void Sling:\nUse again within 3s, to return the Operator to their original position at no energy cost. Restores 40 Health. 3s cooldown."
+      ],
+      [
+        "On Void Sling:\nUse again within 3s, to return the Operator to their original position at no energy cost. Restores 50 Health. 3s cooldown."
+      ],
+      [
+        "On Void Sling:\nUse again within 3s, to return the Operator to their original position at no energy cost. Restores 60 Health. 3s cooldown."
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Magus_Revert",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/ReverseOnDash"
+    }
+  },
+  {
+    "id": "magus-vigor",
+    "name": "Magus Vigor",
+    "equips": "operator",
+    "rarity": "Common",
+    "maxRank": 5,
+    "rankDescriptions": [
+      [
+        "On Transference Out:\n+100 Health"
+      ],
+      [
+        "On Transference Out:\n+200 Health"
+      ],
+      [
+        "On Transference Out:\n+300 Health"
+      ],
+      [
+        "On Transference Out:\n+400 Health"
+      ],
+      [
+        "On Transference Out:\n+500 Health"
+      ],
+      [
+        "On Transference Out:\n+600 Health"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Magus_Vigor",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorArmour/HealthOnOperatorMode"
+    }
+  },
+  {
+    "id": "virtuos-forge",
+    "name": "Virtuos Forge",
+    "equips": "amp",
+    "rarity": "Uncommon",
+    "maxRank": 3,
+    "rankDescriptions": [
+      [
+        "On Hit:\nConverts 24% Void Damage to Heat Damage."
+      ],
+      [
+        "On Hit:\nConverts 48% Void Damage to Heat Damage."
+      ],
+      [
+        "On Hit:\nConverts 72% Void Damage to Heat Damage."
+      ],
+      [
+        "On Hit:\nConverts 98% Void Damage to Heat Damage."
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Virtuos_Forge",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorAmps/VoidToHeatDamage"
+    }
+  },
+  {
+    "id": "virtuos-fury",
+    "name": "Virtuos Fury",
+    "equips": "amp",
+    "rarity": "Uncommon",
+    "maxRank": 3,
+    "rankDescriptions": [
+      [
+        "On Status Effect:\n20% chance for +7.5% Damage for 4s"
+      ],
+      [
+        "On Status Effect:\n20% chance for +15% Damage for 4s"
+      ],
+      [
+        "On Status Effect:\n20% chance for +22.5% Damage for 4s"
+      ],
+      [
+        "On Status Effect:\n20% chance for +30% Damage for 4s"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Virtuos_Fury",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorAmps/IncreasedDamageOnStatusProc"
+    }
+  },
+  {
+    "id": "virtuos-ghost",
+    "name": "Virtuos Ghost",
+    "equips": "amp",
+    "rarity": "Rare",
+    "maxRank": 3,
+    "rankDescriptions": [
+      [
+        "On Headshot:\n40% chance for +15% Status Chance for 12s"
+      ],
+      [
+        "On Headshot:\n40% chance for +30% Status Chance for 12s"
+      ],
+      [
+        "On Headshot:\n40% chance for +45% Status Chance for 12s"
+      ],
+      [
+        "On Headshot:\n40% chance for +60% Status Chance for 12s"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Virtuos_Ghost",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorAmps/StatusChanceOnHeadshot"
+    }
+  },
+  {
+    "id": "virtuos-null",
+    "name": "Virtuos Null",
+    "equips": "amp",
+    "rarity": "Common",
+    "maxRank": 3,
+    "rankDescriptions": [
+      [
+        "On Kill:\n+5% Amp Energy Regeneration for 4s"
+      ],
+      [
+        "On Kill:\n+10% Amp Energy Regeneration for 4s"
+      ],
+      [
+        "On Kill:\n+15% Amp Energy Regeneration for 4s"
+      ],
+      [
+        "On Kill:\n+20% Amp Energy Regeneration for 4s"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Virtuos_Null",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorAmps/OperatorAmmoRegenOnKill"
+    }
+  },
+  {
+    "id": "virtuos-shadow",
+    "name": "Virtuos Shadow",
+    "equips": "amp",
+    "rarity": "Rare",
+    "maxRank": 3,
+    "rankDescriptions": [
+      [
+        "On Headshot:\n40% chance for +15% Critical Chance for 12s"
+      ],
+      [
+        "On Headshot:\n40% chance for +30% Critical Chance for 12s"
+      ],
+      [
+        "On Headshot:\n40% chance for +45% Critical Chance for 12s"
+      ],
+      [
+        "On Headshot:\n40% chance for +60% Critical Chance for 12s"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Virtuos_Shadow",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorAmps/CriticalChanceOnHeadshot"
+    }
+  },
+  {
+    "id": "virtuos-spike",
+    "name": "Virtuos Spike",
+    "equips": "amp",
+    "rarity": "Common",
+    "maxRank": 3,
+    "rankDescriptions": [
+      [
+        "On Hit:\nConverts 24% Void Damage to Puncture Damage."
+      ],
+      [
+        "On Hit:\nConverts 48% Void Damage to Puncture Damage."
+      ],
+      [
+        "On Hit:\nConverts 72% Void Damage to Puncture Damage."
+      ],
+      [
+        "On Hit:\nConverts 98% Void Damage to Puncture Damage."
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Virtuos_Spike",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorAmps/VoidToPunctureDamage"
+    }
+  },
+  {
+    "id": "virtuos-strike",
+    "name": "Virtuos Strike",
+    "equips": "amp",
+    "rarity": "Uncommon",
+    "maxRank": 3,
+    "rankDescriptions": [
+      [
+        "On Critical Hit:\n20% chance for +20% Critical Damage for 4s"
+      ],
+      [
+        "On Critical Hit:\n20% chance for +40% Critical Damage for 4s"
+      ],
+      [
+        "On Critical Hit:\n20% chance for +60% Critical Damage for 4s"
+      ],
+      [
+        "On Critical Hit:\n20% chance for +80% Critical Damage for 4s"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Virtuos_Strike",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorAmps/IncreasedCriticalDamageOnCriticalStrike"
+    }
+  },
+  {
+    "id": "virtuos-surge",
+    "name": "Virtuos Surge",
+    "equips": "amp",
+    "rarity": "Common",
+    "maxRank": 3,
+    "rankDescriptions": [
+      [
+        "On Hit:\nConverts 24% Void Damage to Electricity Damage."
+      ],
+      [
+        "On Hit:\nConverts 48% Void Damage to Electricity Damage."
+      ],
+      [
+        "On Hit:\nConverts 72% Void Damage to Electricity Damage."
+      ],
+      [
+        "On Hit:\nConverts 98% Void Damage to Electricity Damage."
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Virtuos_Surge",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorAmps/VoidToElectricDamage"
+    }
+  },
+  {
+    "id": "virtuos-tempo",
+    "name": "Virtuos Tempo",
+    "equips": "amp",
+    "rarity": "Common",
+    "maxRank": 3,
+    "rankDescriptions": [
+      [
+        "On Kill:\n60% chance for +15% Fire Rate for 8s"
+      ],
+      [
+        "On Kill:\n60% chance for +30% Fire Rate for 8s"
+      ],
+      [
+        "On Kill:\n60% chance for +45% Fire Rate for 8s"
+      ],
+      [
+        "On Kill:\n60% chance for +60% Fire Rate for 8s"
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Virtuos_Tempo",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorAmps/AttackSpeedOnKill"
+    }
+  },
+  {
+    "id": "virtuos-trojan",
+    "name": "Virtuos Trojan",
+    "equips": "amp",
+    "rarity": "Uncommon",
+    "maxRank": 3,
+    "rankDescriptions": [
+      [
+        "On Hit:\nConverts 24% Void Damage to Viral Damage."
+      ],
+      [
+        "On Hit:\nConverts 48% Void Damage to Viral Damage."
+      ],
+      [
+        "On Hit:\nConverts 72% Void Damage to Viral Damage."
+      ],
+      [
+        "On Hit:\nConverts 98% Void Damage to Viral Damage."
+      ]
+    ],
+    "wikiUrl": "https://wiki.warframe.com/w/Virtuos_Trojan",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/CosmeticEnhancers/OperatorAmps/VoidToViralDamage"
+    }
+  }
+]

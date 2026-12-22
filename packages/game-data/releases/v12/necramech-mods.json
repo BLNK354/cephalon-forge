@@ -1,0 +1,1201 @@
+[
+  {
+    "id": "necramech-augur",
+    "name": "Necramech Augur",
+    "polarity": "madurai",
+    "rarity": "Uncommon",
+    "baseDrain": 4,
+    "maxRank": 5,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "40% Energy spent on abilities is converted to Shields."
+      ],
+      [
+        "80% Energy spent on abilities is converted to Shields."
+      ],
+      [
+        "120% Energy spent on abilities is converted to Shields."
+      ],
+      [
+        "160% Energy spent on abilities is converted to Shields."
+      ],
+      [
+        "200% Energy spent on abilities is converted to Shields."
+      ],
+      [
+        "240% Energy spent on abilities is converted to Shields."
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Necramech_Augur",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Necromech/NecromechEnergyToOvershieldsMod"
+    }
+  },
+  {
+    "id": "necramech-aviator",
+    "name": "Necramech Aviator",
+    "polarity": "vazarin",
+    "rarity": "Common",
+    "baseDrain": 4,
+    "maxRank": 3,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Reduced damage by 10% while airborne"
+      ],
+      [
+        "Reduced damage by 20% while airborne"
+      ],
+      [
+        "Reduced damage by 30% while airborne"
+      ],
+      [
+        "Reduced damage by 40% while airborne"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Necramech_Aviator",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Necromech/NecromechAvatarDamageReductionInAir"
+    }
+  },
+  {
+    "id": "necramech-blitz",
+    "name": "Necramech Blitz",
+    "polarity": "madurai",
+    "rarity": "Common",
+    "baseDrain": 6,
+    "maxRank": 3,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+20% Slide Attack Damage"
+      ],
+      [
+        "+40% Slide Attack Damage"
+      ],
+      [
+        "+60% Slide Attack Damage"
+      ],
+      [
+        "+80% Slide Attack Damage"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Necramech_Blitz",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Necromech/NecromechSlideDamageMod"
+    }
+  },
+  {
+    "id": "necramech-continuity",
+    "name": "Necramech Continuity",
+    "polarity": "madurai",
+    "rarity": "Uncommon",
+    "baseDrain": 4,
+    "maxRank": 5,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+5% Ability Duration"
+      ],
+      [
+        "+10% Ability Duration"
+      ],
+      [
+        "+15% Ability Duration"
+      ],
+      [
+        "+20% Ability Duration"
+      ],
+      [
+        "+25% Ability Duration"
+      ],
+      [
+        "+30% Ability Duration"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Necramech_Continuity",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Necromech/NecromechAbilityDurationMod"
+    }
+  },
+  {
+    "id": "necramech-deflection",
+    "name": "Necramech Deflection",
+    "polarity": "vazarin",
+    "rarity": "Common",
+    "baseDrain": 4,
+    "maxRank": 5,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+15% Shield Recharge",
+        "-7.5% Shield Recharge Delay"
+      ],
+      [
+        "+30% Shield Recharge",
+        "-15% Shield Recharge Delay"
+      ],
+      [
+        "+45% Shield Recharge",
+        "-22.5% Shield Recharge Delay"
+      ],
+      [
+        "+60% Shield Recharge",
+        "-30% Shield Recharge Delay"
+      ],
+      [
+        "+75% Shield Recharge",
+        "-37.5% Shield Recharge Delay"
+      ],
+      [
+        "+90% Shield Recharge",
+        "-45% Shield Recharge Delay"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Necramech_Deflection",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Necromech/NecromechAvatarShieldRechargeRateMod"
+    }
+  },
+  {
+    "id": "necramech-drift",
+    "name": "Necramech Drift",
+    "polarity": "vazarin",
+    "rarity": "Uncommon",
+    "baseDrain": 6,
+    "maxRank": 5,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+10% Hover Efficiency"
+      ],
+      [
+        "+20% Hover Efficiency"
+      ],
+      [
+        "+30% Hover Efficiency"
+      ],
+      [
+        "+40% Hover Efficiency"
+      ],
+      [
+        "+50% Hover Efficiency"
+      ],
+      [
+        "+60% Hover Efficiency"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Necramech_Drift",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Necromech/NecromechHoverEfficiencyMod"
+    }
+  },
+  {
+    "id": "necramech-efficiency",
+    "name": "Necramech Efficiency",
+    "polarity": "vazarin",
+    "rarity": "Uncommon",
+    "baseDrain": 4,
+    "maxRank": 5,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+5% Engine Efficiency"
+      ],
+      [
+        "+10% Engine Efficiency"
+      ],
+      [
+        "+15% Engine Efficiency"
+      ],
+      [
+        "+20% Engine Efficiency"
+      ],
+      [
+        "+25% Engine Efficiency"
+      ],
+      [
+        "+30% Engine Efficiency"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Necramech_Efficiency",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Necromech/NecromechBoostEfficiencyMod"
+    }
+  },
+  {
+    "id": "necramech-enemy-sense",
+    "name": "Necramech Enemy Sense",
+    "polarity": "naramon",
+    "rarity": "Common",
+    "baseDrain": 4,
+    "maxRank": 5,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+5m Enemy Radar"
+      ],
+      [
+        "+10m Enemy Radar"
+      ],
+      [
+        "+15m Enemy Radar"
+      ],
+      [
+        "+20m Enemy Radar"
+      ],
+      [
+        "+25m Enemy Radar"
+      ],
+      [
+        "+30m Enemy Radar"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Necramech_Enemy_Sense",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Necromech/NecromechAvatarEnemyRadarMod"
+    }
+  },
+  {
+    "id": "necramech-flow",
+    "name": "Necramech Flow",
+    "polarity": "naramon",
+    "rarity": "Rare",
+    "baseDrain": 4,
+    "maxRank": 5,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+17% Energy Max"
+      ],
+      [
+        "+33% Energy Max"
+      ],
+      [
+        "+50% Energy Max"
+      ],
+      [
+        "+67% Energy Max"
+      ],
+      [
+        "+83% Energy Max"
+      ],
+      [
+        "+100% Energy Max"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Necramech_Flow",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Necromech/NecromechPowerMaxMod"
+    }
+  },
+  {
+    "id": "necramech-friction",
+    "name": "Necramech Friction",
+    "polarity": "vazarin",
+    "rarity": "Uncommon",
+    "baseDrain": 6,
+    "maxRank": 5,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+10% Slide Efficiency"
+      ],
+      [
+        "+20% Slide Efficiency"
+      ],
+      [
+        "+30% Slide Efficiency"
+      ],
+      [
+        "+40% Slide Efficiency"
+      ],
+      [
+        "+50% Slide Efficiency"
+      ],
+      [
+        "+60% Slide Efficiency"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Necramech_Friction",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Necromech/NecromechSlideEfficiencyMod"
+    }
+  },
+  {
+    "id": "necramech-fury",
+    "name": "Necramech Fury",
+    "polarity": "madurai",
+    "rarity": "Common",
+    "baseDrain": 4,
+    "maxRank": 3,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+10% Melee Attack Speed"
+      ],
+      [
+        "+20% Melee Attack Speed"
+      ],
+      [
+        "+30% Melee Attack Speed"
+      ],
+      [
+        "+40% Melee Attack Speed"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Necramech_Fury",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Necromech/NecromechMeleeSpeedMod"
+    }
+  },
+  {
+    "id": "necramech-hydraulics",
+    "name": "Necramech Hydraulics",
+    "polarity": "naramon",
+    "rarity": "Uncommon",
+    "baseDrain": 6,
+    "maxRank": 3,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+30% Jump Height"
+      ],
+      [
+        "+60% Jump Height"
+      ],
+      [
+        "+90% Jump Height"
+      ],
+      [
+        "+120% Jump Height"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Necramech_Hydraulics",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Necromech/NecromechJumpHeightMod"
+    }
+  },
+  {
+    "id": "necramech-intensify",
+    "name": "Necramech Intensify",
+    "polarity": "madurai",
+    "rarity": "Rare",
+    "baseDrain": 6,
+    "maxRank": 5,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+5% Ability Strength"
+      ],
+      [
+        "+10% Ability Strength"
+      ],
+      [
+        "+15% Ability Strength"
+      ],
+      [
+        "+20% Ability Strength"
+      ],
+      [
+        "+25% Ability Strength"
+      ],
+      [
+        "+30% Ability Strength"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Necramech_Intensify",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Necromech/NecromechAbilityStrengthMod"
+    }
+  },
+  {
+    "id": "necramech-pressure-point",
+    "name": "Necramech Pressure Point",
+    "polarity": "madurai",
+    "rarity": "Rare",
+    "baseDrain": 4,
+    "maxRank": 5,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+10% Melee Damage"
+      ],
+      [
+        "+20% Melee Damage"
+      ],
+      [
+        "+30% Melee Damage"
+      ],
+      [
+        "+40% Melee Damage"
+      ],
+      [
+        "+50% Melee Damage"
+      ],
+      [
+        "+60% Melee Damage"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Necramech_Pressure_Point",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Necromech/NecromechMeleeDamageMod"
+    }
+  },
+  {
+    "id": "necramech-rage",
+    "name": "Necramech Rage",
+    "polarity": "madurai",
+    "rarity": "Uncommon",
+    "baseDrain": 6,
+    "maxRank": 5,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Convert +2.5% of Damage on Health to Energy. Without Shields, ally Overguard imitates Health."
+      ],
+      [
+        "Convert +5% of Damage on Health to Energy. Without Shields, ally Overguard imitates Health."
+      ],
+      [
+        "Convert +7.5% of Damage on Health to Energy. Without Shields, ally Overguard imitates Health."
+      ],
+      [
+        "Convert +10% of Damage on Health to Energy. Without Shields, ally Overguard imitates Health."
+      ],
+      [
+        "Convert +12.5% of Damage on Health to Energy. Without Shields, ally Overguard imitates Health."
+      ],
+      [
+        "Convert +15% of Damage on Health to Energy. Without Shields, ally Overguard imitates Health."
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Necramech_Rage",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Necromech/NecromechAvatarDamageToEnergyMod"
+    }
+  },
+  {
+    "id": "necramech-reach",
+    "name": "Necramech Reach",
+    "polarity": "madurai",
+    "rarity": "Common",
+    "baseDrain": 4,
+    "maxRank": 3,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+0.25 Melee Range"
+      ],
+      [
+        "+0.5 Melee Range"
+      ],
+      [
+        "+0.75 Melee Range"
+      ],
+      [
+        "+1 Melee Range"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Necramech_Reach",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Necromech/NecromechMeleeRangeMod"
+    }
+  },
+  {
+    "id": "necramech-rebuke",
+    "name": "Necramech Rebuke",
+    "polarity": "madurai",
+    "rarity": "Uncommon",
+    "baseDrain": 6,
+    "maxRank": 3,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Electrifies enemies within 5m for 3s and dealing 75 Electricity Damage when shields are depleted.\n10s cooldown."
+      ],
+      [
+        "Electrifies enemies within 10m for 3s and dealing 150 Electricity Damage when shields are depleted.\n10s cooldown."
+      ],
+      [
+        "Electrifies enemies within 15m for 3s and dealing 225 Electricity Damage when shields are depleted.\n10s cooldown."
+      ],
+      [
+        "Electrifies enemies within 20m for 3s and dealing 300 Electricity Damage when shields are depleted.\n10s cooldown."
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Necramech_Rebuke",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Necromech/NecromechReflectOnShieldBreakMod"
+    }
+  },
+  {
+    "id": "necramech-redirection",
+    "name": "Necramech Redirection",
+    "polarity": "vazarin",
+    "rarity": "Common",
+    "baseDrain": 4,
+    "maxRank": 10,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+9% Shield Capacity"
+      ],
+      [
+        "+18% Shield Capacity"
+      ],
+      [
+        "+27% Shield Capacity"
+      ],
+      [
+        "+36% Shield Capacity"
+      ],
+      [
+        "+45% Shield Capacity"
+      ],
+      [
+        "+55% Shield Capacity"
+      ],
+      [
+        "+64% Shield Capacity"
+      ],
+      [
+        "+73% Shield Capacity"
+      ],
+      [
+        "+82% Shield Capacity"
+      ],
+      [
+        "+91% Shield Capacity"
+      ],
+      [
+        "+100% Shield Capacity"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Necramech_Redirection",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Necromech/NecromechShieldMaxMod"
+    }
+  },
+  {
+    "id": "necramech-refuel",
+    "name": "Necramech Refuel",
+    "polarity": "vazarin",
+    "rarity": "Common",
+    "baseDrain": 6,
+    "maxRank": 3,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+5% Engine Replenish"
+      ],
+      [
+        "+10% Engine Replenish"
+      ],
+      [
+        "+15% Engine Replenish"
+      ],
+      [
+        "+20% Engine Replenish"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Necramech_Refuel",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Necromech/NecromechBoostRechargeMod"
+    }
+  },
+  {
+    "id": "necramech-repair",
+    "name": "Necramech Repair",
+    "polarity": "vazarin",
+    "rarity": "Uncommon",
+    "baseDrain": 10,
+    "maxRank": 3,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Restore 2.5% Health/s over 3s when Health drops below 5%. 60s Cooldown."
+      ],
+      [
+        "Restore 5% Health/s over 3s when Health drops below 10%. 45s Cooldown."
+      ],
+      [
+        "Restore 7.5% Health/s over 3s when Health drops below 15%. 30s Cooldown."
+      ],
+      [
+        "Restore 10% Health/s over 3s when Health drops below 20%. 15s Cooldown."
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Necramech_Repair",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Necromech/NecromechRegenOnLowHealthMod"
+    }
+  },
+  {
+    "id": "necramech-seismic-wave",
+    "name": "Necramech Seismic Wave",
+    "polarity": "madurai",
+    "rarity": "Rare",
+    "baseDrain": 6,
+    "maxRank": 5,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+7.5% Slam Attack Damage"
+      ],
+      [
+        "+15% Slam Attack Damage"
+      ],
+      [
+        "+22.5% Slam Attack Damage"
+      ],
+      [
+        "+30% Slam Attack Damage"
+      ],
+      [
+        "+37.5% Slam Attack Damage"
+      ],
+      [
+        "+45% Slam Attack Damage"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Necramech_Seismic_Wave",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Necromech/NecromechSlamDamageMod"
+    }
+  },
+  {
+    "id": "necramech-slipstream",
+    "name": "Necramech Slipstream",
+    "polarity": "naramon",
+    "rarity": "Common",
+    "baseDrain": 6,
+    "maxRank": 5,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+10% Slide"
+      ],
+      [
+        "+20% Slide"
+      ],
+      [
+        "+30% Slide"
+      ],
+      [
+        "+40% Slide"
+      ],
+      [
+        "+50% Slide"
+      ],
+      [
+        "+60% Slide"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Necramech_Slipstream",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Necromech/NecromechSlideSpeedMod"
+    }
+  },
+  {
+    "id": "necramech-stamina",
+    "name": "Necramech Stamina",
+    "polarity": "vazarin",
+    "rarity": "Uncommon",
+    "baseDrain": 6,
+    "maxRank": 5,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "-10% Sprint Efficiency"
+      ],
+      [
+        "-20% Sprint Efficiency"
+      ],
+      [
+        "-30% Sprint Efficiency"
+      ],
+      [
+        "-40% Sprint Efficiency"
+      ],
+      [
+        "-50% Sprint Efficiency"
+      ],
+      [
+        "-60% Sprint Efficiency"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": true
+    },
+    "wikiUrl": null,
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Necromech/NecromechSprintEfficiencyMod"
+    }
+  },
+  {
+    "id": "necramech-steel-fiber",
+    "name": "Necramech Steel Fiber",
+    "polarity": "vazarin",
+    "rarity": "Uncommon",
+    "baseDrain": 6,
+    "maxRank": 5,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+17% Armor"
+      ],
+      [
+        "+33% Armor"
+      ],
+      [
+        "+50% Armor"
+      ],
+      [
+        "+67% Armor"
+      ],
+      [
+        "+83% Armor"
+      ],
+      [
+        "+100% Armor"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Necramech_Steel_Fiber",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Necromech/NecromechArmourMaxMod"
+    }
+  },
+  {
+    "id": "necramech-streamline",
+    "name": "Necramech Streamline",
+    "polarity": "naramon",
+    "rarity": "Rare",
+    "baseDrain": 4,
+    "maxRank": 5,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+5% Ability Efficiency"
+      ],
+      [
+        "+10% Ability Efficiency"
+      ],
+      [
+        "+15% Ability Efficiency"
+      ],
+      [
+        "+20% Ability Efficiency"
+      ],
+      [
+        "+25% Ability Efficiency"
+      ],
+      [
+        "+30% Ability Efficiency"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Necramech_Streamline",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Necromech/NecromechAbilityEfficiencyMod"
+    }
+  },
+  {
+    "id": "necramech-stretch",
+    "name": "Necramech Stretch",
+    "polarity": "naramon",
+    "rarity": "Uncommon",
+    "baseDrain": 4,
+    "maxRank": 5,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+7.5% Ability Range"
+      ],
+      [
+        "+15% Ability Range"
+      ],
+      [
+        "+22.5% Ability Range"
+      ],
+      [
+        "+30% Ability Range"
+      ],
+      [
+        "+37.5% Ability Range"
+      ],
+      [
+        "+45% Ability Range"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Necramech_Stretch",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Necromech/NecromechAbilityRangeMod"
+    }
+  },
+  {
+    "id": "necramech-thrusters",
+    "name": "Necramech Thrusters",
+    "polarity": "vazarin",
+    "rarity": "Rare",
+    "baseDrain": 6,
+    "maxRank": 3,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+25% Engine Max"
+      ],
+      [
+        "+50% Engine Max"
+      ],
+      [
+        "+75% Engine Max"
+      ],
+      [
+        "+100% Engine Max"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Necramech_Thrusters",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Necromech/NecromechBoostMaxMod"
+    }
+  },
+  {
+    "id": "necramech-vitality",
+    "name": "Necramech Vitality",
+    "polarity": "vazarin",
+    "rarity": "Common",
+    "baseDrain": 6,
+    "maxRank": 5,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+17% Health"
+      ],
+      [
+        "+33% Health"
+      ],
+      [
+        "+50% Health"
+      ],
+      [
+        "+67% Health"
+      ],
+      [
+        "+83% Health"
+      ],
+      [
+        "+100% Health"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Necramech_Vitality",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Necromech/NecromechHealthMaxMod"
+    }
+  }
+]

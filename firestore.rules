@@ -51,7 +51,8 @@ service cloud.firestore {
         && !('riven' in d.configuration)
         && !('modular' in d.configuration)
         && !('weaponParts' in d.configuration)
-        && !('amp' in d.configuration);
+        && !('amp' in d.configuration)
+        && !('railjack' in d.configuration);
     }
 
     // Weapons, companions, Archwings and Necramechs have no Archon Shard slots. Credit works as
@@ -61,12 +62,14 @@ service cloud.firestore {
     // Only companion builds carry `modular` (a MOA's or Hound's parts), and only primary,
     // secondary and melee builds `weaponParts` (a Kitgun's or Zaw's parts, V0.6 step 15).
     // Amp builds (V0.6 step 17) carry `amp` (scaffold, brace, Focus school) and up to four
-    // arcanes, but no Riven, and are shared only in a loadout.
+    // arcanes, but no Riven, and are shared only in a loadout. Railjack builds (step 18) carry
+    // `railjack` (components and armaments), have no arcanes or Riven, and are shared only in a
+    // loadout.
     function weaponBuild(d) {
       return d.keys().hasOnly(buildFields().concat(['kind', 'itemId', 'basedOn', 'remix']))
         && d.keys().hasAll(buildFields().concat(['kind', 'itemId']))
         && d.kind in ['primary', 'secondary', 'melee', 'arch-gun', 'arch-melee', 'companion',
-                      'archwing', 'necramech', 'k-drive', 'amp']
+                      'archwing', 'necramech', 'k-drive', 'amp', 'railjack']
         && shortString(d.itemId, 128)
         && (!('basedOn' in d) || shortString(d.basedOn, 128))
         && (!('remix' in d) || (d.remix == true && 'basedOn' in d))
@@ -75,9 +78,11 @@ service cloud.firestore {
         && (d.kind in ['primary', 'secondary', 'melee'] || !('weaponParts' in d.configuration))
         && (d.kind == 'amp' || !('amp' in d.configuration))
         && (d.kind != 'amp' || !('riven' in d.configuration))
-        && (!(d.kind in ['companion', 'archwing', 'necramech', 'k-drive', 'arch-gun', 'arch-melee'])
+        && (d.kind == 'railjack' || !('railjack' in d.configuration))
+        && (!(d.kind in ['companion', 'archwing', 'necramech', 'k-drive', 'arch-gun', 'arch-melee',
+                         'railjack'])
           || (d.configuration.arcanes.size() == 0 && !('riven' in d.configuration)))
-        && (!(d.kind in ['companion', 'archwing', 'necramech', 'k-drive', 'amp'])
+        && (!(d.kind in ['companion', 'archwing', 'necramech', 'k-drive', 'amp', 'railjack'])
           || !('basedOn' in d));
     }
 
@@ -131,14 +136,51 @@ service cloud.firestore {
         && (a.focusSchool == null || shortString(a.focusSchool, 128));
     }
 
+    // A Railjack component: its id and the stats the player typed in (checked by the engine).
+    function validRailjackComponent(c) {
+      return c is map
+        && c.keys().hasOnly(['componentId', 'values'])
+        && c.keys().hasAll(['componentId', 'values'])
+        && shortString(c.componentId, 128)
+        && c.values is list && c.values.size() <= 3;
+    }
+
+    function optionalArmament(a, key) {
+      return a[key] == null || shortString(a[key], 128);
+    }
+
+    // A Railjack's four components and its armaments (ids, or null when not chosen). Which
+    // component goes where, and the stats' ranges, are checked by the engine.
+    function validRailjack(r) {
+      let parts = ['shieldArray', 'engines', 'plating', 'reactor'];
+      let guns = ['pilot', 'gunner', 'ordnance'];
+      return r is map
+        && r.keys().hasOnly(['components', 'armaments'])
+        && r.keys().hasAll(['components', 'armaments'])
+        && r.components is map
+        && r.components.keys().hasOnly(parts)
+        && r.components.keys().hasAll(parts)
+        && validRailjackComponent(r.components.shieldArray)
+        && validRailjackComponent(r.components.engines)
+        && validRailjackComponent(r.components.plating)
+        && validRailjackComponent(r.components.reactor)
+        && r.armaments is map
+        && r.armaments.keys().hasOnly(guns)
+        && r.armaments.keys().hasAll(guns)
+        && optionalArmament(r.armaments, 'pilot')
+        && optionalArmament(r.armaments, 'gunner')
+        && optionalArmament(r.armaments, 'ordnance');
+    }
+
     function validConfiguration(c) {
       return c is map
         && c.keys().hasOnly(['orokinReactor', 'slots', 'shards', 'arcanes', 'riven', 'modular',
-                             'weaponParts', 'amp'])
+                             'weaponParts', 'amp', 'railjack'])
         && (!('riven' in c) || validRiven(c.riven))
         && (!('modular' in c) || validModular(c.modular))
         && (!('weaponParts' in c) || validWeaponParts(c.weaponParts))
         && (!('amp' in c) || validAmp(c.amp))
+        && (!('railjack' in c) || validRailjack(c.railjack))
         && c.keys().hasAll(['orokinReactor', 'slots', 'shards', 'arcanes'])
         && c.orokinReactor is bool
         && c.slots is list && c.slots.size() <= 32
@@ -209,7 +251,7 @@ service cloud.firestore {
 
     function loadoutMoreSlots() {
       return ['heavyWeapon', 'archwing', 'archGun', 'archMelee', 'necramech', 'kdrive',
-              'operator'];
+              'operator', 'railjack'];
     }
 
     function optionalId(m, key) {
@@ -231,7 +273,8 @@ service cloud.firestore {
         && optionalId(b, 'archMelee')
         && optionalId(b, 'necramech')
         && optionalId(b, 'kdrive')
-        && optionalId(b, 'operator');
+        && optionalId(b, 'operator')
+        && optionalId(b, 'railjack');
     }
 
     function validLoadout(d) {
@@ -537,16 +580,16 @@ service cloud.firestore {
     // read one; only the author's own are listed. Each piece must be the author's own saved
     // build, unchanged and problem-free. That's up to six reads; with the profile, block and
     // activity checks it's ten, the most rules allow in one write. The heavy weapon and the
-    // Archwing, Necramech, K-Drive and Operator pieces (V0.6) go in more/pieces, written in the
-    // same batch: up to seven reads and the shared loadout itself, eight. The batch reads at
-    // most eighteen of the twenty documents rules allow.
+    // Archwing, Necramech, K-Drive, Operator and Railjack pieces (V0.6) go in more/pieces, written
+    // in the same batch: up to eight reads and the shared loadout itself, nine. The batch reads
+    // at most nineteen of the twenty documents rules allow.
 
-    // Kept short: rules stop after a set number of steps, and this runs up to seven times.
+    // Kept short: rules stop after a set number of steps, and this runs up to eight times.
+    // Every one of the eight fields is read below (a missing one fails), so eight keys means
+    // exactly these eight.
     function copiesLoadoutPiece(p) {
       let saved = get(/databases/$(database)/documents/builds/$(p.buildId)).data;
       return p.keys().size() == 8
-        && p.keys().hasOnly(['buildId', 'kind', 'itemId', 'name', 'gameDataVersion',
-                             'schemaVersion', 'calculationVersion', 'configuration'])
         && saved.ownerId == request.auth.uid
         && saved.validation.valid == true
         && p.kind == saved.get('kind', 'warframe')
@@ -634,7 +677,8 @@ service cloud.firestore {
         && optionalPiece(d.pieces, 'archMelee')
         && optionalPiece(d.pieces, 'necramech')
         && optionalPiece(d.pieces, 'kdrive')
-        && optionalPiece(d.pieces, 'operator');
+        && optionalPiece(d.pieces, 'operator')
+        && optionalPiece(d.pieces, 'railjack');
     }
 
     // For moderators: every comment by a player, also under builds no longer shared.

@@ -452,6 +452,45 @@ excludedTags}` or `{kind: "unresolved"}`. `weaponModFits` and `weaponArcaneFits`
   rules allow. A shared loadout shows the Amp's parts, school, arcanes and damage. The loadout
   maker skips it.
 
+## Railjack (V0.6, step 18)
+
+- Data release v12 adds `railjacks.json` (the one Railjack), `railjack-components.json` (52:
+  Shield Arrays, Engines, Plating and Reactors from the three houses at Mk I to III, plus Sigma's
+  Mk 0), `railjack-armaments.json` (154: 141 turrets, 12 ordnance and the Tunguska Cannon) and
+  `plexus-mods.json` (49: 25 integrated, 5 aura, 9 battle and 10 tactical). `normalize/railjack.ts`
+  reads turrets from `Railjack.json` (names tidied, house, Mk and family read from the name),
+  ordnance and the Tunguska Cannon from the wiki's Railjack weapons module, and Plexus mods from
+  `Mods.json`, grouped by folder (Abilities are battle, Tactical tactical, a negative drain an
+  aura, the rest integrated). The Railjack's base stats, the component ranges and which battle and
+  tactical mods are Defensive, Offensive and Super are written by hand in `authored/railjack.ts`.
+  `checkRailjack` checks every component kind at every Mk, the armament slots and the mod groups.
+  Release art adds the `railjacks`, `plexus-mods` and `railjack-armaments` folders (ordnance and
+  the Tunguska Cannon have none).
+- `build-engine/src/railjack.ts` is separate from the mod engine. The Plexus has 8 integrated
+  slots, an aura and three battle and three tactical slots (one each Defensive, Offensive, Super),
+  60 capacity at rank 30 with its reactor, and Vazarin, Madurai and Naramon on the first three
+  slots. `calculateRailjackBuild` checks mods (slot group, ranks, duplicates, Forma, capacity),
+  components (kind, and typed values within the part's range, with a little room for rounding)
+  and armaments (a turret for the pilot and side turrets, ordnance), then works out hull and armor,
+  effective hull (hull × (1 + armor ÷ 300)), shields and recharge, speed and boost, Forge
+  capacity, the Reactor's ability stats and each armament's average hit and turret damage a
+  second. Only plain `+n% Stat` lines count; mods with a condition are listed as text. Rules
+  `railjackSlots` and `railjackComponents` are verified, `railjackMods` and `railjackArmaments`
+  not, and `railjackStats` conflicting (the wiki gives boost as both ×1.25 and ×1.3).
+  `RAILJACK_CALCULATION_VERSION` is 0.1.0.
+- `/builder/railjack/railjack` is `RailjackEditor` (a client component with its own save
+  controls). Saved Railjack builds are `{kind: "railjack", itemId: "railjack"}` with
+  `configuration.railjack` (`components`: four `{componentId, values}`; `armaments`: pilot,
+  gunner and ordnance ids or null); the rules allow it only on Railjack builds, with no arcanes,
+  Riven, credit or sharing alone.
+- No build maker: most Plexus mods only work under a condition and each component rolls its own
+  stats, so a score would mostly measure our guesses. The builder says so.
+- Loadouts gain `railjack`, in `LOADOUT_MORE_SLOTS`: `more/pieces` now reads up to eight builds
+  plus the loadout, so a share batch reads at most 19 of the 20 documents rules allow. To stay
+  under the rules' 1,000-expression limit with eight full pieces, `copiesLoadoutPiece` checks
+  the key count and reads every field instead of also listing the allowed keys. A shared loadout
+  shows the Railjack's mods, components and armaments. The loadout maker skips it.
+
 ## Engine coverage
 
 Effect coverage is reported on two axes instead of one: `implementation`
