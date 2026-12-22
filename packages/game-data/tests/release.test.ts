@@ -8,6 +8,9 @@ import {
   ArchwingModListSchema,
   NecramechListSchema,
   NecramechModListSchema,
+  KDriveListSchema,
+  KDriveModListSchema,
+  KDrivePartListSchema,
   CompanionListSchema,
   CompanionModListSchema,
   CompanionPartListSchema,
@@ -33,6 +36,11 @@ import {
   getNecramech,
   necramechMods,
   necramechs,
+  getKDrive,
+  getModsForKDrive,
+  kdriveMods,
+  kdriveParts,
+  kdrives,
   companionMods,
   companionParts,
   companions,
@@ -85,6 +93,9 @@ describe("current release", () => {
     expect(ArchwingModListSchema.safeParse(currentRelease.archwingMods).success).toBe(true);
     expect(NecramechListSchema.safeParse(currentRelease.necramechs).success).toBe(true);
     expect(NecramechModListSchema.safeParse(currentRelease.necramechMods).success).toBe(true);
+    expect(KDriveListSchema.safeParse(currentRelease.kdrives).success).toBe(true);
+    expect(KDrivePartListSchema.safeParse(currentRelease.kdriveParts).success).toBe(true);
+    expect(KDriveModListSchema.safeParse(currentRelease.kdriveMods).success).toBe(true);
   });
 
   it("has counts matching its manifest", () => {
@@ -105,6 +116,9 @@ describe("current release", () => {
       archwingMods: archwingMods.length,
       necramechs: necramechs.length,
       necramechMods: necramechMods.length,
+      kdrives: kdrives.length,
+      kdriveParts: kdriveParts.length,
+      kdriveMods: kdriveMods.length,
     });
   });
 
@@ -126,6 +140,9 @@ describe("current release", () => {
       archwingMods,
       necramechs,
       necramechMods,
+      kdrives,
+      kdriveParts,
+      kdriveMods,
     ]) {
       expect(new Set(list.map((r) => r.id)).size).toBe(list.length);
     }
@@ -244,6 +261,32 @@ describe("Archwing facts", () => {
       expect(ids).toHaveLength(28);
       expect(ids).toContain("necramech-vitality");
     }
+  });
+
+  it("has one K-Drive per board, with the wiki's base stats, and every K-Drive mod", () => {
+    // https://wiki.warframe.com/w/K-Drive: parts are cosmetic; every K-Drive has 18 speed,
+    // 21 boost speed, 2.5 jump height and a 1.5 s jump charge.
+    expect(kdrives.map((k) => k.id)).toEqual([
+      "bad-baby",
+      "feverspine",
+      "flatbelly",
+      "needlenose",
+      "runway",
+    ]);
+    for (const k of kdrives) {
+      expect(k.baseStats).toEqual({
+        speed: 18,
+        boostSpeed: 21,
+        jumpHeight: 2.5,
+        jumpChargeTime: 1.5,
+      });
+      expect(getModsForKDrive(k)).toHaveLength(23);
+    }
+    expect(getKDrive("runway")?.maxRank).toBe(30);
+    const count = (part: string) => kdriveParts.filter((p) => p.part === part).length;
+    expect([count("nose"), count("reactor"), count("jet"), count("board")]).toEqual([5, 5, 5, 0]);
+    // K-Drive mods aren't Archwing mods.
+    expect(archwingMods.some((m) => m.id === "extreme-velocity")).toBe(false);
   });
 
   it("has arch-guns with their heavy weapon stats, and arch-melee", () => {

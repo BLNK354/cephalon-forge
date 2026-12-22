@@ -16,7 +16,10 @@ export type ArtFolder =
   | "archwings"
   | "archwing-mods"
   | "necramechs"
-  | "necramech-mods";
+  | "necramech-mods"
+  | "kdrives"
+  | "kdrive-parts"
+  | "kdrive-mods";
 
 /**
  * Set NEXT_PUBLIC_GAME_ART=off to run the site without any of Digital Extremes' art.

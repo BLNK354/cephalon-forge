@@ -1,13 +1,14 @@
 import { createStore } from "zustand/vanilla";
 import type {
-  Archwing,
   BuildConfiguration,
   SavedArchwingBuild,
+  SavedKDriveBuild,
   SavedNecramechBuild,
 } from "@cephalon-forge/shared";
 import {
   createVehicleConfiguration,
   setMod,
+  type VehicleItem,
   type VehicleKind,
   setPolarity,
   setRank,
@@ -23,14 +24,14 @@ export interface SavedArchwingRef {
 }
 
 /**
- * Local editor state for one Archwing or Necramech build (`kind`; Necramechs share the
- * Archwing shapes). Edits stay in the browser; only an explicit save writes to the backend.
+ * Local editor state for one Archwing, Necramech or K-Drive build (`kind`; Necramechs share
+ * the Archwing shapes). Edits stay in the browser; only an explicit save writes to the backend.
  * Its arch weapons are built on the weapon pages.
  */
 export interface ArchwingEditorState {
   kind: VehicleKind;
-  /** The Archwing or Necramech. */
-  archwing: Archwing;
+  /** The Archwing, Necramech or K-Drive. */
+  archwing: VehicleItem;
   configuration: BuildConfiguration;
   name: string;
   saved: SavedArchwingRef | null;
@@ -49,13 +50,13 @@ export interface ArchwingEditorState {
   rename: (name: string) => void;
   reset: () => void;
   startNew: () => void;
-  load: (build: SavedArchwingBuild | SavedNecramechBuild) => void;
+  load: (build: SavedArchwingBuild | SavedNecramechBuild | SavedKDriveBuild) => void;
   markSaved: (saved: SavedArchwingRef) => void;
 }
 
 export type ArchwingEditorStore = ReturnType<typeof createArchwingEditorStore>;
 
-export function createArchwingEditorStore(archwing: Archwing, kind: VehicleKind = "archwing") {
+export function createArchwingEditorStore(archwing: VehicleItem, kind: VehicleKind = "archwing") {
   return createStore<ArchwingEditorState>()((set) => {
     const edit = (change: (c: BuildConfiguration) => BuildConfiguration) =>
       set((s) => ({ configuration: change(s.configuration), dirty: true }));

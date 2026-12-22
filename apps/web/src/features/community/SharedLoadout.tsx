@@ -241,7 +241,7 @@ export function SharedCompanionSlots(props: {
   );
 }
 
-/** An Archwing's or Necramech's mods. */
+/** An Archwing's, Necramech's or K-Drive's mods. */
 export function SharedArchwingSlots(props: {
   result: ArchwingCalculationResult;
   catalog: VehicleCatalog;
@@ -254,7 +254,13 @@ export function SharedArchwingSlots(props: {
             key={s.slotId}
             slot={s}
             mod={s.modId ? props.catalog.mods.get(s.modId) : undefined}
-            folder={props.result.equipment === "necramech" ? "necramech-mods" : "archwing-mods"}
+            folder={
+              props.result.equipment === "necramech"
+                ? "necramech-mods"
+                : props.result.equipment === "k-drive"
+                  ? "kdrive-mods"
+                  : "archwing-mods"
+            }
           />
         ))}
       </ul>

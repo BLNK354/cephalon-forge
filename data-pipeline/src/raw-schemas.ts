@@ -222,7 +222,17 @@ export type WikiAttack = z.infer<typeof WikiAttackSchema>;
 export type WikiCompanion = z.infer<typeof WikiCompanionSchema>;
 export type RawCompanion = z.infer<typeof RawCompanionSchema>;
 export type RawArcane = z.infer<typeof RawArcaneSchema>;
+/** A Misc.json item. Only K-Drive parts are read (V0.6 step 16). */
+export const RawMiscItemSchema = z.looseObject({
+  uniqueName: z.string().min(1),
+  name: z.string().min(1),
+  type: z.string().optional(),
+  description: z.string().optional(),
+  masteryReq: z.number().optional(),
+});
+
 export type RawArchwing = z.infer<typeof RawArchwingSchema>;
+export type RawMiscItem = z.infer<typeof RawMiscItemSchema>;
 export type RawWarframe = z.infer<typeof RawWarframeSchema>;
 export type RawAbility = z.infer<typeof RawAbilitySchema>;
 export type RawMod = z.infer<typeof RawModSchema>;

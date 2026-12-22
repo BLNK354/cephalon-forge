@@ -161,6 +161,16 @@ two ranks), so the builder assumes rank 40 and 80 capacity with a reactor (rule
 default Pugil melee can't be modded. The Necramech goals and their targets
 (`NECRAMECH_GOAL_RULES`) are this site's own choices.
 
+**K-Drives (V0.6, step 16):** the boards and parts come from WFCD's `Misc.json` (type "K-Drive
+Component"), the mods from `Mods.json` (type "K-Drive Mod"). WFCD has no K-Drive stats. The
+wiki's [K-Drive](https://wiki.warframe.com/w/K-Drive) page (rev 2820825, read 2026-12-22) says
+the parts are purely cosmetic and every K-Drive has 18 speed, 21 boost speed, 2.5 jump height, a
+1.5 s jump charge time and 0 double jump height; [Module:Vehicles/data](https://wiki.warframe.com/w/Module:Vehicles/data)
+(rev 2655569) gives the same speed and boost. These are written in
+`data-pipeline/src/normalize/kdrives.ts`. The [Mod](https://wiki.warframe.com/w/Mod) page
+(rev 2832470) gives K-Drives 8 slots. Poppin' Vert (double jump height from 0), Vapor Trail's
+energy-fed boost and trick mods aren't counted.
+
 ## Kitguns and Zaws (authored)
 
 `data-pipeline/src/authored/modular-weapons.ts` is written by hand from the

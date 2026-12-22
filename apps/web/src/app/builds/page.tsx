@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   archwings,
   companions,
+  kdrives,
   manifest,
   necramechs,
   warframes,
@@ -21,6 +22,7 @@ export default function MyBuildsPage() {
   const companionNames = Object.fromEntries(companions.map((c) => [c.id, c.name]));
   const archwingNames = Object.fromEntries(archwings.map((a) => [a.id, a.name]));
   const necramechNames = Object.fromEntries(necramechs.map((n) => [n.id, n.name]));
+  const kdriveNames = Object.fromEntries(kdrives.map((k) => [k.id, k.name]));
   return (
     <div className="mx-auto max-w-3xl px-6 py-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -44,6 +46,7 @@ export default function MyBuildsPage() {
           companionNames={companionNames}
           archwingNames={archwingNames}
           necramechNames={necramechNames}
+          kdriveNames={kdriveNames}
           currentDataVersion={manifest.version}
         />
       </div>

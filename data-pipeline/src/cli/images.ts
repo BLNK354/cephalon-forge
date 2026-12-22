@@ -68,8 +68,10 @@ const shownWeaponMods = catalog.weaponMods.filter(
   (m) => m.sourceVariant === "standard" || !standardWeaponModNames.has(m.name),
 );
 
-// Forma, Reactor and shard icons live in a file the catalog doesn't need.
-const misc = (await (await get(WFCD_SOURCE.fileUrl(tag, "Misc.json"))).json()) as RawItem[];
+// Forma, Reactor and shard icons, and K-Drive parts, are in Misc.json (in the snapshot since
+// V0.6 step 16).
+const misc = readRaw("Misc.json");
+const miscImages = imageByUniqueName("Misc.json");
 const miscImage = (name: string) => misc.find((i) => i.name === name && i.imageName)?.imageName;
 
 const jobs: Job[] = [
@@ -154,6 +156,24 @@ const jobs: Job[] = [
   })),
   ...catalog.necramechMods.map((m) => ({
     folder: "necramech-mods",
+    id: m.id,
+    imageName: mods.get(m.source.uniqueName),
+    size: 192,
+  })),
+  ...catalog.kdrives.map((k) => ({
+    folder: "kdrives",
+    id: k.id,
+    imageName: miscImages.get(k.source.uniqueName),
+    size: 384,
+  })),
+  ...catalog.kdriveParts.map((p) => ({
+    folder: "kdrive-parts",
+    id: p.id,
+    imageName: miscImages.get(p.source.uniqueName),
+    size: 192,
+  })),
+  ...catalog.kdriveMods.map((m) => ({
+    folder: "kdrive-mods",
     id: m.id,
     imageName: mods.get(m.source.uniqueName),
     size: 192,

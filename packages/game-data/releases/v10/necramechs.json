@@ -1,0 +1,112 @@
+[
+  {
+    "id": "bonewidow",
+    "name": "Bonewidow",
+    "description": "This fearsome Necramech, fashioned in honor of the Entrati matriarch, is a robust front-line fighter. Favoring armor and health over shield strength, Bonewidow can grab and hurl enemies, deploy a heavy shield for personal defense, and cleave through opposing ranks with a massive warblade.",
+    "masteryRequirement": 0,
+    "maxRank": 40,
+    "baseStats": {
+      "health": 1880,
+      "shield": 430,
+      "armor": 480,
+      "energy": 175,
+      "sprintSpeed": 1.1
+    },
+    "rank30Stats": {
+      "health": 2880,
+      "shield": 630,
+      "energy": 225
+    },
+    "polarities": [
+      "vazarin",
+      "vazarin",
+      "madurai"
+    ],
+    "abilities": [
+      {
+        "id": "meathook",
+        "name": "Meathook",
+        "description": "Skewer and hold a target, siphoning their health. Use again to hurl the victim damaging them and anyone near the impact site."
+      },
+      {
+        "id": "shield-maiden",
+        "name": "Shield Maiden",
+        "description": "Raise Bonewidow's shield to block incoming forward damage, reflecting it back at attackers. While active, bash enemies with a Maiden's Kiss."
+      },
+      {
+        "id": "firing-line",
+        "name": "Firing Line",
+        "description": "Sweep surrounding enemies into the line of fire and suspend them in air with a force beam."
+      },
+      {
+        "id": "exalted-ironbride",
+        "name": "Exalted Ironbride",
+        "description": "Summon a devastating exalted blade."
+      }
+    ],
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2020-11-19",
+    "introducedIn": "Update 29.5",
+    "wikiUrl": "https://wiki.warframe.com/w/Bonewidow",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/EntratiMech/ThanoTech"
+    }
+  },
+  {
+    "id": "voidrig",
+    "name": "Voidrig",
+    "description": "Nothing fancy but gets the job done and then some. With its electrified armor, this rough and ready mech can make the battlefield treacherous for the enemy with an arsenal of explosives.",
+    "masteryRequirement": 0,
+    "maxRank": 40,
+    "baseStats": {
+      "health": 1400,
+      "shield": 850,
+      "armor": 385,
+      "energy": 175,
+      "sprintSpeed": 1
+    },
+    "rank30Stats": {
+      "health": 2400,
+      "shield": 1050,
+      "energy": 225
+    },
+    "polarities": [
+      "madurai",
+      "vazarin",
+      "naramon"
+    ],
+    "abilities": [
+      {
+        "id": "necraweb",
+        "name": "Necraweb",
+        "description": "Hurl a canister of graviton fluids to create a wide mire that will significantly slow enemies traveling across it. Alternatively, the canister can be shot in mid-air to create a fiery conflagration."
+      },
+      {
+        "id": "storm-shroud",
+        "name": "Storm Shroud",
+        "description": "Swathe the Necramech in a powerful electrical field that greatly enhances survivability in close combat. Enemies that strike the shroud will suffer for their impudence."
+      },
+      {
+        "id": "gravemines",
+        "name": "Gravemines",
+        "description": "Launch a pattern of charged mines all around you. Each mine detonates in a violent blast when touched, damaging enemies in a three-meter radius."
+      },
+      {
+        "id": "guard-mode",
+        "name": "Guard Mode",
+        "description": "Take a stationary stance to deploy maximum firepower and gain increased structural integrity for a time."
+      }
+    ],
+    "isPrime": false,
+    "vaulted": null,
+    "releaseDate": "2020-08-25",
+    "introducedIn": "Update 29.0",
+    "wikiUrl": "https://wiki.warframe.com/w/Voidrig",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Powersuits/EntratiMech/NechroTech"
+    }
+  }
+]

@@ -2,6 +2,7 @@ import type {
   ArchwingCatalog,
   CompanionCatalog,
   EngineCatalog,
+  KDriveCatalog,
   LoadoutCatalogs,
   NecramechCatalog,
   WeaponCatalog,
@@ -16,6 +17,8 @@ import {
   mods,
   necramechMods,
   necramechs,
+  kdriveMods,
+  kdrives,
   shards,
   warframes,
   weaponArcanes,
@@ -57,6 +60,12 @@ export const archwingEngineCatalog: ArchwingCatalog = {
 export const necramechEngineCatalog: NecramechCatalog = {
   necramechs: new Map(necramechs.map((n) => [n.id, n])),
   necramechMods: new Map(necramechMods.map((m) => [m.id, m])),
+};
+
+/** Every K-Drive and K-Drive mod. Server only, like `engineCatalog`. */
+export const kdriveEngineCatalog: KDriveCatalog = {
+  kdrives: new Map(kdrives.map((k) => [k.id, k])),
+  kdriveMods: new Map(kdriveMods.map((m) => [m.id, m])),
 };
 
 /** Everything a loadout can hold. Server only. */

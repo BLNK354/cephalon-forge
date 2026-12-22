@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import {
   calculateArchwingBuild,
   calculateNecramechBuild,
+  calculateKDriveBuild,
   vehicleCatalog,
   calculateBuild,
   calculateCompanionBuild,
@@ -13,6 +14,7 @@ import {
 import {
   getArchwing,
   getNecramech,
+  getKDrive,
   getCompanion,
   getWarframe,
   getWeapon,
@@ -38,6 +40,7 @@ import {
 import {
   archwingEngineCatalog,
   necramechEngineCatalog,
+  kdriveEngineCatalog,
   companionEngineCatalog,
   engineCatalog,
   weaponEngineCatalog,
@@ -167,7 +170,7 @@ function pieceView(
   slot: LoadoutSlot,
   piece: PublishedLoadoutPiece,
 ): {
-  folder: "warframes" | "weapons" | "companions" | "archwings" | "necramechs";
+  folder: "warframes" | "weapons" | "companions" | "archwings" | "necramechs" | "kdrives";
   itemName: string | undefined;
   forma: number | null;
   body: React.ReactNode;
@@ -237,6 +240,22 @@ function pieceView(
         <SharedArchwingSlots
           result={result}
           catalog={vehicleCatalog("necramech", necramechEngineCatalog)}
+        />
+      ),
+    };
+  }
+  if (piece.kind === "k-drive") {
+    const kdrive = getKDrive(piece.itemId);
+    if (!kdrive) return { folder: "kdrives", itemName: undefined, forma: null, body: null };
+    const result = calculateKDriveBuild({ kdriveId: kdrive.id, ...base }, kdriveEngineCatalog);
+    return {
+      folder: "kdrives",
+      itemName: kdrive.name,
+      forma: result.forma.total,
+      body: (
+        <SharedArchwingSlots
+          result={result}
+          catalog={vehicleCatalog("k-drive", kdriveEngineCatalog)}
         />
       ),
     };

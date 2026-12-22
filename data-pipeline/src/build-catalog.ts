@@ -11,6 +11,7 @@ import {
 } from "./normalize/companions";
 import { normalizeModularWeapons } from "./normalize/modular-weapons";
 import { normalizeMods } from "./normalize/mods";
+import { KDRIVE_MODS, normalizeKDrives } from "./normalize/kdrives";
 import { normalizeNecramechs } from "./normalize/necramechs";
 import { normalizeWarframes } from "./normalize/warframes";
 import { normalizeWeaponMods } from "./normalize/weapon-mods";
@@ -19,6 +20,7 @@ import { EMPTY_WIKI, readWiki } from "./normalize/wiki";
 import {
   RawArcaneSchema,
   RawArchwingSchema,
+  RawMiscItemSchema,
   RawCompanionSchema,
   RawModSchema,
   RawWarframeSchema,
@@ -35,6 +37,8 @@ export interface RawSources {
   companions?: unknown;
   /** Archwing.json. Arch-guns and arch-melee come with the weapons. */
   archwings?: unknown;
+  /** Misc.json, for its K-Drive parts. */
+  misc?: unknown;
   /** The wiki's Lua tables, as text. */
   wiki?: {
     weapons: string[];
@@ -60,6 +64,7 @@ export function buildCatalog(
   const rawWeapons = z.array(RawWeaponSchema).parse(raw.weapons ?? []);
   const rawCompanions = z.array(RawCompanionSchema).parse(raw.companions ?? []);
   const rawArchwings = z.array(RawArchwingSchema).parse(raw.archwings ?? []);
+  const rawMisc = z.array(RawMiscItemSchema).parse(raw.misc ?? []);
   const wiki = raw.wiki ? readWiki(raw.wiki, log) : EMPTY_WIKI;
 
   const { warframes, abilities, excluded } = normalizeWarframes(rawWarframes, dataset, log);
@@ -80,6 +85,8 @@ export function buildCatalog(
   const archwingMods = normalizeArchwingMods(rawMods, archwings, dataset, log);
   const necramechs = normalizeNecramechs(rawWarframes, dataset, log);
   const necramechMods = normalizeArchwingMods(rawMods, necramechs, dataset, log, NECRAMECH_MODS);
+  const kdrives = normalizeKDrives(rawMisc, dataset, log);
+  const kdriveMods = normalizeArchwingMods(rawMods, kdrives.kdrives, dataset, log, KDRIVE_MODS);
 
   const byId = <T extends { id: string }>(list: T[]) =>
     [...list].sort((a, b) => a.id.localeCompare(b.id));
@@ -100,6 +107,9 @@ export function buildCatalog(
     archwingMods: byId(archwingMods),
     necramechs: [...necramechs].sort((a, b) => a.name.localeCompare(b.name)),
     necramechMods: byId(necramechMods),
+    kdrives: kdrives.kdrives,
+    kdriveParts: byId(kdrives.parts),
+    kdriveMods: byId(kdriveMods),
   };
   checkCatalog(catalog, log);
   return {

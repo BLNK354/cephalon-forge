@@ -12,6 +12,7 @@ export function builderPath(kind: BuildKind, itemId: string): string {
   if (kind === "companion") return `/builder/companion/${itemId}`;
   if (kind === "archwing") return `/builder/archwing/${itemId}`;
   if (kind === "necramech") return `/builder/necramech/${itemId}`;
+  if (kind === "k-drive") return `/builder/k-drive/${itemId}`;
   return `/builder/weapon/${itemId}`;
 }
 
@@ -21,6 +22,7 @@ export function itemPagePath(kind: BuildKind, itemId: string): string {
   if (kind === "companion") return `/builder/companion/${itemId}`;
   if (kind === "archwing") return `/builder/archwing/${itemId}`;
   if (kind === "necramech") return `/builder/necramech/${itemId}`;
+  if (kind === "k-drive") return `/builder/k-drive/${itemId}`;
   return `/weapons/${itemId}`;
 }
 
@@ -29,6 +31,7 @@ export function artFolderFor(kind: BuildKind): ArtFolder {
   if (kind === "companion") return "companions";
   if (kind === "archwing") return "archwings";
   if (kind === "necramech") return "necramechs";
+  if (kind === "k-drive") return "kdrives";
   return "weapons";
 }
 
@@ -42,4 +45,5 @@ export const KIND_LABEL: Record<BuildKind, string> = {
   companion: "Companion",
   archwing: "Archwing",
   necramech: "Necramech",
+  "k-drive": "K-Drive",
 };

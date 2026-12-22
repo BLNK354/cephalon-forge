@@ -396,6 +396,30 @@ excludedTags}` or `{kind: "unresolved"}`. `weaponModFits` and `weaponArcaneFits`
 - `pnpm data:images` now downloads into `apps/web/public/game.next` and replaces the art folder
   only when every download worked, so a network error no longer leaves it half empty.
 
+## K-Drives (V0.6, step 16)
+
+- Data release v10 adds `kdrives.json` (5), `kdrive-parts.json` (15) and `kdrive-mods.json` (23).
+  WFCD's `Misc.json` is now in the pinned snapshot: its 20 "K-Drive Component" records are read by
+  `normalize/kdrives.ts`, which tells the part by its internal name's last word (Deck is the
+  board, Front the nose, Engine the reactor, Jet the jet). Each board becomes a K-Drive
+  (`KDriveSchema`) with the same hand-written `baseStats` (speed, boost speed, jump height, jump
+  charge time); the other parts become `KDrivePartSchema` records, shown for reference and never
+  saved. K-Drive mods go through `normalizeArchwingMods` with `KDRIVE_MODS`.
+- The vehicle core gains a third kind, `"k-drive"` (8 slots, 30 capacity, rank 30). Each
+  `VehicleSpec` now lists its stats, how to read their base values (`baseOf`) and which mod
+  effects change which stat, so a K-Drive shows movement stats only, with jump charge time in
+  seconds (`VEHICLE_STAT_UNITS`). New effect patterns read "K-Drive Speed", "K-Drive Boost
+  Speed", "K-Drive Jump Height" and "Jump Charge Time". `ScoredVehicleKind` leaves K-Drives out
+  of goal scores and the maker. `KDRIVE_CALCULATION_VERSION` is 0.1.0, with rules `kdriveSlots`
+  and `kdriveStats`.
+- `/builder/k-drive/[id]` uses the Archwing builder with `kind="k-drive"`: no abilities, arch
+  weapons or score panel, and a Parts panel listing the noses, reactors and jets. `/archwings`
+  lists K-Drives. Saved K-Drive builds are `{kind: "k-drive", itemId}`, saved through the vehicle
+  services; the rules treat them like Archwing builds.
+- Loadouts gain `kdrive`, in `LOADOUT_MORE_SLOTS`: `more/pieces` now reads up to six builds plus
+  the loadout, so a share batch reads at most 17 of the 20 documents rules allow. The loadout
+  maker offers no K-Drive (`makerItems` leaves it empty, and the form hides empty slots).
+
 ## Engine coverage
 
 Effect coverage is reported on two axes instead of one: `implementation`

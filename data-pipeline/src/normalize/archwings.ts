@@ -66,7 +66,7 @@ export function normalizeArchwings(
 /** "Odonata" names Odonata and Odonata Prime, as augments do. */
 const familyOf = (name: string) => name.replace(/ Prime$/, "");
 
-/** Mods for a vehicle kind: Archwings, or Necramechs (`NECRAMECH_MODS`). */
+/** Mods for a vehicle kind: Archwings, Necramechs (`NECRAMECH_MODS`) or K-Drives. */
 export interface VehicleModSource {
   /** The source's mod type ("Archwing Mod"). */
   modType: string;
@@ -90,7 +90,7 @@ export const NECRAMECH_MODS: VehicleModSource = {
 
 export function normalizeArchwingMods(
   raws: RawMod[],
-  archwings: Archwing[],
+  archwings: Pick<Archwing, "id" | "name">[],
   dataset: string,
   log: IssueLog,
   kind: VehicleModSource = ARCHWING_MODS,

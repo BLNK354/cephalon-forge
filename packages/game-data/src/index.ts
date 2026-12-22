@@ -12,6 +12,9 @@ import {
   type CompanionMod,
   type CompanionPart,
   type GameDataManifest,
+  type KDrive,
+  type KDriveMod,
+  type KDrivePart,
   type Mod,
   type Necramech,
   type NecramechMod,
@@ -46,6 +49,9 @@ export const archwings = currentRelease.archwings as unknown as Archwing[];
 export const archwingMods = currentRelease.archwingMods as unknown as ArchwingMod[];
 export const necramechs = currentRelease.necramechs as unknown as Necramech[];
 export const necramechMods = currentRelease.necramechMods as unknown as NecramechMod[];
+export const kdrives = currentRelease.kdrives as unknown as KDrive[];
+export const kdriveParts = currentRelease.kdriveParts as unknown as KDrivePart[];
+export const kdriveMods = currentRelease.kdriveMods as unknown as KDriveMod[];
 
 const warframeById = new Map(warframes.map((w) => [w.id, w]));
 const abilityById = new Map(abilities.map((a) => [a.id, a]));
@@ -53,6 +59,7 @@ const weaponById = new Map(weapons.map((w) => [w.id, w]));
 const companionById = new Map(companions.map((c) => [c.id, c]));
 const archwingById = new Map(archwings.map((a) => [a.id, a]));
 const necramechById = new Map(necramechs.map((n) => [n.id, n]));
+const kdriveById = new Map(kdrives.map((k) => [k.id, k]));
 
 export function getWarframe(id: string): Warframe | undefined {
   return warframeById.get(id);
@@ -145,4 +152,13 @@ export function getNecramech(id: string): Necramech | undefined {
 /** Every mod that fits this Necramech. */
 export function getModsForNecramech(necramech: Necramech): NecramechMod[] {
   return necramechMods.filter((m) => archwingModFits(m, necramech));
+}
+
+export function getKDrive(id: string): KDrive | undefined {
+  return kdriveById.get(id);
+}
+
+/** Every mod that fits this K-Drive (all K-Drive mods fit every K-Drive). */
+export function getModsForKDrive(kdrive: KDrive): KDriveMod[] {
+  return kdriveMods.filter((m) => archwingModFits(m, kdrive));
 }

@@ -3,7 +3,8 @@ import { ARCANE_SLOTS, SHARD_SLOTS } from "./extras";
 import { NORMAL_SLOT_COUNT } from "./slots";
 
 /** Kinds of equipment the engine can build. */
-export type EquipmentKind = "warframe" | WeaponSlot | "companion" | "archwing" | "necramech";
+export type EquipmentKind =
+  "warframe" | WeaponSlot | "companion" | "archwing" | "necramech" | "k-drive";
 
 export interface EquipmentKindInfo {
   label: string;
@@ -77,6 +78,16 @@ export const EQUIPMENT_KINDS: Record<EquipmentKind, EquipmentKindInfo> = {
     label: "Necramech",
     specialSlot: null,
     normalSlots: 12,
+    exilusSlot: false,
+    arcaneSlots: [],
+    shardSlots: [],
+    capacityDoubler: "Orokin Reactor",
+  },
+  /** 8 mod slots and a Reactor, like an Archwing (https://wiki.warframe.com/w/Mod). */
+  "k-drive": {
+    label: "K-Drive",
+    specialSlot: null,
+    normalSlots: NORMAL_SLOT_COUNT,
     exilusSlot: false,
     arcaneSlots: [],
     shardSlots: [],

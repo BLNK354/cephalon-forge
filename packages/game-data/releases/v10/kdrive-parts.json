@@ -1,0 +1,167 @@
+[
+  {
+    "id": "arc-twelve",
+    "name": "Arc Twelve",
+    "part": "reactor",
+    "description": "",
+    "wikiUrl": "https://wiki.warframe.com/w/Arc_Twelve",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusA/HoverboardCorpusAEngine"
+    }
+  },
+  {
+    "id": "beaky",
+    "name": "Beaky",
+    "part": "nose",
+    "description": "",
+    "wikiUrl": "https://wiki.warframe.com/w/Beaky",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardSolarisA/HoverboardSolarisAFront"
+    }
+  },
+  {
+    "id": "coldfusor",
+    "name": "Coldfusor",
+    "part": "reactor",
+    "description": "",
+    "wikiUrl": "https://wiki.warframe.com/w/Coldfusor",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardSolarisA/HoverboardSolarisAEngine"
+    }
+  },
+  {
+    "id": "dink-a-donk",
+    "name": "Dink-A-Donk",
+    "part": "nose",
+    "description": "",
+    "wikiUrl": "https://wiki.warframe.com/w/Dink-A-Donk",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusB/HoverboardCorpusBFront"
+    }
+  },
+  {
+    "id": "fatboys",
+    "name": "Fatboys",
+    "part": "jet",
+    "description": "",
+    "wikiUrl": "https://wiki.warframe.com/w/Fatboys",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusB/HoverboardCorpusBJet"
+    }
+  },
+  {
+    "id": "gristlebuck",
+    "name": "Gristlebuck",
+    "part": "reactor",
+    "description": "",
+    "wikiUrl": "https://wiki.warframe.com/w/Gristlebuck",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardInfestedB/HoverboardInfestedBEngine"
+    }
+  },
+  {
+    "id": "highbrow",
+    "name": "Highbrow",
+    "part": "reactor",
+    "description": "",
+    "wikiUrl": "https://wiki.warframe.com/w/Highbrow",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusC/HoverboardCorpusCEngine"
+    }
+  },
+  {
+    "id": "hothead",
+    "name": "Hothead",
+    "part": "reactor",
+    "description": "",
+    "wikiUrl": "https://wiki.warframe.com/w/Hothead",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusB/HoverboardCorpusBEngine"
+    }
+  },
+  {
+    "id": "nodulite",
+    "name": "Nodulite",
+    "part": "nose",
+    "description": "",
+    "wikiUrl": "https://wiki.warframe.com/w/Nodulite",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardInfestedB/HoverboardInfestedBFront"
+    }
+  },
+  {
+    "id": "steeba",
+    "name": "Steeba",
+    "part": "jet",
+    "description": "",
+    "wikiUrl": "https://wiki.warframe.com/w/Steeba",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardInfestedB/HoverboardInfestedBJet"
+    }
+  },
+  {
+    "id": "step-tens",
+    "name": "Step Tens",
+    "part": "jet",
+    "description": "",
+    "wikiUrl": "https://wiki.warframe.com/w/Step_Tens",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusA/HoverboardCorpusAJet"
+    }
+  },
+  {
+    "id": "thugs",
+    "name": "Thugs",
+    "part": "jet",
+    "description": "",
+    "wikiUrl": "https://wiki.warframe.com/w/Thugs",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusC/HoverboardCorpusCJet"
+    }
+  },
+  {
+    "id": "twin-kavats",
+    "name": "Twin Kavats",
+    "part": "jet",
+    "description": "",
+    "wikiUrl": "https://wiki.warframe.com/w/Twin_Kavats",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardSolarisA/HoverboardSolarisAJet"
+    }
+  },
+  {
+    "id": "two-sloops",
+    "name": "Two-Sloops",
+    "part": "nose",
+    "description": "",
+    "wikiUrl": "https://wiki.warframe.com/w/Two-Sloops",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusC/HoverboardCorpusCFront"
+    }
+  },
+  {
+    "id": "wingnut",
+    "name": "Wingnut",
+    "part": "nose",
+    "description": "",
+    "wikiUrl": "https://wiki.warframe.com/w/Wingnut",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Types/Vehicles/Hoverboard/HoverboardParts/PartComponents/HoverboardCorpusA/HoverboardCorpusAFront"
+    }
+  }
+]

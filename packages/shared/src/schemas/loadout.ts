@@ -26,6 +26,7 @@ export const LOADOUT_SLOTS = [
   "archGun",
   "archMelee",
   "necramech",
+  "kdrive",
 ] as const;
 
 /**
@@ -47,6 +48,7 @@ export const LOADOUT_MORE_SLOTS = [
   "archGun",
   "archMelee",
   "necramech",
+  "kdrive",
 ] as const;
 
 export type LoadoutSlot = (typeof LOADOUT_SLOTS)[number];
@@ -63,6 +65,7 @@ export const LOADOUT_SLOT_LABELS: Record<LoadoutSlot, string> = {
   archGun: "Arch-gun",
   archMelee: "Arch-melee",
   necramech: "Necramech",
+  kdrive: "K-Drive",
 };
 
 /** Saved build id for each piece. Pieces left out are empty. */

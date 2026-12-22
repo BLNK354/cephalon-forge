@@ -5,6 +5,7 @@ import {
   VEHICLE_GOALS,
   type ArchwingScorePart,
   type MadeArchwingBuild,
+  type ScoredVehicleKind,
   type VehicleBuildGoal,
 } from "@cephalon-forge/build-engine";
 import type { BuildConfiguration } from "@cephalon-forge/shared";
@@ -240,7 +241,7 @@ export function ArchwingScorePanel() {
         onChange={(e) => setGoal(e.target.value as VehicleBuildGoal)}
         className={fieldClass}
       >
-        {Object.entries(VEHICLE_GOALS[vehicle.kind]).map(([id, label]) => (
+        {Object.entries(VEHICLE_GOALS[vehicle.kind as ScoredVehicleKind]).map(([id, label]) => (
           <option key={id} value={id}>
             {label}
           </option>

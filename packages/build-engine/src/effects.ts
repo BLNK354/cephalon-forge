@@ -16,6 +16,10 @@ export type StatId =
   | "armor"
   | "sprintSpeed"
   | "flightSpeed"
+  | "kdriveSpeed"
+  | "kdriveBoostSpeed"
+  | "kdriveJumpHeight"
+  | "jumpChargeTime"
   | "arcaneRevives";
 
 const NUMBER = String.raw`([+-]?\d+(?:\.\d+)?)`;
@@ -32,6 +36,11 @@ const PATTERNS: { stat: StatId; kind?: "flat"; regex: RegExp }[] = [
   { stat: "sprintSpeed", regex: new RegExp(`^${NUMBER}% Sprint Speed$`) },
   // Archwings (Hyperion Thrusters).
   { stat: "flightSpeed", regex: new RegExp(`^${NUMBER}% Flight Speed$`) },
+  // K-Drives (Extreme Velocity, Nitro Boost, Venerdo Hoverdrive, Pop Top).
+  { stat: "kdriveSpeed", regex: new RegExp(`^${NUMBER}% K-Drive Speed$`) },
+  { stat: "kdriveBoostSpeed", regex: new RegExp(`^${NUMBER}% K-Drive Boost Speed$`) },
+  { stat: "kdriveJumpHeight", regex: new RegExp(`^${NUMBER}% K-Drive Jump Height$`) },
+  { stat: "jumpChargeTime", regex: new RegExp(`^${NUMBER}% Jump Charge Time$`) },
   // Flat amounts (Archon Shards and arcanes).
   { stat: "health", kind: "flat", regex: new RegExp(`^${NUMBER} Health$`) },
   { stat: "shields", kind: "flat", regex: new RegExp(`^${NUMBER} Shield Capacity$`) },

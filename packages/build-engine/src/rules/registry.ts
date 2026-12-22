@@ -330,6 +330,24 @@ export const RULES = {
     notes:
       "Ability Efficiency is capped at 175% as for Warframes; the Necramech page doesn't give a different cap.",
   },
+  kdriveSlots: {
+    id: "kdrive-slots",
+    summary:
+      "K-Drives have 8 mod slots and 30 capacity at rank 30 (60 with an Orokin Reactor); no aura, Exilus, arcane or shard slots. They take Forma and a Reactor without gilding.",
+    status: "verified",
+    sources: [`${WIKI}/K-Drive`, `${WIKI}/Mod`],
+    notes:
+      "Mod page: 'Archwings and K-Drives have 8 general slots'; K-Drive page: they level to 30 and 'can also be fitted with Orokin Reactors and Forma … requiring no gilding'. Read 2026-12-22.",
+  },
+  kdriveStats: {
+    id: "kdrive-stats",
+    summary:
+      "Every K-Drive has 18 Speed, 21 Boost Speed, 2.5 Jump Height and a 1.5 s Jump Charge Time, whatever its parts; K-Drive mods add percentages to these.",
+    status: "verified",
+    sources: [`${WIKI}/K-Drive`, `${WIKI}/Module:Vehicles/data`],
+    notes:
+      "K-Drive page notes (rev 2820825): 'All K-Drives have base stats of 21.00 Boost Speed, 0.00 Double Jump Height, 1.50 Jump Charge Time, 2.50 Jump Height, and 18.00 Speed. K-Drive parts are purely cosmetic.' Double jump height is 0, so Poppin' Vert isn't shown as a number; Vapor Trail's boost only counts while it uses energy, so it isn't counted.",
+  },
   heavyWeaponStats: {
     id: "heavy-weapon-stats",
     summary:

@@ -12,7 +12,7 @@ import {
   type NecramechEngineInput,
   type VehicleCatalog,
   type VehicleEngineInput,
-  type VehicleKind,
+  type ScoredVehicleKind,
 } from "./archwing";
 import { modFamily } from "./families";
 import { arrangeMods, type ArrangePick } from "./generate";
@@ -46,14 +46,20 @@ export type NecramechBuildGoal = keyof typeof NECRAMECH_GOALS;
 /** Every vehicle goal; a Necramech has only some of them. */
 export type VehicleBuildGoal = ArchwingBuildGoal;
 
-export const VEHICLE_GOALS: Record<VehicleKind, Partial<Record<VehicleBuildGoal, string>>> = {
+export const VEHICLE_GOALS: Record<ScoredVehicleKind, Partial<Record<VehicleBuildGoal, string>>> = {
   archwing: ARCHWING_GOALS,
   necramech: NECRAMECH_GOALS,
 };
 
-const goalsOf = (kind: VehicleKind) => Object.keys(VEHICLE_GOALS[kind]) as VehicleBuildGoal[];
+const goalsOf = (kind: ScoredVehicleKind) => Object.keys(VEHICLE_GOALS[kind]) as VehicleBuildGoal[];
 
-type Measure = "toughness" | "energy" | Exclude<ArchwingStatId, "health" | "shield" | "armor">;
+type Measure =
+  | "toughness"
+  | "energy"
+  | Exclude<
+      ArchwingStatId,
+      "health" | "shield" | "armor" | "boostSpeed" | "jumpHeight" | "jumpChargeTime"
+    >;
 
 interface MeasureRule {
   points: number;
@@ -117,7 +123,7 @@ export const NECRAMECH_GOAL_RULES: Record<
 };
 
 const GOAL_RULES: Record<
-  VehicleKind,
+  ScoredVehicleKind,
   Partial<Record<VehicleBuildGoal, Partial<Record<Measure, MeasureRule>>>>
 > = {
   archwing: ARCHWING_GOAL_RULES,
@@ -134,7 +140,7 @@ const MEASURE_LABELS: Record<Measure, string> = {
   abilityEfficiency: "Ability Efficiency",
 };
 
-const NOT_SEEN: Record<VehicleKind, string> = {
+const NOT_SEEN: Record<ScoredVehicleKind, string> = {
   archwing:
     "augments and conditional effects (Kinetic Diversion, Superior Defenses' recharge), and your arch-gun and arch-melee",
   necramech:
@@ -224,7 +230,7 @@ export function scoreNecramechResult(
 }
 
 export function scoreVehicleResult(
-  kind: VehicleKind,
+  kind: ScoredVehicleKind,
   result: ArchwingCalculationResult,
   archwing: Archwing,
   goal: VehicleBuildGoal,
@@ -266,7 +272,7 @@ export function scoreNecramechGoals(
 }
 
 export function scoreVehicleGoals(
-  kind: VehicleKind,
+  kind: ScoredVehicleKind,
   result: ArchwingCalculationResult,
   archwing: Archwing,
 ): ArchwingGoalScores {
@@ -298,7 +304,7 @@ interface MakerPick extends ArrangePick {
 
 /** All goals' scores added up: fills slots the goal itself has no more use for. */
 function allGoals(
-  kind: VehicleKind,
+  kind: ScoredVehicleKind,
   result: ArchwingCalculationResult,
   archwing: Archwing,
 ): number {
@@ -344,9 +350,9 @@ export function makeNecramechBuilds(
 }
 
 export function makeVehicleBuilds(
-  kind: VehicleKind,
+  kind: ScoredVehicleKind,
   input: VehicleEngineInput,
-  catalog: VehicleCatalog,
+  catalog: VehicleCatalog<Archwing>,
   goal: VehicleBuildGoal,
   options: MakeArchwingBuildsOptions,
 ): MadeArchwingBuild[] {

@@ -625,6 +625,45 @@ export const NecramechSchema = ArchwingSchema;
 /** Which Necramechs a Necramech mod fits: every one (`archwingIds: null`) or the named ones. */
 export const NecramechModSchema = ArchwingModSchema;
 
+/** A K-Drive part. The board names the K-Drive; noses, reactors and jets only change its look. */
+export const KDRIVE_PART_KINDS = ["board", "nose", "reactor", "jet"] as const;
+
+/**
+ * A K-Drive (V0.6 step 16), named after its board (Bad Baby, Flatbelly…). Its parts don't change
+ * its stats, so every K-Drive has the same `baseStats`, written by hand from the wiki.
+ */
+export const KDriveSchema = z.object({
+  id: Id,
+  name: z.string().min(1),
+  description: z.string(),
+  masteryRequirement: z.number().int().nonnegative(),
+  maxRank: z.number().int().positive(),
+  baseStats: z.object({
+    speed: z.number().positive(),
+    boostSpeed: z.number().positive(),
+    jumpHeight: z.number().positive(),
+    /** Seconds. */
+    jumpChargeTime: z.number().positive(),
+  }),
+  /** Pre-installed polarities, without positions (none so far). */
+  polarities: z.array(PolaritySchema),
+  wikiUrl: z.url().nullable(),
+  source: SourceRefSchema,
+});
+
+/** A K-Drive nose, reactor or jet: cosmetic, so any of them goes on any board. */
+export const KDrivePartSchema = z.object({
+  id: Id,
+  name: z.string().min(1),
+  part: z.enum(KDRIVE_PART_KINDS),
+  description: z.string(),
+  wikiUrl: z.url().nullable(),
+  source: SourceRefSchema,
+});
+
+/** Which K-Drives a K-Drive mod fits: every one (`archwingIds: null`). */
+export const KDriveModSchema = ArchwingModSchema;
+
 export type Polarity = z.infer<typeof PolaritySchema>;
 export type WarframeVariant = z.infer<typeof WarframeVariantSchema>;
 export type Warframe = z.infer<typeof WarframeSchema>;
@@ -665,6 +704,10 @@ export type ArchwingModCompatibility = z.infer<typeof ArchwingModCompatibilitySc
 export type ArchwingMod = z.infer<typeof ArchwingModSchema>;
 export type Necramech = z.infer<typeof NecramechSchema>;
 export type NecramechMod = z.infer<typeof NecramechModSchema>;
+export type KDrive = z.infer<typeof KDriveSchema>;
+export type KDrivePartKind = (typeof KDRIVE_PART_KINDS)[number];
+export type KDrivePart = z.infer<typeof KDrivePartSchema>;
+export type KDriveMod = z.infer<typeof KDriveModSchema>;
 
 /** Whether a weapon swings (melee, arch-melee) rather than shoots. */
 export function isMeleeSlot(slot: WeaponSlot): boolean {
@@ -743,3 +786,6 @@ export const ArchwingListSchema = z.array(ArchwingSchema);
 export const ArchwingModListSchema = z.array(ArchwingModSchema);
 export const NecramechListSchema = z.array(NecramechSchema);
 export const NecramechModListSchema = z.array(NecramechModSchema);
+export const KDriveListSchema = z.array(KDriveSchema);
+export const KDrivePartListSchema = z.array(KDrivePartSchema);
+export const KDriveModListSchema = z.array(KDriveModSchema);

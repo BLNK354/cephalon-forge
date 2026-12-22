@@ -86,6 +86,7 @@ const ALICE_BUILDS = {
   archGun: saved("a-ag", "alice", "arch-gun", "imperator"),
   archMelee: saved("a-am", "alice", "arch-melee", "kaszas"),
   necramech: saved("a-nm", "alice", "necramech", "voidrig"),
+  kdrive: saved("a-kd", "alice", "k-drive", "bad-baby"),
 };
 
 const piece = (b: ReturnType<typeof saved>) => ({
@@ -179,7 +180,7 @@ describe("loadouts", () => {
     await assertFails(getDocs(collection(db("bob"), "loadouts")));
   });
 
-  it("are created with a name and a build id for any of the eleven pieces", async () => {
+  it("are created with a name and a build id for any of the twelve pieces", async () => {
     const builds = Object.fromEntries(LOADOUT_SLOTS.map((s) => [s, ALICE_BUILDS[s].id]));
     await assertSucceeds(setDoc(doc(db("alice"), "loadouts/l1"), loadout("l1", "alice")));
     await assertSucceeds(
@@ -196,7 +197,7 @@ describe("loadouts", () => {
       ["x2", loadout("other", "alice")],
       ["x3", loadout("x3", "alice", { name: "   " })],
       ["x4", loadout("x4", "alice", { name: "x".repeat(81) })],
-      ["x5", loadout("x5", "alice", { builds: { kdrive: "a-wf" } })],
+      ["x5", loadout("x5", "alice", { builds: { railjack: "a-wf" } })],
       ["x6", loadout("x6", "alice", { builds: { warframe: "" } })],
       ["x7", loadout("x7", "alice", { builds: { warframe: 5 } })],
       ["x8", loadout("x8", "alice", { builds: "a-wf" })],
@@ -272,8 +273,8 @@ describe("shared loadouts", () => {
       Object.fromEntries(
         slots.map((slot) => [slot, { ...piece(ALICE_BUILDS[slot]), configuration: full }]),
       );
-    // All eleven: six in the loadout; the heavy weapon, Archwing and Necramech pieces in
-    // more/pieces. That's the most reads one batch may make that the rules allow.
+    // All twelve: six in the loadout; the heavy weapon and vehicle pieces in more/pieces.
+    // That's the most reads one batch makes: seventeen of the twenty the rules allow.
     await assertSucceeds(
       share(db("alice"), "a-old", "alice", { pieces: pieces(LOADOUT_MAIN_SLOTS) }, true, {
         pieces: pieces(LOADOUT_MORE_SLOTS),

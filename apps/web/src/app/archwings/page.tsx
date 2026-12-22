@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { archwings, necramechs, weapons } from "@cephalon-forge/game-data";
+import { archwings, kdrives, necramechs, weapons } from "@cephalon-forge/game-data";
 import type { ArtFolder } from "@/lib/gameArt";
 import { GameArt } from "@/components/game/GameArt";
 import { DataSourceNote } from "@/components/shared/DataSourceNote";
 
 export const metadata: Metadata = {
-  title: "Archwings and Necramechs",
-  description: "Pick an Archwing, Necramech, arch-gun or arch-melee to build.",
+  title: "Archwings, Necramechs and K-Drives",
+  description: "Pick an Archwing, Necramech, arch-gun, arch-melee or K-Drive to build.",
 };
 
 const GROUPS: {
@@ -64,19 +64,31 @@ const GROUPS: {
         href: `/builder/weapon/${w.id}`,
       })),
   },
+  {
+    id: "k-drives",
+    title: "K-Drives",
+    folder: "kdrives",
+    items: kdrives.map((k) => ({
+      id: k.id,
+      name: k.name,
+      note: "K-Drive board",
+      href: `/builder/k-drive/${k.id}`,
+    })),
+  },
 ];
 
 export default function ArchwingsPage() {
   return (
     <div className="arsenal mx-auto max-w-7xl px-4 py-8 sm:px-6">
       <h1 className="font-display text-4xl font-semibold tracking-wide text-slate-50 uppercase">
-        Archwings and Necramechs
+        Archwings, Necramechs and K-Drives
       </h1>
       <p className="mt-2 max-w-2xl text-slate-400">
         Archwings fly in space and Archwing missions, each with one arch-gun and one arch-melee. An
         arch-gun is also the heavy weapon you call down in normal missions, where it has its own
         stats. Necramechs walk in open worlds and fire an arch-gun with those heavy weapon stats.
-        Pick one to build it.
+        K-Drives are hoverboards for open worlds; the board names one, and its other parts only
+        change its look. Pick one to build it.
       </p>
       {GROUPS.map((g) => (
         <section

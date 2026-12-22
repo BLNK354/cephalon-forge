@@ -26,5 +26,7 @@ export function makerItems(): MakerItems {
     archGun: sorted(forSlot("arch-gun").map(pick)),
     archMelee: sorted(forSlot("arch-melee").map(pick)),
     necramech: sorted(necramechs.map(pick)),
+    // No K-Drive builds are made: tricks and feel can't be scored fairly.
+    kdrive: [],
   };
 }

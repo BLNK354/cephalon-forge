@@ -1,7 +1,8 @@
 # Plan: all equipment and loadouts (V0.6)
 
 Status: in progress. Phases A (weapons), B (companions), C (loadouts), D (Archwing and
-Necramechs) and E (Kitguns and Zaws) done; step 16 (K-Drives) is next.
+Necramechs) and E (Kitguns and Zaws) done; in phase F, step 16 (K-Drives) is done and step 17
+(Operator and Drifter) is next.
 
 ## The idea
 
@@ -390,6 +391,15 @@ numbers aren't shown (the wiki has none), and the source has no Kitgun art.
 
 - Parts and K-Drive mods. Stats are shown only where the wiki gives them.
 - No build maker: K-Drive builds are about tricks and feel, which a score can't judge well.
+
+Done. Release v10 adds the five K-Drives (one per board: Bad Baby, Feverspine, Flatbelly,
+Needlenose and Runway), their 15 other parts and the 23 K-Drive mods, from WFCD's `Misc.json` and
+`Mods.json`. The wiki says the parts are cosmetic and every K-Drive has the same stats, so the
+board names the build and the noses, reactors and jets are only listed. The builder shows Speed,
+Boost Speed, Jump Height and Jump Charge Time (written by hand from the wiki), with 8 slots and a
+Reactor; double jump height starts at 0 and trick mods have no number, so they aren't shown. A
+K-Drive build saves like an Archwing's and goes in a loadout's new K-Drive piece. No score, no
+maker, and the loadout maker skips K-Drives.
 
 **17. Operator and Drifter**
 

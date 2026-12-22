@@ -3,6 +3,8 @@ import {
   type Archwing,
   type ArchwingMod,
   type BuildConfiguration,
+  type KDrive,
+  type KDriveMod,
   type Necramech,
   type NecramechMod,
 } from "@cephalon-forge/shared";
@@ -19,15 +21,26 @@ import {
 } from "./polarity";
 import { RULES, type RuleKey } from "./rules/registry";
 import type { BuildIssue, EffectCoverage, RuleUsage } from "./types";
-import { ARCHWING_CALCULATION_VERSION, NECRAMECH_CALCULATION_VERSION } from "./version";
+import {
+  ARCHWING_CALCULATION_VERSION,
+  KDRIVE_CALCULATION_VERSION,
+  NECRAMECH_CALCULATION_VERSION,
+} from "./version";
 
 /*
- * Archwings and Necramechs ("vehicles") are built the same way: mod slots and a Reactor, no
- * aura, Exilus, arcanes or shards, and stats that mods multiply. Necramechs (V0.6 step 14)
- * share the Archwing data shapes; what differs is in `VEHICLES`.
+ * Archwings, Necramechs and K-Drives ("vehicles") are built the same way: mod slots and a
+ * Reactor, no aura, Exilus, arcanes or shards, and stats that mods multiply. Necramechs (V0.6
+ * step 14) share the Archwing data shapes; K-Drives (step 16) have their own, with movement
+ * stats only. What differs is in `VEHICLES`.
  */
 
-export type VehicleKind = "archwing" | "necramech";
+export type VehicleKind = "archwing" | "necramech" | "k-drive";
+
+/** Vehicles with goal scores and a build maker. K-Drive builds are about tricks and feel. */
+export type ScoredVehicleKind = Exclude<VehicleKind, "k-drive">;
+
+/** What the core reads from any vehicle. */
+export type VehicleItem = Archwing | KDrive;
 
 export interface VehicleSpec {
   kind: VehicleKind;
@@ -35,11 +48,56 @@ export interface VehicleSpec {
   normalSlots: number;
   /** Capacity at the rank the engine assumes, before the Reactor doubles it. */
   baseCapacity: number;
-  /** The rank the engine assumes: Archwings at 30, Necramechs at 40. */
+  /** The rank the engine assumes: Archwings and K-Drives at 30, Necramechs at 40. */
   rank: number;
-  speedLabel: string;
-  rules: { slots: RuleKey; stats: RuleKey; abilities: RuleKey };
+  rules: { slots: RuleKey; stats: RuleKey; abilities: RuleKey | null };
   calculationVersion: string;
+  /** The stats the builder shows, in order. */
+  stats: { id: ArchwingStatId; label: string; group: ArchwingStatLine["group"] }[];
+  /** Each stat's value before mods. */
+  baseOf: (item: VehicleItem) => Partial<Record<ArchwingStatId, number>>;
+  /** Which mod effect changes which stat. */
+  effects: Partial<Record<StatId, ArchwingStatId>>;
+}
+
+/** The effect reader's stat name for each Archwing and Necramech stat. */
+const SURVIVAL_EFFECTS: Partial<Record<StatId, ArchwingStatId>> = {
+  health: "health",
+  shields: "shield",
+  armor: "armor",
+  energy: "energy",
+  abilityStrength: "abilityStrength",
+  abilityDuration: "abilityDuration",
+  abilityRange: "abilityRange",
+  abilityEfficiency: "abilityEfficiency",
+};
+
+const archwingStats = (speedLabel: string): VehicleSpec["stats"] => [
+  { id: "health", label: "Health", group: "survival" },
+  { id: "shield", label: "Shields", group: "survival" },
+  { id: "armor", label: "Armor", group: "survival" },
+  { id: "energy", label: "Energy", group: "survival" },
+  { id: "speed", label: speedLabel, group: "movement" },
+  { id: "abilityStrength", label: "Ability Strength", group: "ability" },
+  { id: "abilityDuration", label: "Ability Duration", group: "ability" },
+  { id: "abilityRange", label: "Ability Range", group: "ability" },
+  { id: "abilityEfficiency", label: "Ability Efficiency", group: "ability" },
+];
+
+/** Max rank survival stats; ability stats start at 100%. */
+function archwingBase(item: VehicleItem): Partial<Record<ArchwingStatId, number>> {
+  if (!("rank30Stats" in item)) return {};
+  return {
+    health: item.rank30Stats.health,
+    shield: item.rank30Stats.shield,
+    armor: item.baseStats.armor,
+    energy: item.rank30Stats.energy,
+    speed: item.baseStats.sprintSpeed,
+    abilityStrength: 1,
+    abilityDuration: 1,
+    abilityRange: 1,
+    abilityEfficiency: 1,
+  };
 }
 
 export const VEHICLES: Record<VehicleKind, VehicleSpec> = {
@@ -49,9 +107,11 @@ export const VEHICLES: Record<VehicleKind, VehicleSpec> = {
     normalSlots: EQUIPMENT_KINDS.archwing.normalSlots,
     baseCapacity: 30,
     rank: 30,
-    speedLabel: "Flight Speed",
     rules: { slots: "archwingSlots", stats: "archwingStats", abilities: "archwingAbilityStats" },
     calculationVersion: ARCHWING_CALCULATION_VERSION,
+    stats: archwingStats("Flight Speed"),
+    baseOf: archwingBase,
+    effects: { ...SURVIVAL_EFFECTS, flightSpeed: "speed" },
   },
   necramech: {
     kind: "necramech",
@@ -59,14 +119,55 @@ export const VEHICLES: Record<VehicleKind, VehicleSpec> = {
     normalSlots: EQUIPMENT_KINDS.necramech.normalSlots,
     baseCapacity: 40,
     rank: 40,
-    speedLabel: "Sprint Speed",
     rules: {
       slots: "necramechSlots",
       stats: "necramechStats",
       abilities: "necramechAbilityStats",
     },
     calculationVersion: NECRAMECH_CALCULATION_VERSION,
+    stats: archwingStats("Sprint Speed"),
+    baseOf: archwingBase,
+    effects: { ...SURVIVAL_EFFECTS, sprintSpeed: "speed" },
   },
+  "k-drive": {
+    kind: "k-drive",
+    label: "K-Drive",
+    normalSlots: EQUIPMENT_KINDS["k-drive"].normalSlots,
+    baseCapacity: 30,
+    rank: 30,
+    rules: { slots: "kdriveSlots", stats: "kdriveStats", abilities: null },
+    calculationVersion: KDRIVE_CALCULATION_VERSION,
+    stats: [
+      { id: "speed", label: "Speed", group: "movement" },
+      { id: "boostSpeed", label: "Boost Speed", group: "movement" },
+      { id: "jumpHeight", label: "Jump Height", group: "movement" },
+      { id: "jumpChargeTime", label: "Jump Charge Time", group: "movement" },
+    ],
+    baseOf: (item) =>
+      "boostSpeed" in item.baseStats
+        ? {
+            speed: item.baseStats.speed,
+            boostSpeed: item.baseStats.boostSpeed,
+            jumpHeight: item.baseStats.jumpHeight,
+            jumpChargeTime: item.baseStats.jumpChargeTime,
+          }
+        : {},
+    effects: {
+      kdriveSpeed: "speed",
+      kdriveBoostSpeed: "boostSpeed",
+      kdriveJumpHeight: "jumpHeight",
+      jumpChargeTime: "jumpChargeTime",
+    },
+  },
+};
+
+/** Units the builder shows each stat in. */
+export const VEHICLE_STAT_UNITS: Partial<Record<ArchwingStatId, ArchwingStatLine["unit"]>> = {
+  abilityStrength: "percent",
+  abilityDuration: "percent",
+  abilityRange: "percent",
+  abilityEfficiency: "percent",
+  jumpChargeTime: "seconds",
 };
 
 /** Archwing data the engine needs, passed in like `CompanionCatalog`. */
@@ -81,27 +182,41 @@ export interface NecramechCatalog {
   necramechMods: ReadonlyMap<string, NecramechMod>;
 }
 
-/** Either vehicle's data, as the shared core reads it. */
-export interface VehicleCatalog {
-  items: ReadonlyMap<string, Archwing>;
+/** K-Drive data the engine needs. */
+export interface KDriveCatalog {
+  kdrives: ReadonlyMap<string, KDrive>;
+  kdriveMods: ReadonlyMap<string, KDriveMod>;
+}
+
+/** Any vehicle's data, as the shared core reads it. */
+export interface VehicleCatalog<T extends VehicleItem = VehicleItem> {
+  items: ReadonlyMap<string, T>;
   mods: ReadonlyMap<string, ArchwingMod>;
 }
 
-export function vehicleCatalog(kind: "archwing", catalog: ArchwingCatalog): VehicleCatalog;
-export function vehicleCatalog(kind: "necramech", catalog: NecramechCatalog): VehicleCatalog;
+export function vehicleCatalog(
+  kind: "archwing",
+  catalog: ArchwingCatalog,
+): VehicleCatalog<Archwing>;
+export function vehicleCatalog(
+  kind: "necramech",
+  catalog: NecramechCatalog,
+): VehicleCatalog<Necramech>;
+export function vehicleCatalog(kind: "k-drive", catalog: KDriveCatalog): VehicleCatalog<KDrive>;
 export function vehicleCatalog(
   kind: VehicleKind,
-  catalog: ArchwingCatalog | NecramechCatalog,
+  catalog: ArchwingCatalog | NecramechCatalog | KDriveCatalog,
 ): VehicleCatalog {
-  return kind === "archwing"
-    ? {
-        items: (catalog as ArchwingCatalog).archwings,
-        mods: (catalog as ArchwingCatalog).archwingMods,
-      }
-    : {
-        items: (catalog as NecramechCatalog).necramechs,
-        mods: (catalog as NecramechCatalog).necramechMods,
-      };
+  if (kind === "archwing") {
+    const c = catalog as ArchwingCatalog;
+    return { items: c.archwings, mods: c.archwingMods };
+  }
+  if (kind === "necramech") {
+    const c = catalog as NecramechCatalog;
+    return { items: c.necramechs, mods: c.necramechMods };
+  }
+  const c = catalog as KDriveCatalog;
+  return { items: c.kdrives, mods: c.kdriveMods };
 }
 
 /**
@@ -121,7 +236,14 @@ export interface NecramechEngineInput {
   configuration: BuildConfiguration;
 }
 
-/** Input for either vehicle. */
+/** Input for a K-Drive calculation, as for an Archwing. */
+export interface KDriveEngineInput {
+  kdriveId: string;
+  gameDataVersion: string;
+  configuration: BuildConfiguration;
+}
+
+/** Input for any vehicle. */
 export interface VehicleEngineInput {
   itemId: string;
   gameDataVersion: string;
@@ -146,12 +268,32 @@ export type ArchwingStatId =
   | "shield"
   | "armor"
   | "energy"
-  /** Flight speed for Archwings, sprint speed for Necramechs. */
+  /** Flight speed for Archwings, sprint speed for Necramechs, speed for K-Drives. */
   | "speed"
   | "abilityStrength"
   | "abilityDuration"
   | "abilityRange"
-  | "abilityEfficiency";
+  | "abilityEfficiency"
+  /** K-Drives only. */
+  | "boostSpeed"
+  | "jumpHeight"
+  /** K-Drives only; seconds, so lower is better. */
+  | "jumpChargeTime";
+
+const ALL_STAT_IDS: ArchwingStatId[] = [
+  "health",
+  "shield",
+  "armor",
+  "energy",
+  "speed",
+  "abilityStrength",
+  "abilityDuration",
+  "abilityRange",
+  "abilityEfficiency",
+  "boostSpeed",
+  "jumpHeight",
+  "jumpChargeTime",
+];
 
 export interface ArchwingStatLine {
   statId: ArchwingStatId;
@@ -162,17 +304,18 @@ export interface ArchwingStatLine {
   /** Sum of mod percent bonuses (+1 = +100%). */
   bonus: number;
   value: number;
-  unit: "number" | "percent" | "multiplier";
+  unit: "number" | "percent" | "multiplier" | "seconds";
 }
 
 export interface ArchwingCalculationResult {
   valid: boolean;
-  /** The Archwing or Necramech. */
+  /** The Archwing, Necramech or K-Drive. */
   archwingId: string;
   equipment: VehicleKind;
   capacity: { base: number; maximum: number; used: number; remaining: number };
   slots: ArchwingSlotResult[];
   forma: FormaCount;
+  /** Every stat id; ones the vehicle doesn't have are 0. */
   stats: Record<ArchwingStatId, number> & { energyCostMultiplier: number };
   statLines: ArchwingStatLine[];
   errors: BuildIssue[];
@@ -186,43 +329,14 @@ export interface ArchwingCalculationResult {
 export type NecramechCalculationResult = ArchwingCalculationResult;
 export type VehicleCalculationResult = ArchwingCalculationResult;
 
-const statsFor = (
-  spec: VehicleSpec,
-): { id: ArchwingStatId; label: string; group: ArchwingStatLine["group"] }[] => [
-  { id: "health", label: "Health", group: "survival" },
-  { id: "shield", label: "Shields", group: "survival" },
-  { id: "armor", label: "Armor", group: "survival" },
-  { id: "energy", label: "Energy", group: "survival" },
-  { id: "speed", label: spec.speedLabel, group: "movement" },
-  { id: "abilityStrength", label: "Ability Strength", group: "ability" },
-  { id: "abilityDuration", label: "Ability Duration", group: "ability" },
-  { id: "abilityRange", label: "Ability Range", group: "ability" },
-  { id: "abilityEfficiency", label: "Ability Efficiency", group: "ability" },
-];
-
-/** The effect reader's stat name for each Archwing stat. */
-const FROM_EFFECT: Partial<Record<StatId, ArchwingStatId>> = {
-  health: "health",
-  shields: "shield",
-  armor: "armor",
-  energy: "energy",
-  abilityStrength: "abilityStrength",
-  abilityDuration: "abilityDuration",
-  abilityRange: "abilityRange",
-  abilityEfficiency: "abilityEfficiency",
-};
-
-/** The effect that changes each vehicle's speed stat. */
-const SPEED_EFFECT: Record<VehicleKind, StatId> = {
-  archwing: "flightSpeed",
-  necramech: "sprintSpeed",
-};
-
 /** Ability Efficiency stops at 175%: energy costs never drop below 25% (as for Warframes). */
 const MIN_ENERGY_COST = 0.25;
 
-/** The mod slots (8 on an Archwing, 12 on a Necramech), pre-installed polarities first. */
-export function vehicleSlotLayout(kind: VehicleKind, archwing: Archwing): ArchwingSlotDefinition[] {
+/** The mod slots (8 on an Archwing or K-Drive, 12 on a Necramech), pre-installed polarities first. */
+export function vehicleSlotLayout(
+  kind: VehicleKind,
+  archwing: VehicleItem,
+): ArchwingSlotDefinition[] {
   return Array.from({ length: VEHICLES[kind].normalSlots }, (_, i) => ({
     slotId: `mod-${i + 1}`,
     defaultPolarity: normalizeSlotPolarity(archwing.polarities[i]),
@@ -240,7 +354,7 @@ export function necramechSlotLayout(necramech: Necramech): ArchwingSlotDefinitio
 /** An empty configuration: no mods, default polarities, a Reactor (as for Warframes). */
 export function createVehicleConfiguration(
   kind: VehicleKind,
-  archwing: Archwing,
+  archwing: VehicleItem,
 ): BuildConfiguration {
   return {
     orokinReactor: true,
@@ -262,11 +376,15 @@ export function createNecramechConfiguration(necramech: Necramech): BuildConfigu
   return createVehicleConfiguration("necramech", necramech);
 }
 
-/** Why a mod can't go on this Archwing or Necramech, or null when it fits. */
+export function createKDriveConfiguration(kdrive: KDrive): BuildConfiguration {
+  return createVehicleConfiguration("k-drive", kdrive);
+}
+
+/** Why a mod can't go on this Archwing, Necramech or K-Drive, or null when it fits. */
 export function vehicleSlotProblem(
   kind: VehicleKind,
   mod: ArchwingMod,
-  archwing: Archwing,
+  archwing: VehicleItem,
 ): BuildIssue | null {
   const label = VEHICLES[kind].label;
   if (mod.compatibility.kind === "unresolved") {
@@ -277,7 +395,7 @@ export function vehicleSlotProblem(
   }
   if (!archwingModFits(mod, archwing)) {
     return {
-      code: `WRONG_${label.toUpperCase()}`,
+      code: `WRONG_${label.toUpperCase().replace("-", "")}`,
       message: `${mod.name} doesn't fit ${archwing.name}.`,
     };
   }
@@ -312,14 +430,26 @@ export function calculateNecramechBuild(
   );
 }
 
-/** Validates an Archwing or Necramech configuration and calculates capacity, Forma and stats. */
+/** Validates a K-Drive configuration and calculates capacity, Forma and stats. */
+export function calculateKDriveBuild(
+  input: KDriveEngineInput,
+  catalog: KDriveCatalog,
+): VehicleCalculationResult {
+  return calculateVehicleBuild(
+    "k-drive",
+    { ...input, itemId: input.kdriveId },
+    vehicleCatalog("k-drive", catalog),
+  );
+}
+
+/** Validates any vehicle's configuration and calculates capacity, Forma and stats. */
 export function calculateVehicleBuild(
   kind: VehicleKind,
   input: VehicleEngineInput,
   catalog: VehicleCatalog,
 ): VehicleCalculationResult {
   const spec = VEHICLES[kind];
-  const STATS = statsFor(spec);
+  const STATS = spec.stats;
   const errors: BuildIssue[] = [];
   const warnings: BuildIssue[] = [];
   const rulesUsed = new Set<RuleKey>([
@@ -368,7 +498,11 @@ export function calculateVehicleBuild(
   const families = new Map<string, ArchwingMod>();
   const slots: ArchwingSlotResult[] = [];
   const coverage: EffectCoverage[] = [];
-  const bonus = Object.fromEntries(STATS.map((s) => [s.id, 0])) as Record<ArchwingStatId, number>;
+  const bonus = Object.fromEntries(ALL_STAT_IDS.map((id) => [id, 0])) as Record<
+    ArchwingStatId,
+    number
+  >;
+  const shown = new Set(STATS.map((s) => s.id));
   let used = 0;
   let notCounted = 0;
 
@@ -454,10 +588,10 @@ export function calculateVehicleBuild(
     };
     const { effects, unsupported } = parseEffects(mod.rankDescriptions?.[cfg.rank]);
     for (const e of effects) {
-      const stat = e.stat === SPEED_EFFECT[kind] ? "speed" : FROM_EFFECT[e.stat];
-      if (e.kind === "percent" && stat) {
+      const stat = spec.effects[e.stat];
+      if (e.kind === "percent" && stat && shown.has(stat)) {
         bonus[stat] += e.value;
-        if (stat.startsWith("ability") || stat === "speed") {
+        if (spec.rules.abilities && (stat.startsWith("ability") || stat === "speed")) {
           rulesUsed.add(spec.rules.abilities);
         }
         coverage.push({
@@ -498,33 +632,29 @@ export function calculateVehicleBuild(
     });
   }
 
-  const baseOf: Record<ArchwingStatId, number> = {
-    health: archwing.rank30Stats.health,
-    shield: archwing.rank30Stats.shield,
-    armor: archwing.baseStats.armor,
-    energy: archwing.rank30Stats.energy,
-    speed: archwing.baseStats.sprintSpeed,
-    abilityStrength: 1,
-    abilityDuration: 1,
-    abilityRange: 1,
-    abilityEfficiency: 1,
+  const baseOf = spec.baseOf(archwing);
+  const stats = {
+    ...(Object.fromEntries(ALL_STAT_IDS.map((id) => [id, 0])) as Record<ArchwingStatId, number>),
+    energyCostMultiplier: 1,
   };
-  const stats = {} as ArchwingCalculationResult["stats"];
   const statLines: ArchwingStatLine[] = STATS.map(({ id, label, group }) => {
     const b = round(bonus[id]);
-    const value = round(Math.max(0, baseOf[id] * (1 + b)));
+    const base = baseOf[id] ?? 0;
+    const value = round(Math.max(0, base * (1 + b)));
     stats[id] = value;
     return {
       statId: id,
       label,
       group,
-      base: baseOf[id],
+      base,
       bonus: b,
       value,
-      unit: group === "ability" ? "percent" : group === "movement" ? "multiplier" : "number",
+      unit: VEHICLE_STAT_UNITS[id] ?? (group === "movement" ? "multiplier" : "number"),
     };
   });
-  stats.energyCostMultiplier = round(Math.max(2 - stats.abilityEfficiency, MIN_ENERGY_COST));
+  if (spec.rules.abilities) {
+    stats.energyCostMultiplier = round(Math.max(2 - stats.abilityEfficiency, MIN_ENERGY_COST));
+  }
 
   return {
     valid: errors.length === 0,
@@ -552,7 +682,7 @@ export function calculateVehicleBuild(
 
 function unknownVehicleResult(spec: VehicleSpec, archwingId: string): VehicleCalculationResult {
   const stats = {
-    ...(Object.fromEntries(statsFor(spec).map((s) => [s.id, 0])) as Record<ArchwingStatId, number>),
+    ...(Object.fromEntries(ALL_STAT_IDS.map((id) => [id, 0])) as Record<ArchwingStatId, number>),
     energyCostMultiplier: 1,
   };
   return {
@@ -566,7 +696,7 @@ function unknownVehicleResult(spec: VehicleSpec, archwingId: string): VehicleCal
     statLines: [],
     errors: [
       {
-        code: `UNKNOWN_${spec.label.toUpperCase()}`,
+        code: `UNKNOWN_${spec.label.toUpperCase().replace("-", "")}`,
         message: `Unknown ${spec.label} "${archwingId}".`,
       },
     ],

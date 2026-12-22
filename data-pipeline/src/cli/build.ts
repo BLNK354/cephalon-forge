@@ -82,6 +82,7 @@ const { catalog, excluded } = buildCatalog(
       ...((rawFiles["Pets.json"] as unknown[] | undefined) ?? []),
     ],
     archwings: (rawFiles["Archwing.json"] as unknown[] | undefined) ?? [],
+    misc: (rawFiles["Misc.json"] as unknown[] | undefined) ?? [],
     wiki: {
       weapons: WIKI_SOURCE.modules
         .filter((m) => m.file.startsWith("wiki-weapons-"))

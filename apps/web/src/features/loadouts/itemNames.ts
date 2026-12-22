@@ -1,4 +1,11 @@
-import { archwings, companions, necramechs, warframes, weapons } from "@cephalon-forge/game-data";
+import {
+  archwings,
+  companions,
+  kdrives,
+  necramechs,
+  warframes,
+  weapons,
+} from "@cephalon-forge/game-data";
 import type { ItemNames } from "./fits";
 
 /** Server only: the names the loadout editor shows builds with. */
@@ -9,6 +16,7 @@ export function loadoutItemNames(): ItemNames {
     companion: Object.fromEntries(companions.map((c) => [c.id, c.name])),
     archwing: Object.fromEntries(archwings.map((a) => [a.id, a.name])),
     necramech: Object.fromEntries(necramechs.map((n) => [n.id, n.name])),
+    kdrive: Object.fromEntries(kdrives.map((k) => [k.id, k.name])),
     companionWeaponIds: weapons.filter((w) => w.companion).map((w) => w.id),
   };
 }

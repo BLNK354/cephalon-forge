@@ -140,6 +140,7 @@ export const BuildKindSchema = z.enum([
   "companion",
   "archwing",
   "necramech",
+  "k-drive",
 ]);
 export type BuildKind = z.infer<typeof BuildKindSchema>;
 export type WeaponBuildKind = (typeof WEAPON_BUILD_KINDS)[number];
@@ -185,13 +186,21 @@ export const SavedNecramechBuildSchema = SavedWeaponBuildSchema.extend({
 
 export type SavedNecramechBuild = z.infer<typeof SavedNecramechBuildSchema>;
 
+/** A saved K-Drive build (V0.6 step 16): like an Archwing build, with `itemId` the board. */
+export const SavedKDriveBuildSchema = SavedWeaponBuildSchema.extend({
+  kind: z.literal("k-drive"),
+});
+
+export type SavedKDriveBuild = z.infer<typeof SavedKDriveBuildSchema>;
+
 /** Any saved build. Use `buildKind` to tell them apart. */
 export type SavedBuild =
   | SavedWarframeBuild
   | SavedWeaponBuild
   | SavedCompanionBuild
   | SavedArchwingBuild
-  | SavedNecramechBuild;
+  | SavedNecramechBuild
+  | SavedKDriveBuild;
 
 export function buildKind(build: SavedBuild): BuildKind {
   return "kind" in build ? build.kind : "warframe";
@@ -254,3 +263,13 @@ export const SaveNecramechBuildRequestSchema = SavedNecramechBuildSchema.pick({
 }).strict();
 
 export type SaveNecramechBuildRequest = z.infer<typeof SaveNecramechBuildRequestSchema>;
+
+export const SaveKDriveBuildRequestSchema = SavedKDriveBuildSchema.pick({
+  name: true,
+  kind: true,
+  itemId: true,
+  gameDataVersion: true,
+  configuration: true,
+}).strict();
+
+export type SaveKDriveBuildRequest = z.infer<typeof SaveKDriveBuildRequestSchema>;

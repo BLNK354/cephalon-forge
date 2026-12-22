@@ -7,9 +7,11 @@ import {
   modFamily,
   STANDARD_POLARITIES,
   UNIVERSAL,
+  VEHICLES,
+  type VehicleItem,
   type VehicleKind,
 } from "@cephalon-forge/build-engine";
-import type { Archwing, ArchwingMod } from "@cephalon-forge/shared";
+import type { ArchwingMod, KDrivePart } from "@cephalon-forge/shared";
 import { GameArt } from "@/components/game/GameArt";
 import { ModCardFace, rarityClass } from "@/components/game/ItemCards";
 import { PolarityGlyph } from "@/components/game/PolarityGlyph";
@@ -27,6 +29,7 @@ import { ArchwingBuildLoader, ArchwingSaveControls } from "./ArchwingSaveControl
 import { ArchwingScorePanel } from "./ArchwingScorePanel";
 import {
   ArchwingEditorProvider,
+  isScoredVehicle,
   useArchwingCalculation,
   useArchwingEditor,
   useArchwingCatalog,
@@ -118,7 +121,15 @@ function ArchwingCard() {
 
 const percent = (v: number) => `${Math.round(v * 1000) / 10}%`;
 
-/** Health, Shields, Armor, Energy, speed and ability stats at max rank, after mods. */
+const STAT_NOTES: Record<VehicleKind, string> = {
+  archwing: "Since Update 34, Health, Shield, Energy and Armor mods multiply the max rank values.",
+  necramech:
+    "Since Update 34, Health, Shield, Energy and Armor mods multiply the max rank values. Ranks 31 to 40 add only mod capacity. Necramech Intrinsics (+25% Health and Shields at rank 9) aren't counted.",
+  "k-drive":
+    "Every K-Drive has the same stats: its parts only change its look. Double jump height starts at 0, so Poppin' Vert isn't shown as a number; Vapor Trail's boost only counts while it uses energy, and trick mods aren't counted.",
+};
+
+/** The vehicle's stats at max rank, after mods: survival, movement and ability stats. */
 function ArchwingStatsPanel() {
   const { kind } = useVehicle();
   const result = useArchwingCalculation();
@@ -130,40 +141,46 @@ function ArchwingStatsPanel() {
   return (
     <section aria-labelledby="archwing-stats-heading" className="hud p-4">
       <h2 id="archwing-stats-heading" className="hud-title">
-        {kind === "necramech" ? "Stats at rank 40" : "Stats at rank 30"}
+        Stats at rank {VEHICLES[kind].rank}
       </h2>
-      {groups.map(([group, title]) => (
-        <div key={group} className="mt-3">
-          <h3 className="text-xs tracking-wide text-slate-500 uppercase">{title}</h3>
-          <dl className="mt-1 space-y-1.5 text-sm">
-            {result.statLines
-              .filter((l) => l.group === group)
-              .map((line) => (
-                <div key={line.statId} className="flex items-baseline justify-between gap-3">
-                  <dt className="text-slate-400">{line.label}</dt>
-                  <dd className="font-mono text-slate-100">
-                    {line.unit === "percent"
-                      ? percent(line.value)
-                      : line.unit === "multiplier"
-                        ? `${line.value.toFixed(2)}×`
-                        : Math.round(line.value)}
-                    {line.bonus !== 0 && line.unit !== "percent" && (
-                      <span className="ml-2 text-xs text-emerald-300">
-                        {line.bonus > 0 ? "+" : ""}
-                        {Math.round(line.bonus * 1000) / 10}%
-                      </span>
-                    )}
-                  </dd>
-                </div>
-              ))}
-          </dl>
-        </div>
-      ))}
+      {groups
+        .filter(([group]) => result.statLines.some((l) => l.group === group))
+        .map(([group, title]) => (
+          <div key={group} className="mt-3">
+            <h3 className="text-xs tracking-wide text-slate-500 uppercase">{title}</h3>
+            <dl className="mt-1 space-y-1.5 text-sm">
+              {result.statLines
+                .filter((l) => l.group === group)
+                .map((line) => (
+                  <div key={line.statId} className="flex items-baseline justify-between gap-3">
+                    <dt className="text-slate-400">{line.label}</dt>
+                    <dd className="font-mono text-slate-100">
+                      {line.unit === "percent"
+                        ? percent(line.value)
+                        : line.unit === "multiplier"
+                          ? `${line.value.toFixed(2)}×`
+                          : line.unit === "seconds"
+                            ? `${line.value} s`
+                            : kind === "k-drive"
+                              ? line.value
+                              : Math.round(line.value)}
+                      {line.bonus !== 0 && line.unit !== "percent" && (
+                        <span className="ml-2 text-xs text-emerald-300">
+                          {line.bonus > 0 ? "+" : ""}
+                          {Math.round(line.bonus * 1000) / 10}%
+                        </span>
+                      )}
+                    </dd>
+                  </div>
+                ))}
+            </dl>
+          </div>
+        ))}
       <p className="mt-3 text-xs text-slate-500">
-        Energy costs {percent(result.stats.energyCostMultiplier)} of normal. Since Update 34,
-        Health, Shield, Energy and Armor mods multiply the max rank values.
-        {kind === "necramech" &&
-          " Ranks 31 to 40 add only mod capacity. Necramech Intrinsics (+25% Health and Shields at rank 9) aren't counted."}
+        {isScoredVehicle(kind) && (
+          <>Energy costs {percent(result.stats.energyCostMultiplier)} of normal. </>
+        )}
+        {STAT_NOTES[kind]}
       </p>
     </section>
   );
@@ -171,6 +188,7 @@ function ArchwingStatsPanel() {
 
 function AbilitiesPanel() {
   const archwing = useArchwingEditor((s) => s.archwing);
+  if (!("abilities" in archwing)) return null;
   return (
     <section aria-labelledby="archwing-abilities-heading" className="hud p-4">
       <h2 id="archwing-abilities-heading" className="hud-title">
@@ -247,6 +265,42 @@ function ArchWeaponsPanel({ weapons }: { weapons: ArchWeaponLink[] }) {
             </li>
           ))}
       </ul>
+    </section>
+  );
+}
+
+const PART_LABELS = { nose: "Noses", reactor: "Reactors", jet: "Jets" } as const;
+
+/** A K-Drive's other parts. They're cosmetic, so they're listed, not saved. */
+function KDrivePartsPanel({ parts }: { parts: KDrivePart[] }) {
+  if (parts.length === 0) return null;
+  return (
+    <section aria-labelledby="kdrive-parts-heading" className="hud p-4">
+      <h2 id="kdrive-parts-heading" className="hud-title">
+        Parts
+      </h2>
+      <p className="mt-2 text-sm text-slate-400">
+        The board names the K-Drive. Any nose, reactor and jet fit any board, and none of them
+        changes its stats, so they aren&apos;t part of the build.
+      </p>
+      {(["nose", "reactor", "jet"] as const).map((kind) => (
+        <div key={kind} className="mt-3">
+          <h3 className="text-xs tracking-wide text-slate-500 uppercase">{PART_LABELS[kind]}</h3>
+          <ul className="mt-1 flex flex-wrap gap-2">
+            {parts
+              .filter((p) => p.part === kind)
+              .map((p) => (
+                <li
+                  key={p.id}
+                  className="flex items-center gap-1.5 rounded-md border border-slate-800 py-0.5 pr-2 pl-0.5 text-sm text-slate-300"
+                >
+                  <GameArt folder="kdrive-parts" id={p.id} className="h-7 w-7 object-contain" />
+                  {p.name}
+                </li>
+              ))}
+          </ul>
+        </div>
+      ))}
     </section>
   );
 }
@@ -509,19 +563,29 @@ function UnsavedChangesGuard() {
   return null;
 }
 
-function SidePanels({ column, weapons }: { column: "left" | "right"; weapons: ArchWeaponLink[] }) {
+function SidePanels({
+  column,
+  weapons,
+  parts,
+}: {
+  column: "left" | "right";
+  weapons: ArchWeaponLink[];
+  parts: KDrivePart[];
+}) {
   const result = useArchwingCalculation();
+  const { kind } = useVehicle();
   return column === "left" ? (
     <>
       <CapacityPanel result={result} />
       <ArchwingStatsPanel />
       <AbilitiesPanel />
       <ArchWeaponsPanel weapons={weapons} />
+      <KDrivePartsPanel parts={parts} />
     </>
   ) : (
     <>
       <SlotPanel />
-      <ArchwingScorePanel />
+      {isScoredVehicle(kind) && <ArchwingScorePanel />}
       <IssuesPanel result={result} />
       <CoveragePanel result={result} />
     </>
@@ -529,11 +593,13 @@ function SidePanels({ column, weapons }: { column: "left" | "right"; weapons: Ar
 }
 
 export function ArchwingEditor(props: {
-  /** Archwing unless given; Necramechs share this builder. */
+  /** Archwing unless given; Necramechs and K-Drives share this builder. */
   kind?: VehicleKind;
-  archwing: Archwing;
+  archwing: VehicleItem;
   mods: ArchwingMod[];
   weapons: ArchWeaponLink[];
+  /** A K-Drive's cosmetic parts, listed for reference. */
+  parts?: KDrivePart[];
   gameDataVersion: string;
 }) {
   return (
@@ -549,14 +615,14 @@ export function ArchwingEditor(props: {
         <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[17rem_minmax(0,1fr)] xl:grid-cols-[20rem_minmax(0,1fr)_20rem] 2xl:grid-cols-[25rem_minmax(0,1fr)_23rem]">
           <div className="space-y-4">
             <ArchwingCard />
-            <SidePanels column="left" weapons={props.weapons} />
+            <SidePanels column="left" weapons={props.weapons} parts={props.parts ?? []} />
           </div>
           <div className="min-w-0 space-y-4">
             <SlotGrid />
             <Collection />
           </div>
           <div className="space-y-4 lg:col-span-2 xl:col-span-1">
-            <SidePanels column="right" weapons={props.weapons} />
+            <SidePanels column="right" weapons={props.weapons} parts={props.parts ?? []} />
           </div>
         </div>
       </div>

@@ -12,7 +12,9 @@ import {
   type MadeArchwingBuild,
   type MakeArchwingBuildsOptions,
   type VehicleBuildGoal,
+  type ScoredVehicleKind,
   type VehicleCatalog,
+  type VehicleItem,
   type VehicleKind,
 } from "@cephalon-forge/build-engine";
 import type { ArtFolder } from "@/lib/gameArt";
@@ -50,7 +52,18 @@ export const VEHICLE_UI: Record<
     builderPath: "/builder/necramech",
     listHref: "/archwings#necramechs",
   },
+  "k-drive": {
+    label: "K-Drive",
+    plural: "K-Drives",
+    folder: "kdrives",
+    modFolder: "kdrive-mods",
+    builderPath: "/builder/k-drive",
+    listHref: "/archwings#k-drives",
+  },
 };
+
+/** Archwings and Necramechs have goal scores and a build maker; K-Drives don't. */
+export const isScoredVehicle = (kind: VehicleKind): kind is ScoredVehicleKind => kind !== "k-drive";
 
 interface ContextValue {
   kind: VehicleKind;
@@ -63,10 +76,10 @@ interface ContextValue {
 
 const Context = createContext<ContextValue | null>(null);
 
-/** One store per mounted editor, so switching Archwings or Necramechs never leaks state. */
+/** One store per mounted editor, so switching vehicles never leaks state. */
 export function ArchwingEditorProvider(props: {
   kind: VehicleKind;
-  archwing: Archwing;
+  archwing: VehicleItem;
   mods: ArchwingMod[];
   gameDataVersion: string;
   children: ReactNode;
@@ -103,7 +116,7 @@ export function useArchwingEditorStore(): ArchwingEditorStore {
   return useArchwingContext().store;
 }
 
-/** Archwing or Necramech, with its labels and paths. */
+/** Archwing, Necramech or K-Drive, with its labels and paths. */
 export function useVehicle() {
   const { kind } = useArchwingContext();
   return { kind, ...VEHICLE_UI[kind] };
@@ -125,25 +138,33 @@ export function useArchwingCalculation(): ArchwingCalculationResult {
   );
 }
 
-/** Every goal's score for the current build. */
+/** Every goal's score for the current build. Only for Archwings and Necramechs. */
 export function useArchwingScores(): ArchwingGoalScores {
-  const { kind } = useArchwingContext();
+  const { kind } = useScoredContext();
   const result = useArchwingCalculation();
-  const archwing = useArchwingEditor((s) => s.archwing);
+  const archwing = useArchwingEditor((s) => s.archwing) as Archwing;
   return useMemo(() => scoreVehicleGoals(kind, result, archwing), [kind, result, archwing]);
 }
 
 /** Makes whole builds from the current one (its Reactor and, if kept, mods). */
 export function useArchwingBuildMaker() {
-  const { kind, catalog, gameDataVersion, store } = useArchwingContext();
+  const { kind, catalog, gameDataVersion, store } = useScoredContext();
   return (goal: VehicleBuildGoal, options: MakeArchwingBuildsOptions): MadeArchwingBuild[] => {
     const { archwing, configuration } = store.getState();
     return makeVehicleBuilds(
       kind,
       { itemId: archwing.id, gameDataVersion, configuration },
-      catalog,
+      catalog as VehicleCatalog<Archwing>,
       goal,
       options,
     );
   };
+}
+
+/** The context, for the score panel and maker, which K-Drive builders don't show. */
+function useScoredContext() {
+  const ctx = useArchwingContext();
+  const { kind } = ctx;
+  if (!isScoredVehicle(kind)) throw new Error(`${kind} builds have no scores`);
+  return { ...ctx, kind };
 }

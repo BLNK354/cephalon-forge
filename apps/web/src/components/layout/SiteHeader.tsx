@@ -44,6 +44,12 @@ export function SiteHeader() {
             Necramechs
           </Link>
           <Link
+            href="/archwings#k-drives"
+            className="text-sm text-slate-300 hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
+          >
+            K-Drives
+          </Link>
+          <Link
             href="/builder"
             className="text-sm text-slate-300 hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
           >

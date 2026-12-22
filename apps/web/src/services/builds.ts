@@ -14,11 +14,10 @@ import {
   type DocumentData,
 } from "firebase/firestore";
 import {
-  ARCHWING_CALCULATION_VERSION,
+  VEHICLES,
   blockingSaveErrors,
   CALCULATION_VERSION,
   COMPANION_CALCULATION_VERSION,
-  NECRAMECH_CALCULATION_VERSION,
   WEAPON_CALCULATION_VERSION,
   type BuildCalculationResult,
 } from "@cephalon-forge/build-engine";
@@ -30,7 +29,9 @@ import {
   SaveCompanionBuildRequestSchema,
   SavedCompanionBuildSchema,
   SavedNecramechBuildSchema,
+  SavedKDriveBuildSchema,
   SaveNecramechBuildRequestSchema,
+  SaveKDriveBuildRequestSchema,
   SavedWarframeBuildSchema,
   SavedWeaponBuildSchema,
   SaveWeaponBuildRequestSchema,
@@ -43,6 +44,7 @@ import {
   type SavedCompanionBuild,
   type SavedNecramechBuild,
   type SaveNecramechBuildRequest,
+  type SaveKDriveBuildRequest,
   type SavedWarframeBuild,
   type SavedWeaponBuild,
   type SaveWeaponBuildRequest,
@@ -218,12 +220,18 @@ export async function updateCompanionBuild(
   await updateDoc(doc(getFirebase().db, BUILDS, buildId), storedCompanionFields(checked, result));
 }
 
-/** An Archwing or Necramech build: the same shape, told apart by `kind`. */
-export type SaveVehicleBuildRequest = SaveArchwingBuildRequest | SaveNecramechBuildRequest;
+/** An Archwing, Necramech or K-Drive build: the same shape, told apart by `kind`. */
+export type SaveVehicleBuildRequest =
+  SaveArchwingBuildRequest | SaveNecramechBuildRequest | SaveKDriveBuildRequest;
+
+const VEHICLE_REQUEST_SCHEMAS = {
+  archwing: SaveArchwingBuildRequestSchema,
+  necramech: SaveNecramechBuildRequestSchema,
+  "k-drive": SaveKDriveBuildRequestSchema,
+} as const;
 
 function checkVehicleBeforeSave(request: SaveVehicleBuildRequest, result: SaveCheck) {
-  const schema =
-    request.kind === "necramech" ? SaveNecramechBuildRequestSchema : SaveArchwingBuildRequestSchema;
+  const schema = VEHICLE_REQUEST_SCHEMAS[request.kind];
   const parsed = schema.safeParse(request);
   if (!parsed.success) throw new SaveRejected("The build data is malformed.");
   if (!parsed.data.name.trim()) throw new SaveRejected("Give the build a name first.");
@@ -235,8 +243,7 @@ function checkVehicleBeforeSave(request: SaveVehicleBuildRequest, result: SaveCh
 function storedVehicleFields(request: SaveVehicleBuildRequest, result: SaveCheck) {
   return {
     ...storedFields({ ...request, warframeId: request.itemId }, result),
-    calculationVersion:
-      request.kind === "necramech" ? NECRAMECH_CALCULATION_VERSION : ARCHWING_CALCULATION_VERSION,
+    calculationVersion: VEHICLES[request.kind].calculationVersion,
   };
 }
 
@@ -304,7 +311,9 @@ function toAnyModel(data: DocumentData): SavedBuild | null {
         ? SavedArchwingBuildSchema
         : data.kind === "necramech"
           ? SavedNecramechBuildSchema
-          : SavedWeaponBuildSchema;
+          : data.kind === "k-drive"
+            ? SavedKDriveBuildSchema
+            : SavedWeaponBuildSchema;
   const parsed = schema.safeParse(withMillis(data));
   return parsed.success ? parsed.data : null;
 }

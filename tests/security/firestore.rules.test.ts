@@ -399,6 +399,26 @@ describe("companion builds", () => {
     await assertFails(setDoc(ref, necramech({ basedOn: "shared-1" })));
   });
 
+  it("saves a K-Drive build like an Archwing's: no arcanes, Riven, parts or credit", async () => {
+    const kdrive = (overrides: Record<string, unknown> = {}) =>
+      companionBuild("alice", "board", {
+        name: "Fast Bad Baby",
+        kind: "k-drive",
+        itemId: "bad-baby",
+        ...overrides,
+      });
+    const ref = doc(db("alice"), "builds/board");
+    await assertSucceeds(setDoc(ref, kdrive()));
+    await assertFails(updateDoc(ref, { kind: "archwing", updatedAt: serverTimestamp() }));
+    const arcanes = [{ slotId: "arcane-1", arcaneId: "arcane-grace", rank: 5 }];
+    await assertFails(setDoc(ref, kdrive({ configuration: config({ arcanes }) })));
+    await assertFails(
+      setDoc(ref, kdrive({ configuration: config({ weaponParts: { gilded: false, grip: "a" } }) })),
+    );
+    await assertFails(setDoc(ref, kdrive({ basedOn: "shared-1" })));
+    await assertFails(setDoc(ref, kdrive({ kind: "kdrive" })));
+  });
+
   it("saves a MOA's parts and gilding, and refuses malformed ones", async () => {
     const ref = doc(db("alice"), "builds/moa");
     const modular = {

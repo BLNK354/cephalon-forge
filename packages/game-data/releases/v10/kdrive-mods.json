@@ -1,0 +1,987 @@
+[
+  {
+    "id": "air-time",
+    "name": "Air Time",
+    "polarity": "naramon",
+    "rarity": "Common",
+    "baseDrain": 2,
+    "maxRank": 3,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "-5% Gravity while Falling Down"
+      ],
+      [
+        "-10% Gravity while Falling Down"
+      ],
+      [
+        "-15% Gravity while Falling Down"
+      ],
+      [
+        "-20% Gravity while Falling Down"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Air_Time",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Hoverboard/HBAirGravMod"
+    }
+  },
+  {
+    "id": "bomb-the-landin",
+    "name": "Bomb The Landin'",
+    "polarity": "madurai",
+    "rarity": "Rare",
+    "baseDrain": 6,
+    "maxRank": 3,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Tap and hold Grind in the air to execute a 5m radius Slam Shockwave that deals 150 damage."
+      ],
+      [
+        "Tap and hold Grind in the air to execute a 10m radius Slam Shockwave that deals 200 damage."
+      ],
+      [
+        "Tap and hold Grind in the air to execute a 15m radius Slam Shockwave that deals 250 damage."
+      ],
+      [
+        "Tap and hold Grind in the air to execute a 20m radius Slam Shockwave that deals 300 damage."
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Bomb_The_Landin'",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Hoverboard/HBGrindSlamMod"
+    }
+  },
+  {
+    "id": "cold-arrival",
+    "name": "Cold Arrival",
+    "polarity": "madurai",
+    "rarity": "Uncommon",
+    "baseDrain": 4,
+    "maxRank": 3,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Dismounting deals 100 Cold Damage to enemies within 1m."
+      ],
+      [
+        "Dismounting deals 200 Cold Damage to enemies within 2m."
+      ],
+      [
+        "Dismounting deals 300 Cold Damage to enemies within 3m."
+      ],
+      [
+        "Dismounting deals 400 Cold Damage to enemies within 4m."
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Cold_Arrival",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Hoverboard/HBColdLeakMod"
+    }
+  },
+  {
+    "id": "extreme-velocity",
+    "name": "Extreme Velocity",
+    "polarity": "vazarin",
+    "rarity": "Rare",
+    "baseDrain": 4,
+    "maxRank": 5,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+5% K-Drive Speed"
+      ],
+      [
+        "+10% K-Drive Speed"
+      ],
+      [
+        "+15% K-Drive Speed"
+      ],
+      [
+        "+20% K-Drive Speed"
+      ],
+      [
+        "+25% K-Drive Speed"
+      ],
+      [
+        "+30% K-Drive Speed"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Extreme_Velocity",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Hoverboard/HBSpeedMod"
+    }
+  },
+  {
+    "id": "fizzbang-flourish",
+    "name": "Fizzbang Flourish",
+    "polarity": "vazarin",
+    "rarity": "Common",
+    "baseDrain": 4,
+    "maxRank": 3,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Fireworks trigger when completing a trick over 500 points."
+      ],
+      [
+        "Fireworks trigger when completing a trick over 400 points."
+      ],
+      [
+        "Fireworks trigger when completing a trick over 300 points."
+      ],
+      [
+        "Fireworks trigger when completing a trick over 200 points."
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": true
+    },
+    "wikiUrl": null,
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Hoverboard/HBFireWorksMod"
+    }
+  },
+  {
+    "id": "inertia-dampeners",
+    "name": "Inertia Dampeners",
+    "polarity": "naramon",
+    "rarity": "Uncommon",
+    "baseDrain": 6,
+    "maxRank": 3,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+1 Point Multiplier to Trick Score"
+      ],
+      [
+        "+2 Point Multiplier to Trick Score"
+      ],
+      [
+        "+3 Point Multiplier to Trick Score"
+      ],
+      [
+        "+4 Point Multiplier to Trick Score"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Inertia_Dampeners",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Hoverboard/HBPointsMultiplierMod"
+    }
+  },
+  {
+    "id": "juice",
+    "name": "Juice",
+    "polarity": "vazarin",
+    "rarity": "Common",
+    "baseDrain": 4,
+    "maxRank": 10,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Executing tricks charges Energy: 5 Energy per 100 Trick Points."
+      ],
+      [
+        "Executing tricks charges Energy: 10 Energy per 100 Trick Points."
+      ],
+      [
+        "Executing tricks charges Energy: 15 Energy per 100 Trick Points."
+      ],
+      [
+        "Executing tricks charges Energy: 20 Energy per 100 Trick Points."
+      ],
+      [
+        "Executing tricks charges Energy: 25 Energy per 100 Trick Points."
+      ],
+      [
+        "Executing tricks charges Energy: 30 Energy per 100 Trick Points."
+      ],
+      [
+        "Executing tricks charges Energy: 35 Energy per 100 Trick Points."
+      ],
+      [
+        "Executing tricks charges Energy: 40 Energy per 100 Trick Points."
+      ],
+      [
+        "Executing tricks charges Energy: 45 Energy per 100 Trick Points."
+      ],
+      [
+        "Executing tricks charges Energy: 50 Energy per 100 Trick Points."
+      ],
+      [
+        "Executing tricks charges Energy: 55 Energy per 100 Trick Points."
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Juice",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Hoverboard/HBEnergyTricksMod"
+    }
+  },
+  {
+    "id": "kinetic-friction",
+    "name": "Kinetic Friction",
+    "polarity": "madurai",
+    "rarity": "Uncommon",
+    "baseDrain": 4,
+    "maxRank": 3,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Grinding builds up a charge that is released when landing the trick, dealing 50 Electricity Damage to enemies within 1m."
+      ],
+      [
+        "Grinding builds up a charge that is released when landing the trick, dealing 100 Electricity Damage to enemies within 2m."
+      ],
+      [
+        "Grinding builds up a charge that is released when landing the trick, dealing 200 Electricity Damage to enemies within 3m."
+      ],
+      [
+        "Grinding builds up a charge that is released when landing the trick, dealing 400 Electricity Damage to enemies within 4m."
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Kinetic_Friction",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Hoverboard/HBGrindStaticMod"
+    }
+  },
+  {
+    "id": "mad-stack",
+    "name": "Mad Stack",
+    "polarity": "madurai",
+    "rarity": "Uncommon",
+    "baseDrain": 4,
+    "maxRank": 5,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+20% Velocity when falling"
+      ],
+      [
+        "+40% Velocity when falling"
+      ],
+      [
+        "+60% Velocity when falling"
+      ],
+      [
+        "+80% Velocity when falling"
+      ],
+      [
+        "+100% Velocity when falling"
+      ],
+      [
+        "+120% Velocity when falling"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Mad_Stack",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Hoverboard/HBFallVelocityMod"
+    }
+  },
+  {
+    "id": "mag-locks",
+    "name": "Mag Locks",
+    "polarity": "naramon",
+    "rarity": "Common",
+    "baseDrain": 4,
+    "maxRank": 5,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+5% K-Drive Grind Magnetism"
+      ],
+      [
+        "+10% K-Drive Grind Magnetism"
+      ],
+      [
+        "+15% K-Drive Grind Magnetism"
+      ],
+      [
+        "+20% K-Drive Grind Magnetism"
+      ],
+      [
+        "+25% K-Drive Grind Magnetism"
+      ],
+      [
+        "+30% K-Drive Grind Magnetism"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Mag_Locks",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Hoverboard/HBGrindMagnetismMod"
+    }
+  },
+  {
+    "id": "nitro-boost",
+    "name": "Nitro Boost",
+    "polarity": "naramon",
+    "rarity": "Rare",
+    "baseDrain": 4,
+    "maxRank": 5,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+5% K-Drive Boost Speed"
+      ],
+      [
+        "+10% K-Drive Boost Speed"
+      ],
+      [
+        "+15% K-Drive Boost Speed"
+      ],
+      [
+        "+20% K-Drive Boost Speed"
+      ],
+      [
+        "+25% K-Drive Boost Speed"
+      ],
+      [
+        "+30% K-Drive Boost Speed"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Nitro_Boost",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Hoverboard/HBSprintSpeedMod"
+    }
+  },
+  {
+    "id": "perfect-balance",
+    "name": "Perfect Balance",
+    "polarity": "madurai",
+    "rarity": "Uncommon",
+    "baseDrain": 4,
+    "maxRank": 10,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+6% Chance to Resist Falls"
+      ],
+      [
+        "+12% Chance to Resist Falls"
+      ],
+      [
+        "+18% Chance to Resist Falls"
+      ],
+      [
+        "+24% Chance to Resist Falls"
+      ],
+      [
+        "+30% Chance to Resist Falls"
+      ],
+      [
+        "+36% Chance to Resist Falls"
+      ],
+      [
+        "+42% Chance to Resist Falls"
+      ],
+      [
+        "+48% Chance to Resist Falls"
+      ],
+      [
+        "+54% Chance to Resist Falls"
+      ],
+      [
+        "+60% Chance to Resist Falls"
+      ],
+      [
+        "+66% Chance to Resist Falls"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Perfect_Balance",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Hoverboard/HBFallChanceReductionMod"
+    }
+  },
+  {
+    "id": "pop-top",
+    "name": "Pop Top",
+    "polarity": "madurai",
+    "rarity": "Uncommon",
+    "baseDrain": 4,
+    "maxRank": 5,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "-10% Jump Charge Time"
+      ],
+      [
+        "-20% Jump Charge Time"
+      ],
+      [
+        "-30% Jump Charge Time"
+      ],
+      [
+        "-40% Jump Charge Time"
+      ],
+      [
+        "-50% Jump Charge Time"
+      ],
+      [
+        "-60% Jump Charge Time"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Pop_Top",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Hoverboard/HBJumpChargeTimeMod"
+    }
+  },
+  {
+    "id": "poppin-vert",
+    "name": "Poppin' Vert",
+    "polarity": "naramon",
+    "rarity": "Rare",
+    "baseDrain": 4,
+    "maxRank": 3,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+20% K-Drive Double Jump Height"
+      ],
+      [
+        "+40% K-Drive Double Jump Height"
+      ],
+      [
+        "+60% K-Drive Double Jump Height"
+      ],
+      [
+        "+80% K-Drive Double Jump Height"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Poppin'_Vert",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Hoverboard/HBDoubleJumpHeightMod"
+    }
+  },
+  {
+    "id": "primo-flair",
+    "name": "Primo Flair",
+    "polarity": "naramon",
+    "rarity": "Rare",
+    "baseDrain": 4,
+    "maxRank": 5,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Increase Maximum Trick Combo to 3500"
+      ],
+      [
+        "Increase Maximum Trick Combo to 4000"
+      ],
+      [
+        "Increase Maximum Trick Combo to 4500"
+      ],
+      [
+        "Increase Maximum Trick Combo to 5000"
+      ],
+      [
+        "Increase Maximum Trick Combo to 5500"
+      ],
+      [
+        "Increase Maximum Trick Combo to 6000"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Primo_Flair",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Hoverboard/HBEliteTricksterMod"
+    }
+  },
+  {
+    "id": "quick-escape",
+    "name": "Quick Escape",
+    "polarity": "madurai",
+    "rarity": "Rare",
+    "baseDrain": 4,
+    "maxRank": 3,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Gain invulnerability for 1.5s mounting a K-drive, but will expire early upon dismounting."
+      ],
+      [
+        "Gain invulnerability for 3s mounting a K-drive, but will expire early upon dismounting."
+      ],
+      [
+        "Gain invulnerability for 4s mounting a K-drive, but will expire early upon dismounting."
+      ],
+      [
+        "Gain invulnerability for 5s mounting a K-drive, but will expire early upon dismounting."
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Quick_Escape",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Hoverboard/HBEscapePlanMod"
+    }
+  },
+  {
+    "id": "rail-guards",
+    "name": "Rail Guards",
+    "polarity": "naramon",
+    "rarity": "Common",
+    "baseDrain": 4,
+    "maxRank": 5,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+5% K-Drive Grind Speed"
+      ],
+      [
+        "+10% K-Drive Grind Speed"
+      ],
+      [
+        "+15% K-Drive Grind Speed"
+      ],
+      [
+        "+20% K-Drive Grind Speed"
+      ],
+      [
+        "+25% K-Drive Grind Speed"
+      ],
+      [
+        "+30% K-Drive Grind Speed"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Rail_Guards",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Hoverboard/HBGrindSpeedMod"
+    }
+  },
+  {
+    "id": "slay-board",
+    "name": "Slay Board",
+    "polarity": "madurai",
+    "rarity": "Uncommon",
+    "baseDrain": 4,
+    "maxRank": 3,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Board is launched, dealing 50 Damage while slicing enemies."
+      ],
+      [
+        "Board is launched, dealing 100 Damage while slicing enemies."
+      ],
+      [
+        "Board is launched, dealing 200 Damage while slicing enemies."
+      ],
+      [
+        "Board is launched, dealing 400 Damage while slicing enemies."
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Slay_Board",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Hoverboard/HBSlayBoardMod"
+    }
+  },
+  {
+    "id": "sonic-boost",
+    "name": "Sonic Boost",
+    "polarity": "madurai",
+    "rarity": "Rare",
+    "baseDrain": 4,
+    "maxRank": 3,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Every 40s, boosting will release a shockwave, stunning enemies in 1m."
+      ],
+      [
+        "Every 30s, boosting will release a shockwave, stunning enemies in 2m."
+      ],
+      [
+        "Every 20s, boosting will release a shockwave, stunning enemies in 3m."
+      ],
+      [
+        "Every 10s, boosting will release a shockwave, stunning enemies in 4m."
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Sonic_Boost",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Hoverboard/HBSonicBoomMod"
+    }
+  },
+  {
+    "id": "thrash-landing",
+    "name": "Thrash Landing",
+    "polarity": "madurai",
+    "rarity": "Rare",
+    "baseDrain": 6,
+    "maxRank": 3,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Landing a trick releases an explosion dealing 10% Trick Score Blast Damage to enemies within 1m."
+      ],
+      [
+        "Landing a trick releases an explosion dealing 20% Trick Score Blast Damage to enemies within 2m."
+      ],
+      [
+        "Landing a trick releases an explosion dealing 30% Trick Score Blast Damage to enemies within 3m."
+      ],
+      [
+        "Landing a trick releases an explosion dealing 40% Trick Score Blast Damage to enemies within 4m."
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Thrash_Landing",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Hoverboard/HBTrickExplosionMod"
+    }
+  },
+  {
+    "id": "trail-blazer",
+    "name": "Trail Blazer",
+    "polarity": "vazarin",
+    "rarity": "Common",
+    "baseDrain": 4,
+    "maxRank": 3,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Tricks leave a trail inflicting 10 Heat Damage to enemies."
+      ],
+      [
+        "Tricks leave a trail inflicting 20 Heat Damage to enemies."
+      ],
+      [
+        "Tricks leave a trail inflicting 30 Heat Damage to enemies."
+      ],
+      [
+        "Tricks leave a trail inflicting 40 Heat Damage to enemies."
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Trail_Blazer",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Hoverboard/HBElementTrailMod"
+    }
+  },
+  {
+    "id": "vapor-trail",
+    "name": "Vapor Trail",
+    "polarity": "naramon",
+    "rarity": "Common",
+    "baseDrain": 4,
+    "maxRank": 10,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "Add 1 Boost Speed. Consumes 10 Energy/s"
+      ],
+      [
+        "Add 2 Boost Speed. Consumes 10 Energy/s"
+      ],
+      [
+        "Add 3 Boost Speed. Consumes 10 Energy/s"
+      ],
+      [
+        "Add 4 Boost Speed. Consumes 10 Energy/s"
+      ],
+      [
+        "Add 5 Boost Speed. Consumes 10 Energy/s"
+      ],
+      [
+        "Add 6 Boost Speed. Consumes 10 Energy/s"
+      ],
+      [
+        "Add 7 Boost Speed. Consumes 10 Energy/s"
+      ],
+      [
+        "Add 8 Boost Speed. Consumes 10 Energy/s"
+      ],
+      [
+        "Add 9 Boost Speed. Consumes 10 Energy/s"
+      ],
+      [
+        "Add 10 Boost Speed. Consumes 10 Energy/s"
+      ],
+      [
+        "Add 11 Boost Speed. Consumes 10 Energy/s"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Vapor_Trail",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Hoverboard/HBEnergyInjectionMod"
+    }
+  },
+  {
+    "id": "venerdo-hoverdrive",
+    "name": "Venerdo Hoverdrive",
+    "polarity": "madurai",
+    "rarity": "Uncommon",
+    "baseDrain": 4,
+    "maxRank": 5,
+    "compatibility": {
+      "kind": "rule",
+      "archwingIds": null
+    },
+    "sourceVariant": "standard",
+    "rankDescriptions": [
+      [
+        "+5% K-Drive Jump Height"
+      ],
+      [
+        "+10% K-Drive Jump Height"
+      ],
+      [
+        "+15% K-Drive Jump Height"
+      ],
+      [
+        "+20% K-Drive Jump Height"
+      ],
+      [
+        "+25% K-Drive Jump Height"
+      ],
+      [
+        "+30% K-Drive Jump Height"
+      ]
+    ],
+    "sourceFlags": {
+      "isExilus": false,
+      "isUtility": false,
+      "isAugment": false,
+      "excludeFromCodex": false
+    },
+    "wikiUrl": "https://wiki.warframe.com/w/Venerdo_Hoverdrive",
+    "source": {
+      "dataset": "wfcd-warframe-items",
+      "uniqueName": "/Lotus/Upgrades/Mods/Hoverboard/HBJumpHeightMod"
+    }
+  }
+]

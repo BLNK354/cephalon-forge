@@ -228,7 +228,7 @@ export function MakeLoadout({ items }: { items: MakerItems }) {
           </label>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
-          {LOADOUT_SLOTS.map((slot) => (
+          {LOADOUT_SLOTS.filter((slot) => items[slot].length > 0).map((slot) => (
             <label key={slot} className="block text-sm text-slate-300">
               {LOADOUT_SLOT_LABELS[slot]}
               <select

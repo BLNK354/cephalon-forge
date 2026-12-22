@@ -247,7 +247,8 @@ Remixing shared builds ([plan](docs/plans/remix.md)):
 ## V0.6 milestones
 
 More equipment ([plan](docs/plans/loadouts.md)). Phases A (weapons), B (companions), C
-(loadouts), D (Archwing and Necramechs) and E (Kitguns and Zaws) are done:
+(loadouts), D (Archwing and Necramechs) and E (Kitguns and Zaws) are done, and phase F has
+started:
 
 - [x] **Weapon builder:** primary, secondary and melee weapons, with arsenal stats, damage
       numbers, heavy attacks and the combo multiplier
@@ -273,7 +274,10 @@ More equipment ([plan](docs/plans/loadouts.md)). Phases A (weapons), B (companio
       heavy weapon
 - [x] **Kitguns and Zaws:** built from parts (grip and loader, or grip and link), gilded or not,
       with their own arcane slot and Kitgun and Zaw arcanes; the weapon build maker covers them
-- [ ] Phase F: K-Drive, amps and Railjack
+- [x] **K-Drives:** the five boards with the wiki's speed, boost, jump and charge stats, K-Drive
+      mods and a list of the cosmetic parts; a K-Drive piece in loadouts (no maker: tricks can't
+      be scored fairly)
+- [ ] Phase F: amps and Railjack
 
 How to become a moderator and handle reports: [docs/MODERATION.md](docs/MODERATION.md).
 
@@ -285,8 +289,8 @@ to build, and lists that need them fail until then. The emulators don't check in
 
 - Catalog covers Warframes, abilities, Warframe mods, Warframe arcanes, Archon Shards, primary,
   secondary and melee weapons with their mods and arcanes, and sentinels, MOAs, Hounds and beasts
-  with their mods and weapons, Archwings with arch-guns and arch-melee, Necramechs, and Kitguns and
-  Zaws with their parts. No arch
+  with their mods and weapons, Archwings with arch-guns and arch-melee, Necramechs, Kitguns and
+  Zaws with their parts, and K-Drives. No arch
   weapon or companion weapon Rivens, and no arch-gun arcanes, yet; companion, Archwing and
   Necramech builds can't be shared on their own yet, only inside a shared loadout. Necramech
   stats leave out Intrinsics' bonus. MOA, Hound, Kitgun and Zaw part stats are written by hand

@@ -35,6 +35,8 @@ export const WFCD_SOURCE = {
     "Archwing.json",
     "Arch-Gun.json",
     "Arch-Melee.json",
+    // K-Drive parts (type "K-Drive Component"; V0.6 step 16).
+    "Misc.json",
   ] as const,
   fileUrl: (version: string, file: string) =>
     `https://raw.githubusercontent.com/WFCD/warframe-items/${version}/data/json/${file}`,

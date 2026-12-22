@@ -13,6 +13,10 @@ import {
   KNOWN_POLARITIES,
   ModListSchema,
   NecramechListSchema,
+  KDriveListSchema,
+  KDriveModListSchema,
+  KDrivePartListSchema,
+  KDRIVE_PART_KINDS,
   NecramechModListSchema,
   ShardListSchema,
   WarframeListSchema,
@@ -30,6 +34,9 @@ import {
   type CompanionPart,
   type Mod,
   type Necramech,
+  type KDrive,
+  type KDriveMod,
+  type KDrivePart,
   type NecramechMod,
   type Shard,
   type Warframe,
@@ -58,6 +65,9 @@ export interface Catalog {
   archwingMods: ArchwingMod[];
   necramechs: Necramech[];
   necramechMods: NecramechMod[];
+  kdrives: KDrive[];
+  kdriveParts: KDrivePart[];
+  kdriveMods: KDriveMod[];
 }
 
 /** Schema, duplicate, reference and vocabulary checks on a normalized catalog. */
@@ -79,6 +89,9 @@ export function checkCatalog(catalog: Catalog, log: IssueLog): void {
     ["archwingMods", ArchwingModListSchema.safeParse(catalog.archwingMods)],
     ["necramechs", NecramechListSchema.safeParse(catalog.necramechs)],
     ["necramechMods", NecramechModListSchema.safeParse(catalog.necramechMods)],
+    ["kdrives", KDriveListSchema.safeParse(catalog.kdrives)],
+    ["kdriveParts", KDrivePartListSchema.safeParse(catalog.kdriveParts)],
+    ["kdriveMods", KDriveModListSchema.safeParse(catalog.kdriveMods)],
   ] as const;
   for (const [name, result] of schemaChecks) {
     if (!result.success) {
@@ -133,6 +146,13 @@ export function checkCatalog(catalog: Catalog, log: IssueLog): void {
   checkCompanions(catalog, log);
   checkVehicles("Archwing", catalog.archwings, catalog.archwingMods, 8, log);
   checkVehicles("Necramech", catalog.necramechs, catalog.necramechMods, 12, log);
+  checkVehicles("K-Drive", catalog.kdrives, catalog.kdriveMods, 8, log);
+  // Every board takes a nose, reactor and jet (synthetic fixtures have no K-Drives at all).
+  for (const part of KDRIVE_PART_KINDS.filter((p) => p !== "board")) {
+    if (catalog.kdrives.length > 0 && !catalog.kdriveParts.some((p) => p.part === part)) {
+      log.error("MISSING_REFERENCE", `No K-Drive ${part}s in the catalog`);
+    }
+  }
 
   for (const s of catalog.shards) {
     if (new Set(s.effects.map((e) => e.id)).size !== s.effects.length) {
@@ -160,6 +180,8 @@ export function checkCatalog(catalog: Catalog, log: IssueLog): void {
   catalog.archwingMods.forEach((m) => note(m.polarity));
   catalog.necramechs.forEach((n) => n.polarities.forEach(note));
   catalog.necramechMods.forEach((m) => note(m.polarity));
+  catalog.kdrives.forEach((k) => k.polarities.forEach(note));
+  catalog.kdriveMods.forEach((m) => note(m.polarity));
   for (const [p, count] of seenPolarities) {
     if (!known.has(p))
       log.warn("UNKNOWN_POLARITY", `Polarity "${p}" used ${count}× is not recognised`);
@@ -248,7 +270,7 @@ function checkWeapons(catalog: Catalog, log: IssueLog): void {
  */
 function checkVehicles(
   label: string,
-  items: Archwing[],
+  items: (Archwing | KDrive)[],
   mods: ArchwingMod[],
   slots: number,
   log: IssueLog,
@@ -256,6 +278,7 @@ function checkVehicles(
   for (const a of items) {
     const fits = mods.filter((m) => m.sourceVariant !== "pvp" && archwingModFits(m, a));
     if (fits.length < slots) log.warn("FEW_MODS", `${a.name} fits only ${fits.length} mods`);
+    if (!("rank30Stats" in a)) continue;
     for (const stat of ["health", "shield", "energy"] as const) {
       if (a.rank30Stats[stat] < a.baseStats[stat]) {
         log.error("RANK_30_BELOW_BASE", `${a.name}: max rank ${stat} is below rank 0`);
