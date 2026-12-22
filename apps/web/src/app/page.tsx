@@ -3,12 +3,14 @@ import { PRODUCT_NAME, SCHEMA_VERSION } from "@cephalon-forge/shared";
 import { CALCULATION_VERSION } from "@cephalon-forge/build-engine";
 import { FrameScene } from "@/components/game/FrameScene";
 import { GameArt } from "@/components/game/GameArt";
+import { WelcomeDialog } from "@/components/home/WelcomeDialog";
 import { BackendStatus } from "@/components/shared/BackendStatus";
 import { ARSENAL } from "@/lib/arsenal";
 
 export default function HomePage() {
   return (
     <div className="arsenal mx-auto max-w-6xl px-6 py-12">
+      <WelcomeDialog />
       <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_24rem]">
         <div>
           <p className="eyebrow">Goal-driven Warframe builds</p>

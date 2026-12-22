@@ -1,5 +1,13 @@
 import { expect, type Page, test } from "@playwright/test";
-import { menuLink, newAccount, save, signUp, uniqueName, waitForEditor } from "./helpers";
+import {
+  closeWelcome,
+  menuLink,
+  newAccount,
+  save,
+  signUp,
+  uniqueName,
+  waitForEditor,
+} from "./helpers";
 
 /** A select by its label. By role, because Next can keep a hidden copy of the page. */
 function select(page: Page, label: string) {
@@ -34,6 +42,7 @@ test("a Railjack counts plain Plexus mods, typed-in components and turret damage
   page,
 }) => {
   await page.goto("/");
+  await closeWelcome(page);
   await (await menuLink(page, "Arsenal", "Railjack")).click();
   await expect(page).toHaveURL("/builder/railjack/railjack");
   await waitForEditor(page);

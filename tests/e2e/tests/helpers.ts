@@ -171,3 +171,11 @@ async function openMenu(page: Page, menu: "Arsenal" | "Account") {
     await expect(button).toHaveAttribute("aria-expanded", "true", { timeout: 1000 });
   }).toPass();
 }
+
+/** Closes the maker's note that the home page shows once per visit. */
+export async function closeWelcome(page: Page) {
+  const note = page.getByRole("dialog", { name: "Welcome, Tenno" });
+  await expect(note).toBeVisible();
+  await note.getByRole("button", { name: "Close" }).click();
+  await expect(note).toBeHidden();
+}
